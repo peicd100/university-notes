@@ -13,9 +13,11 @@ _MATH_TOKEN_RE = re.compile(r"(?<!\\)(?P<slashes>\\{1,2})(?P<delimiter>[\(\)\[\]
 _CODE_SPAN_RE = re.compile(r"(?<![\\`])(?P<ticks>`+)(?!`)(?P<code>.*?)(?<!`)(?P=ticks)(?!`)", re.S)
 # GPT sometimes Markdown-escapes an operator's braced lower limit. Do not
 # unescape general TeX: x\_i, \text{file\_name} and row breaks are intentional.
-_OPERATOR_SUBSCRIPT_RE = re.compile(r"(?<!\\)(\\(?:prod|sum|coprod))\\_(?=\{)")
+_OPERATOR_SUBSCRIPT_RE = re.compile(r"(?<!\\)(\\(?:prod|sum|coprod|bigcup))\\_(?=\{)")
 # Escaped '<' is a copied Markdown artifact, unlike valid TeX '\>' spacing.
 _ESCAPED_LESS_THAN_RE = re.compile(r"(?<!\\)\\<")
+# Pasted Kleene stars escape the asterisk even inside a TeX superscript.
+_ESCAPED_STAR_SUPERSCRIPT_RE = re.compile(r"(?<!\\)(\^)(?:\\\*|(\{)\\\*(?=\}))")
 # In math, a literal hash requires \#: GPT may Markdown-escape it again.
 # Repair exactly two slashes regardless of the following label. Three slashes
 # mean a real TeX row break followed by \# and must remain untouched.
@@ -326,6 +328,8 @@ def _normalize_list_continuations(lines: list[str]) -> list[str]:
                 inner_prefix, inner_body = _split_container(inner_content)
                 if body.strip() in ("[", r"\\[") and position in (index, end):
                     inner_body = r"\[" if position == index else r"\]"
+                elif index < position < end and closing != "$$" and position not in literal_html_lines:
+                    inner_body = _ESCAPED_STAR_SUPERSCRIPT_RE.sub(r"\1\2*", inner_body)
                 result.append(mapped(inner_prefix) + inner_body + inner_newline)
             if end + 1 < len(lines) and not _is_blank(lines[end + 1]):
                 result.append(blank)
@@ -338,7 +342,7 @@ def _normalize_list_continuations(lines: list[str]) -> list[str]:
             continuation = _with_indent(render_prefix, stack[-1][1] + 4) if marker and stack else render_prefix
             result.extend(_normalize_math_line(
                 body, render_prefix, newline, protected, continuation, last_eol,
-                repair_dollar_padding=index not in literal_html_lines,
+                literal_html=index in literal_html_lines,
             ))
         else:
             result.append(render_prefix + body + newline)
@@ -474,7 +478,7 @@ def _normalize_inline_dollar_padding(text: str, protected: list[tuple[int, int]]
 
 def _normalize_math_line(
     body: str, prefix: str, newline: str, protected: list[tuple[int, int]], continuation: str,
-    fallback_eol: str, *, repair_dollar_padding: bool,
+    fallback_eol: str, *, literal_html: bool,
 ) -> list[str]:
     """Canonicalize paired delimiters and narrowly repair pasted TeX artifacts.
 
@@ -482,7 +486,7 @@ def _normalize_math_line(
     repeated expressions in quotes/list items. Literal code stays byte-for-byte.
     """
     stripped = body.strip()
-    repair_dollar_padding = repair_dollar_padding and not (stripped.startswith("$$") and stripped.endswith("$$"))
+    repair_dollar_padding = not literal_html and not (stripped.startswith("$$") and stripped.endswith("$$"))
 
     def normalize_prose(start: int, end: int) -> str:
         text = body[start:end]
@@ -511,6 +515,8 @@ def _normalize_math_line(
         tex = _normalize_pasted_aligned_spacing(tex, pasted_delimiters=len(match["slashes"]) == 2)
         tex = _OPERATOR_SUBSCRIPT_RE.sub(r"\1_", tex)
         tex = _ESCAPED_LESS_THAN_RE.sub("<", tex)
+        if not literal_html:
+            tex = _ESCAPED_STAR_SUPERSCRIPT_RE.sub(r"\1\2*", tex)
         tex = _PASTED_COUNT_HASH_RE.sub(lambda _: r"\#", tex)
         parts.append(("text", normalize_prose(offset, match.start())))
         if opening == "(":

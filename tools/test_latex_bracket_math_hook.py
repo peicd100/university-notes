@@ -339,6 +339,26 @@ class PastedDisplayMathTests(unittest.TestCase):
                 self.assertIn(expected, render(source).select_one(".arithmatex").get_text())
                 self.assertEqual(normalize(normalize(source)), normalize(source))
 
+    def test_pasted_kleene_star_and_indexed_unions(self):
+        source = "\n\n".join((
+            r"Prove that \\(BA^\*\\) is the language of odd-length strings.",
+            r"證明 \\(BA^\*\\) 恰為所有奇數長度字串所構成的語言。",
+            r"\\[ \begin{aligned} BA^\* &=\bigcup\_{n=0}^{\infty}BA^n\\\ "
+            r"&=\bigcup\_{n=0}^{\infty}\Sigma(\Sigma^2)^n\\\ "
+            r"&=\bigcup\_{n=0}^{\infty}\Sigma^{2n+1}. \end{aligned} \\]",
+        ))
+        soup = render(source)
+        self.assertEqual([span.get_text() for span in soup.select("span.arithmatex")],
+                         [r"\(BA^*\)", r"\(BA^*\)"])
+        display = soup.select_one("pre.arithmatex").get_text().splitlines()[1].strip()
+        self.assertEqual(
+            display,
+            r"\begin{aligned} BA^* &=\bigcup_{n=0}^{\infty}BA^n\\\ "
+            r"&=\bigcup_{n=0}^{\infty}\Sigma(\Sigma^2)^n\\\ "
+            r"&=\bigcup_{n=0}^{\infty}\Sigma^{2n+1}. \end{aligned}",
+        )
+        self.assertEqual(normalize(normalize(source)), normalize(source))
+
     def test_operator_repair_does_not_unescape_other_tex_or_code(self):
         for source in (r"`\\[\prod\_{i=1}^n a_i\\]`",
                        "```tex\n" + r"\prod\_{i=1}^n a_i" + "\n```\n",
@@ -372,6 +392,35 @@ class PastedDisplayMathTests(unittest.TestCase):
             self.assertEqual(normalize(source), source)
         tex = r"\begin{matrix}a\\<b\end{matrix}"
         self.assertIn(tex, render(r"\[" + tex + r"\]").select_one(".arithmatex").get_text())
+
+    def test_pasted_star_superscripts_in_headings_lists_and_displays(self):
+        source = "\n\n".join((
+            r"#### **1.&#x20;**\\(A\\)**、**\\(A^+\\)**、**\\(A^\*\\)**&#x20;的差異**",
+            r"- \\(A^\*\\)：閉包。",
+            r"\\[ \boxed{A^\*=A^+\cup\\{\lambda\\}} \\]",
+            "\\[\n" + r"\boxed{A\subseteq A^+\subseteq A^{\*}}" + "\n\\]",
+        ))
+        soup = render(source)
+        self.assertEqual([node.get_text() for node in soup.select("h4 .arithmatex")],
+                         [r"\(A\)", r"\(A^+\)", r"\(A^*\)"])
+        self.assertEqual(soup.select_one("li .arithmatex").get_text(), r"\(A^*\)")
+        displays = [node.get_text().splitlines()[1].strip() for node in soup.select("pre.arithmatex")]
+        self.assertEqual(displays, [r"\boxed{A^*=A^+\cup\{\lambda\}}",
+                                    r"\boxed{A\subseteq A^+\subseteq A^{*}}"])
+        self.assertEqual(normalize(normalize(source)), normalize(source))
+
+    def test_star_superscript_repair_preserves_other_asterisks_and_code(self):
+        formula = r"\(A^\*\)"
+        for source in (
+            r"\(a\*b,\ A^\star,\ A^*,\ A^{a\*b},\ \text{\^\*}\)",
+            r"外部文字 A^\*",
+            f"`{formula}`",
+            "    " + formula,
+            f"~~~text\n{formula}\n~~~",
+            f"<pre>\n{formula}\n</pre>",
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(normalize(source), source)
 
     def test_pasted_boxed_aligned_cartesian_sets(self):
         ab = r"\boxed{ \begin{aligned} A\times B=\\{&(2,4),(2,5),\\\ &(3,4),(3,5),\\\ &(4,4),(4,5)\\} \end{aligned} }"
