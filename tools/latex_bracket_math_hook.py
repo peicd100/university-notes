@@ -405,7 +405,8 @@ def _normalize_underbrace_subscripts(tex: str) -> str:
             elif token.group() == "}":
                 depth -= 1
             if depth == 0:
-                suffix = re.match(r"\s*\\_(?=\{)", tex[token.end():])
+                # Accept a group or one isolated label (e.g. \_E), never a word like \_name.
+                suffix = re.match(r"\s*\\_(?=\{|[A-Za-z0-9](?!\w))", tex[token.end():])
                 if suffix:
                     remove.add(token.end() + suffix.end() - 2)
                 break

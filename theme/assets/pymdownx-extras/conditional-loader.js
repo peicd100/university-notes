@@ -11,6 +11,7 @@
     legacyImageWidth: "legacy-image-width.js?v=20260614-2",
     markdownEmbed: "markdown-embed.js?v=20260516-1",
     sourceNote: "source-note.js?v=20261116-fidelity-1",
+    partition: "note-partition.js?v=20261213-1",
     mathjaxRefresh: "mathjax-refresh.js?v=20261115-nav-1",
     mermaidConfig: "mermaid-config-override.js?v=20260523-1",
     mermaidLegacy: "mermaid-legacy-flowchart-compat.js?v=20260614-1",
@@ -136,6 +137,7 @@
     if (hasArticleRoot()) loadScriptOnce(ASSETS.folderPath);
     if (document.querySelector("[data-peicd-scroll-top], [data-peicd-scroll-bottom]")) loadScriptOnce(ASSETS.scrollBottom);
     if (hasMath()) loadScriptOnce(ASSETS.mathjaxRefresh);
+    if (document.querySelector(".md-typeset .peicd-partition")) loadScriptOnce(ASSETS.partition);
     if (hasMermaid()) loadMermaidTools();
     if (hasArticleImages()) loadScriptOnce(ASSETS.imageZoom);
     if (hasLegacyImageWidth()) loadScriptOnce(ASSETS.legacyImageWidth);

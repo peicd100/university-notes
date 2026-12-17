@@ -502,6 +502,23 @@ class PastedDisplayMathTests(unittest.TestCase):
                     r"\underbrace{x}\\\_{i}", r"\underbrace{x\_{i}"):
             self.assertIn(tex, render(r"\[" + tex + r"\]").select_one(".arithmatex").get_text())
 
+    def test_underbrace_single_token_labels_in_pasted_aligned_math(self):
+        tex = (r"\begin{aligned} f(x)={}& \underbrace{\left(1+x+\frac{x^2}{2!}\right)}\_E "
+               r"\underbrace{\left(1+x+\frac{x^2}{2!}\right)}\_N\\\ &\cdot"
+               r"\underbrace{(1+x)}\_G \underbrace{(1+x)}\_I \end{aligned}")
+        source = r"\\[ " + tex + r" \\]"
+        block = render(source).select_one("pre.arithmatex")
+        self.assertEqual(block.get_text().strip()[2:-2].strip(), tex.replace(r"\_", "_"))
+        self.assertEqual(normalize(normalize(source)), normalize(source))
+        self.assertEqual(normalize(r"\(\underbrace{x} \_i+\underbrace{y}\_2\)"),
+                         r"\(\underbrace{x} _i+\underbrace{y}_2\)")
+        for literal in (r"\underbrace{x}\_name", r"\underbrace{x}\_12", r"\underbrace{x}\\\_E",
+                        r"\text{file\_E}", r"x\_E", r"\underbrace{x}_E", r"\underbrace{x\_E"):
+            with self.subTest(literal=literal):
+                inline = r"\(" + literal + r"\)"
+                self.assertEqual(normalize(inline), inline)
+        self.assertEqual(normalize("`" + source + "`"), "`" + source + "`")
+
     def test_labeled_count_hash_and_literal_code(self):
         for label, power in (("Functions", "n^m"), ("Relations", "2^{mn}"),
                              ("Injective Functions", r"\frac{2!}{0!}"), ("All Functions", "2^2"),

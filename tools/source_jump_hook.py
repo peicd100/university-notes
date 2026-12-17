@@ -1547,6 +1547,15 @@ def _open_in_vscode(abs_path: str, line: int, column: int) -> tuple[bool, str]:
     cmdline = [command, "--reuse-window", "--goto", target]
     creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
+    focus = None
+    if os.name == "nt":
+        try:
+            from tools.vscode_window import prepare_focus
+
+            focus = prepare_focus(Path(abs_path).name)
+        except Exception:
+            log.debug("Cannot inspect VS Code windows", exc_info=True)
+
     try:
         completed = subprocess.run(
             cmdline,
@@ -1568,6 +1577,13 @@ def _open_in_vscode(abs_path: str, line: int, column: int) -> tuple[bool, str]:
         if detail:
             return False, f"VS Code 開啟失敗：{detail}"
         return False, f"VS Code 開啟失敗，結束碼 {completed.returncode}。"
+
+    if focus is not None:
+        try:
+            focus()
+        except Exception:
+            # The editor already accepted --goto. Never open the file twice.
+            log.debug("Cannot activate VS Code window", exc_info=True)
 
     return True, "已送出 VS Code 開啟命令。"
 

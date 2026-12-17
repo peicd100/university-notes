@@ -5082,3 +5082,68 @@ body:has(.note-library) :is(.peicd-section-jump, .peicd-scroll-bottom, .peicd-sc
   .md-typeset > pre.arithmatex { max-width: 100%; overflow-x: auto; }
 }
 @media print { .search-return, .reading-focus, .library-search { display: none !important; } }
+
+/* Copied partition examples stay readable in print and without JavaScript. */
+.md-typeset .peicd-partition {
+  --partition-accent: var(--md-typeset-a-color);
+  margin-block: 1em;
+  padding: .85rem 1rem;
+  border: 1px solid var(--peicd-border);
+  border-inline-start: .15rem solid var(--partition-accent);
+  border-radius: .4rem;
+  background: var(--md-code-bg-color);
+}
+:is([data-md-color-scheme="slate"], [data-md-color-scheme="dracula"]) .peicd-partition {
+  --partition-accent: #54e4e4;
+  background: #101010;
+}
+.md-typeset .peicd-partition > :first-child { margin-top: 0; }
+.md-typeset .peicd-partition .md-typeset__scrollwrap { margin-inline: 0; }
+.md-typeset .peicd-partition .md-typeset__table { padding-inline: 0; }
+.md-typeset .peicd-partition :is(.md-typeset__table, table:not([class])) {
+  display: table; width: 100%; margin: 0; box-shadow: none;
+}
+.md-typeset .peicd-partition table:not([class]) :is(th, td) {
+  padding: .38rem .65rem; vertical-align: middle;
+}
+.md-typeset .peicd-partition table:not([class]) :is(th, td):first-child {
+  width: 23%; min-width: 3em; text-align: center;
+}
+.peicd-partition > pre.arithmatex { max-width: 100%; overflow-x: auto; }
+.peicd-partition :is(.partition-product, .partition-sum) { display: none; }
+@media screen {
+  .peicd-partition .partition-original,
+  .md-typeset .peicd-partition.partition-changed .arithmatex { display: none !important; }
+  .partition-control, .partition-changed .partition-product {
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .partition-control input[type="range"] {
+    flex: 1; min-width: 0; width: 100%; height: 1.5rem; margin: 0;
+    accent-color: var(--partition-accent); cursor: pointer;
+  }
+  .partition-count, .partition-changed .partition-sum, .partition-product strong {
+    color: var(--partition-accent); font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .partition-changed .partition-sum { display: inline; overflow-wrap: anywhere; }
+  .partition-changed .partition-product {
+    flex-wrap: wrap; justify-content: center; align-items: baseline;
+    margin-block: .8rem; font-size: 1rem;
+  }
+  .partition-factor { text-align: center; }
+  .partition-factor small {
+    display: block; border-top: 1px solid currentColor; font-size: .63rem; white-space: nowrap;
+  }
+  .md-typeset .partition-reset {
+    padding: .3rem .65rem; border: 1px solid currentColor; border-radius: .25rem;
+    font-size: .72rem; color: var(--partition-accent); cursor: pointer;
+  }
+  .partition-reset:disabled { opacity: .6; cursor: default; }
+  .peicd-partition :is(input, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+}
+@media screen and (max-width: 30em) {
+  .md-typeset .peicd-partition { padding: .7rem .55rem; }
+  .partition-changed .partition-product { gap: .28rem; }
+}
+@media print {
+  .peicd-partition :is(.partition-control, .partition-reset) { display: none; }
+}
