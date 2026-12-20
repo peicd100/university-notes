@@ -1,0 +1,1089 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>硬體描述語言｜期末考預測題與解答｜中英對照</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+h1,h2,h3,p,ol,pre{margin:0}
+pre,code,.n,.num{font-family:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
+code{font-size:.94em}
+ol{list-style-type:lower-alpha;padding-left:1.55em}
+li::marker{font-weight:bold}
+li+li{margin-top:.45em}
+p,li{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:center}
+td:first-child,th:first-child{text-align:left}
+.wave{width:100%;display:block;font:14px Arial;fill:currentColor}
+
+:root{color-scheme:dark;--bg:#101010;--fg:#f0f0f0;--muted:#bcbcbc;--edge:#424242;--paper:#191919;--hl:#78e5df;--warn:#f6d979;--surface:#242424}
+body{background:var(--bg);color:var(--fg);line-height:1.65}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);max-width:1250px;margin:auto;gap:4vw;padding:0 3vw}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--edge);padding:32px 15px 30px 0;scrollbar-width:thin}
+aside strong,.kicker,.s{font:700 13px "Cascadia Mono",Consolas,monospace;letter-spacing:.07em;color:var(--hl)}
+aside h3{color:var(--muted);font-size:13px;margin:1.6em 0 .3em}
+aside a{display:flex;gap:9px;padding:.44em 3px;line-height:1.38;font-size:14px}
+aside a:hover,aside a.active{color:var(--hl);background:var(--surface)}
+.n{font-weight:700;color:var(--hl)}
+main{min-width:0;padding:48px 0 70px}
+h1{letter-spacing:.01em;font-size:clamp(26px,3.2vw,38px);margin:.2em 0}
+.intro{max-width:45em;color:var(--muted);font-size:15px}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0 10px;position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--edge)}
+button,nav a,select{background:var(--paper);border:1px solid var(--edge);padding:7px 11px;font:inherit;font-size:14px;line-height:1.35;border-radius:5px;cursor:pointer;color:var(--fg)}
+select{min-width:0;max-width:100%;flex:1;display:none}
+button:hover,nav a:hover,summary:hover{border-color:var(--hl);color:var(--hl)}
+article{padding:27px 0 32px;border-bottom:1px solid var(--edge);scroll-margin-top:65px}
+.s{display:flex;gap:10px;align-items:center;color:var(--muted);font:500 13px Arial}
+.s .n{font-size:17px}
+.s small{margin-left:auto;font:14px Consolas,monospace}
+h2{font-size:clamp(22px,2.6vw,29px);line-height:1.25;margin:.45em 0 .8em}
+.question{font-size:17px}
+.question>*+*,.ans>*+*{margin-top:1em}
+pre,.scroll,.fig{overflow:auto}
+pre{white-space:pre;line-height:1.55;font-size:15px}
+pre,code{background:var(--surface);border-radius:4px}
+pre{padding:15px 16px;border-left:3px solid var(--hl)}
+code{padding:.09em .22em}
+td,th{border:1px solid var(--edge);padding:.45em .75em;white-space:nowrap;font-size:15px}
+th{background:var(--surface)}
+.wave{min-width:510px}
+details{margin-top:24px;border:1px solid var(--edge);border-radius:7px;background:var(--paper)}
+summary{cursor:pointer;padding:13px 18px;color:var(--hl);font-weight:bold;user-select:none}
+summary::after{content:'展開解答與解析'}
+.solution[open] summary::after{content:'收合解答與解析'}
+.translation summary::after{content:none}
+.translation summary,.translation summary:hover{color:var(--hl)}
+.solution summary{color:var(--warn)}
+.solution summary:hover{color:var(--fg)}
+.translation[open]{border-color:var(--hl)}
+.zh-title{display:none}
+.translation[open] .zh-title{display:inline-block;padding-left:12px;color:var(--fg);font-weight:500}
+.zh-body{padding:5px 18px 20px;line-height:1.8;font-size:17px}
+.zh-body>*+*{margin-top:1em}
+.zh-body ol{padding-left:1.6em}
+.zh-body code{display:inline-block;max-width:100%;line-height:1.45;vertical-align:baseline}
+.zh-body li::marker{color:var(--hl)}
+.zh-body pre{line-height:1.55}
+.zh-body .events td{white-space:normal;text-align:left}
+.translation+.solution{margin-top:10px}
+#zhAll{color:var(--hl);border-color:var(--hl);margin-left:auto}
+#zhAll:hover,#zhAll[aria-expanded="true"]{color:var(--bg);background:var(--hl)}
+#ansAll:hover{color:var(--warn);border-color:var(--warn)}
+button[data-bulk]{white-space:nowrap}
+button[data-bulk] span{pointer-events:none}
+.ans{padding:4px 18px 20px}
+.tip{color:var(--warn);border-left:2px solid currentColor;padding-left:12px}
+.src{font-size:13px;border-top:1px solid var(--edge);padding-top:12px;color:var(--muted)}
+.fig svg{width:100%;max-height:220px;height:auto;min-width:410px;display:block;color:var(--hl);margin:auto}
+.fig svg text{fill:currentColor}
+@media(max-width:1060px){.layout{display:block;max-width:820px;padding:0 5vw}aside{display:none}select{display:block}nav a{display:none}main{padding-top:24px}}
+@media(max-width:760px){#closeAll{display:none}}
+@media(max-width:520px){
+nav{gap:6px}
+button[data-bulk] .long{display:none}
+summary{padding:12px 11px}
+.zh-body{font-size:16px;padding:2px 11px 16px}
+.zh-title{font-size:15px}
+.translation[open] .zh-title{display:block;padding-left:1.2em;margin-top:3px}
+.zh-body td,.zh-body th{font-size:14px;padding:.32em .45em}
+.zh-body pre{padding:11px 10px}
+.ans{padding:4px 11px 16px}.question,body{font-size:16px}button,select{font-size:13px;padding:7px}pre{font-size:13px}article{padding:20px 0}.s small{font-size:12px}}
+@media(prefers-color-scheme:light),print{:root{color-scheme:light;--bg:white;--paper:#fafafa;--fg:#161616;--edge:#c1c1c1;--muted:#535353;--surface:#ededed;--hl:#056368;--warn:#805100}}
+@media print{aside,nav,summary,details:not([open]){display:none}
+.translation[open] summary{display:block;color:var(--hl)}
+.translation[open]{border-color:var(--edge)}
+.zh-body{font-size:11pt}
+details[open]{break-inside:auto}
+.layout{display:block}article{break-before:page}.fig,pre,table{break-inside:avoid}.question,body{font-size:11pt}pre{font-size:9pt;white-space:pre-wrap}.fig svg,.wave{min-width:0}main{padding:0}}
+nav{column-gap:7px}
+@media(min-width:1061px) and (max-width:1150px){nav a,nav button{padding:7px 8px}}
+</style><noscript><style>nav button,nav select{display:none}nav a{display:inline-block}</style></noscript></head><body><div class="layout"><aside><strong>HDL　/　FINAL REVIEW</strong><h3>A　第一優先</h3><a href="#A1"><span class="n">A1</span>D flip-flops with reset</a><a href="#A2"><span class="n">A2</span>Reset pulses and timing</a><a href="#A3"><span class="n">A3</span>Array attributes and directions</a><a href="#A4"><span class="n">A4</span>Six shifts and rotates</a><a href="#A5"><span class="n">A5</span>Variable-distance operations in Verilog</a><a href="#A6"><span class="n">A6</span>Read and modify a Moore detector</a><a href="#A7"><span class="n">A7</span>Overlapping matches</a><a href="#A8"><span class="n">A8</span>Multiply-add pipeline</a><a href="#A9"><span class="n">A9</span>From VHDL to a three-tap FIR</a><h3>B　第二優先</h3><a href="#B1"><span class="n">B1</span>Frequency division by state cycling</a><a href="#B2"><span class="n">B2</span>An odd divider in VHDL</a><a href="#B3"><span class="n">B3</span>Traffic-light controller</a><a href="#B4"><span class="n">B4</span>What does the next statement read?</a><a href="#B5"><span class="n">B5</span>Types, conversions and indexing</a><a href="#B6"><span class="n">B6</span>Operators and generated hardware</a><a href="#B7"><span class="n">B7</span>Clock gating and clock enable</a><a href="#B8"><span class="n">B8</span>Combinational logic and leading zeros</a><a href="#B9"><span class="n">B9</span>BCD rollover and recovery</a><h3>C　混合模擬</h3><a href="#C1"><span class="n">C1</span>Circuit I</a><a href="#C2"><span class="n">C2</span>Vector operations</a><a href="#C3"><span class="n">C3</span>Serial input</a><a href="#C4"><span class="n">C4</span>Circuit II</a><a href="#C5"><span class="n">C5</span>Two data paths</a></aside><main><header><div class="kicker">HDL　 /　 23 QUESTIONS　/　中英對照</div><h1>期末考預測題與解答</h1><p class="intro">先讀英文，需要時展開「中文翻譯」。在作答卷寫完後，再開啟「解答與解析」。</p><p class="intro" style="margin-top:6px">A、B 各 9 題，C 是同範圍的 5 題變式，可留 60 分鐘閉卷練習。C 的 100 分為自訂配分。</p><p class="intro" style="margin-top:10px">依 2026f_hdl_final_review_EN.pdf 與課堂逐字稿自編，未使用期末考古題。解答下方的「講義」指投影片印刷頁碼，PDF 指檔案頁序。</p></header><nav><a href="#A1">A 第一優先</a><a href="#B1">B 第二優先</a><a href="#C1">C 模擬</a><select aria-label="跳至題號"><option value="">跳至題號</option><option value="A1">A1　D flip-flops with reset</option><option value="A2">A2　Reset pulses and timing</option><option value="A3">A3　Array attributes and directions</option><option value="A4">A4　Six shifts and rotates</option><option value="A5">A5　Variable-distance operations in Verilog</option><option value="A6">A6　Read and modify a Moore detector</option><option value="A7">A7　Overlapping matches</option><option value="A8">A8　Multiply-add pipeline</option><option value="A9">A9　From VHDL to a three-tap FIR</option><option value="B1">B1　Frequency division by state cycling</option><option value="B2">B2　An odd divider in VHDL</option><option value="B3">B3　Traffic-light controller</option><option value="B4">B4　What does the next statement read?</option><option value="B5">B5　Types, conversions and indexing</option><option value="B6">B6　Operators and generated hardware</option><option value="B7">B7　Clock gating and clock enable</option><option value="B8">B8　Combinational logic and leading zeros</option><option value="B9">B9　BCD rollover and recovery</option><option value="C1">C1　Circuit I</option><option value="C2">C2　Vector operations</option><option value="C3">C3　Serial input</option><option value="C4">C4　Circuit II</option><option value="C5">C5　Two data paths</option></select><button type="button" data-bulk id="zhAll" aria-expanded="false" aria-label="展開全部中文翻譯"><span class="action">展開</span><span class="long">全部</span>中文</button><button type="button" data-bulk id="ansAll" aria-expanded="false" aria-label="展開全部解答"><span class="action">展開</span><span class="long">全部</span>解答</button><button type="button" id="closeAll">全部收合</button></nav><article id="A1"><div class="s"><span class="n">A1</span> 第一優先<small>PDF　01 / 23</small></div><h2>D flip-flops with reset</h2><div class="question" lang="en"><p>Use one-bit signals and clear each output to 0 on reset. For VHDL, assume <code>std_logic</code> signals with binary values and use the <code>'event</code> attribute. Write only the processes or always blocks.</p><ol><li>Write a rising-edge VHDL D flip-flop with asynchronous active-low reset <code>rst_n</code>. Use input <code>d</code> and output <code>qa</code>.</li><li>Write a second VHDL process for <code>qs</code> with the same clock and reset polarity, but make the reset synchronous.</li><li>Write the corresponding two Verilog blocks. Assume <code>qa</code> and <code>qs</code> are declared as <code>reg</code>.</li><li>For a falling-edge DFF with asynchronous active-high reset <code>rst</code>, give the Verilog event control and the VHDL reset and clock conditions.</li></ol></div><details class="translation"><summary aria-label="A1 中文翻譯">中文翻譯<span class="zh-title">具有重置功能的 D 型正反器</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>所有訊號都是 1 位元，重置時各輸出都要清為 0。VHDL 部分假設 <code>std_logic</code> 訊號只取 0 或 1，並使用 <code>'event</code> 屬性。只需寫出 VHDL 的 <code>process</code> 或 Verilog 的 <code>always</code> 區塊。</p><ol><li>用 VHDL 寫一個由時脈上升緣觸發的 D 型正反器（DFF）。重置訊號 <code>rst_n</code> 為非同步、低電位有效（asynchronous active-low）。輸入為 <code>d</code>，輸出為 <code>qa</code>。</li><li>再寫一個輸出為 <code>qs</code> 的 VHDL <code>process</code>。沿用相同的時脈與重置極性，但改用同步重置（synchronous reset）。</li><li>用 Verilog 寫出對應的兩個區塊。假設 <code>qa</code> 和 <code>qs</code> 都已宣告為 <code>reg</code>。</li><li>若改為下降緣觸發的 DFF，且 <code>rst</code> 為非同步、高電位有效，請寫出 Verilog 的事件控制（event control），以及 VHDL 的重置條件與時脈觸發條件。</li></ol></div></details><details class="solution"><summary aria-label="A1 解答與解析"></summary><div class="ans"><p>先判斷 reset 能否在兩個時脈邊緣之間改變輸出。可以的話，reset 必須獨立觸發程序，並且優先於資料擷取。</p><pre>-- (a)
+process(clk, rst_n)
+begin
+  if rst_n = '0' then qa &lt;= '0';
+  elsif clk'event and clk = '1' then qa &lt;= d;
+  end if;
+end process;
+
+-- (b)
+process(clk)
+begin
+  if clk'event and clk = '1' then
+    if rst_n = '0' then qs &lt;= '0';
+    else qs &lt;= d;
+    end if;
+  end if;
+end process;</pre><pre>// (c)
+always @(posedge clk or negedge rst_n)
+  if (!rst_n) qa &lt;= 1'b0;
+  else        qa &lt;= d;
+
+always @(posedge clk)
+  if (!rst_n) qs &lt;= 1'b0;
+  else        qs &lt;= d;</pre><p>(d) Verilog 用 <code>@(negedge clk or posedge rst)</code>，先判斷 <code>if (rst)</code>。VHDL 用 <code>process(clk, rst)</code>，先寫 <code>if rst = '1' then</code>，再寫 <code>elsif clk'event and clk = '0' then</code>。</p><p class="tip"><strong>自我檢查　</strong>12/15 老師特別提醒考場用 <code>clk'event</code> 寫法。時脈邊緣、reset 極性、同步與否要分開判斷。</p><p class="src">講義 13–14 頁（PDF 18–19） · 12/15 逐字稿，明確要求會寫</p></div></details></article><article id="A2"><div class="s"><span class="n">A2</span> 第一優先<small>PDF　02 / 23</small></div><h2>Reset pulses and timing</h2><div class="question" lang="en"><p>Two rising-edge DFFs start with <code>qa = qs = 1</code>. Both have active-low reset. Reset is asynchronous for <code>qa</code> and synchronous for <code>qs</code>. Ignore propagation delays.</p><div class="scroll"><svg viewBox="0 0 666 167" class="wave" role="img" aria-label="Timing diagram in ns"><path d="M55 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="55" y="155" text-anchor="middle">0</text><path d="M115 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="115" y="155" text-anchor="middle">5</text><path d="M175 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="175" y="155" text-anchor="middle">10</text><path d="M235 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="235" y="155" text-anchor="middle">15</text><path d="M295 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="295" y="155" text-anchor="middle">20</text><path d="M355 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="355" y="155" text-anchor="middle">25</text><path d="M415 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="415" y="155" text-anchor="middle">30</text><path d="M475 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="475" y="155" text-anchor="middle">35</text><path d="M535 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="535" y="155" text-anchor="middle">40</text><path d="M595 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="595" y="155" text-anchor="middle">45</text><path d="M655 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="655" y="155" text-anchor="middle">50</text><text x="0" y="27">clk</text><path d="M55 33 H115 V12 H175 V33 H235 V12 H295 V33 H355 V12 H415 V33 H475 V12 H535 V33 H595 V12 H655" stroke="currentColor" stroke-width="2" fill="none"/><text x="0" y="66">rst_n</text><path d="M55 51 H199 V72 H223 V51 H331 V72 H427 V51 H655" stroke="currentColor" stroke-width="2" fill="none"/><text x="0" y="105">d</text><path d="M55 90 H451 V111 H559 V90 H655" stroke="currentColor" stroke-width="2" fill="none"/><text x="0" y="155">ns</text></svg></div><p>The rising edges are at 5, 15, 25, 35 and 45 ns. Reset is low during [12, 14) and [23, 31) ns. Input <code>d</code> is low during [33, 42) ns and high otherwise.</p><ol><li>Draw <code>qa</code> and <code>qs</code> from 0 to 50 ns. Label every output transition.</li><li>Which reset pulse is missed by one DFF? Explain what happens at 14, 31 and 35 ns.</li></ol></div><details class="translation"><summary aria-label="A2 中文翻譯">中文翻譯<span class="zh-title">重置脈衝與時序</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>兩個 DFF 都在時脈上升緣觸發，初始值為 <code>qa = qs = 1</code>。兩者的重置都在低電位有效，<code>qa</code> 採非同步重置，<code>qs</code> 採同步重置。忽略傳播延遲。</p><div class="scroll"><svg viewBox="0 0 666 167" class="wave" role="img" aria-label="輸入波形圖，時間單位為 ns"><path d="M55 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="55" y="155" text-anchor="middle">0</text><path d="M115 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="115" y="155" text-anchor="middle">5</text><path d="M175 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="175" y="155" text-anchor="middle">10</text><path d="M235 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="235" y="155" text-anchor="middle">15</text><path d="M295 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="295" y="155" text-anchor="middle">20</text><path d="M355 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="355" y="155" text-anchor="middle">25</text><path d="M415 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="415" y="155" text-anchor="middle">30</text><path d="M475 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="475" y="155" text-anchor="middle">35</text><path d="M535 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="535" y="155" text-anchor="middle">40</text><path d="M595 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="595" y="155" text-anchor="middle">45</text><path d="M655 6 V135" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="655" y="155" text-anchor="middle">50</text><text x="0" y="27">clk</text><path d="M55 33 H115 V12 H175 V33 H235 V12 H295 V33 H355 V12 H415 V33 H475 V12 H535 V33 H595 V12 H655" stroke="currentColor" stroke-width="2" fill="none"/><text x="0" y="66">rst_n</text><path d="M55 51 H199 V72 H223 V51 H331 V72 H427 V51 H655" stroke="currentColor" stroke-width="2" fill="none"/><text x="0" y="105">d</text><path d="M55 90 H451 V111 H559 V90 H655" stroke="currentColor" stroke-width="2" fill="none"/><text x="0" y="155">ns</text></svg></div><p>時脈上升緣分別出現在 5、15、25、35、45 ns。重置訊號在 [12, 14) ns 和 [23, 31) ns 為低電位。輸入 <code>d</code> 在 [33, 42) ns 為低電位，其餘時間為高電位。</p><ol><li>畫出 0 到 50 ns 之間 <code>qa</code> 和 <code>qs</code> 的波形，並標出每次輸出改變的時間。</li><li>哪一個 DFF 會漏掉哪一次重置脈衝？請說明在 14、31、35 ns 時分別發生什麼事。</li></ol></div></details><details class="solution"><summary aria-label="A2 解答與解析"></summary><div class="ans"><div class="scroll"><svg viewBox="0 0 666 245" class="wave" role="img" aria-label="Timing diagram in ns"><path d="M55 6 V213" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="55" y="233" text-anchor="middle">0</text><path d="M115 6 V213" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="115" y="233" text-anchor="middle">5</text><path d="M175 6 V213" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="175" y="233" text-anchor="middle">10</text><path d="M235 6 V213" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="235" y="233" text-anchor="middle">15</text><path d="M295 6 V213" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="295" y="233" text-anchor="middle">20</text><path d="M355 6 V213" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="355" y="233" text-anchor="middle">25</text><path d="M415 6 V213" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="415" y="233" text-anchor="middle">30</text><path d="M475 6 V213" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="475" y="233" text-anchor="middle">35</text><path d="M535 6 V213" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="535" y="233" text-anchor="middle">40</text><path d="M595 6 V213" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="595" y="233" text-anchor="middle">45</text><path d="M655 6 V213" stroke="currentColor" stroke-dasharray="3 4" opacity=".33"/><text x="655" y="233" text-anchor="middle">50</text><text x="0" y="27">clk</text><path d="M55 33 H115 V12 H175 V33 H235 V12 H295 V33 H355 V12 H415 V33 H475 V12 H535 V33 H595 V12 H655" stroke="currentColor" stroke-width="2" fill="none"/><text x="0" y="66">rst_n</text><path d="M55 51 H199 V72 H223 V51 H331 V72 H427 V51 H655" stroke="currentColor" stroke-width="2" fill="none"/><text x="0" y="105">d</text><path d="M55 90 H451 V111 H559 V90 H655" stroke="currentColor" stroke-width="2" fill="none"/><text x="0" y="144">qa</text><path d="M55 129 H199 V150 H235 V129 H331 V150 H595 V129 H655" stroke="currentColor" stroke-width="2" fill="none"/><text x="0" y="183">qs</text><path d="M55 168 H355 V189 H595 V168 H655" stroke="currentColor" stroke-width="2" fill="none"/><text x="0" y="233">ns</text></svg></div><div class="scroll"><table><tr><th>時間（ns）</th><th>qa</th><th>qs</th><th>原因</th></tr><tr><td>0、5</td><td>1</td><td>1</td><td>初值與第一次取樣相同</td></tr><tr><td>12</td><td>0</td><td>1</td><td>只有非同步清除立即生效</td></tr><tr><td>14</td><td>0</td><td>1</td><td>解除 reset，沒有正緣</td></tr><tr><td>15</td><td>1</td><td>1</td><td>兩者取到 1</td></tr><tr><td>23</td><td>0</td><td>1</td><td>第二次非同步清除</td></tr><tr><td>25</td><td>0</td><td>0</td><td>這次正緣看見 reset</td></tr><tr><td>31</td><td>0</td><td>0</td><td>解除 reset，兩者保持</td></tr><tr><td>35</td><td>0</td><td>0</td><td>此時 d 已是 0</td></tr><tr><td>45</td><td>1</td><td>1</td><td>兩者取到 1</td></tr></table></div><p><code>qa</code> 在 12、15、23、45 ns 翻轉，<code>qs</code> 只在 25、45 ns 翻轉。第一次脈衝完全落在兩個正緣之間，所以 <code>qs</code> 沒有取樣到它。</p><p class="tip"><strong>自我檢查　</strong>解除 reset 本身不會把 d 傳給 q。先標出有效邊緣，再補非同步清除的時刻。</p><p class="src">講義 27、15 頁（PDF 20–21） · 波形變式</p></div></details></article><article id="A3"><div class="s"><span class="n">A3</span> 第一優先<small>PDF　03 / 23</small></div><h2>Array attributes and directions</h2><div class="question" lang="en"><pre>signal a : bit_vector(11 downto 4) := "10110010";
+signal b : bit_vector(2 to 9)       := "01101001";</pre><ol><li>For both vectors, give <code>'left</code>, <code>'right</code>, <code>'low</code>, <code>'high</code>, <code>'length</code>, <code>'range</code> and <code>'reverse_range</code>.</li><li>List the values of <code>i</code> and the bits read from <code>a(i)</code> as <code>i</code> runs through <code>a'reverse_range</code>.</li><li>Find <code>a(10)</code>, <code>b(3)</code> and <code>b(8)</code> before any assignment.</li><li>After <code>b &lt;= a;</code> takes effect, what are <code>b(2)</code>, <code>b(9)</code> and the full string in declaration order?</li></ol></div><details class="translation"><summary aria-label="A3 中文翻譯">中文翻譯<span class="zh-title">陣列屬性與索引方向</span></summary><div class="zh-body" lang="zh-Hant-TW"><pre>signal a : bit_vector(11 downto 4) := "10110010";
+signal b : bit_vector(2 to 9)       := "01101001";</pre><ol><li>分別列出兩個向量的 <code>'left</code>、<code>'right</code>、<code>'low</code>、<code>'high</code>、<code>'length</code>、<code>'range</code> 和 <code>'reverse_range</code>。</li><li>讓 <code>i</code> 依照 <code>a'reverse_range</code> 的順序走訪，依序列出每次的 <code>i</code> 值，以及從 <code>a(i)</code> 讀到的位元值。</li><li>依宣告時的初始值，在執行任何後續賦值前，求 <code>a(10)</code>、<code>b(3)</code> 和 <code>b(8)</code>。</li><li>等 <code>b &lt;= a;</code> 生效後，求 <code>b(2)</code> 和 <code>b(9)</code>，並依照 <code>b</code> 宣告時的索引順序寫出完整位元串。</li></ol></div></details><details class="solution"><summary aria-label="A3 解答與解析"></summary><div class="ans"><div class="scroll"><table><tr><th>屬性</th><th>a</th><th>b</th></tr><tr><td>'left / 'right</td><td>11 / 4</td><td>2 / 9</td></tr><tr><td>'low / 'high</td><td>4 / 11</td><td>2 / 9</td></tr><tr><td>'length</td><td>8</td><td>8</td></tr><tr><td>'range</td><td>11 downto 4</td><td>2 to 9</td></tr><tr><td>'reverse_range</td><td>4 to 11</td><td>9 downto 2</td></tr></table></div><ol><li>左、右由宣告順序決定。最小、最大則比較索引的數值。</li><li>依序是 4、5、6、7、8、9、10、11，讀到 <code>01001101</code>。</li><li>從左邊第 2、2、7 格分別得到 <code>0、1、0</code>。</li><li>等長陣列依位置對齊。<code>b(2)=1</code>，<code>b(9)=0</code>，整串為 <code>10110010</code>。</li></ol><p class="tip"><strong>自我檢查　</strong>方向不同時仍是最左邊對最左邊。<code>a(11)</code> 對應 <code>b(2)</code>。</p><p class="src">講義 6 頁（PDF 6） · 12/01 逐字稿，陣列屬性</p></div></details></article><article id="A4"><div class="s"><span class="n">A4</span> 第一優先<small>PDF　04 / 23</small></div><h2>Six shifts and rotates</h2><div class="question" lang="en"><pre>constant x : bit_vector(7 downto 0) := "10010111";</pre><p>Use the predefined VHDL operators on <code>bit_vector</code>. Evaluate each expression independently.</p><div class="scroll"><table><tr><th>Shift left</th><th>Shift right</th><th>Rotate</th></tr><tr><td>x sll 3</td><td>x srl 3</td><td>x rol 3</td></tr><tr><td>x sla 3</td><td>x sra 3</td><td>x ror 3</td></tr></table></div><ol><li>Write each 8-bit result. Underline the three bits inserted into the vacated positions.</li><li>For each operation, identify the source of those three bits.</li><li>Would Verilog <code>x &lt;&lt;&lt; 3</code> on an 8-bit vector give the same bits as the VHDL <code>x sla 3</code> here? Explain.</li></ol></div><details class="translation"><summary aria-label="A4 中文翻譯">中文翻譯<span class="zh-title">六種移位與循環移位</span></summary><div class="zh-body" lang="zh-Hant-TW"><pre>constant x : bit_vector(7 downto 0) := "10010111";</pre><p>使用 VHDL 為 <code>bit_vector</code> 預先定義的運算子。每個運算式都從原始的 <code>x</code> 獨立計算。</p><div class="scroll"><table><tr><th>左移</th><th>右移</th><th>循環移位</th></tr><tr><td>x sll 3</td><td>x srl 3</td><td>x rol 3</td></tr><tr><td>x sla 3</td><td>x sra 3</td><td>x ror 3</td></tr></table></div><ol><li>寫出六個運算式各自的 8 位元結果，並在移位後填入空位的三個位元下方畫線。</li><li>分別指出每種運算填入的三個位元來自哪裡。</li><li>對本題的 8 位元向量而言，Verilog 的 <code>x &lt;&lt;&lt; 3</code> 與 VHDL 的 <code>x sla 3</code> 會得到相同的位元結果嗎？請說明原因。</li></ol></div></details><details class="solution"><summary aria-label="A4 解答與解析"></summary><div class="ans"><div class="scroll"><table><tr><th>運算</th><th>結果</th><th>補入的三位</th></tr><tr><td>sll</td><td><code>10111000</code></td><td>右端 000</td></tr><tr><td>sla</td><td><code>10111111</code></td><td>右端 111，複製原最右位</td></tr><tr><td>srl</td><td><code>00010010</code></td><td>左端 000</td></tr><tr><td>sra</td><td><code>11110010</code></td><td>左端 111，複製原最左位</td></tr><tr><td>rol</td><td><code>10111100</code></td><td>右端 100，原左三位</td></tr><tr><td>ror</td><td><code>11110010</code></td><td>左端 111，原右三位</td></tr></table></div><p>Verilog 的 <code>&lt;&lt;&lt;</code> 左移補 0，結果為 <code>10111000</code>。這裡 VHDL 的 <code>sla</code> 複製最右位 1，所以結果不同。</p><p class="tip"><strong>自我檢查　</strong>這組輸入的 <code>ror</code> 與 <code>sra</code> 剛好相同。把尾三位換成 001 再想一次，兩者就能分辨。</p><p class="src">講義 9 頁（PDF 9） · 12/15 逐字稿，運算子</p></div></details></article><article id="A5"><div class="s"><span class="n">A5</span> 第一優先<small>PDF　05 / 23</small></div><h2>Variable-distance operations in Verilog</h2><div class="question" lang="en"><p>Let <code>x</code> be an unsigned N-bit vector indexed from N−1 down to 0. Let <code>r</code> be an unsigned run-time input with 0 ≤ r &lt; N, where N ≥ 2. All outputs are N bits wide.</p><ol><li>Write continuous assignments for rotate right and rotate left using concatenation, fixed part-selects, and logical shifts only. Declare all intermediate wires.</li><li>Implement arithmetic right shift using <code>&gt;&gt;</code> without <code>&gt;&gt;&gt;</code> or a signed cast. Then implement the VHDL <code>sla</code> operation using <code>&lt;&lt;</code>.</li><li>For <code>N = 5</code>, <code>x = 11001</code> and <code>r = 2</code>, give all four results. What happens when <code>r = 0</code>?</li></ol></div><details class="translation"><summary aria-label="A5 中文翻譯">中文翻譯<span class="zh-title">在 Verilog 中實作移動位數可變的運算</span></summary><div class="zh-body" lang="zh-Hant-TW"><p><code>x</code> 是 N 位元的無號向量，索引從 <code>N−1</code> 遞減到 0。<code>r</code> 是執行時可變的無號輸入，滿足 <code>0 ≤ r &lt; N</code>，且 <code>N ≥ 2</code>。各項運算的輸出都是 N 位元。</p><ol><li>將 <code>x</code> 分別向右、向左循環移動 <code>r</code> 位，寫出對應的連續賦值（continuous assignment）。只能使用串接、範圍固定的部分選取（part-select）與邏輯移位。請宣告所有中間用的 <code>wire</code>。</li><li>用 <code>&gt;&gt;</code> 實作將 <code>x</code> 算術右移 <code>r</code> 位的電路，不可使用 <code>&gt;&gt;&gt;</code> 或轉成有號型別（signed cast）。接著用 <code>&lt;&lt;</code> 實作 VHDL 的 <code>sla</code>，將 <code>x</code> 算術左移 <code>r</code> 位。</li><li>當 <code>N = 5</code>、<code>x = 11001</code>、<code>r = 2</code> 時，寫出四種運算的結果。若 <code>r = 0</code>，各運算的結果會如何？</li></ol></div></details><details class="solution"><summary aria-label="A5 解答與解析"></summary><div class="ans"><pre>wire [2*N-1:0] rr, rl, ar, al;
+assign rr = {x, x} &gt;&gt; r;
+assign rl = {x, x} &lt;&lt; r;
+assign ar = {{N{x[N-1]}}, x} &gt;&gt; r;
+assign al = {x, {N{x[0]}}} &lt;&lt; r;
+
+assign y_ror = rr[N-1:0];
+assign y_rol = rl[2*N-1:N];
+assign y_sra = ar[N-1:0];
+assign y_sla = al[2*N-1:N];</pre><p>右移看低 N 位，左移看高 N 位。多放的那一半決定要補什麼。旋轉放另一份 x，算術移位放重複的端點。</p><div class="scroll"><table><tr><th>r</th><th>ROR</th><th>ROL</th><th>SRA</th><th>SLA</th></tr><tr><td>2</td><td>01110</td><td>00111</td><td>11110</td><td>00111</td></tr><tr><td>0</td><td>11001</td><td>11001</td><td>11001</td><td>11001</td></tr></table></div><p class="tip"><strong>自我檢查　</strong>先建立 2N 位暫存線，再切出結果。<code>r</code> 可變，固定切片的上下界仍須是常數。</p><p class="src">講義 10–11 頁（PDF 10–11） · 12/15 逐字稿，改寫運算</p></div></details></article><article id="A6"><div class="s"><span class="n">A6</span> 第一優先<small>PDF　06 / 23</small></div><h2>Read and modify a Moore detector</h2><div class="question" lang="en"><p>The register starts in <code>Idle</code> and loads <code>ns</code> on each rising edge. Input <code>d</code> is binary. Read <code>q</code> after the state settles.</p><pre>process(state, d)
+begin
+  ns &lt;= Idle;
+  if d = '1' then
+    case state is
+      when Idle    =&gt; ns &lt;= A;
+      when A       =&gt; ns &lt;= B;
+      when B | Hit =&gt; ns &lt;= Hit;
+    end case;
+  end if;
+end process;
+q &lt;= '1' when state = Hit else '0';</pre><ol><li>What is the shortest detected word? Trace the states and <code>q</code> for <code>11110</code>.</li><li>Change the target to <code>110</code>. Draw the complete Moore diagram and rewrite only the next-state process.</li><li>For the modified detector, trace <code>1110110</code>. Give the minimum binary and one-hot register widths.</li></ol></div><details class="translation"><summary aria-label="A6 中文翻譯">中文翻譯<span class="zh-title">閱讀並修改 Moore 型序列偵測器</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>狀態暫存器的初始狀態為 <code>Idle</code>，每個時脈上升緣都會載入 <code>ns</code>。輸入 <code>d</code> 只有 0 或 1。請等狀態更新並穩定後再讀取輸出 <code>q</code>。</p><pre>process(state, d)
+begin
+  ns &lt;= Idle;
+  if d = '1' then
+    case state is
+      when Idle    =&gt; ns &lt;= A;
+      when A       =&gt; ns &lt;= B;
+      when B | Hit =&gt; ns &lt;= Hit;
+    end case;
+  end if;
+end process;
+q &lt;= '1' when state = Hit else '0';</pre><ol><li>這個電路能偵測到的最短位元序列是什麼？若依序輸入 <code>11110</code>，請逐拍列出狀態與 <code>q</code>。</li><li>將偵測目標改為 <code>110</code>。畫出完整的 Moore 狀態圖，程式部分只需改寫決定次態（next state）的 <code>process</code>。</li><li>將 <code>1110110</code> 輸入修改後的偵測器，逐拍列出狀態與輸出。若分別採用二進位編碼（binary）與獨熱編碼（one-hot），狀態暫存器最少各需幾個位元？</li></ol></div></details><details class="solution"><summary aria-label="A6 解答與解析"></summary><div class="ans"><p>(a) 原電路偵測 <code>111</code>。輸入 <code>11110</code> 時，依序進入 A、B、Hit、Hit、Idle，得到 <code>00110</code>。</p><p>(b) 改成 <code>110</code> 後，A 表示已收到 1，B 表示尾端至少有兩個連續的 1。圓圈內為狀態與輸出，箭頭標示輸入。</p><div class="fig"><svg width="494pt" height="192pt"
+ viewBox="7.20 7.20 486.82 185.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="f6graph0" class="graph" transform="scale(1 1) rotate(0) translate(11.2 181.2)">
+<title>G</title>
+<!-- start -->
+<g id="f6node1" class="node">
+<title>start</title>
+<ellipse fill="currentColor" stroke="currentColor" stroke-width="1.5" cx="1.8" cy="-18" rx="1.8" ry="1.8"/>
+</g>
+<!-- Idle -->
+<g id="f6node2" class="node">
+<title>Idle</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="83.68" cy="-18" rx="43.17" ry="18"/>
+<text text-anchor="middle" x="83.68" y="-14.5" font-family="Arial" font-size="15.00">Idle / 0</text>
+</g>
+<!-- start&#45;&gt;Idle -->
+<g id="f6edge1" class="edge">
+<title>start&#45;&gt;Idle</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M3.7,-18C7.03,-18 19.19,-18 33.01,-18"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="33.34,-20.45 40.34,-18 33.34,-15.55 33.34,-20.45"/>
+</g>
+<!-- Idle&#45;&gt;Idle -->
+<g id="f6edge2" class="edge">
+<title>Idle&#45;&gt;Idle</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M74.01,-35.84C70.15,-50.19 73.37,-65 83.68,-65 92.3,-65 95.97,-54.65 94.68,-42.87"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="97.06,-42.27 93.35,-35.84 92.25,-43.18 97.06,-42.27"/>
+<text text-anchor="middle" x="83.68" y="-70" font-family="Arial" font-size="15.00">0</text>
+</g>
+<!-- A -->
+<g id="f6node3" class="node">
+<title>A</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="204.42" cy="-55" rx="32.82" ry="18"/>
+<text text-anchor="middle" x="204.42" y="-51.5" font-family="Arial" font-size="15.00">A / 0</text>
+</g>
+<!-- Idle&#45;&gt;A -->
+<g id="f6edge3" class="edge">
+<title>Idle&#45;&gt;A</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M118.71,-28.6C134.28,-33.45 152.71,-39.2 168.4,-44.09"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="167.99,-46.52 175.4,-46.27 169.44,-41.85 167.99,-46.52"/>
+<text text-anchor="middle" x="149.27" y="-43" font-family="Arial" font-size="15.00">1</text>
+</g>
+<!-- A&#45;&gt;Idle -->
+<g id="f6edge4" class="edge">
+<title>A&#45;&gt;Idle</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M189.61,-38.59C180.53,-29.13 167.76,-18.12 153.77,-13 146.08,-10.19 137.6,-9.22 129.29,-9.32"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="128.93,-6.89 122.05,-9.67 129.16,-11.78 128.93,-6.89"/>
+<text text-anchor="middle" x="149.27" y="-18" font-family="Arial" font-size="15.00">0</text>
+</g>
+<!-- B -->
+<g id="f6node4" class="node">
+<title>B</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="315.44" cy="-106" rx="33.21" ry="18"/>
+<text text-anchor="middle" x="315.44" y="-102.5" font-family="Arial" font-size="15.00">B / 0</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="f6edge5" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M229.89,-66.45C245.63,-73.81 266.23,-83.45 283.15,-91.36"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="282.3,-93.67 289.68,-94.42 284.38,-89.23 282.3,-93.67"/>
+<text text-anchor="middle" x="259.58" y="-87" font-family="Arial" font-size="15.00">1</text>
+</g>
+<!-- B&#45;&gt;B -->
+<g id="f6edge7" class="edge">
+<title>B&#45;&gt;B</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M306.74,-123.84C303.26,-138.19 306.16,-153 315.44,-153 323.2,-153 326.5,-142.65 325.34,-130.87"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="327.73,-130.33 324.14,-123.84 322.9,-131.16 327.73,-130.33"/>
+<text text-anchor="middle" x="315.44" y="-158" font-family="Arial" font-size="15.00">1</text>
+</g>
+<!-- Hit -->
+<g id="f6node5" class="node">
+<title>Hit</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="432.71" cy="-42" rx="38.83" ry="18"/>
+<text text-anchor="middle" x="432.71" y="-38.5" font-family="Arial" font-size="15.00">Hit / 1</text>
+</g>
+<!-- B&#45;&gt;Hit -->
+<g id="f6edge6" class="edge">
+<title>B&#45;&gt;Hit</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M339.21,-93.36C356.78,-83.6 381.26,-70.01 400.63,-59.25"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="402.05,-61.27 406.99,-55.73 399.68,-56.98 402.05,-61.27"/>
+<text text-anchor="middle" x="371.29" y="-82" font-family="Arial" font-size="15.00">0</text>
+</g>
+<!-- Hit&#45;&gt;Idle -->
+<g id="f6edge8" class="edge">
+<title>Hit&#45;&gt;Idle</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M396.33,-35.42C343.69,-26 241.5,-9.13 153.77,-3 144.3,-2.34 134.25,-3.45 124.84,-5.31"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="124.09,-2.97 117.78,-6.87 125.15,-7.75 124.09,-2.97"/>
+<text text-anchor="middle" x="259.58" y="-19" font-family="Arial" font-size="15.00">0</text>
+</g>
+<!-- Hit&#45;&gt;A -->
+<g id="f6edge9" class="edge">
+<title>Hit&#45;&gt;A</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M393.89,-44.17C352.45,-46.55 286.28,-50.35 244.38,-52.76"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="244.21,-50.32 237.37,-53.16 244.49,-55.21 244.21,-50.32"/>
+<text text-anchor="middle" x="315.44" y="-55" font-family="Arial" font-size="15.00">1</text>
+</g>
+</g>
+</svg>
+</div><pre>process(state, d)
+begin
+  case state is
+    when Idle | Hit =&gt;
+      if d = '1' then ns &lt;= A; else ns &lt;= Idle; end if;
+    when A =&gt;
+      if d = '1' then ns &lt;= B; else ns &lt;= Idle; end if;
+    when B =&gt;
+      if d = '1' then ns &lt;= B; else ns &lt;= Hit; end if;
+  end case;
+end process;</pre><div class="scroll"><table><tr><th>拍次</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>d</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>state</td><td>A</td><td>B</td><td>B</td><td>Hit</td><td>A</td><td>B</td><td>Hit</td></tr><tr><td>q</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></table></div><p>(c) 四個狀態用 binary 需 2 bits，one-hot 需 4 bits。</p><p class="tip"><strong>自我檢查　</strong>在 B 又收到 1 仍保有尾端 11。若回 Idle，輸入 1110 會漏掉一次命中。</p><p class="src">講義 17–19 頁（PDF 22–24） · 12/15 逐字稿，換成 110 的例子</p></div></details></article><article id="A7"><div class="s"><span class="n">A7</span> 第一優先<small>PDF　07 / 23</small></div><h2>Overlapping matches</h2><div class="question" lang="en"><p>Design a Moore detector for <code>101</code>. Allow overlapping matches. Start in <code>Idle</code>. A bit is sampled on each rising edge, and the output is read after the new state settles.</p><ol><li>Use <code>Idle</code>, <code>P1</code>, <code>P10</code> and <code>Hit</code>. Draw the state diagram and give the full transition and output table.</li><li>Trace the state and output for <code>11010101</code>. List all edges that complete a match.</li><li>Explain both transitions out of <code>Hit</code>. Which input bit is shared by the first two matches?</li><li>If a different circuit asserts its output whenever <code>state = P10</code> and the current input is 1, is that output Moore or Mealy? Explain.</li></ol></div><details class="translation"><summary aria-label="A7 中文翻譯">中文翻譯<span class="zh-title">允許重疊的序列偵測</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>設計一個偵測 <code>101</code> 的 Moore 型電路，允許相鄰兩次命中的序列共用位元（overlapping matches）。初始狀態為 <code>Idle</code>，每個時脈上升緣取樣一個位元，等新狀態穩定後再讀取輸出。</p><ol><li>使用 <code>Idle</code>、<code>P1</code>、<code>P10</code> 和 <code>Hit</code> 四個狀態。畫出狀態圖，並列出完整的狀態轉移與輸出表。</li><li>若依序輸入 <code>11010101</code>，請逐拍列出狀態與輸出，並指出分別在哪幾個上升緣完成一次命中。</li><li>解釋從 <code>Hit</code> 出發的兩種狀態轉移。前兩次命中共用了輸入序列中的第幾個位元？</li><li>另一個電路在 <code>state = P10</code> 且當前輸入為 1 時，就將輸出設為 1。這種輸出屬於 Moore 型還是 Mealy 型？請說明原因。</li></ol></div></details><details class="solution"><summary aria-label="A7 解答與解析"></summary><div class="ans"><div class="fig"><svg width="530pt" height="163pt"
+ viewBox="7.20 7.20 522.95 156.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="f7graph0" class="graph" transform="scale(1 1) rotate(0) translate(11.2 152.2)">
+<title>G</title>
+<!-- start -->
+<g id="f7node1" class="node">
+<title>start</title>
+<ellipse fill="currentColor" stroke="currentColor" stroke-width="1.5" cx="1.8" cy="-37" rx="1.8" ry="1.8"/>
+</g>
+<!-- Idle -->
+<g id="f7node2" class="node">
+<title>Idle</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="83.68" cy="-37" rx="43.17" ry="18"/>
+<text text-anchor="middle" x="83.68" y="-33.5" font-family="Arial" font-size="15.00">Idle / 0</text>
+</g>
+<!-- start&#45;&gt;Idle -->
+<g id="f7edge1" class="edge">
+<title>start&#45;&gt;Idle</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M3.7,-37C7.03,-37 19.19,-37 33.01,-37"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="33.34,-39.45 40.34,-37 33.34,-34.55 33.34,-39.45"/>
+</g>
+<!-- Idle&#45;&gt;Idle -->
+<g id="f7edge2" class="edge">
+<title>Idle&#45;&gt;Idle</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M74.01,-54.84C70.15,-69.19 73.37,-84 83.68,-84 92.3,-84 95.97,-73.65 94.68,-61.87"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="97.06,-61.27 93.35,-54.84 92.25,-62.18 97.06,-61.27"/>
+<text text-anchor="middle" x="83.68" y="-89" font-family="Arial" font-size="15.00">0</text>
+</g>
+<!-- P1 -->
+<g id="f7node3" class="node">
+<title>P1</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="210.68" cy="-77" rx="38.83" ry="18"/>
+<text text-anchor="middle" x="210.68" y="-73.5" font-family="Arial" font-size="15.00">P1 / 0</text>
+</g>
+<!-- Idle&#45;&gt;P1 -->
+<g id="f7edge3" class="edge">
+<title>Idle&#45;&gt;P1</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M118.51,-47.82C134.7,-53.01 154.18,-59.24 170.96,-64.61"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="170.56,-67.05 177.98,-66.85 172.06,-62.39 170.56,-67.05"/>
+<text text-anchor="middle" x="149.27" y="-63" font-family="Arial" font-size="15.00">1</text>
+</g>
+<!-- P1&#45;&gt;P1 -->
+<g id="f7edge5" class="edge">
+<title>P1&#45;&gt;P1</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M201.01,-94.84C197.14,-109.19 200.37,-124 210.68,-124 219.3,-124 222.97,-113.65 221.68,-101.87"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="224.06,-101.27 220.35,-94.84 219.24,-102.18 224.06,-101.27"/>
+<text text-anchor="middle" x="210.68" y="-129" font-family="Arial" font-size="15.00">1</text>
+</g>
+<!-- P10 -->
+<g id="f7node4" class="node">
+<title>P10</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="339.76" cy="-18" rx="45.34" ry="18"/>
+<text text-anchor="middle" x="339.76" y="-14.5" font-family="Arial" font-size="15.00">P10 / 0</text>
+</g>
+<!-- P1&#45;&gt;P10 -->
+<g id="f7edge4" class="edge">
+<title>P1&#45;&gt;P10</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M238.94,-64.34C257.63,-55.67 282.62,-44.07 302.92,-34.64"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="304.01,-36.83 309.33,-31.66 301.95,-32.39 304.01,-36.83"/>
+<text text-anchor="middle" x="272.09" y="-56" font-family="Arial" font-size="15.00">0</text>
+</g>
+<!-- P10&#45;&gt;Idle -->
+<g id="f7edge6" class="edge">
+<title>P10&#45;&gt;Idle</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M294.77,-20.11C261.08,-21.86 213.45,-24.6 171.77,-28 158.98,-29.04 145.17,-30.38 132.39,-31.69"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="132.11,-29.26 125.41,-32.42 132.62,-34.13 132.11,-29.26"/>
+<text text-anchor="middle" x="210.68" y="-33" font-family="Arial" font-size="15.00">0</text>
+</g>
+<!-- Hit -->
+<g id="f7node5" class="node">
+<title>Hit</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="468.84" cy="-62" rx="38.83" ry="18"/>
+<text text-anchor="middle" x="468.84" y="-58.5" font-family="Arial" font-size="15.00">Hit / 1</text>
+</g>
+<!-- P10&#45;&gt;Hit -->
+<g id="f7edge7" class="edge">
+<title>P10&#45;&gt;Hit</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M374.48,-29.68C391.62,-35.61 412.5,-42.84 430.16,-48.95"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="429.6,-51.35 437.01,-51.33 431.2,-46.72 429.6,-51.35"/>
+<text text-anchor="middle" x="407.43" y="-47" font-family="Arial" font-size="15.00">1</text>
+</g>
+<!-- Hit&#45;&gt;P1 -->
+<g id="f7edge9" class="edge">
+<title>Hit&#45;&gt;P1</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M430.25,-64.72C424.12,-65.15 417.85,-65.59 411.93,-66 351.79,-70.15 336.8,-72.07 276.59,-75 270.22,-75.31 263.5,-75.58 256.89,-75.81"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="256.7,-73.37 249.79,-76.05 256.87,-78.27 256.7,-73.37"/>
+<text text-anchor="middle" x="339.76" y="-79" font-family="Arial" font-size="15.00">1</text>
+</g>
+<!-- Hit&#45;&gt;P10 -->
+<g id="f7edge8" class="edge">
+<title>Hit&#45;&gt;P10</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M453.56,-45.42C443.23,-34.76 428.26,-21.85 411.93,-16 404.8,-13.45 397.01,-12.23 389.28,-11.85"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="389.26,-9.4 382.22,-11.73 389.18,-14.3 389.26,-9.4"/>
+<text text-anchor="middle" x="407.43" y="-21" font-family="Arial" font-size="15.00">0</text>
+</g>
+</g>
+</svg>
+</div><div class="scroll"><table><tr><th>現在狀態</th><th>d = 0</th><th>d = 1</th><th>目前 q</th></tr><tr><td>Idle</td><td>Idle</td><td>P1</td><td>0</td></tr><tr><td>P1</td><td>P10</td><td>P1</td><td>0</td></tr><tr><td>P10</td><td>Idle</td><td>Hit</td><td>0</td></tr><tr><td>Hit</td><td>P10</td><td>P1</td><td>1</td></tr></table></div><div class="scroll"><table><tr><th>拍次</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><td>d</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>state</td><td>P1</td><td>P1</td><td>P10</td><td>Hit</td><td>P10</td><td>Hit</td><td>P10</td><td>Hit</td></tr><tr><td>q</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr></table></div><p>第 4、6、8 拍命中。前兩次各用第 2–4、4–6 拍，共用第 4 拍的 1。<code>1010</code> 保留尾端 10，<code>1011</code> 保留尾端 1。最後一小題的輸出直接看當下輸入，是 Mealy。</p><p class="tip"><strong>自我檢查　</strong>表格的 q 欄對應該列目前狀態。追蹤時先走到新狀態，再查新狀態的 q。</p><p class="src">講義 17、20 頁（PDF 22、25） · 序列偵測變式</p></div></details></article><article id="A8"><div class="s"><span class="n">A8</span> 第一優先<small>PDF　08 / 23</small></div><h2>Multiply-add pipeline</h2><div class="question" lang="en"><p>Unsigned inputs <code>a</code> and <code>b</code> are 4 bits each and <code>c</code> is 8 bits. Each row is a new sample stable before the indicated edge. There is no reset and no previous valid sample.</p><pre>reg [7:0] p;
+reg [8:0] y;
+always @(posedge clk) begin
+  p &lt;= a*b;
+  y &lt;= {1'b0,p} + {1'b0,c};
+end</pre><div class="scroll"><table><tr><th>Edge</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>a</td><td>4</td><td>3</td><td>15</td><td>1</td></tr><tr><td>b</td><td>5</td><td>6</td><td>15</td><td>0</td></tr><tr><td>c</td><td>7</td><td>2</td><td>255</td><td>4</td></tr></table></div><ol><li>Tabulate <code>p</code> and <code>y</code> just after each edge. Mark any unknown value. Which two samples are combined at edge k?</li><li>Correct the circuit so each output uses <code>a</code>, <code>b</code> and <code>c</code> from the same sample. Preserve the two stages. Trace the corrected <code>y</code>.</li><li>Find the maximum product and sum, the minimum widths, and the output edge for sample k.</li></ol></div><details class="translation"><summary aria-label="A8 中文翻譯">中文翻譯<span class="zh-title">乘加運算的管線設計</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>輸入皆為無號數，<code>a</code> 和 <code>b</code> 各為 4 位元，<code>c</code> 為 8 位元。表中每個直欄對應一個上升緣，欄內的 <code>(a, b, c)</code> 是同一筆新資料。輸入在對應的上升緣到來前已穩定。電路沒有重置訊號，第 1 拍之前也沒有有效資料。</p><pre>reg [7:0] p;
+reg [8:0] y;
+always @(posedge clk) begin
+  p &lt;= a*b;
+  y &lt;= {1'b0,p} + {1'b0,c};
+end</pre><div class="scroll"><table><tr><th>上升緣</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>a</td><td>4</td><td>3</td><td>15</td><td>1</td></tr><tr><td>b</td><td>5</td><td>6</td><td>15</td><td>0</td></tr><tr><td>c</td><td>7</td><td>2</td><td>255</td><td>4</td></tr></table></div><ol><li>列表寫出每個上升緣更新後的 <code>p</code> 和 <code>y</code>，並標出未知值。第 <code>k</code> 個上升緣算出的結果混合了哪兩筆資料？</li><li>保留兩級管線，修正電路，讓每筆輸出使用同一筆取樣的 <code>a</code>、<code>b</code>、<code>c</code>。逐拍列出修正後的 <code>y</code>。</li><li>求乘積與總和各自的最大值及所需的最小位元寬度，並指出修正後第 <code>k</code> 筆資料的結果會在哪一個上升緣輸出。</li></ol></div></details><details class="solution"><summary aria-label="A8 解答與解析"></summary><div class="ans"><div class="scroll"><table><tr><th>拍次</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>新 p</td><td>20</td><td>18</td><td>225</td><td>0</td></tr><tr><td>原 y</td><td>X</td><td>22</td><td>273</td><td>229</td></tr><tr><td>修正後 y</td><td>X</td><td>27</td><td>20</td><td>480</td></tr></table></div><p>第 k 拍的加法讀取舊 <code>p</code> 和當拍 <code>c</code>，即 <code>a[k−1] × b[k−1] + c[k]</code>。例如第 3 拍是 18 + 255。把 c 也延遲一拍即可。</p><pre>reg [7:0] p, c_d;
+reg [8:0] y;
+always @(posedge clk) begin
+  p   &lt;= a*b;
+  c_d &lt;= c;
+  y   &lt;= {1'b0,p} + {1'b0,c_d};
+end</pre><p>乘積上限 15 × 15 = 225，需要 8 bits。和的上限 225 + 255 = 480，需要 9 bits。第 k 拍送入的樣本在第 k+1 拍後輸出，填滿後每拍一筆。</p><p class="tip"><strong>自我檢查　</strong>無 reset 又沒有先前有效資料，第一拍的舊 p 未知。不能自行假設為零。</p><p class="src">講義 28–30 頁（PDF 37–39） · 資料對齊變式</p></div></details></article><article id="A9"><div class="s"><span class="n">A9</span> 第一優先<small>PDF　09 / 23</small></div><h2>From VHDL to a three-tap FIR</h2><div class="question" lang="en"><p>Assume <code>numeric_std</code> is visible. Input <code>x</code> and signals <code>d1</code> and <code>d2</code> are 8-bit unsigned. Signal <code>y</code> is 10-bit unsigned. Reset was sampled high before sample 0 and stays low thereafter.</p><pre>process(clk)
+begin
+  if clk'event and clk = '1' then
+    if rst = '1' then
+      d1 &lt;= (others =&gt; '0'); d2 &lt;= (others =&gt; '0');
+      y  &lt;= (others =&gt; '0');
+    else
+      d1 &lt;= x; d2 &lt;= d1;
+      y &lt;= resize(x,10) + shift_left(resize(d1,10),1)
+           + resize(d2,10);
+    end if;
+  end if;
+end process;</pre><ol><li>Derive the equation for <code>y[n]</code> just after the edge sampling <code>x[n]</code>. Trace <code>y</code> for inputs 3, 1, 4, 0, 0.</li><li>Translate the process to Verilog without a multiplier. Preserve the reset timing.</li><li>Justify the output width. Why is the filter FIR?</li></ol></div><details class="translation"><summary aria-label="A9 中文翻譯">中文翻譯<span class="zh-title">從 VHDL 程式分析三抽頭 FIR 濾波器</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>假設已匯入 <code>numeric_std</code>。<code>x</code>、<code>d1</code> 和 <code>d2</code> 均為 8 位元的 <code>unsigned</code>，<code>y</code> 為 10 位元的 <code>unsigned</code>。在取樣第 0 筆資料之前，電路已在時脈上升緣取樣到高電位的重置訊號，之後重置訊號一直維持低電位。</p><pre>process(clk)
+begin
+  if clk'event and clk = '1' then
+    if rst = '1' then
+      d1 &lt;= (others =&gt; '0'); d2 &lt;= (others =&gt; '0');
+      y  &lt;= (others =&gt; '0');
+    else
+      d1 &lt;= x; d2 &lt;= d1;
+      y &lt;= resize(x,10) + shift_left(resize(d1,10),1)
+           + resize(d2,10);
+    end if;
+  end if;
+end process;</pre><ol><li>推導取樣 <code>x[n]</code> 的上升緣更新後，輸出 <code>y[n]</code> 的運算式。若依序輸入 3、1、4、0、0，請逐拍列出 <code>y</code>。</li><li>將此 <code>process</code> 改寫為 Verilog，不可使用乘法器，且須維持原本的重置時序。</li><li>說明輸出位元寬度的選擇依據。為什麼這個濾波器屬於有限脈衝響應（FIR）濾波器？</li></ol></div></details><details class="solution"><summary aria-label="A9 解答與解析"></summary><div class="ans"><p>在第 n 拍計算右側時，舊 d1 是前一筆，舊 d2 是前兩筆。因此 <code>y[n] = x[n] + 2x[n−1] + x[n−2]</code>。</p><div class="scroll"><table><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>x</td><td>3</td><td>1</td><td>4</td><td>0</td><td>0</td></tr><tr><td>舊 d1</td><td>0</td><td>3</td><td>1</td><td>4</td><td>0</td></tr><tr><td>舊 d2</td><td>0</td><td>0</td><td>3</td><td>1</td><td>4</td></tr><tr><td>y</td><td>3</td><td>7</td><td>9</td><td>9</td><td>4</td></tr></table></div><pre>reg [7:0] d1, d2;
+reg [9:0] y;
+always @(posedge clk) begin
+  if (rst) begin
+    d1 &lt;= 0; d2 &lt;= 0; y &lt;= 0;
+  end else begin
+    d1 &lt;= x;
+    d2 &lt;= d1;
+    y &lt;= {2'b0,x} + {1'b0,d1,1'b0} + {2'b0,d2};
+  end
+end</pre><p>最大值是 4 × 255 = 1020，9 bits 最多表示 511，故需 10 bits。單一脈衝只影響三筆輸出，公式只用有限筆輸入，沒有過去輸出的回授。</p><p class="tip"><strong>自我檢查　</strong><code>{1'b0,d1,1'b0}</code> 保留乘二後的高位。同步 reset 只在正緣處理。</p><p class="src">講義 32–33 頁（PDF 40–41） · VHDL 閱讀與 Verilog 改寫</p></div></details></article><article id="B1"><div class="s"><span class="n">B1</span> 第二優先<small>PDF　10 / 23</small></div><h2>Frequency division by state cycling</h2><div class="question" lang="en"><p>A rising-edge state register has an asynchronous active-high reset to S0. Reset is released half a cycle before edge 1. The combinational logic is shown below.</p><pre>always @(*) begin
+  case (state)
+    S0: ns = S1;
+    S1: ns = S2;
+    S2: ns = S0;
+    default: ns = S0;
+  endcase
+end
+assign y = (state == S0);</pre><ol><li>Draw the state diagram. Give the initial output, then the states and outputs just after edges 1 through 6.</li><li>Find the output frequency and duty cycle for a 60 MHz input.</li><li>Change the design to one high cycle in every five cycles. Write the state declarations and next-state logic using binary encoding. Give the new frequency and duty cycle.</li></ol></div><details class="translation"><summary aria-label="B1 中文翻譯">中文翻譯<span class="zh-title">用狀態循環實作除頻</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>狀態暫存器在時脈上升緣觸發，採非同步、高電位有效的重置，重置時回到 <code>S0</code>。在第 1 個上升緣到來前半個時脈週期解除重置。組合邏輯如下。</p><pre>always @(*) begin
+  case (state)
+    S0: ns = S1;
+    S1: ns = S2;
+    S2: ns = S0;
+    default: ns = S0;
+  endcase
+end
+assign y = (state == S0);</pre><ol><li>畫出狀態圖，先寫出初始輸出，再逐拍列出第 1 到第 6 個上升緣更新後的狀態與輸出。</li><li>若輸入時脈為 60 MHz，求輸出頻率與占空比（duty cycle）。</li><li>改成每五個時脈週期中，只有一個週期的輸出為高電位。採用二進位編碼，寫出狀態宣告及次態邏輯，並求新的輸出頻率與占空比。</li></ol></div></details><details class="solution"><summary aria-label="B1 解答與解析"></summary><div class="ans"><div class="fig"><svg width="364pt" height="89pt"
+ viewBox="7.20 7.20 357.28 82.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="divgraph0" class="graph" transform="scale(1 1) rotate(0) translate(11.2 78.2)">
+<title>G</title>
+<!-- start -->
+<g id="divnode1" class="node">
+<title>start</title>
+<ellipse fill="currentColor" stroke="currentColor" stroke-width="1.5" cx="1.8" cy="-18" rx="1.8" ry="1.8"/>
+</g>
+<!-- S0 -->
+<g id="divnode2" class="node">
+<title>S0</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="77.51" cy="-18" rx="38.83" ry="18"/>
+<text text-anchor="middle" x="77.51" y="-14.5" font-family="Arial" font-size="15.00">S0 / 1</text>
+</g>
+<!-- start&#45;&gt;S0 -->
+<g id="divedge1" class="edge">
+<title>start&#45;&gt;S0</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M3.63,-18C6.72,-18 18.11,-18 30.99,-18"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="31.25,-20.45 38.25,-18 31.25,-15.55 31.25,-20.45"/>
+</g>
+<!-- S1 -->
+<g id="divnode3" class="node">
+<title>S1</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="190.34" cy="-49" rx="38.83" ry="18"/>
+<text text-anchor="middle" x="190.34" y="-45.5" font-family="Arial" font-size="15.00">S1 / 0</text>
+</g>
+<!-- S0&#45;&gt;S1 -->
+<g id="divedge2" class="edge">
+<title>S0&#45;&gt;S1</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M111.17,-27.13C123.23,-30.51 137.04,-34.37 149.67,-37.9"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="149.14,-40.3 156.54,-39.82 150.46,-35.58 149.14,-40.3"/>
+</g>
+<!-- S2 -->
+<g id="divnode4" class="node">
+<title>S2</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="303.17" cy="-18" rx="38.83" ry="18"/>
+<text text-anchor="middle" x="303.17" y="-14.5" font-family="Arial" font-size="15.00">S2 / 0</text>
+</g>
+<!-- S1&#45;&gt;S2 -->
+<g id="divedge3" class="edge">
+<title>S1&#45;&gt;S2</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M223.99,-39.87C236.06,-36.49 249.87,-32.63 262.49,-29.1"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="263.28,-31.42 269.37,-27.18 261.96,-26.7 263.28,-31.42"/>
+</g>
+<!-- S2&#45;&gt;S0 -->
+<g id="divedge4" class="edge">
+<title>S2&#45;&gt;S0</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M263.95,-17.38C252.77,-17.22 240.52,-17.08 229.25,-17 194.66,-16.76 186.02,-16.76 151.43,-17 142.54,-17.06 133.04,-17.16 123.93,-17.28"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="123.7,-14.83 116.73,-17.38 123.76,-19.73 123.7,-14.83"/>
+</g>
+</g>
+</svg>
+</div><div class="scroll"><table><tr><th>時刻</th><th>初始</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td>state</td><td>S0</td><td>S1</td><td>S2</td><td>S0</td><td>S1</td><td>S2</td><td>S0</td></tr><tr><td>y</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></table></div><p>每三拍回到 S0，一拍為高。輸出為 60 / 3 = 20 MHz，占空比 1/3。五個狀態需要 3 bits，保留原本的 reset 行為和輸出解碼。</p><pre>localparam [2:0] S0=0, S1=1, S2=2, S3=3, S4=4;
+reg [2:0] state, ns;
+always @(*) begin
+  case (state)
+    S0: ns = S1;
+    S1: ns = S2;
+    S2: ns = S3;
+    S3: ns = S4;
+    S4: ns = S0;
+    default: ns = S0;
+  endcase
+end</pre><p>新輸出為 12 MHz，占空比 1/5。</p><p class="tip"><strong>自我檢查　</strong>分清楚第 1 拍之前的 1 和第 1 拍之後的 0。</p><p class="src">講義 21–23 頁（PDF 26–28） · 分頻狀態機</p></div></details></article><article id="B2"><div class="s"><span class="n">B2</span> 第二優先<small>PDF　11 / 23</small></div><h2>An odd divider in VHDL</h2><div class="question" lang="en"><p>Let <code>M = 5</code>. The output <code>q</code> starts at 0. All divisions below are integer divisions.</p><pre>process(clk)
+  variable count : natural range 0 to M := 0;
+begin
+  if clk'event and clk = '1' then
+    count := count + 1;
+    if count = M/2 then
+      q &lt;= '1';
+    elsif count = M then
+      q &lt;= '0';
+      count := 0;
+    end if;
+  end if;
+end process;</pre><ol><li>Trace the stored <code>count</code> and <code>q</code> after each of the first ten rising edges.</li><li>Give the output period in clock cycles and the fraction of time high. Explain the two comparison points.</li><li>Repeat for <code>M = 7</code> over one period. How would you change the first threshold to make the high interval shorter by one cycle for odd M ≥ 3?</li></ol></div><details class="translation"><summary aria-label="B2 中文翻譯">中文翻譯<span class="zh-title">用 VHDL 實作奇數除頻器</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>令 <code>M = 5</code>，輸出 <code>q</code> 的初始值為 0。以下程式中的除法均為整數除法。</p><pre>process(clk)
+  variable count : natural range 0 to M := 0;
+begin
+  if clk'event and clk = '1' then
+    count := count + 1;
+    if count = M/2 then
+      q &lt;= '1';
+    elsif count = M then
+      q &lt;= '0';
+      count := 0;
+    end if;
+  end if;
+end process;</pre><ol><li>逐拍列出前十個上升緣處理完畢後，實際保留下來的 <code>count</code> 與 <code>q</code> 值。</li><li>輸出的一個週期包含幾個輸入時脈週期？其中高電位時間占多少比例？請解釋程式中兩個比較門檻的作用。</li><li>改用 <code>M = 7</code>，針對一個完整的輸出週期重做前兩小題。對任意滿足 <code>M ≥ 3</code> 的奇數 M，若要讓高電位持續時間縮短一個輸入時脈週期，第一個比較門檻應如何修改？</li></ol></div></details><details class="solution"><summary aria-label="B2 解答與解析"></summary><div class="ans"><div class="scroll"><table><tr><th>拍次</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><td>count</td><td>1</td><td>2</td><td>3</td><td>4</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>0</td></tr><tr><td>q</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></div><p><code>:=</code> 立即更新變數。5 / 2 取整數得 2，第 2 拍拉高，第 5 拍清零，週期 5 拍，高電位占 3/5。沒有命中條件時暫存器保持 q。</p><div class="scroll"><table><tr><th>拍次</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>count</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>0</td></tr><tr><td>q</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></div><p>M = 7 時，週期 7 拍，高電位占 4/7。第一個門檻改成 <code>(M+1)/2</code> 會晚一拍拉高，下降時刻不變，分別變成 2/5 與 3/7。</p><p class="tip"><strong>自我檢查　</strong>到達 M 的那一拍，程序內曾經出現 M，離開程序時已經是 0。</p><p class="src">講義 24–25 頁（PDF 29–30） · 計數器與占空比</p></div></details></article><article id="B3"><div class="s"><span class="n">B3</span> 第二優先<small>PDF　12 / 23</small></div><h2>Traffic-light controller</h2><div class="question" lang="en"><p>A state name gives the lights on roads 1 and 2. The functions below return the next state and the dwell time in clock periods. In test mode every dwell time is 2. Mode is fixed during each run.</p><div class="scroll"><table><tr><th>s</th><th>RG</th><th>RY</th><th>GR</th><th>YR</th></tr><tr><td>successor(s)</td><td>RY</td><td>GR</td><td>YR</td><td>RG</td></tr><tr><td>limit(s), normal</td><td>6</td><td>1</td><td>9</td><td>1</td></tr></table></div><pre>process(clk, stby)
+begin
+  if stby = '1' then s &lt;= YY; t &lt;= 0;
+  elsif clk'event and clk = '1' then
+    if s = YY then s &lt;= RG; t &lt;= 0;
+    elsif t = limit(s)-1 then
+      s &lt;= successor(s); t &lt;= 0;
+    else t &lt;= t+1;
+    end if;
+  end if;
+end process;</pre><ol><li>Draw the diagram, including holds and standby. Find the length of one normal cycle excluding YY.</li><li>Release standby just before edge 1 in test mode. List <code>(s,t)</code> after edges 1 to 9. What happens if standby is asserted between edges 5 and 6 and held through edge 6?</li></ol></div><details class="translation"><summary aria-label="B3 中文翻譯">中文翻譯<span class="zh-title">紅綠燈控制器</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>狀態名稱的兩個字母依序代表道路 1 和道路 2 的燈號。<code>successor(s)</code> 回傳下一個狀態，<code>limit(s)</code> 回傳目前狀態應停留的時脈週期數。測試模式下，每個狀態的停留時間均設為 2 個時脈週期。每次執行期間，模式固定不變。</p><div class="scroll"><table><tr><th>s</th><th>RG</th><th>RY</th><th>GR</th><th>YR</th></tr><tr><td>successor(s)</td><td>RY</td><td>GR</td><td>YR</td><td>RG</td></tr><tr><td>limit(s)（正常模式）</td><td>6</td><td>1</td><td>9</td><td>1</td></tr></table></div><pre>process(clk, stby)
+begin
+  if stby = '1' then s &lt;= YY; t &lt;= 0;
+  elsif clk'event and clk = '1' then
+    if s = YY then s &lt;= RG; t &lt;= 0;
+    elsif t = limit(s)-1 then
+      s &lt;= successor(s); t &lt;= 0;
+    else t &lt;= t+1;
+    end if;
+  end if;
+end process;</pre><ol><li>畫出狀態圖，包含維持原狀態的情形及待命（standby）狀態。計算正常模式下完成一輪循環所需的時脈週期數，不計入 <code>YY</code>。</li><li>在測試模式下，於第 1 個上升緣到來前一刻解除待命。逐拍列出第 1 至第 9 個上升緣更新後的 <code>(s,t)</code>。若在第 5 和第 6 個上升緣之間啟動待命，並持續到第 6 個上升緣過後，會發生什麼事？</li></ol></div></details><details class="solution"><summary aria-label="B3 解答與解析"></summary><div class="ans"><div class="fig"><svg width="634pt" height="142pt"
+ viewBox="7.20 7.20 627.20 135.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="trafficgraph0" class="graph" transform="scale(1 1) rotate(0) translate(11.2 131.2)">
+<title>G</title>
+<!-- start -->
+<g id="trafficnode1" class="node">
+<title>start</title>
+<ellipse fill="currentColor" stroke="currentColor" stroke-width="1.5" cx="1.8" cy="-18" rx="1.8" ry="1.8"/>
+</g>
+<!-- YY -->
+<g id="trafficnode2" class="node">
+<title>YY</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="112.6" cy="-18" rx="27" ry="18"/>
+<text text-anchor="middle" x="112.6" y="-14.5" font-family="Arial" font-size="15.00">YY</text>
+</g>
+<!-- start&#45;&gt;YY -->
+<g id="trafficedge1" class="edge">
+<title>start&#45;&gt;YY</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M4.02,-18C11.3,-18 49.56,-18 78.4,-18"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="78.51,-20.45 85.51,-18 78.51,-15.55 78.51,-20.45"/>
+<text text-anchor="middle" x="44.6" y="-23" font-family="Arial" font-size="15.00">stby=1</text>
+</g>
+<!-- RG -->
+<g id="trafficnode3" class="node">
+<title>RG</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="248.7" cy="-18" rx="27.2" ry="18"/>
+<text text-anchor="middle" x="248.7" y="-14.5" font-family="Arial" font-size="15.00">RG</text>
+</g>
+<!-- YY&#45;&gt;RG -->
+<g id="trafficedge2" class="edge">
+<title>YY&#45;&gt;RG</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M139.77,-18C161.1,-18 191.33,-18 214.38,-18"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="214.59,-20.45 221.59,-18 214.59,-15.55 214.59,-20.45"/>
+<text text-anchor="middle" x="180.6" y="-23" font-family="Arial" font-size="15.00">stby=0</text>
+</g>
+<!-- RG&#45;&gt;RG -->
+<g id="trafficedge7" class="edge">
+<title>RG&#45;&gt;RG</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M239.8,-35.35C236,-49.85 238.97,-65 248.7,-65 256.84,-65 260.25,-54.41 258.92,-42.47"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="261.29,-41.79 257.6,-35.35 256.47,-42.68 261.29,-41.79"/>
+<text text-anchor="middle" x="248.7" y="-70" font-family="Arial" font-size="15.00">t&lt;5</text>
+</g>
+<!-- RY -->
+<g id="trafficnode4" class="node">
+<title>RY</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="360.8" cy="-56" rx="27" ry="18"/>
+<text text-anchor="middle" x="360.8" y="-52.5" font-family="Arial" font-size="15.00">RY</text>
+</g>
+<!-- RG&#45;&gt;RY -->
+<g id="trafficedge3" class="edge">
+<title>RG&#45;&gt;RY</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M273.05,-26.06C289.54,-31.75 311.8,-39.43 329.64,-45.59"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="329.07,-47.98 336.49,-47.95 330.67,-43.35 329.07,-47.98"/>
+<text text-anchor="middle" x="304.8" y="-45" font-family="Arial" font-size="15.00">t=5</text>
+</g>
+<!-- GR -->
+<g id="trafficnode5" class="node">
+<title>GR</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="472.9" cy="-56" rx="27.2" ry="18"/>
+<text text-anchor="middle" x="472.9" y="-52.5" font-family="Arial" font-size="15.00">GR</text>
+</g>
+<!-- RY&#45;&gt;GR -->
+<g id="trafficedge4" class="edge">
+<title>RY&#45;&gt;GR</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M387.89,-56C403,-56 422.18,-56 438.4,-56"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="438.61,-58.45 445.61,-56 438.61,-53.55 438.61,-58.45"/>
+<text text-anchor="middle" x="416.8" y="-61" font-family="Arial" font-size="15.00">t=0</text>
+</g>
+<!-- GR&#45;&gt;GR -->
+<g id="trafficedge8" class="edge">
+<title>GR&#45;&gt;GR</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M464,-73.35C460.2,-87.85 463.17,-103 472.9,-103 481.04,-103 484.45,-92.41 483.12,-80.47"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="485.49,-79.79 481.8,-73.35 480.67,-80.68 485.49,-79.79"/>
+<text text-anchor="middle" x="472.9" y="-108" font-family="Arial" font-size="15.00">t&lt;8</text>
+</g>
+<!-- YR -->
+<g id="trafficnode6" class="node">
+<title>YR</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="585" cy="-18" rx="27" ry="18"/>
+<text text-anchor="middle" x="585" y="-14.5" font-family="Arial" font-size="15.00">YR</text>
+</g>
+<!-- GR&#45;&gt;YR -->
+<g id="trafficedge5" class="edge">
+<title>GR&#45;&gt;YR</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M497.25,-47.94C513.75,-42.25 536,-34.57 553.84,-28.41"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="554.87,-30.65 560.69,-26.05 553.27,-26.02 554.87,-30.65"/>
+<text text-anchor="middle" x="529" y="-45" font-family="Arial" font-size="15.00">t=8</text>
+</g>
+<!-- YR&#45;&gt;RG -->
+<g id="trafficedge6" class="edge">
+<title>YR&#45;&gt;RG</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M557.89,-18C497.84,-18 349.95,-18 283.27,-18"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="282.93,-15.55 275.93,-18 282.93,-20.45 282.93,-15.55"/>
+<text text-anchor="middle" x="416.8" y="-23" font-family="Arial" font-size="15.00">t=0</text>
+</g>
+</g>
+</svg>
+</div><p>圖中標示一般模式的計數器條件，起始箭頭代表從任意狀態進入 standby。每個正常狀態在 <code>t &lt; limit(s)−1</code> 時自迴圈並加一，到達門檻才沿箭頭換燈並清零。任一狀態遇到 <code>stby=1</code> 都立即回 YY 並清零。解除後下一個正緣進 RG。正常循環為 6 + 1 + 9 + 1 = 17 拍。</p><div class="scroll"><table><tr><th>拍次</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td>s</td><td>RG</td><td>RG</td><td>RY</td><td>RY</td><td>GR</td><td>GR</td><td>YR</td><td>YR</td><td>RG</td></tr><tr><td>t</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr></table></div><p>若第 5、6 拍間插入 standby，當下就變成 (YY,0)，第 6 拍也維持 (YY,0)。</p><p class="tip"><strong>自我檢查　</strong>進入狀態的第一拍計數器是 0。停留兩拍只會看到 0 和 1。</p><p class="src">講義 26 頁（PDF 31） · 縮短計時的改編題</p></div></details></article><article id="B4"><div class="s"><span class="n">B4</span> 第二優先<small>PDF　13 / 23</small></div><h2>What does the next statement read?</h2><div class="question" lang="en"><p>Each fragment runs once per rising edge in a separate circuit. All storage starts at 0. Input <code>d</code> is 1, 0, 1 on the first three edges. The VHDL variables belong to their process.</p><pre>// V1: Verilog                  // V2: Verilog
+q1 = d; q2 = q1; q3 = q2;       q1 &lt;= d; q2 &lt;= q1; q3 &lt;= q2;
+
+-- H1: VHDL variables, then output signals
+v1 := d; v2 := v1; v3 := v2;
+q1 &lt;= v1; q2 &lt;= v2; q3 &lt;= v3;
+
+-- H2: VHDL signals
+q1 &lt;= d; q2 &lt;= q1; q3 &lt;= q2;</pre><ol><li>Write <code>(q1,q2,q3)</code> for each circuit after each edge settles. Which ones shift by one stage per edge?</li><li>In separate clocked processes, <code>k</code> starts at 1. Compare <code>k := k+1;</code> for a variable with <code>k &lt;= k+1;</code> for a signal. Is an immediate test <code>if k = 2 then</code> true in each case?</li><li>Would a Verilog <code>if (k == 2)</code> immediately after <code>k &lt;= k+1;</code> execute its true branch on this edge?</li></ol></div><details class="translation"><summary aria-label="B4 中文翻譯">中文翻譯<span class="zh-title">下一行敘述會讀到什麼值？</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>以下四段程式各自屬於獨立電路，每個上升緣各執行一次。所有儲存元件的初始值均為 0。前三個上升緣的輸入 <code>d</code> 依序為 1、0、1。VHDL 的變數宣告在各自的 <code>process</code> 內。</p><pre>// V1: Verilog                  // V2: Verilog
+q1 = d; q2 = q1; q3 = q2;       q1 &lt;= d; q2 &lt;= q1; q3 &lt;= q2;
+
+-- H1：VHDL 先對變數賦值，再對輸出訊號賦值
+v1 := d; v2 := v1; v3 := v2;
+q1 &lt;= v1; q2 &lt;= v2; q3 &lt;= v3;
+
+-- H2：VHDL 訊號
+q1 &lt;= d; q2 &lt;= q1; q3 &lt;= q2;</pre><ol><li>對每個電路，寫出每次上升緣後訊號穩定時的 <code>(q1,q2,q3)</code>。哪些電路會在每個上升緣將資料往後移一級？</li><li>另有兩個獨立的時脈觸發程序，<code>k</code> 的初始值均為 1。其中一個用變數（variable）執行 <code>k := k+1;</code>，另一個用訊號（signal）執行 <code>k &lt;= k+1;</code>。若下一行立刻執行 <code>if k = 2 then</code>，兩種情況的條件分別是否成立？</li><li>同樣從 <code>k = 1</code> 開始，若在 Verilog 的 <code>k &lt;= k+1;</code> 後立刻執行 <code>if (k == 2)</code>，這一拍會執行條件成立的分支嗎？</li></ol></div></details><details class="solution"><summary aria-label="B4 解答與解析"></summary><div class="ans"><div class="scroll"><table><tr><th>電路</th><th>第 1 拍</th><th>第 2 拍</th><th>第 3 拍</th></tr><tr><td>V1</td><td>111</td><td>000</td><td>111</td></tr><tr><td>V2</td><td>100</td><td>010</td><td>101</td></tr><tr><td>H1</td><td>111</td><td>000</td><td>111</td></tr><tr><td>H2</td><td>100</td><td>010</td><td>101</td></tr></table></div><p>V1 的 blocking assignment 與 H1 的 variable assignment 都讓後一句讀到新值。V2 和 H2 讀到各級的舊值，形成三級移位暫存器。</p><p>VHDL 的 variable 已變成 2，判斷成立。signal 排程更新，當下仍讀到 1，判斷不成立。Verilog 的 nonblocking assignment 也讓該次判斷讀到 1。</p><p class="tip"><strong>自我檢查　</strong>先問右側讀到哪個值，再寫出整個時間步結束後的結果。</p><p class="src">講義 29、13、16 頁（PDF 12–14） · 賦值與更新時機</p></div></details></article><article id="B5"><div class="s"><span class="n">B5</span> 第二優先<small>PDF　14 / 23</small></div><h2>Types, conversions and indexing</h2><div class="question" lang="en"><pre>library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+-- Declarations inside the architecture
+signal a, b, y : std_logic_vector(7 downto 0);
+signal i : integer range 0 to 255;
+type grid_t is array (0 to 3, 7 downto 0) of std_logic;
+type rows_t is array (0 to 3) of std_logic_vector(7 downto 0);
+signal g : grid_t;
+signal r : rows_t;</pre><ol><li>Judge <code>y &lt;= a and b;</code>, <code>y &lt;= a + b;</code> and <code>y &lt;= i;</code> independently with only the packages shown. Correct each invalid statement. Treat the operands as unsigned and keep the low eight bits.</li><li>What unsigned result does the corrected addition give for 250 + 12? How could you retain the carry in a 9-bit vector <code>z</code>?</li><li>Classify <code>g(2,5)</code>, <code>g(2)</code>, <code>r(2)</code>, <code>r(2)(5)</code> and <code>r(2,5)</code> as a scalar, a vector or invalid.</li></ol></div><details class="translation"><summary aria-label="B5 中文翻譯">中文翻譯<span class="zh-title">型別、轉換與索引</span></summary><div class="zh-body" lang="zh-Hant-TW"><pre>library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+-- 以下為 architecture 內的宣告
+signal a, b, y : std_logic_vector(7 downto 0);
+signal i : integer range 0 to 255;
+type grid_t is array (0 to 3, 7 downto 0) of std_logic;
+type rows_t is array (0 to 3) of std_logic_vector(7 downto 0);
+signal g : grid_t;
+signal r : rows_t;</pre><ol><li>只使用上方列出的套件，分別判斷 <code>y &lt;= a and b;</code>、<code>y &lt;= a + b;</code> 和 <code>y &lt;= i;</code> 是否合法。將不合法的敘述逐一改正。運算元一律視為無號數，結果保留最低 8 個位元。</li><li>使用修正後的加法計算 <code>250 + 12</code>，得到的無號數值是多少？若要將進位一起保留在 9 位元向量 <code>z</code> 中，應如何改寫？</li><li>逐一判斷 <code>g(2,5)</code>、<code>g(2)</code>、<code>r(2)</code>、<code>r(2)(5)</code> 和 <code>r(2,5)</code> 的結果是純量（scalar）、向量（vector），還是寫法不合法。</li></ol></div></details><details class="solution"><summary aria-label="B5 解答與解析"></summary><div class="ans"><p>第一句合法，兩個向量逐位 AND。第二句缺少數值型別，第三句需要把整數轉成指定寬度的向量。以下各行獨立使用。</p><pre>y &lt;= std_logic_vector(unsigned(a) + unsigned(b));
+y &lt;= std_logic_vector(to_unsigned(i, y'length));
+z &lt;= std_logic_vector(resize(unsigned(a), 9)
+                    + resize(unsigned(b), 9));</pre><p>250 + 12 = 262。8 位只保留 262 − 256 = 6。要保留進位，先把運算元擴成 9 位再相加。</p><div class="scroll"><table><tr><th>表達式</th><th>判斷</th></tr><tr><td><code>g(2,5)</code></td><td>純量 std_logic</td></tr><tr><td><code>g(2)</code></td><td>非法，缺少第二個索引</td></tr><tr><td><code>r(2)</code></td><td>8 位向量</td></tr><tr><td><code>r(2)(5)</code></td><td>純量 std_logic</td></tr><tr><td><code>r(2,5)</code></td><td>非法，外層只有一維</td></tr></table></div><p class="tip"><strong>自我檢查　</strong>先看陣列的元素型別，再決定取一列後能否繼續索引。</p><p class="src">講義 3–4 頁（PDF 3–4） · 型別與陣列</p></div></details></article><article id="B6"><div class="s"><span class="n">B6</span> 第二優先<small>PDF　15 / 23</small></div><h2>Operators and generated hardware</h2><div class="question" lang="en"><p>Let <code>a = "1010"</code> and <code>b = "1100"</code> be <code>std_logic_vector(3 downto 0)</code>. Signals <code>y</code> and <code>t</code> have the same type. All drivers are active concurrently.</p><pre>G: for i in 3 downto 0 generate
+  y &lt;= "0000" when a(i) = b(1) else "1111";
+end generate;
+t &lt;= (3 =&gt; '1', 0 =&gt; '1', others =&gt; '0');</pre><ol><li>Evaluate <code>(not a) and b</code>, <code>not (a and b)</code>, <code>a &amp; b</code> and <code>t</code>.</li><li>Evaluate <code>(-7) mod 3</code> and <code>(-7) rem 3</code>. Explain the signs.</li><li>How many drivers does each bit of <code>y</code> have? What is the resolved value in simulation? Explain the synthesis problem.</li><li>Change the assignment so each instance drives only bit i. Keep the original comparison. Give the new value of <code>y</code>.</li></ol></div><details class="translation"><summary aria-label="B6 中文翻譯">中文翻譯<span class="zh-title">運算子與 generate 產生的硬體</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>已知 <code>a = "1010"</code>、<code>b = "1100"</code>，兩者的型別均為 <code>std_logic_vector(3 downto 0)</code>。訊號 <code>y</code> 和 <code>t</code> 也使用相同型別。所有驅動源（driver）同時作用。</p><pre>G: for i in 3 downto 0 generate
+  y &lt;= "0000" when a(i) = b(1) else "1111";
+end generate;
+t &lt;= (3 =&gt; '1', 0 =&gt; '1', others =&gt; '0');</pre><ol><li>分別求 <code>(not a) and b</code>、<code>not (a and b)</code>、<code>a &amp; b</code> 和 <code>t</code> 的值。</li><li>計算 <code>(-7) mod 3</code> 和 <code>(-7) rem 3</code>，並解釋兩個結果的正負號。</li><li><code>y</code> 的每一個位元各有幾個驅動源？模擬時合併各驅動源後得到的解析值（resolved value）是什麼？請說明合成時會遇到的問題。</li><li>修改賦值敘述，讓 <code>generate</code> 產生的每個實例只驅動索引為 <code>i</code> 的位元。保留原本的比較條件，並寫出新的 <code>y</code> 值。</li></ol></div></details><details class="solution"><summary aria-label="B6 解答與解析"></summary><div class="ans"><div class="scroll"><table><tr><th>運算</th><th>結果</th></tr><tr><td><code>(not a) and b</code></td><td>0100</td></tr><tr><td><code>not (a and b)</code></td><td>0111</td></tr><tr><td><code>a &amp; b</code></td><td>10101100</td></tr><tr><td><code>t</code></td><td>1001</td></tr></table></div><p>mod 的非零結果跟除數同號，−7 = (−3) × 3 + 2。rem 的非零結果跟被除數同號，−7 = (−2) × 3 − 1。因此分別為 2、−1。</p><p>每個實例都寫整條 y，每一位有 4 個驅動源。因為 <code>b(1)=0</code>，有兩個實例驅動全 0，兩個驅動全 1，解析後是 <code>XXXX</code>。一般內部 RTL 無法把這種衝突合成為單一確定邏輯。</p><pre>y(i) &lt;= '0' when a(i) = b(1) else '1';</pre><p>修改後每位只有一個驅動源，比較相異時輸出 1，結果是 <code>1010</code>。</p><p class="tip"><strong>自我檢查　</strong><code>&amp;</code> 是串接，<code>and</code> 才是邏輯運算。generate 會展開成多份同時存在的硬體。</p><p class="src">講義 5、7–8 頁（PDF 5、7–8） · 運算與驅動衝突</p></div></details></article><article id="B7"><div class="s"><span class="n">B7</span> 第二優先<small>PDF　16 / 23</small></div><h2>Clock gating and clock enable</h2><div class="question" lang="en"><pre>// Circuit A
+assign gclk = clk &amp; en;
+always @(posedge gclk) qa &lt;= d;
+
+// Circuit B
+always @(posedge clk)
+  if (en) qb &lt;= d;</pre><p>Initially <code>clk = en = qa = qb = 0</code>. The clock rises at 5 and 15 ns and falls at 10 and 20 ns. Enable rises at 8 ns and remains high. Input <code>d</code> is 1 until 12 ns, then 0. Ignore delays.</p><ol><li>Sketch the inferred hardware for A and B. Identify the clock pin signal of each DFF.</li><li>List the rising edges of <code>gclk</code> through 20 ns. Give <code>qa</code> and <code>qb</code> after 5, 8, 10 and 15 ns.</li><li>Use a low-level transparent latch to correct A. Write the Verilog and list the corrected gated rising edges. Assume the latch sees the initial low phase.</li></ol></div><details class="translation"><summary aria-label="B7 中文翻譯">中文翻譯<span class="zh-title">時脈閘控與時脈致能</span></summary><div class="zh-body" lang="zh-Hant-TW"><pre>// 電路 A
+assign gclk = clk &amp; en;
+always @(posedge gclk) qa &lt;= d;
+
+// 電路 B
+always @(posedge clk)
+  if (en) qb &lt;= d;</pre><p>初始時 <code>clk = en = qa = qb = 0</code>。時脈在 5、15 ns 上升，在 10、20 ns 下降。致能訊號 <code>en</code> 在 8 ns 上升，之後維持高電位。輸入 <code>d</code> 在 12 ns 前為 1，從 12 ns 起為 0。忽略延遲。</p><ol><li>畫出 A、B 兩段程式各自會推導出的硬體，並標出每個 DFF 的時脈接腳接到哪個訊號。</li><li>列出從開始到 20 ns 為止 <code>gclk</code> 的所有上升緣時間。寫出 5、8、10、15 ns 各時刻更新後的 <code>qa</code> 與 <code>qb</code>。</li><li>用一個在低電位時透明的鎖存器（low-level transparent latch）修正電路 A。寫出 Verilog，並列出修正後閘控時脈的上升緣時間。假設鎖存器從最初的時脈低電位期間就已開始運作。</li></ol></div></details><details class="solution"><summary aria-label="B7 解答與解析"></summary><div class="ans"><p>A 以 AND 的輸出驅動時脈腳，資料腳接 d。B 的時脈腳直接接 clk，等效資料腳接 <code>en ? d : qb</code>，用回授維持上一筆。</p><div class="fig"><svg width="413pt" height="155pt"
+ viewBox="7.20 7.20 406.13 148.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="clkgraph0" class="graph" transform="scale(1 1) rotate(0) translate(11.2 144.2)">
+<title>G</title>
+<!-- FF -->
+<g id="clknode1" class="node">
+<title>FF</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="259.62" cy="-43" rx="40.11" ry="18"/>
+<text text-anchor="middle" x="259.62" y="-39.5" font-family="Arial" font-size="15.00">DFF A</text>
+</g>
+<!-- qa -->
+<g id="clknode6" class="node">
+<title>qa</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="363.93" cy="-43" rx="27" ry="18"/>
+<text text-anchor="middle" x="363.93" y="-39.5" font-family="Arial" font-size="15.00">qa</text>
+</g>
+<!-- FF&#45;&gt;qa -->
+<g id="clkedge5" class="edge">
+<title>FF&#45;&gt;qa</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M300.18,-43C309.94,-43 320.31,-43 329.74,-43"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="329.74,-45.45 336.74,-43 329.74,-40.55 329.74,-45.45"/>
+</g>
+<!-- clk -->
+<g id="clknode2" class="node">
+<title>clk</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="27" cy="-115" rx="27" ry="18"/>
+<text text-anchor="middle" x="27" y="-111.5" font-family="Arial" font-size="15.00">clk</text>
+</g>
+<!-- AND -->
+<g id="clknode3" class="node">
+<title>AND</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="123.66" cy="-83" rx="32.82" ry="18"/>
+<text text-anchor="middle" x="123.66" y="-79.5" font-family="Arial" font-size="15.00">AND</text>
+</g>
+<!-- clk&#45;&gt;AND -->
+<g id="clkedge1" class="edge">
+<title>clk&#45;&gt;AND</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M51.4,-107.09C62.67,-103.28 76.4,-98.64 88.79,-94.45"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="89.66,-96.74 95.51,-92.18 88.09,-92.1 89.66,-96.74"/>
+</g>
+<!-- AND&#45;&gt;FF -->
+<g id="clkedge3" class="edge">
+<title>AND&#45;&gt;FF</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M152.74,-74.61C171.85,-68.91 197.42,-61.27 218.65,-54.94"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="219.36,-57.28 225.37,-52.93 217.96,-52.58 219.36,-57.28"/>
+<text text-anchor="middle" x="187.82" y="-72" font-family="Arial" font-size="15.00">gclk</text>
+</g>
+<!-- en -->
+<g id="clknode4" class="node">
+<title>en</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="27" cy="-50" rx="27" ry="18"/>
+<text text-anchor="middle" x="27" y="-46.5" font-family="Arial" font-size="15.00">en</text>
+</g>
+<!-- en&#45;&gt;AND -->
+<g id="clkedge2" class="edge">
+<title>en&#45;&gt;AND</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M51.4,-58.16C62.67,-62.09 76.4,-66.87 88.79,-71.19"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="88.09,-73.54 95.51,-73.53 89.7,-68.92 88.09,-73.54"/>
+</g>
+<!-- d -->
+<g id="clknode5" class="node">
+<title>d</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="123.66" cy="-18" rx="27" ry="18"/>
+<text text-anchor="middle" x="123.66" y="-14.5" font-family="Arial" font-size="15.00">d</text>
+</g>
+<!-- d&#45;&gt;FF -->
+<g id="clkedge4" class="edge">
+<title>d&#45;&gt;FF</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M150.79,-17.96C165.72,-18.37 184.72,-19.63 201.32,-23 208.29,-24.42 215.57,-26.48 222.51,-28.74"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="221.89,-31.12 229.31,-31.06 223.47,-26.48 221.89,-31.12"/>
+<text text-anchor="middle" x="187.82" y="-28" font-family="Arial" font-size="15.00">D</text>
+</g>
+</g>
+</svg>
+</div><div class="fig"><svg width="460pt" height="235pt"
+ viewBox="7.20 7.20 452.68 228.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="cebgraph0" class="graph" transform="scale(1 1) rotate(0) translate(11.2 224.2)">
+<title>G</title>
+<!-- FF -->
+<g id="cebnode1" class="node">
+<title>FF</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="160" cy="-18" rx="41" ry="18"/>
+<text text-anchor="middle" x="160" y="-14.5" font-family="Arial" font-size="15.00">DFF B</text>
+</g>
+<!-- qb -->
+<g id="cebnode6" class="node">
+<title>qb</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="265" cy="-65" rx="27" ry="18"/>
+<text text-anchor="middle" x="265" y="-61.5" font-family="Arial" font-size="15.00">qb</text>
+</g>
+<!-- FF&#45;&gt;qb -->
+<g id="cebedge5" class="edge">
+<title>FF&#45;&gt;qb</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M189.14,-30.84C203.61,-37.44 221.19,-45.46 235.67,-52.08"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="234.7,-54.33 242.09,-55 236.74,-49.87 234.7,-54.33"/>
+</g>
+<!-- d -->
+<g id="cebnode2" class="node">
+<title>d</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="265" cy="-195" rx="27" ry="18"/>
+<text text-anchor="middle" x="265" y="-191.5" font-family="Arial" font-size="15.00">d</text>
+</g>
+<!-- MUX -->
+<g id="cebnode3" class="node">
+<title>MUX</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="402.74" cy="-97" rx="34.99" ry="18"/>
+<text text-anchor="middle" x="402.74" y="-93.5" font-family="Arial" font-size="15.00">MUX</text>
+</g>
+<!-- d&#45;&gt;MUX -->
+<g id="cebedge1" class="edge">
+<title>d&#45;&gt;MUX</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M285.91,-183.61C303.29,-173.39 328.96,-157.64 350,-142 360.12,-134.47 370.74,-125.46 379.69,-117.49"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="381.47,-119.18 385.04,-112.68 378.2,-115.54 381.47,-119.18"/>
+<text text-anchor="middle" x="330" y="-172" font-family="Arial" font-size="15.00">1</text>
+</g>
+<!-- MUX&#45;&gt;FF -->
+<g id="cebedge3" class="edge">
+<title>MUX&#45;&gt;FF</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M386.54,-80.67C366.93,-60.92 330.69,-28.73 292,-16 264.15,-6.84 231.14,-7.41 205.22,-10.23"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="204.77,-7.82 198.11,-11.08 205.35,-12.68 204.77,-7.82"/>
+<text text-anchor="middle" x="265" y="-21" font-family="Arial" font-size="15.00">D</text>
+</g>
+<!-- en -->
+<g id="cebnode4" class="node">
+<title>en</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="265" cy="-130" rx="27" ry="18"/>
+<text text-anchor="middle" x="265" y="-126.5" font-family="Arial" font-size="15.00">en</text>
+</g>
+<!-- en&#45;&gt;MUX -->
+<g id="cebedge2" class="edge">
+<title>en&#45;&gt;MUX</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M290.58,-124.02C310.93,-119.08 340.21,-111.96 363.6,-106.27"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="364.44,-108.59 370.66,-104.56 363.28,-103.83 364.44,-108.59"/>
+<text text-anchor="middle" x="330" y="-123" font-family="Arial" font-size="15.00">select</text>
+</g>
+<!-- clk -->
+<g id="cebnode5" class="node">
+<title>clk</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="27" cy="-18" rx="27" ry="18"/>
+<text text-anchor="middle" x="27" y="-14.5" font-family="Arial" font-size="15.00">clk</text>
+</g>
+<!-- clk&#45;&gt;FF -->
+<g id="cebedge4" class="edge">
+<title>clk&#45;&gt;FF</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M54.19,-18C70.69,-18 92.45,-18 111.87,-18"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="111.91,-20.45 118.91,-18 111.91,-15.55 111.91,-20.45"/>
+<text text-anchor="middle" x="86.5" y="-23" font-family="Arial" font-size="15.00">CLK</text>
+</g>
+<!-- qb&#45;&gt;MUX -->
+<g id="cebedge6" class="edge">
+<title>qb&#45;&gt;MUX</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M292.03,-67.18C308.78,-68.96 330.9,-72.01 350,-77 356.22,-78.63 362.73,-80.77 368.94,-83.04"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="368.12,-85.35 375.53,-85.54 369.86,-80.77 368.12,-85.35"/>
+<text text-anchor="middle" x="330" y="-82" font-family="Arial" font-size="15.00">0</text>
+</g>
+</g>
+</svg>
+</div><div class="scroll"><table><tr><th>ns</th><th>5</th><th>8</th><th>10</th><th>15</th></tr><tr><td>qa</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>qb</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div><p><code>gclk</code> 在 8 和 15 ns 上升。8 ns 時 clk 已高，en 的上升讓 A 多取樣一次。B 只有原始正緣會取樣。</p><pre>reg en_latched;
+always @(*) begin
+  if (!clk) en_latched = en;
+end
+assign gclk = clk &amp; en_latched;</pre><p>低電位期間讓 en 通過，高電位期間鎖住。8 ns 的變動要等 10 ns 才傳入，此時 clk 已低，因此只剩 15 ns 的正緣。</p><p class="tip"><strong>自我檢查　</strong>這裡刻意保留 latch。一般組合電路漏寫 else 則可能意外產生 latch。</p><p class="src">講義 33、31–32 頁（PDF 33–35） · 期中延伸</p></div></details></article><article id="B8"><div class="s"><span class="n">B8</span> 第二優先<small>PDF　17 / 23</small></div><h2>Combinational logic and leading zeros</h2><div class="question" lang="en"><p>All inputs are binary. The first circuit should select <code>a</code> when <code>sel=1</code> and <code>b</code> otherwise. The second should count consecutive zeros starting at the MSB of <code>data[3:0]</code>.</p><pre>always @(*) begin
+  if (sel) y = a;
+end
+
+always @(*) begin
+  if      (data[3]) count = 0;
+  else if (data[2]) count = 1;
+  else if (data[1]) count = 2;
+  else if (data[0]) count = 3;
+end</pre><ol><li>What is inferred in each block? Give an input condition that exposes each problem.</li><li>Fix the first block using a default assignment. Also give a complete VHDL process for the same one-bit MUX.</li><li>Complete the second block and declare <code>count</code> with the minimum width. Give its corrected values for <code>1010</code>, <code>0110</code>, <code>0011</code>, <code>0001</code> and <code>0000</code>.</li></ol></div><details class="translation"><summary aria-label="B8 中文翻譯">中文翻譯<span class="zh-title">組合邏輯與前導零計數</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>所有輸入都只有 0 或 1。第一個電路應在 <code>sel = 1</code> 時選擇 <code>a</code>，否則選擇 <code>b</code>。第二個電路應從 <code>data[3:0]</code> 的最高有效位元（MSB）開始，計算開頭連續出現幾個 0。</p><pre>always @(*) begin
+  if (sel) y = a;
+end
+
+always @(*) begin
+  if      (data[3]) count = 0;
+  else if (data[2]) count = 1;
+  else if (data[1]) count = 2;
+  else if (data[0]) count = 3;
+end</pre><ol><li>這兩個區塊各會推導出什麼硬體？請各舉一種能讓問題顯現的輸入條件。</li><li>用預設賦值（default assignment）修正第一個區塊。再用完整的 VHDL <code>process</code> 實作相同的 1 位元多工器（MUX）。</li><li>補完第二個區塊，並以最少所需的位元數宣告 <code>count</code>。當輸入分別為 <code>1010</code>、<code>0110</code>、<code>0011</code>、<code>0001</code>、<code>0000</code> 時，修正後的 <code>count</code> 各是多少？</li></ol></div></details><details class="solution"><summary aria-label="B8 解答與解析"></summary><div class="ans"><p>兩段都有路徑沒賦值，會推導出 latch。第一段在 sel=0 時保持舊值，即使 b 改變也不跟隨。第二段遇到 0000 會沿用前一筆的計數。</p><pre>always @(*) begin
+  y = b;
+  if (sel) y = a;
+end</pre><pre>process(sel, a, b)
+begin
+  if sel = '1' then y &lt;= a;
+  else y &lt;= b;
+  end if;
+end process;</pre><pre>reg [2:0] count;
+always @(*) begin
+  if      (data[3]) count = 3'd0;
+  else if (data[2]) count = 3'd1;
+  else if (data[1]) count = 3'd2;
+  else if (data[0]) count = 3'd3;
+  else              count = 3'd4;
+end</pre><p>依序為 0、1、2、3、4。共五種結果，至少需要 3 bits。</p><p class="tip"><strong>自我檢查　</strong>從最高位遇到第一個 1 就停止。0000 是有效輸入。</p><p class="src">講義 1–3、24 頁（PDF 15–17、32） · 組合電路與優先順序</p></div></details></article><article id="B9"><div class="s"><span class="n">B9</span> 第二優先<small>PDF　18 / 23</small></div><h2>BCD rollover and recovery</h2><div class="question" lang="en"><p>A single binary-coded decimal digit must count from 0 to 9 and then wrap to 0. The reset is asynchronous and active high.</p><pre>reg [3:0] digit;
+always @(posedge clk or posedge rst) begin
+  if (rst) digit &lt;= 4'd0;
+  else     digit &lt;= digit + 4'd1;
+end</pre><ol><li>Starting from 8 with reset inactive, list the next five values of the given circuit and of a BCD counter.</li><li>Rewrite the block so the digit wraps correctly and any stored value from 10 through 15 returns to 0 on the next rising edge.</li><li>If the circuit starts at 0 after reset, which rising edge first returns it to 0? Give the frequency and duty cycle of <code>assign y = (digit == 0);</code> during normal counting.</li></ol></div><details class="translation"><summary aria-label="B9 中文翻譯">中文翻譯<span class="zh-title">BCD 計數器的回捲與異常狀態復原</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>使用 BCD（二進碼十進數）表示一位十進位數字。計數器必須從 0 數到 9，再回到 0。重置為非同步、高電位有效。</p><pre>reg [3:0] digit;
+always @(posedge clk or posedge rst) begin
+  if (rst) digit &lt;= 4'd0;
+  else     digit &lt;= digit + 4'd1;
+end</pre><ol><li>從 8 開始，且重置訊號維持無效。請分別列出題目所給電路與正確 BCD 計數器接下來的五個數值。</li><li>改寫這個區塊，讓計數值能在 9 之後正確回到 0。若暫存器內目前存的是 10 至 15 之間的任一值，也要在下一個上升緣回到 0。</li><li>修正後的電路在重置後從 0 開始計數，會在第幾個上升緣第一次回到 0？正常計數時，<code>assign y = (digit == 0);</code> 產生的輸出頻率與占空比各是多少？</li></ol></div></details><details class="solution"><summary aria-label="B9 解答與解析"></summary><div class="ans"><div class="scroll"><table><tr><th>拍次</th><th>初始</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>原電路</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr><tr><td>BCD</td><td>8</td><td>9</td><td>0</td><td>1</td><td>2</td><td>3</td></tr></table></div><pre>always @(posedge clk or posedge rst) begin
+  if (rst)               digit &lt;= 4'd0;
+  else if (digit &gt;= 4'd9) digit &lt;= 4'd0;
+  else                   digit &lt;= digit + 4'd1;
+end</pre><p>解除 reset 後第 10 個正緣回到 0。穩態時每十拍有一拍為 0，所以 y 的頻率為 <code>f_clk / 10</code>，占空比為 10%。</p><p class="tip"><strong>自我檢查　</strong>只判斷等於 9 足以處理正常計數。這題額外要求非法值也在一拍內恢復，所以用大於等於。</p><p class="src">講義 27 頁（PDF 36） · 另加非法狀態復原條件</p></div></details></article><article id="C1"><div class="s"><span class="n">C1</span> 混合模擬　·　20 分<small>PDF　19 / 23</small></div><h2>Circuit I</h2><div class="question" lang="en"><p>Two falling-edge DFFs use an active-high reset <code>rst</code>. Reset is asynchronous for A and synchronous for B. A reset clears the output. Signals are binary. Both outputs and <code>d</code> start at 1.</p><div class="scroll"><table><tr><th>Signal</th><th>Events in ns</th></tr><tr><td>clk</td><td>Falling edges at 10, 20, 30 and 40</td></tr><tr><td>rst</td><td>High on [12, 17) and [27, 33), low otherwise</td></tr><tr><td>d</td><td>Falls at 24 and rises at 36</td></tr></table></div><ol><li>Write A in VHDL using the <code>'event</code> attribute. Use <code>qa</code> for the output. (7 points)</li><li>Write B in Verilog. Use <code>qb</code> for the output. (5 points)</li><li>Give <code>(qa,qb)</code> immediately after 12, 17, 20, 27, 30, 33 and 40 ns. State why the first pulse affects the two outputs differently. (8 points)</li></ol></div><details class="translation"><summary aria-label="C1 中文翻譯">中文翻譯<span class="zh-title">電路一</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>兩個 DFF 都在時脈下降緣觸發，共用高電位有效的重置訊號 <code>rst</code>。A 採非同步重置，B 採同步重置，重置時輸出清為 0。所有訊號只取 0 或 1。兩個輸出與輸入 <code>d</code> 的初始值皆為 1。</p><div class="scroll"><table class="events"><tr><th>訊號</th><th>訊號變化（時間單位為 ns）</th></tr><tr><td>clk</td><td>在 10、20、30、40 出現下降緣</td></tr><tr><td>rst</td><td>在 [12, 17) 和 [27, 33) 為高電位，其餘時間為低電位</td></tr><tr><td>d</td><td>在 24 下降，在 36 上升</td></tr></table></div><ol><li>用 VHDL 寫出電路 A，須使用 <code>'event</code> 屬性，輸出命名為 <code>qa</code>。（7 分）</li><li>用 Verilog 寫出電路 B，輸出命名為 <code>qb</code>。（5 分）</li><li>寫出 12、17、20、27、30、33、40 ns 各時刻剛更新完的 <code>(qa,qb)</code>。說明為何第一個重置脈衝對兩個輸出的影響不同。（8 分）</li></ol></div></details><details class="solution"><summary aria-label="C1 解答與解析"></summary><div class="ans"><pre>process(clk, rst)
+begin
+  if rst = '1' then qa &lt;= '0';
+  elsif clk'event and clk = '0' then qa &lt;= d;
+  end if;
+end process;</pre><pre>always @(negedge clk)
+  if (rst) qb &lt;= 1'b0;
+  else     qb &lt;= d;</pre><div class="scroll"><table><tr><th>ns</th><th>12</th><th>17</th><th>20</th><th>27</th><th>30</th><th>33</th><th>40</th></tr><tr><td>qa</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>qb</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></table></div><p>第一個脈衝發生在兩個負緣之間。A 在 12 ns 立刻被清除，B 沒有取樣到高電位的 reset。第二個脈衝跨過 30 ns，兩者都清零。</p><p class="tip"><strong>自我檢查　</strong>只有非同步 reset 才在兩個有效邊緣之間清除。這題的有效時脈邊緣是負緣。</p><p class="src">講義 13、14、27、15 頁（PDF 18–21） · 極性與時脈邊緣變式</p></div></details></article><article id="C2"><div class="s"><span class="n">C2</span> 混合模擬　·　20 分<small>PDF　20 / 23</small></div><h2>Vector operations</h2><div class="question" lang="en"><pre>constant u : bit_vector(2 to 7) := "100101";</pre><ol><li>Give <code>u'left</code>, <code>u'high</code>, <code>u'length</code> and <code>u'reverse_range</code>. What is <code>u(6)</code>? (5 points)</li><li>In declaration order, find <code>u ror 2</code>, <code>u sra 2</code> and <code>u sla 2</code>. Identify the source of the inserted bits. (6 points)</li><li>Now use an unsigned Verilog vector <code>wire [5:0] x</code> with the same bit string. Implement rotate right by an unsigned input <code>r</code> from 0 through 5 using only concatenation, <code>&gt;&gt;</code> and fixed part-selects. Declare the intermediate wire. (6 points)</li><li>Check the Verilog output for <code>r=0</code>, <code>r=2</code> and <code>r=5</code>. (3 points)</li></ol></div><details class="translation"><summary aria-label="C2 中文翻譯">中文翻譯<span class="zh-title">向量運算</span></summary><div class="zh-body" lang="zh-Hant-TW"><pre>constant u : bit_vector(2 to 7) := "100101";</pre><ol><li>列出 <code>u'left</code>、<code>u'high</code>、<code>u'length</code> 和 <code>u'reverse_range</code>。求 <code>u(6)</code> 的值。（5 分）</li><li>依宣告時的索引順序寫出 <code>u ror 2</code>、<code>u sra 2</code>、<code>u sla 2</code> 各自的結果，並指出補入的位元來自哪裡。（6 分）</li><li>改用位元串相同的 Verilog 無號向量 <code>wire [5:0] x</code>。以範圍為 0 到 5 的無號輸入 <code>r</code> 指定向右循環移動的位數。只能使用串接、<code>&gt;&gt;</code> 與範圍固定的部分選取（part-select），並須宣告中間用的 <code>wire</code>。（6 分）</li><li>分別檢查 <code>r = 0</code>、<code>r = 2</code>、<code>r = 5</code> 時的 Verilog 輸出。（3 分）</li></ol></div></details><details class="solution"><summary aria-label="C2 解答與解析"></summary><div class="ans"><p>(a) 依序為 2、7、6、<code>7 downto 2</code>。索引 6 是從左數第 5 位，所以 <code>u(6)=0</code>。</p><div class="scroll"><table><tr><th>運算</th><th>結果</th><th>補入位元</th></tr><tr><td>ror 2</td><td>011001</td><td>最右兩位 01 移到左端</td></tr><tr><td>sra 2</td><td>111001</td><td>最左一位 1 複製兩次</td></tr><tr><td>sla 2</td><td>010111</td><td>最右一位 1 複製兩次</td></tr></table></div><pre>wire [11:0] tmp;
+assign tmp = {x,x} &gt;&gt; r;
+assign y = tmp[5:0];</pre><p>(d) 分別為 <code>100101</code>、<code>011001</code>、<code>001011</code>。六位向右旋轉五格等同向左旋轉一格。</p><p class="tip"><strong>自我檢查　</strong><code>to</code> 改變索引方向。題目要求按宣告順序寫出結果，最左位仍是字串第一位。</p><p class="src">講義 6、9–11 頁（PDF 6、9–11） · 方向與可變位移</p></div></details></article><article id="C3"><div class="s"><span class="n">C3</span> 混合模擬　·　20 分<small>PDF　21 / 23</small></div><h2>Serial input</h2><div class="question" lang="en"><p>A Moore machine must detect <code>010</code> in a binary stream. Overlap is allowed. It starts in <code>Idle</code>. Use states <code>Idle</code>, <code>P0</code>, <code>P01</code> and <code>Hit</code>. The state register already loads <code>ns</code> on each rising edge.</p><ol><li>Draw a complete diagram with all input labels and Moore outputs. (8 points)</li><li>Write the combinational VHDL next-state process and the concurrent assignment for <code>q</code>. Use <code>state</code> and <code>d</code> as inputs. (8 points)</li><li>For <code>00101010</code>, list all eight states after sampling and give the output string. (4 points)</li></ol></div><details class="translation"><summary aria-label="C3 中文翻譯">中文翻譯<span class="zh-title">串列輸入</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>設計一個 Moore 型狀態機，在二進位資料流中偵測 <code>010</code>，允許重疊命中。初始狀態為 <code>Idle</code>，使用 <code>Idle</code>、<code>P0</code>、<code>P01</code> 和 <code>Hit</code> 四個狀態。假設狀態暫存器已實作完成，會在每個時脈上升緣載入 <code>ns</code>。</p><ol><li>畫出完整的狀態圖，標示每條轉移路徑的輸入條件及各狀態的 Moore 輸出。（8 分）</li><li>以 <code>state</code> 和 <code>d</code> 為輸入，用 VHDL 寫出決定次態的組合邏輯 <code>process</code>，以及輸出 <code>q</code> 的並行賦值敘述（concurrent assignment）。（8 分）</li><li>若依序輸入 <code>00101010</code>，請列出八次取樣後各自的狀態，並寫出完整的輸出位元串。（4 分）</li></ol></div></details><details class="solution"><summary aria-label="C3 解答與解析"></summary><div class="ans"><div class="fig"><svg width="530pt" height="163pt"
+ viewBox="7.20 7.20 522.95 156.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="cfgraph0" class="graph" transform="scale(1 1) rotate(0) translate(11.2 152.2)">
+<title>G</title>
+<!-- start -->
+<g id="cfnode1" class="node">
+<title>start</title>
+<ellipse fill="currentColor" stroke="currentColor" stroke-width="1.5" cx="1.8" cy="-37" rx="1.8" ry="1.8"/>
+</g>
+<!-- Idle -->
+<g id="cfnode2" class="node">
+<title>Idle</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="83.68" cy="-37" rx="43.17" ry="18"/>
+<text text-anchor="middle" x="83.68" y="-33.5" font-family="Arial" font-size="15.00">Idle / 0</text>
+</g>
+<!-- start&#45;&gt;Idle -->
+<g id="cfedge1" class="edge">
+<title>start&#45;&gt;Idle</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M3.7,-37C7.03,-37 19.19,-37 33.01,-37"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="33.34,-39.45 40.34,-37 33.34,-34.55 33.34,-39.45"/>
+</g>
+<!-- Idle&#45;&gt;Idle -->
+<g id="cfedge3" class="edge">
+<title>Idle&#45;&gt;Idle</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M74.01,-54.84C70.15,-69.19 73.37,-84 83.68,-84 92.3,-84 95.97,-73.65 94.68,-61.87"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="97.06,-61.27 93.35,-54.84 92.25,-62.18 97.06,-61.27"/>
+<text text-anchor="middle" x="83.68" y="-89" font-family="Arial" font-size="15.00">1</text>
+</g>
+<!-- P0 -->
+<g id="cfnode3" class="node">
+<title>P0</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="210.68" cy="-77" rx="38.83" ry="18"/>
+<text text-anchor="middle" x="210.68" y="-73.5" font-family="Arial" font-size="15.00">P0 / 0</text>
+</g>
+<!-- Idle&#45;&gt;P0 -->
+<g id="cfedge2" class="edge">
+<title>Idle&#45;&gt;P0</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M118.51,-47.82C134.7,-53.01 154.18,-59.24 170.96,-64.61"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="170.56,-67.05 177.98,-66.85 172.06,-62.39 170.56,-67.05"/>
+<text text-anchor="middle" x="149.27" y="-63" font-family="Arial" font-size="15.00">0</text>
+</g>
+<!-- P0&#45;&gt;P0 -->
+<g id="cfedge4" class="edge">
+<title>P0&#45;&gt;P0</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M201.01,-94.84C197.14,-109.19 200.37,-124 210.68,-124 219.3,-124 222.97,-113.65 221.68,-101.87"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="224.06,-101.27 220.35,-94.84 219.24,-102.18 224.06,-101.27"/>
+<text text-anchor="middle" x="210.68" y="-129" font-family="Arial" font-size="15.00">0</text>
+</g>
+<!-- P01 -->
+<g id="cfnode4" class="node">
+<title>P01</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="339.76" cy="-18" rx="45.34" ry="18"/>
+<text text-anchor="middle" x="339.76" y="-14.5" font-family="Arial" font-size="15.00">P01 / 0</text>
+</g>
+<!-- P0&#45;&gt;P01 -->
+<g id="cfedge5" class="edge">
+<title>P0&#45;&gt;P01</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M238.94,-64.34C257.63,-55.67 282.62,-44.07 302.92,-34.64"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="304.01,-36.83 309.33,-31.66 301.95,-32.39 304.01,-36.83"/>
+<text text-anchor="middle" x="272.09" y="-56" font-family="Arial" font-size="15.00">1</text>
+</g>
+<!-- P01&#45;&gt;Idle -->
+<g id="cfedge7" class="edge">
+<title>P01&#45;&gt;Idle</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M294.77,-20.11C261.08,-21.86 213.45,-24.6 171.77,-28 158.98,-29.04 145.17,-30.38 132.39,-31.69"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="132.11,-29.26 125.41,-32.42 132.62,-34.13 132.11,-29.26"/>
+<text text-anchor="middle" x="210.68" y="-33" font-family="Arial" font-size="15.00">1</text>
+</g>
+<!-- Hit -->
+<g id="cfnode5" class="node">
+<title>Hit</title>
+<ellipse fill="none" stroke="currentColor" stroke-width="1.5" cx="468.84" cy="-62" rx="38.83" ry="18"/>
+<text text-anchor="middle" x="468.84" y="-58.5" font-family="Arial" font-size="15.00">Hit / 1</text>
+</g>
+<!-- P01&#45;&gt;Hit -->
+<g id="cfedge6" class="edge">
+<title>P01&#45;&gt;Hit</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M374.48,-29.68C391.62,-35.61 412.5,-42.84 430.16,-48.95"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="429.6,-51.35 437.01,-51.33 431.2,-46.72 429.6,-51.35"/>
+<text text-anchor="middle" x="407.43" y="-47" font-family="Arial" font-size="15.00">0</text>
+</g>
+<!-- Hit&#45;&gt;P0 -->
+<g id="cfedge8" class="edge">
+<title>Hit&#45;&gt;P0</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M430.25,-64.72C424.12,-65.15 417.85,-65.59 411.93,-66 351.79,-70.15 336.8,-72.07 276.59,-75 270.22,-75.31 263.5,-75.58 256.89,-75.81"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="256.7,-73.37 249.79,-76.05 256.87,-78.27 256.7,-73.37"/>
+<text text-anchor="middle" x="339.76" y="-79" font-family="Arial" font-size="15.00">0</text>
+</g>
+<!-- Hit&#45;&gt;P01 -->
+<g id="cfedge9" class="edge">
+<title>Hit&#45;&gt;P01</title>
+<path fill="none" stroke="currentColor" stroke-width="1.5" d="M453.56,-45.42C443.23,-34.76 428.26,-21.85 411.93,-16 404.8,-13.45 397.01,-12.23 389.28,-11.85"/>
+<polygon fill="currentColor" stroke="currentColor" stroke-width="1.5" points="389.26,-9.4 382.22,-11.73 389.18,-14.3 389.26,-9.4"/>
+<text text-anchor="middle" x="407.43" y="-21" font-family="Arial" font-size="15.00">1</text>
+</g>
+</g>
+</svg>
+</div><pre>process(state, d)
+begin
+  case state is
+    when Idle =&gt;
+      if d = '0' then ns &lt;= P0; else ns &lt;= Idle; end if;
+    when P0 | Hit =&gt;
+      if d = '0' then ns &lt;= P0; else ns &lt;= P01; end if;
+    when P01 =&gt;
+      if d = '0' then ns &lt;= Hit; else ns &lt;= Idle; end if;
+  end case;
+end process;
+q &lt;= '1' when state = Hit else '0';</pre><div class="scroll"><table><tr><th>拍次</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><td>d</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>state</td><td>P0</td><td>P0</td><td>P01</td><td>Hit</td><td>P01</td><td>Hit</td><td>P01</td><td>Hit</td></tr><tr><td>q</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr></table></div><p>輸出為 <code>00010101</code>。每次命中的最後一個 0 都可以當成下一次的起點。</p><p class="tip"><strong>自我檢查　</strong>Hit 讀到 1 時，尾端已經有 01，直接轉到 P01。</p><p class="src">講義 17–20 頁（PDF 22–25） · 更換偵測序列</p></div></details></article><article id="C4"><div class="s"><span class="n">C4</span> 混合模擬　·　20 分<small>PDF　22 / 23</small></div><h2>Circuit II</h2><div class="question" lang="en"><p>Let <code>M = 9</code> and let <code>q</code> start at 0. The input clock frequency is 45 MHz.</p><pre>process(clk)
+  variable v : integer range 0 to M := 0;
+begin
+  if clk'event and clk = '1' then
+    v := v + 1;
+    if v = M/2 then q &lt;= '1';
+    elsif v = M then q &lt;= '0'; v := 0;
+    end if;
+  end if;
+end process;</pre><ol><li>Give <code>v</code> and <code>q</code> after each of the first nine rising edges. (8 points)</li><li>Find the frequency, high time in clock cycles and duty cycle of <code>q</code>. (6 points)</li><li>Change only the first comparison threshold so that <code>q</code> is high for exactly three cycles per period. Give the new nine-bit output. (6 points)</li></ol></div><details class="translation"><summary aria-label="C4 中文翻譯">中文翻譯<span class="zh-title">電路二</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>令 <code>M = 9</code>，<code>q</code> 的初始值為 0。輸入時脈頻率為 45 MHz。</p><pre>process(clk)
+  variable v : integer range 0 to M := 0;
+begin
+  if clk'event and clk = '1' then
+    v := v + 1;
+    if v = M/2 then q &lt;= '1';
+    elsif v = M then q &lt;= '0'; v := 0;
+    end if;
+  end if;
+end process;</pre><ol><li>逐拍列出前九個上升緣更新後的 <code>v</code> 與 <code>q</code>。（8 分）</li><li>求 <code>q</code> 的頻率、每個輸出週期中維持高電位的輸入時脈週期數，以及占空比。（6 分）</li><li>只改動第一個比較門檻，讓 <code>q</code> 在每個輸出週期中恰好有三個輸入時脈週期維持高電位。寫出修改後的九位元輸出序列。（6 分）</li></ol></div></details><details class="solution"><summary aria-label="C4 解答與解析"></summary><div class="ans"><div class="scroll"><table><tr><th>拍次</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td>v</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>0</td></tr><tr><td>q</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>改後 q</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></div><p>整數 9 / 2 = 4，第 4 拍開始為高，第 9 拍清零，故有 5 拍為高。輸出頻率為 45 / 9 = 5 MHz，占空比 5/9。把第一個比較改成 <code>if v = M-3 then</code>，在第 6 拍才拉高，新輸出為 <code>000001110</code>。</p><p class="tip"><strong>自我檢查　</strong>算高電位長度時用清除拍次減去拉高拍次，第 9 拍清除後已是低電位。</p><p class="src">講義 13、16、24、25 頁（PDF 13–14、29–30） · 變數及門檻變式</p></div></details></article><article id="C5"><div class="s"><span class="n">C5</span> 混合模擬　·　20 分<small>PDF　23 / 23</small></div><h2>Two data paths</h2><div class="question" lang="en"><p>Data path P uses unsigned 4-bit inputs <code>a,b</code>, an unsigned 8-bit input <code>c</code> and the registers below. There is no prior valid sample.</p><pre>reg [7:0] p;
+reg [8:0] y;
+always @(posedge clk) begin
+  p &lt;= a*b;
+  y &lt;= {1'b0,p} + {1'b0,c};
+end</pre><div class="scroll"><table><tr><th>Edge</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>(a, b, c)</td><td>(2, 7, 4)</td><td>(3, 5, 9)</td><td>(4, 4, 1)</td><td>(1, 1, 6)</td></tr></table></div><ol><li>Trace <code>y</code> at all four edges. Correct P to combine only data from the same sample and trace the new <code>y</code>. (10 points)</li><li>An independent data path F computes <code>z[n] = 2x[n] + x[n−1] + x[n−2]</code>. Input x is unsigned and 8 bits wide. Prior inputs are zero. Give <code>z</code> for 1, 3, 2, 0, 0 and the minimum output width. (6 points)</li><li>Write the three nonblocking assignments for F inside the non-reset clocked branch. Let <code>d1</code> and <code>d2</code> be 8-bit history registers. (4 points)</li></ol></div><details class="translation"><summary aria-label="C5 中文翻譯">中文翻譯<span class="zh-title">兩條資料路徑</span></summary><div class="zh-body" lang="zh-Hant-TW"><p>資料路徑 P 使用 4 位元無號輸入 <code>a</code>、<code>b</code>、8 位元無號輸入 <code>c</code>，以及下列暫存器。第 1 拍之前沒有有效的取樣資料。</p><pre>reg [7:0] p;
+reg [8:0] y;
+always @(posedge clk) begin
+  p &lt;= a*b;
+  y &lt;= {1'b0,p} + {1'b0,c};
+end</pre><div class="scroll"><table><tr><th>上升緣</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>(a, b, c)</td><td>(2, 7, 4)</td><td>(3, 5, 9)</td><td>(4, 4, 1)</td><td>(1, 1, 6)</td></tr></table></div><ol><li>逐拍列出四個上升緣更新後的 <code>y</code>。修正 P，讓每次運算只使用同一筆取樣的資料，再逐拍列出新的 <code>y</code>。（10 分）</li><li>另一條獨立的資料路徑 F 計算 <code>z[n] = 2x[n] + x[n−1] + x[n−2]</code>。輸入 <code>x</code> 是 8 位元無號數，先前的輸入均為 0。若依序輸入 1、3、2、0、0，請列出各拍的 <code>z</code>，並求輸出所需的最小位元寬度。（6 分）</li><li>對資料路徑 F，在時脈觸發區塊中，寫出未重置時執行的三行非阻塞賦值（nonblocking assignment）。使用 8 位元暫存器 <code>d1</code> 和 <code>d2</code> 保存先前的輸入。（4 分）</li></ol></div></details><details class="solution"><summary aria-label="C5 解答與解析"></summary><div class="ans"><div class="scroll"><table><tr><th>拍次</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>p</td><td>14</td><td>15</td><td>16</td><td>1</td></tr><tr><td>y</td><td>X</td><td>23</td><td>16</td><td>22</td></tr><tr><td>修正 y</td><td>X</td><td>18</td><td>24</td><td>17</td></tr></table></div><pre>reg [7:0] c_d;
+always @(posedge clk) begin
+  p   &lt;= a*b;
+  c_d &lt;= c;
+  y   &lt;= {1'b0,p} + {1'b0,c_d};
+end</pre><p>F 的輸出依序為 2、7、8、5、2。第 3 筆是 2 × 2 + 3 + 1 = 8。最大值 1020，最少要 10 bits。</p><pre>d1 &lt;= x;
+d2 &lt;= d1;
+z  &lt;= {1'b0,x,1'b0} + {2'b0,d1} + {2'b0,d2};</pre><p class="tip"><strong>自我檢查　</strong>這次乘二的是當拍 x。先圈出係數的位置，才不會沿用上一題 FIR 的權重。</p><p class="src">講義 28–30、32–33 頁（PDF 37–41） · 管線與取樣變式</p></div></details></article></main></div><script>
+const all=[...document.querySelectorAll('article details')];
+const groups=[
+  [document.getElementById('zhAll'),all.filter(d=>d.classList.contains('translation')),'中文翻譯'],
+  [document.getElementById('ansAll'),all.filter(d=>d.classList.contains('solution')),'解答']
+];
+function syncButtons(){
+  for(const [button,list,label] of groups){
+    const expanded=list.every(d=>d.open);
+    const action=expanded?'收合':'展開';
+    button.setAttribute('aria-expanded',String(expanded));
+    button.setAttribute('aria-label',action+'全部'+label);
+    button.querySelector('.action').textContent=action;
+  }
+}
+function setOpen(list,value){
+  const threshold=document.querySelector('nav').getBoundingClientRect().bottom+34;
+  const current=[...document.querySelectorAll('article')].find(q=>q.getBoundingClientRect().bottom>threshold);
+  const section=current && [...current.querySelectorAll('details[open]')].find(d=>{
+    const rect=d.getBoundingClientRect();
+    return rect.top<threshold && rect.bottom>threshold && !list.includes(d);
+  });
+  const target=section || current;
+  const anchor=target?.getBoundingClientRect().top;
+  list.forEach(d=>d.open=value);
+  syncButtons();
+  if(current){
+    const delta=target.getBoundingClientRect().top-anchor;
+    const keepVisible=current.getBoundingClientRect().bottom-threshold-70;
+    window.scrollBy(0,Math.min(delta,keepVisible));
+  }
+}
+for (const [button,list] of groups) button.onclick=()=>setOpen(list,!list.every(d=>d.open));
+document.getElementById('closeAll').onclick=()=>setOpen(all,false);
+all.forEach(d=>d.addEventListener('toggle',syncButtons));
+syncButtons();
+document.querySelector('select').onchange=e=>{
+  const id=e.target.value;
+  if(id){
+    if(location.hash==='#'+id) document.getElementById(id).scrollIntoView();
+    else location.hash=id;
+  }
+  e.target.selectedIndex=0;
+};
+function highlight(){document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',a.hash===location.hash))}
+window.onhashchange=highlight;highlight();
+</script></body></html>
