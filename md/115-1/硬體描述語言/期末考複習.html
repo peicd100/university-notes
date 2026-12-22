@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1-vhdlverilog-常用語法速查表" class="md-skip">
+        <a href="#vhdl-三大常用-package-比較" class="md-skip">
           跳轉到
         </a>
       
@@ -906,6 +906,67 @@
       目錄
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#vhdl-三大常用-package-比較" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VHDL 三大常用 Package 比較
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="VHDL 三大常用 Package 比較">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-std_logic_1164" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. std_logic_1164
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-numeric_std" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. numeric_std
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-std_logic_unsigned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. std_logic_unsigned
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-考試必記比較表-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 考試必記比較表 ⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#1-vhdlverilog-常用語法速查表" class="md-nav__link">
@@ -2550,6 +2611,55 @@
 <nav aria-label="目錄" class="md-nav md-nav--secondary"><div aria-busy="true" class="peicd-toc-head" data-peicd-toc-shell="server"><div class="peicd-toc-head__row peicd-toc-head__row--titleless"><label aria-hidden="true" class="md-nav__title peicd-toc-title" hidden=""></label><button aria-label="關閉目錄" class="peicd-toc-close" disabled="" type="button">×</button></div><div class="peicd-toc-toolbar"><div aria-label="目錄操作" class="peicd-toc-toolbar__group" role="group"><button class="peicd-toc-control" disabled="" type="button">展開</button><button class="peicd-toc-control" disabled="" type="button">收合</button></div><div aria-label="目錄模式" class="peicd-toc-toolbar__group" role="group"><button aria-pressed="true" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">自動</button><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">手動</button></div><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--danger" disabled="" type="button">Danger</button></div></div>
 
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#vhdl-三大常用-package-比較">
+<span class="md-ellipsis">
+      
+        VHDL 三大常用 Package 比較
+      
+    </span>
+</a>
+<nav aria-label="VHDL 三大常用 Package 比較" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-std_logic_1164">
+<span class="md-ellipsis">
+      
+        1. std_logic_1164
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-numeric_std">
+<span class="md-ellipsis">
+      
+        2. numeric_std
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-std_logic_unsigned">
+<span class="md-ellipsis">
+      
+        3. std_logic_unsigned
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-考試必記比較表-">
+<span class="md-ellipsis">
+      
+        4. 考試必記比較表 ⭐
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#1-vhdlverilog-常用語法速查表">
 <span class="md-ellipsis">
@@ -3533,6 +3643,179 @@
 
 <p>我建議你現在直接用 <strong>Verilog 對照 VHDL</strong> 的方式複習，因為你已經熟悉 Verilog，大部分只需要記住語法怎麼轉換。</p>
 <p>以下依照教授 Chapter 6、Chapter 7 的寫法整理，優先使用考試適合的傳統 VHDL 語法。</p>
+<h2 id="vhdl-三大常用-package-比較">VHDL 三大常用 Package 比較<a class="headerlink" href="#vhdl-三大常用-package-比較" title="Permanent link"></a></h2>
+<p>嚴格來說，<code>IEEE</code> 是 Library（函式庫），以下三個是 Package（套件）。</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>主要用途</th>
+<th>記憶方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std_logic_1164</code></td>
+<td>邏輯型別、邏輯運算</td>
+<td>基本邏輯</td>
+</tr>
+<tr>
+<td><code>numeric_std</code></td>
+<td>有號、無號算術運算及型別轉換</td>
+<td>明確指定數值型別</td>
+</tr>
+<tr>
+<td><code>std_logic_unsigned</code></td>
+<td>讓向量直接進行無號算術運算</td>
+<td>向量直接當無號數</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="1-std_logic_1164">1. std_logic_1164<a class="headerlink" href="#1-std_logic_1164" title="Permanent link"></a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">library</span><span class="w"> </span><span class="nn">ieee</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="nn">ieee.std_logic_1164.</span><span class="k">all</span><span class="p">;</span>
+</code></pre></div>
+<p>提供基本的邏輯資料型別及運算。<a href="https://vhdlwhiz.com/packages/ieee/std_logic_1164/?utm_source=chatgpt.com">VHDLwhiz</a></p>
+<ul>
+<li><code>std_logic</code></li>
+<li><code>std_logic_vector</code></li>
+<li><code>and</code>、<code>or</code>、<code>xor</code>、<code>not</code> 等邏輯運算</li>
+<li><code>rising_edge()</code>、<code>falling_edge()</code></li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">signal</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">std_logic_vector</span><span class="p">(</span><span class="mi">7</span><span class="w"> </span><span class="k">downto</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">   </span><span class="c1">-- ✅</span>
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">xor</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">   </span><span class="c1">-- ✅</span>
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">     </span><span class="c1">-- ✅</span>
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">     </span><span class="c1">-- ❌</span>
+</code></pre></div>
+<h3 id="2-numeric_std">2. numeric_std<a class="headerlink" href="#2-numeric_std" title="Permanent link"></a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="nn">ieee.numeric_std.</span><span class="k">all</span><span class="p">;</span>
+</code></pre></div>
+<p>提供標準的數值型別、算術運算與型別轉換。<a href="https://github.com/ghdl/ghdl/blob/master/libraries/ieee/numeric_std.vhdl?utm_source=chatgpt.com">GitHub</a></p>
+<table>
+<thead>
+<tr>
+<th>型別／函式</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unsigned</code></td>
+<td>無號數</td>
+</tr>
+<tr>
+<td><code>signed</code></td>
+<td>有號數</td>
+</tr>
+<tr>
+<td><code>to_unsigned(i, 8)</code></td>
+<td>整數轉 8-bit 無號數</td>
+</tr>
+<tr>
+<td><code>to_signed(i, 8)</code></td>
+<td>整數轉 8-bit 有號數</td>
+</tr>
+<tr>
+<td><code>to_integer(u)</code></td>
+<td>數值向量轉整數</td>
+</tr>
+<tr>
+<td><code>resize(u, 9)</code></td>
+<td>調整位元寬度</td>
+</tr>
+<tr>
+<td><code>shift_left(u, 1)</code></td>
+<td>左移一位</td>
+</tr>
+<tr>
+<td><code>shift_right(u, 1)</code></td>
+<td>右移一位</td>
+</tr>
+</tbody>
+</table>
+<p>假設 <code>a</code>、<code>b</code>、<code>y</code> 都是 <code>std_logic_vector</code>。</p>
+<div class="highlight"><pre><span></span><code><span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">  </span><span class="c1">-- ❌</span>
+
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="kt">std_logic_vector</span><span class="p">(</span><span class="kt">unsigned</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="kt">unsigned</span><span class="p">(</span><span class="n">b</span><span class="p">));</span><span class="w"> </span><span class="c1">-- ✅</span>
+
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="kt">std_logic_vector</span><span class="p">(</span><span class="n">to_unsigned</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">));</span><span class="w">         </span><span class="c1">-- ✅</span>
+</code></pre></div>
+<h3 id="3-std_logic_unsigned">3. std_logic_unsigned<a class="headerlink" href="#3-std_logic_unsigned" title="Permanent link"></a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="nn">ieee.std_logic_unsigned.</span><span class="k">all</span><span class="p">;</span>
+</code></pre></div>
+<p>讓 <code>std_logic_vector</code> 可以直接視為無號數進行算術運算。</p>
+<div class="highlight"><pre><span></span><code><span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">   </span><span class="c1">-- ✅</span>
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">   </span><span class="c1">-- ✅</span>
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1">-- ✅</span>
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w">       </span><span class="c1">-- ❌</span>
+</code></pre></div>
+<p>這是 Synopsys 提供的非標準套件，使用時須確認工具支援。<a href="https://github.com/ghdl/ghdl/blob/master/doc/licenses.rst?utm_source=chatgpt.com">GitHub</a></p>
+<hr />
+<h3 id="4-考試必記比較表-">4. 考試必記比較表 ⭐<a class="headerlink" href="#4-考試必記比較表-" title="Permanent link"></a></h3>
+<p>假設 <code>a</code>、<code>b</code>、<code>y</code> 都是 <code>std_logic_vector</code>，<code>i</code> 是 integer。</p>
+<table>
+<thead>
+<tr>
+<th>敘述</th>
+<th>僅 1164</th>
+<th>1164 + numeric_std</th>
+<th>1164 + std_logic_unsigned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>y &lt;= a;</code></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>y &lt;= a and b;</code></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>y &lt;= a + b;</code></td>
+<td>❌</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>y &lt;= a + 1;</code></td>
+<td>❌</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>y &lt;= i;</code></td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>to_unsigned(i,8)</code></td>
+<td>❌</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>resize(unsigned(a),9)</code></td>
+<td>❌</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>考前記住三句就好。</strong></p>
+<ul>
+<li><code>std_logic_1164</code> → 提供邏輯型別與邏輯運算。</li>
+<li><code>numeric_std</code> → 提供數值型別、算術運算、轉型和位寬調整。</li>
+<li><code>std_logic_unsigned</code> → 讓 <code>std_logic_vector</code> 直接做無號算術運算。</li>
+</ul>
 <h2 id="1-vhdlverilog-常用語法速查表">1. VHDL、Verilog 常用語法速查表<a class="headerlink" href="#1-vhdlverilog-常用語法速查表" title="Permanent link"></a></h2>
 <table>
 <thead>
