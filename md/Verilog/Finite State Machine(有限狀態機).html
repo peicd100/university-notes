@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>Finite State Machine(有限狀態機) - PEICD100</title>
-      
-    
+  <title>Else · Verilog · 進階觀念/技巧 · Finite State Machine(有限狀態機) — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -123,6 +121,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -1930,24 +1931,15 @@
             
             
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="目錄">
-  
-  
-  
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
-          
-          
-            <div class="md-content" data-md-component="content">
+              <div class="md-sidebar md-sidebar--secondary peicd-toc-sidebar" data-md-component="sidebar" data-md-type="toc" data-peicd-toc-mode="auto" data-peicd-toc-view="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="目錄" class="md-nav md-nav--secondary"><div aria-busy="true" class="peicd-toc-head" data-peicd-toc-shell="server"><div class="peicd-toc-head__row peicd-toc-head__row--titleless"><button aria-label="關閉目錄" class="peicd-toc-close" disabled="" type="button">×</button></div><div class="peicd-toc-toolbar"><div aria-label="目錄操作" class="peicd-toc-toolbar__group" role="group"><button class="peicd-toc-control" disabled="" type="button">展開</button><button class="peicd-toc-control" disabled="" type="button">收合</button></div><div aria-label="目錄模式" class="peicd-toc-toolbar__group" role="group"><button aria-pressed="true" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">自動</button><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">手動</button></div><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--danger" disabled="" type="button">Danger</button></div></div>
+<ul class="md-nav__list" data-blocks-only="" data-md-component="toc"></ul></nav>
+</div>
+</div>
+<noscript><style>.md-sidebar--secondary .peicd-toc-head{display:none}.md-sidebar--secondary .peicd-toc-item--collapsed>nav{display:block!important}</style></noscript></div>
+<div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
                 
@@ -1960,7 +1952,7 @@
   <h1>Finite State Machine(有限狀態機)</h1>
 
 <p><img alt="alt text" data-peicd-optimized-image="lossless" decoding="async" height="216" src="../../assets/generated/optimized-images/12/120912626ec48b06a27e3cfa2003c9e8fe7247349090ace78fffe4db973222a2.webp" width="275"/></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
 <p class="admonition-title">Danger | 重點</p>
 <p>注意下列的 18-26 ，要注意的只有這邊。</p>
 <p>只有這邊是跟著 clk 變動，其他都是直接改，反正 clk 來才會跟著 18-26 更新。</p>
@@ -2470,9 +2462,10 @@ parameter 像是 C++ 的 "const int S0 = 0;"，就是不可更改的變數，更
   
       <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

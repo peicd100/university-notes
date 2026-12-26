@@ -419,7 +419,11 @@
       title: "保留你手動展開的狀態"
     });
 
-    const dangerButton = createButton("Danger", {
+    const kinds = { danger: "重點", warning: "注意", example: "範例", question: "問題", tip: "技巧", note: "補充" };
+    const article = getArticleRoot();
+    const available = Object.keys(kinds).filter(kind => article?.querySelector(
+      ".admonition." + kind + ",details." + kind));
+    const dangerButton = createButton(article?.querySelector("[data-review]") ? "重點索引" : "Danger", {
       mode: "peicd-toc-control--danger",
       pressed: false,
       onClick() {
@@ -427,12 +431,45 @@
         releaseManualHold();
         scheduleSync(true);
       },
-      title: "顯示 Danger Block 目錄"
+      title: "依區塊類型瀏覽"
     });
 
     actions.append(expandButton, collapseButton);
     modes.append(autoButton, manualButton);
-    toolbar.append(actions, modes, dangerButton);
+    toolbar.append(actions);
+    if (available.length) {
+      const options = document.createElement("details");
+      options.className = "reader-toc-options";
+      const summary = document.createElement("summary");
+      summary.textContent = "章節";
+      summary.title = "章節跟隨方式";
+      options.append(summary, modes);
+      modes.addEventListener("click", () => { options.open = false; });
+      toolbar.append(options);
+    } else toolbar.append(modes);
+    if (available.length) {
+      toolbar.append(dangerButton);
+      const filter = document.createElement("select");
+      filter.className = "reader-kinds";
+      filter.setAttribute("aria-label", "索引類型");
+      for (const kind of available) filter.add(new Option(kinds[kind], kind));
+      const target = document.getElementById(getCurrentHashId());
+      if (available.includes(target?.dataset.review)) filter.value = target.dataset.review;
+      state.kind = filter.value;
+      filter.addEventListener("change", () => {
+        state.kind = filter.value;
+        for (const [source, mirrors] of state.mathMirrors) {
+          for (const mirror of mirrors) if (state.dangerList?.contains(mirror)) mirrors.delete(mirror);
+          if (!mirrors.size) state.mathMirrors.delete(source);
+        }
+        buildDangerEntries();
+        renderDangerList();
+        state.activeKey = "";
+        prioritizeLabelMath();
+        scheduleSync(true);
+      });
+      toolbar.append(filter);
+    }
 
     state.buttons = {
       auto: autoButton,
@@ -623,7 +660,7 @@
     const raw = normalizeText(title?.textContent);
     if (!raw) return "";
 
-    const custom = raw.replace(/^Danger(?:\s*\|\s*|\s*[:：-]\s*|\s+)?/i, "").trim();
+    const custom = raw.replace(/^(danger|warning|example|question|tip|note)(?:\s*[|:：-]\s*|$)/i, "").trim();
     return custom && custom.toLowerCase() !== "danger" ? custom : "";
   }
 
@@ -660,7 +697,7 @@
   }
 
   function ensureDangerTargetId(block, index) {
-    if (!block.id) block.id = "peicd-danger-block-" + (index + 1);
+    if (!block.id) block.id = "peicd-" + (state.kind || "danger") + "-block-" + (index + 1);
     return block.id;
   }
 
@@ -682,26 +719,18 @@
     const top = document.createElement("span");
     top.className = CLASS.dangerLinkTop;
 
-    const badge = document.createElement("span");
-    badge.className = CLASS.dangerBadge;
-    badge.textContent = "Danger";
-
     const label = document.createElement("span");
     label.className = "md-ellipsis";
     label.textContent = entry.title;
     mirrorMathLabel(entry.labelSource, label, entry.stripDanger);
-
-    const meta = document.createElement("span");
-    meta.className = CLASS.dangerMeta;
-    meta.textContent = entry.meta;
 
     const current = document.createElement("span");
     current.className = CLASS.dangerCurrentLabel;
     current.textContent = "現在在這裡";
     current.hidden = true;
 
-    top.append(badge, label);
-    link.append(top, meta, current);
+    top.append(label);
+    link.append(top, current);
     link.addEventListener("click", (event) => {
       event.preventDefault();
       setView("danger");
@@ -713,6 +742,9 @@
         history.pushState(history.state, "", nextHash);
       }
 
+      for (let el = entry.target; el; el = el.parentElement) {
+        if (el.tagName === "DETAILS") el.open = true;
+      }
       const targetTop = entry.target.getBoundingClientRect().top + window.scrollY - getHeaderOffset() - 12;
       window.scrollTo({
         top: Math.max(0, targetTop),
@@ -729,7 +761,8 @@
 
   function buildDangerEntries() {
     const article = getArticleRoot();
-    const blocks = article ? Array.from(article.querySelectorAll(".admonition.danger, details.danger")) : [];
+    const kind = state.kind || "danger";
+    const blocks = article ? Array.from(article.querySelectorAll(".admonition." + kind + ", details." + kind)) : [];
     const headings = article ? Array.from(article.querySelectorAll("h1, h2, h3, h4, h5, h6"))
       .map(heading => ({ heading, title: getHeadingText(heading), top: getElementTop(heading) })) : [];
 
@@ -737,15 +770,13 @@
       const customTitle = getDangerTitle(block);
       const nearest = customTitle ? null : findNearestHeading(block, headings);
       const headingTitle = nearest ? getHeadingText(nearest.heading) : "";
-      const title = customTitle || headingTitle || "Danger #" + (index + 1);
+      const title = customTitle || headingTitle || "區塊 " + (index + 1);
       const id = ensureDangerTargetId(block, index);
-      const meta = customTitle ? "Block 標題" : (nearest ? nearest.relation : "未找到附近標題");
 
       return {
         id,
         target: block,
         title,
-        meta,
         labelSource: customTitle ? block.querySelector(":scope > .admonition-title, :scope > summary") : nearest?.heading,
         stripDanger: Boolean(customTitle),
         link: null
@@ -1031,7 +1062,7 @@
     bindSidebarEvents();
     bindGlobalEvents();
     setMode("auto");
-    setView(hasDangerHash() ? "danger" : "toc");
+    setView(toc.hasAttribute("data-blocks-only") || hasDangerHash() ? "danger" : "toc");
     updateMobileUI();
     prioritizeLabelMath();
     scheduleSync(true);

@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>硬體描述語言期中考前總覽 - PEICD100</title>
-      
-    
+  <title>硬體描述語言 · 硬體描述語言期中考前總覽 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -6650,7 +6651,7 @@
 </table>
 <p>例如 <code>a &amp; b == c</code> 會先做 <code>b == c</code>，不是先做 <code>a &amp; b</code>。如果你想比對 AND 結果，寫 <strong><code>(a &amp; b) == c</code></strong>。想表示 <code>(a+b)</code> 再右移，寫 <strong><code>(a+b) &gt;&gt; 1</code></strong>；想讓 b 右移再加 a，寫 <strong><code>a + (b &gt;&gt; 1)</code></strong>。條件運算也寫清楚巢狀括號，避免誤讀 MUX 選擇順序。[C1, p.145–146；E1, §12.3]</p>
 <h3 id="34--與-testbench-為什麼常用-">3.4 <code>==</code> 與 <code>===</code>：Testbench 為什麼常用 <code>!==</code><a class="headerlink" href="#34--與-testbench-為什麼常用-" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
 <p class="admonition-title">Danger | !==</p>
 <p>來源：[C1, p.80–81、147–148]</p>
 <table>
@@ -6709,15 +6710,15 @@
 <h3 id="35-unsigned-與-twos-complement">3.5 Unsigned 與 Two's Complement<a class="headerlink" href="#35-unsigned-與-twos-complement" title="Permanent link"></a></h3>
 <h4 id="351-範圍公式必背">3.5.1 範圍公式必背<a class="headerlink" href="#351-範圍公式必背" title="Permanent link"></a></h4>
 <p>對 N-bit：[C1, p.90–92]</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-1" data-review="formula">\[
 \text{Unsigned range}=0\sim 2^N-1
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-2" data-review="formula">\[
 \text{Signed range}=-2^{N-1}\sim 2^{N-1}-1
 \]</pre>
 <p>4-bit unsigned 為 0～15，4-bit signed 為 −8～+7。Signed 的正負範圍不對稱，最負值 −8 沒有可用相同 4-bit 表示的正對應 +8。</p>
 <p>對 <code>b[N-1:0]</code>，二補數數值為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-3" data-review="formula">\[
 -b_{N-1}2^{N-1}+\sum_{i=0}^{N-2} b_i2^i
 \]</pre>
 <p>所以 4-bit <code>1010</code> = −8 + 0 + 2 + 0 = −6。另一種快速算法：若最高位為 1，先當 unsigned 算出 U，再算 <strong>U−2^N</strong>；1010 的 U=10，因此 10−16=−6。</p>
@@ -6819,7 +6820,7 @@
 <p>先把兩個二補數 pattern 都正確擴成 9-bit，接到 signed 變數，再相加。這樣能保存本例完整結果，也能讓後續大小比較與 arithmetic shift 使用預期的 signed 規則。<strong>先整理位寬與型別，再運算，比事後猜結果可靠。</strong></p>
 <p><code>$signed(x)</code> 與 <code>$unsigned(x)</code> 是<strong>改變解讀型別，不會改變 x 的 bit pattern 或自動多補位</strong>。例如 <code>$signed(4'b1111)</code> 是 4-bit −1；若希望某個 unsigned 數完整變成較寬的正 signed 數，要先補 0 再轉型，例如 <code>$signed({1'b0,u})</code>。[E2]</p>
 <h4 id="364-signedness-也會改變比較答案">3.6.4 Signedness 也會改變比較答案<a class="headerlink" href="#364-signedness-也會改變比較答案" title="Permanent link"></a></h4>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
 <p class="admonition-title">Danger | signed、unsigned 計算</p>
 <p>假設 a 的 pattern 為 <code>4'b1111</code>，b 的 pattern 為 <code>4'b0001</code>：[C1, p.90–93；R, p.36]</p>
 <table>
@@ -6854,13 +6855,13 @@
 <p>題目給 <code>a=4'b1010</code>、<code>b=8'b0010_0000</code>，兩者相加。先確認題目分別將<strong>兩個 operands 都當 unsigned</strong>或<strong>兩個 operands 都當 signed</strong>。本例最大結果未超出所用輸出範圍。[考古題 B1]</p>
 <h4 id="371-unsigned-版本">3.7.1 Unsigned 版本<a class="headerlink" href="#371-unsigned-版本" title="Permanent link"></a></h4>
 <p><code>a</code>=10，<code>b</code>=32。把 a 補零到 8-bit：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-4" data-review="formula">\[
 0000\_1010 + 0010\_0000 = 0010\_1010
 \]</pre>
 <p>結果 <code>0010_1010</code>=32+8+2=<strong>42</strong>。</p>
 <h4 id="372-signed-版本">3.7.2 Signed 版本<a class="headerlink" href="#372-signed-版本" title="Permanent link"></a></h4>
 <p>4-bit signed <code>1010</code>=−6；8-bit signed <code>0010_0000</code>=+32。把 a sign-extend：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-5" data-review="formula">\[
 1111\_1010 + 0010\_0000 \longrightarrow 0001\_1010
 \]</pre>
 <p>保留 8-bit 的結果 <code>0001_1010</code>=16+8+2=<strong>26</strong>。原始十進位計算 −6+32 也等於 26，因此沒有 signed overflow。</p>
@@ -6956,7 +6957,7 @@
 </tbody>
 </table>
 <p>表中的 carry 是對原始 N-bit bit patterns 相加時產生的第 N+1 位；它不是把 operands sign-extend 後「全精度 signed 結果的符號位」。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
 <p class="admonition-title">Danger | Overflw</p>
 <p><strong>Signed 加法 overflow 必背判斷：同號相加，結果變異號。</strong></p>
 <div class="highlight"><pre><span></span><code><span class="n">overflow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">N</span><span class="o">-</span><span class="mh">1</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">b</span><span class="p">[</span><span class="n">N</span><span class="o">-</span><span class="mh">1</span><span class="p">])</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">sum</span><span class="p">[</span><span class="n">N</span><span class="o">-</span><span class="mh">1</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">N</span><span class="o">-</span><span class="mh">1</span><span class="p">]);</span>
@@ -7109,7 +7110,7 @@
 </table>
 <h4 id="393-part-select-與-concatenation-的-signed-陷阱">3.9.3 Part-select 與 Concatenation 的 Signed 陷阱<a class="headerlink" href="#393-part-select-與-concatenation-的-signed-陷阱" title="Permanent link"></a></h4>
 <p><strong>Bit-select、part-select、concatenation 的結果是 unsigned，即使原變數是 signed。</strong> 若你要截成較小的 signed 數後再 arithmetic shift，先存進 signed 變數，或明確轉型。[R, p.39–40]</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
 <p class="admonition-title">Danger | signed 和 Part-select</p>
 <div class="highlight"><pre><span></span><code><span class="kt">reg</span><span class="w"> </span><span class="k">signed</span><span class="w"> </span><span class="p">[</span><span class="mh">4</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">full_sum</span><span class="p">;</span>
 <span class="kt">reg</span><span class="w"> </span><span class="k">signed</span><span class="w"> </span><span class="p">[</span><span class="mh">3</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">narrow</span><span class="p">;</span>
@@ -7458,11 +7459,11 @@
 <p>B5.2 的 Structural 解答就是 §4.3.2 令 n=32，並依題目將埠改為 <code>Cout,S,Cin,A,B</code>、使用它給定的 FA 埠順序。</p>
 <h3 id="45-carry-lookahead-adder-與加減共用">4.5 Carry Lookahead Adder 與加減共用<a class="headerlink" href="#45-carry-lookahead-adder-與加減共用" title="Permanent link"></a></h3>
 <p>RCA 的長路徑來自 carry 必須逐級傳遞。Carry Lookahead Adder（CLA）先定義每位的 Generate／Propagate：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-6" data-review="formula">\[
 g_i=a_i b_i,\qquad p_i=a_i\oplus b_i,\qquad c_{i+1}=g_i+p_i c_i
 \]</pre>
 <p>此處乘號代表 AND，加號代表 OR。展開四位進位：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-7" data-review="formula">\[
 \begin{aligned}
 c_1&amp;=g_0+p_0c_0\\
 c_2&amp;=g_1+p_1g_0+p_1p_0c_0\\
@@ -7938,7 +7939,7 @@ c_4&amp;=g_3+p_3g_2+p_3p_2g_1+p_3p_2p_1g_0+p_3p_2p_1p_0c_0
 <span class="k">end</span>
 </code></pre></div>
 <p>每次 edge 的規則是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-8" data-review="formula">\[
 (q_1,q_2,q_3,q_4)_{\text{new}}
 = (d,q_1,q_2,q_3)_{\text{old}}
 \]</pre>
@@ -8307,7 +8308,7 @@ c_4&amp;=g_3+p_3g_2+p_3p_2g_1+p_3p_2p_1g_0+p_3p_2p_1p_0c_0
 </tbody>
 </table>
 <p>忽略 reset、只看一般運作時，等價的 next-value equation 是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-9" data-review="formula">\[
 D_{\text{FF}}=\begin{cases}
 d,&amp;en=1\\
 Q,&amp;en=0
@@ -8648,7 +8649,7 @@ Q,&amp;en=0
 <li>c=0 時若停止 product register 的 clock，它會保持舊乘積；輸出仍須依該筆資料選 0。</li>
 </ol>
 <p>a、b 各 8-bit，完整和需要 9-bit；9-bit×8-bit 的完整乘積可能需要 17-bit。以下依考古／複習規格輸出 16-bit，保留低 16 bits。[A5.4；R, p.34–35]</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
 <p class="admonition-title">Danger | Clock Gating</p>
 <div class="highlight"><pre><span></span><code><span class="k">module</span><span class="w"> </span><span class="n">addmul_gated</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="k">input</span><span class="w"> </span><span class="p">[</span><span class="mh">7</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span>
@@ -8798,12 +8799,12 @@ Q,&amp;en=0
 </tbody>
 </table>
 <p>假設同一個 Clock、忽略 skew／jitter／uncertainty，Register-to-register 路徑的 Setup 條件為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-10" data-review="formula">\[
 T_{clk}\ge t_{cq,max}+t_{comb,max}+t_{setup}
 \]</pre>
 <p>不能只算組合邏輯而忘記前後 FF 的需求。<strong>Setup time 不是多等一個 Clock，也不是用來計算加法／乘法的時間；它是接收端正確取樣的時間條件。</strong>[C2, p.27–29；T4, Setup／Hold 講解段]</p>
 <p>同樣理想假設下，Hold 條件為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-11" data-review="formula">\[
 t_{cq,min}+t_{comb,min}\ge t_{hold}
 \]</pre>
 <p>資料走得太快，會在接收 FF 還需要保持舊資料時就變動。Hold 通常不是把 Clock period 加長就能修好，因為它在看同一取樣邊緣附近的最短路徑。不能把 Hold violation 直接當成「一定有 Latch」；要查真正的最短路徑與約束。</p>
@@ -9153,7 +9154,7 @@ t_{cq,min}+t_{comb,min}\ge t_{hold}
 <p><strong>重要陷阱：ch03 p.8左邊的4:2範例是MSB優先，右邊8:3範例卻是LSB優先。</strong> 面對題目先寫出誰優先，再決定if順序。<code>casex</code>可用wildcard簡寫，但會把未知X也當don't-care；老師複習時建議用清楚的if-else表達此類功能。[C3,p.8；T7,第204–207行附近之priority encoder複習段]</p>
 <h3 id="84-parityxor-算的是1-的個數是否為奇數">8.4 Parity：XOR 算的是「1 的個數是否為奇數」<a class="headerlink" href="#84-parityxor-算的是1-的個數是否為奇數" title="Permanent link"></a></h3>
 <p><strong>Reduction XOR <code>^data</code> 不是輸出1的數量，而是輸出其奇偶性：奇數個1得到1，偶數個1得到0。</strong> 若要求 <code>{data,p}</code> 的1總數為偶數，當data有奇數個1時就補 <code>p=1</code>；若data已是偶數個1，就補 <code>p=0</code>。[R,p.22；T7,第203–205行，even parity複習段]</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-12" data-review="formula">\[
 p_{even}=\bigoplus_i data[i],\qquad
 p_{odd}=\overline{\bigoplus_i data[i]}
 \]</pre>
@@ -9504,7 +9505,7 @@ p_{odd}=\overline{\bigoplus_i data[i]}
 </ol>
 <h4 id="883-firshift-register-加上係數乘法與加總">8.8.3 FIR：Shift Register 加上係數乘法與加總<a class="headerlink" href="#883-firshift-register-加上係數乘法與加總" title="Permanent link"></a></h4>
 <p>FIR（Finite Impulse Response，有限脈衝響應濾波器）將目前與過去的輸入樣本乘上係數後加總：[C3, PDF p.70]</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-13" data-review="formula">\[
 y[n]=\sum_{k=0}^{N-1} b[k]x[n-k]
 \]</pre>
 <p>圖上的 <span class="arithmatex">\(z^{-1}\)</span> 或 <span class="arithmatex">\(D^{-1}\)</span> 表示一拍延遲，可由 Register 實現。各級 Shift Register 保存不同時間的樣本；各乘法器乘上對應係數；加法器將乘積加總。例如三項 FIR 是 <code>b0*x[n] + b1*x[n-1] + b2*x[n-2]</code>。</p>
@@ -9846,10 +9847,10 @@ y[n]=\sum_{k=0}^{N-1} b[k]x[n-k]
 <div class="highlight"><pre><span></span><code><span class="kt">reg</span><span class="w"> </span><span class="p">[</span><span class="mh">31</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">mem</span><span class="w"> </span><span class="p">[</span><span class="mh">0</span><span class="o">:</span><span class="mh">15</span><span class="p">];</span>
 </code></pre></div>
 <p>這表示16個word，每word32bits，容量 <code>16×32=512bits=64bytes</code>；索引0到15需4bit地址。<code>[31:0]</code>是每個word的位元寬，<code>[0:15]</code>是word的索引範圍，兩者不能交換解讀。[C3,p.73、77、92–93]</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-14" data-review="formula">\[
 \text{容量(bits)}=\text{word數}\times\text{bits/word}
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-15" data-review="formula">\[
 \text{地址位元數}=\lceil\log_2(\text{word數})\rceil
 \]</pre>
 <table>
@@ -10241,7 +10242,7 @@ y[n]=\sum_{k=0}^{N-1} b[k]x[n-k]
 <p><code>packed_data[31 -: 16]</code> 則從 index 31 向低位取 16 bits，等於 <code>[31:16]</code>。<code>+:</code>／<code>-:</code> 表示選取範圍的方向，不是把資料做算術加減。[C2, p77]</p>
 <h3 id="94-dot-product完整-dpn-與-dp4">9.4 Dot Product：完整 DPn 與 DP4<a class="headerlink" href="#94-dot-product完整-dpn-與-dp4" title="Permanent link"></a></h3>
 <p>Dot Product（內積）定義為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-16" data-review="formula">\[
 y=\sum_{i=0}^{n-1}a_i b_i
 \]</pre>
 <p>這個 n 是<strong>項數／向量維度</strong>，不是資料 bit width，也不等於 pipeline stage 數。例如 DP4 可包含四組各 16-bit 的 a、b。</p>
@@ -10282,14 +10283,14 @@ y=\sum_{i=0}^{n-1}a_i b_i
 </code></pre></div>
 <p>兩個 module 要一起提供。<code>dp4_comb</code> 使用上面同一個 <code>dpn_comb</code>，只把參數固定為 n=4、bw=16。</p>
 <p>手算例：<code>a=(1,2,3,4)</code>、<code>b=(5,6,7,8)</code>，依上述打包規格輸入是 <code>{16'd4,16'd3,16'd2,16'd1}</code> 與 <code>{16'd8,16'd7,16'd6,16'd5}</code>，結果：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-17" data-review="formula">\[
 1\cdot5+2\cdot6+3\cdot7+4\cdot8=5+12+21+32=70
 \]</pre>
 <p><strong>這個 loop 為什麼沒有 Latch 或組合回授？</strong> 每次 block 執行都先把 <code>out</code> 設成 0，再在同一次計算中逐項累加，因此最後 <code>out</code> 只依賴目前 input。相反地，若漏掉 <code>out=0</code>，每次再由舊 <code>out</code> 開始加，就把先前結果混進來，已經不是這個純組合內積。[C2, p74]</p>
 <h4 id="941-32-bit-輸出不等於四項總和永遠精確">9.4.1 32-bit 輸出不等於四項總和永遠精確<a class="headerlink" href="#941-32-bit-輸出不等於四項總和永遠精確" title="Permanent link"></a></h4>
 <p>兩個 unsigned 16-bit 相乘，需要最多 32 bits；四個 32-bit 乘積相加，要保留完整最大值，最多需 <strong>34 bits</strong>。</p>
 <p>一般安全的全精度加總寬度為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-18" data-review="formula">\[
 W_{sum}=2bw+\lceil\log_2 n\rceil
 \]</pre>
 <p>上面的 32-bit DP4 明確實現 modulo <span class="arithmatex">\(2^{32}\)</span> 的低位結果。例如四項都等於 <code>65535×65535</code>：完整和是 <code>17,179,344,900</code>，低 32-bit 為 <code>4,294,443,012</code>，即 <code>32'hFFF8_0004</code>。如果題目要完整和，就將累加／輸出改成 34-bit，不能只增加最後 output 的宣告，而讓前面的中間累加仍只有 32-bit。</p>
@@ -12198,9 +12199,10 @@ W_{sum}=2bw+\lceil\log_2 n\rceil
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

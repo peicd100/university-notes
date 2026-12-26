@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>期末考複習 ch3 - PEICD100</title>
-      
-    
+  <title>其他學期筆記 · 114-2 · 科技_計算機結構 · 期末考整理 · 期末考複習 ch3 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -5211,7 +5212,7 @@
 <p>所以：</p>
 <p>10010111 的 2's complement 是 01101001。</p>
 <p>這個規則就是講義 PDF viewer page 11 的主線：先得到 1 補數，再加上 1，形成 2 補數。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="一補數和二補數是啥">一補數和二補數是啥？<a class="headerlink" href="#一補數和二補數是啥" title="Permanent link"></a></h4>
 <p>1's Complement(一補數)：所有 bit 反過來</p>
@@ -5320,7 +5321,7 @@
 <p>88 − 10 = 78</p>
 <p>注意：這裡最左邊那個額外的 <code>1</code> 是超出 8-bit 的 carry-out(進位輸出)，在固定 8-bit 運算中會被丟掉。</p>
 <hr />
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="6-快速求-twos-complement二補數的技巧">6. 快速求 Two's Complement(二補數)的技巧<a class="headerlink" href="#6-快速求-twos-complement二補數的技巧" title="Permanent link"></a></h4>
 <p>講義 PDF viewer page 14 給了一個 shortcut(捷徑)：從右往左看，保留到第一個 <code>1</code> 為止，左邊剩下的 bits 全部反轉。</p>
@@ -5346,7 +5347,7 @@
 第二次：-X → X</p>
 <p>補充一個小陷阱：在固定 n-bit two's complement 表示法裡，最負數例如 4-bit 的 <code>1000</code> 比較特殊，因為 <code>+8</code> 無法用 4-bit signed two's complement 表示；但從「bit operation(位元操作)」角度看，對 <code>1000</code> 做二補數仍會得到 <code>1000</code>。這是因為它發生表示範圍上的特殊情況，後面講 Overflow(滿溢)時會更重要。</p>
 <hr />
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="8-最短記法">8. 最短記法<a class="headerlink" href="#8-最短記法" title="Permanent link"></a></h4>
 <p>看到 <code>A - B</code>：</p>
@@ -5369,7 +5370,7 @@
 <p>例如你剛剛算：</p>
 <p><code>00110110 + 11110011 = 1 00101001</code></p>
 <p>如果是固定 8-bit，前面的 <code>1</code> 是 carry-out，丟掉後得到 <code>00101001 = 41</code>。這不代表 signed overflow。判斷 signed overflow 要看「符號邏輯」是否矛盾。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="啥是-overflow-">啥是 overflow ？<a class="headerlink" href="#啥是-overflow-" title="Permanent link"></a></h4>
 <p>也就是說有 carry-out 是允許的，就像 <code>00110110 + 11110011 = 1 00101001</code>( 54+(-13)=41 )。<br />
@@ -5482,7 +5483,7 @@
 </tbody>
 </table>
 <hr />
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="4-mips-怎麼處理-overflow">4. MIPS 怎麼處理 overflow？<a class="headerlink" href="#4-mips-怎麼處理-overflow" title="Permanent link"></a></h4>
 <p>講義接著把 overflow 連到 instruction set(指令集)：</p>
@@ -5526,7 +5527,7 @@
 <p><mark>注意：<code>addu</code> 裡面的 <code>u</code> 不是說 ALU 不做加法，而是說「不因 overflow 觸發 exception」。</mark></p>
 </div>
 <hr />
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-6" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="5-exception例外epcmfc0-是在幹嘛">5. Exception(例外)、EPC、mfc0 是在幹嘛？<a class="headerlink" href="#5-exception例外epcmfc0-是在幹嘛" title="Permanent link"></a></h4>
 <p>當 MIPS 偵測到 overflow，它不是默默給錯答案，而是透過 <code>exception(例外)</code> 讓系統處理。講義說 MIPS 有一個 <code>EPC(exception program counter，例外程式計數器)</code>，用來存放造成 exception 的指令位址；<code>mfc0</code> 可以把 EPC 複製到一般暫存器，讓軟體有機會回到造成 exception 的地方。</p>
@@ -5542,7 +5543,7 @@
 <p>第二，<code>carry lookahead(進位前瞻)</code>：<br />
 普通加法如果一直等 carry 從低位一路傳到高位，會慢。carry lookahead 的想法是提早判斷高位 carry，讓加法更快。</p>
 <p>本輪先把它們當成 3.2 的補充觀念，不深入電路細節。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-7" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="錯題">錯題<a class="headerlink" href="#錯題" title="Permanent link"></a></h4>
 <h5 id="q"><mark>Q:</mark><a class="headerlink" href="#q" title="Permanent link"></a></h5>
@@ -5727,7 +5728,7 @@ decide whether <strong>signed overflow</strong> occurs</p>
 <p><code>1000₂ × 1001₂ = 1001000₂</code></p>
 <p>重點不是背這個答案，而是理解：</p>
 <p><strong>乘數哪一位是 1，就把被乘數移到那個位置後加進 product。乘數哪一位是 0，就不用加。</strong></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-8" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="英文單字">英文單字<a class="headerlink" href="#英文單字" title="Permanent link"></a></h4>
 <p>multiplicand(被乘數) <br />
@@ -5775,7 +5776,7 @@ product(乘積)        </p>
 </table>
 <p>最短記法：</p>
 <p><strong>Binary multiplication = for each multiplier bit, add shifted multiplicand if the bit is 1; otherwise add 0.</strong></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-9" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="硬體化-binary-multiplication--cpu-如何把手算乘法改成暫存器可執行的流程">⭐硬體化 Binary Multiplication — CPU 如何把手算乘法改成暫存器可執行的流程？<a class="headerlink" href="#硬體化-binary-multiplication--cpu-如何把手算乘法改成暫存器可執行的流程" title="Permanent link"></a></h4>
 <p>講義位置：PDF viewer page 39 ~ PDF viewer page 49</p>
@@ -5948,7 +5949,7 @@ product(乘積)        </p>
 乘法器硬體裡有哪些暫存器？每一輪誰被檢查？誰被加？誰左移？誰右移？什麼時候停止？</p>
 <h3 id="2-第一版乘法器需要哪些硬體角色">2. 第一版乘法器需要哪些硬體角色？<a class="headerlink" href="#2-第一版乘法器需要哪些硬體角色" title="Permanent link"></a></h3>
 <p>你可以把第一版乘法器想成四個主要角色：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-10" data-review="danger">
 <p class="admonition-title">Danger | bit 數</p>
 <table>
 <thead>
@@ -6061,7 +6062,7 @@ product(乘積)        </p>
 <p>所以每一輪把 multiplicand 左移，其實就是在準備下一個 bit 位置對應的 partial product。</p>
 <h3 id="5-第一版乘法器的完整流程">5. 第一版乘法器的完整流程<a class="headerlink" href="#5-第一版乘法器的完整流程" title="Permanent link"></a></h3>
 <p><img alt="alt text" data-peicd-full-src="../../../assets/generated/optimized-images/aa/aa3addae00f5d055bad27cbe365efe93ac5945824b7ce4342b27fe3a40d11f56.webp" data-peicd-optimized-image="lossless" data-peicd-original-src="images/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch3-1.png" decoding="async" height="496" loading="lazy" sizes="(max-width: 959px) calc(100vw - 48px), (max-width: 1219px) calc(70vw - 210px), 500px" src="../../../assets/generated/optimized-images/aa/aa3addae00f5d055bad27cbe365efe93ac5945824b7ce4342b27fe3a40d11f56.webp" srcset="../../../assets/generated/optimized-images/42/42ef00cc746880ed614a5c57b88d241baf991693a7eb220f3b67015f418c49fc.webp 480w, ../../../assets/generated/optimized-images/aa/aa3addae00f5d055bad27cbe365efe93ac5945824b7ce4342b27fe3a40d11f56.webp 684w" width="684"/></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-11" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>對 N-bit multiplier，流程是：</p>
 <table>
@@ -6251,7 +6252,7 @@ product(乘積)        </p>
 </tbody>
 </table>
 <p>最容易錯的地方是：加法用的是「移位前的 multiplicand」，不是左移後的 multiplicand。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-12" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="4-第一版和優化版差在哪裡">4. 第一版和優化版差在哪裡？<a class="headerlink" href="#4-第一版和優化版差在哪裡" title="Permanent link"></a></h4>
 <table>
@@ -6333,7 +6334,7 @@ product(乘積)        </p>
 <p><code>1110 = 14</code></p>
 <p>所以硬體得到的是 <code>30 mod 16 = 14</code>，不是完整數學整數的 30。</p>
 <p>這不是 left shift 規則錯，而是 fixed-width arithmetic(固定位元寬度算術) 的結果。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-13" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="4-乘以不是-2-的次方時可以拆成-shiftadd">4. 乘以不是 2 的次方時，可以拆成 shift/add<a class="headerlink" href="#4-乘以不是-2-的次方時可以拆成-shiftadd" title="Permanent link"></a></h4>
 <p>例如要算 <code>3 × 7</code>。</p>
@@ -6739,7 +6740,7 @@ Multiplier bit 是 0 → 產生 0。</p>
 <li>較快乘法像是：先兩兩相加，再四組合併，再八組合併，像淘汰賽樹狀結構一樣收斂。</li>
 </ul>
 <p>所以 32 個部分乘積不一定要等 32 次加法延遲，而可以用大約 <code>log₂(32)=5</code> 層加法延遲完成。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-14" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>下面圖表可以仔細看。</p>
 <p>為何是 <code>log₂(乘數的bit數)</code> ？ 因為就算全部展開了，還是需要全部加在一起，加法只能兩兩相加，所以就是兩個一組，再兩個一組，最後就變成了 Log₂。</p>
@@ -6844,7 +6845,7 @@ Faster multiplier：多硬體，平行產生 partial products，再用 tree 加�
 <p>兩者都會把完整 64-bit 結果放進 <code>Hi:Lo</code>。</p>
 <p>重點不是「結果直接回到 rd」，而是：</p>
 <p><code>mult</code> / <code>multu</code> 執行後，答案先進 <code>Hi</code> 和 <code>Lo</code>。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-15" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="3-mflo-和-mfhi怎麼把答案拿回一般-register">3. <code>mflo</code> 和 <code>mfhi</code>：怎麼把答案拿回一般 register？<a class="headerlink" href="#3-mflo-和-mfhi怎麼把答案拿回一般-register" title="Permanent link"></a></h4>
 <p>因為 <code>Hi</code> 和 <code>Lo</code> 不是一般-purpose registers(通用暫存器)，所以如果程式要用乘積，就要用搬移指令取出來。</p>
@@ -7013,7 +7014,7 @@ Faster multiplier：多硬體，平行產生 partial products，再用 tree 加�
 <p>在二進位浮點的入門型態：</p>
 <p>1.xxxxx₂ × 2^E</p>
 <p>常見判斷：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-16" data-review="danger">
 <p class="admonition-title">Danger</p>
 <table>
 <thead>
@@ -7123,7 +7124,7 @@ Faster multiplier：多硬體，平行產生 partial products，再用 tree 加�
 <p><code>1.011...</code></p>
 <p>這就是 PDF viewer page 133 說的重點：IEEE 754 把常規化二進數中第一個 <code>1</code> 設為 implicit(隱藏)，讓 23-bit fraction 可以實際提供 24-bit significand 的效果。</p>
 <p>注意三個常見名詞：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-17" data-review="danger">
 <p class="admonition-title">Danger</p>
 <table>
 <thead>
@@ -7384,7 +7385,7 @@ Faster multiplier：多硬體，平行產生 partial products，再用 tree 加�
 </tr>
 </tbody>
 </table>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-18" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="小技巧">小技巧<a class="headerlink" href="#小技巧" title="Permanent link"></a></h4>
 <p>如何快速把 10 進位 exponent 轉成 2 進位？<br />
@@ -7806,9 +7807,10 @@ exponent 是 8 bit，8 bit 可以表示 255(2^8-1)，7 bit 可以表示 127(2^7-
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

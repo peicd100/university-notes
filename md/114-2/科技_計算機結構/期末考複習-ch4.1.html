@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>期末考複習 ch4.1 - PEICD100</title>
-      
-    
+  <title>其他學期筆記 · 114-2 · 科技_計算機結構 · 期末考整理 · 期末考複習 ch4.1 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -4863,7 +4864,7 @@ Chapter 4 開始換成 processor(處理器)：CPU 要怎麼真的執行指令？
 </tbody>
 </table>
 <p>所以 <code>lw</code> 的重點不是「把 immediate 寫進 register」，而是「用 base + offset 算出 memory address，再把 memory 裡的資料寫回 register」。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="為何-lw-的-imm-會需要是負數">為何 lw 的 imm 會需要是負數？<a class="headerlink" href="#為何-lw-的-imm-會需要是負數" title="Permanent link"></a></h4>
 <h5 id="1-直接答案">1. 直接答案<a class="headerlink" href="#1-直接答案" title="Permanent link"></a></h5>
@@ -5121,7 +5122,7 @@ Data Memory 在 <code>MemWr=1</code> 時把資料寫進去</p>
 </tbody>
 </table>
 <p>注意：有些課堂或表格會把 don't care 寫成 <code>X</code>。如果考試要求只能填 0/1，通常可以依老師表格指定填；但概念上它們是 don't care，因為 <code>sw</code> 根本不寫回 register file。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><code>RegWr</code> 和 <code>MemWr</code> (寫 Wr 的)是 register 和 memory 的 enable。<br />
 <code>MemtoReg</code> 是用來選要把 ALU result 還是 memory out 給 busW 的，因為 RegDst = 0 ，用 MemtoReg 選了誰要當 busW 也沒用，根本不會存到 Reg，所以在 sw 是 don't care。</p>
@@ -5530,7 +5531,7 @@ Data Memory 在 <code>MemWr=1</code> 時把資料寫進去</p>
 </tr>
 </tbody>
 </table>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="7-xdont-care-的考試判斷法">7. <code>x(don't care)</code> 的考試判斷法<a class="headerlink" href="#7-xdont-care-的考試判斷法" title="Permanent link"></a></h4>
 <p><code>x</code> 不是「不知道」，而是「這個信號在這條指令中不會影響結果」。</p>
@@ -5637,7 +5638,7 @@ Data Memory 在 <code>MemWr=1</code> 時把資料寫進去</p>
 <p><code>nPC_sel = 1</code></p>
 <p>但最後是否真的跳，要看：</p>
 <p><code>zero = 1</code> 還是 <code>zero = 0</code></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><img alt="alt text" data-peicd-full-src="../../../assets/generated/optimized-images/44/444365bbf9ba057e7bb590a95555a71d5e41631f4663b4b885a0802f3b960df1.webp" data-peicd-optimized-image="lossless" data-peicd-original-src="images/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4-1-1.png" decoding="async" height="458" loading="lazy" sizes="(max-width: 959px) calc(100vw - 48px), (max-width: 1219px) calc(70vw - 210px), 500px" src="../../../assets/generated/optimized-images/44/444365bbf9ba057e7bb590a95555a71d5e41631f4663b4b885a0802f3b960df1.webp" srcset="../../../assets/generated/optimized-images/98/98b540a60e76524516d2ab07e3bcf6932fc54536b19deb57933957489fd1af81.webp 480w, ../../../assets/generated/optimized-images/44/444365bbf9ba057e7bb590a95555a71d5e41631f4663b4b885a0802f3b960df1.webp 693w" width="693"/></p>
 <p>這圖有三個重點：<br />
@@ -5645,7 +5646,7 @@ Data Memory 在 <code>MemWr=1</code> 時把資料寫進去</p>
 2. <mark>nPC_sel 和 zero 要做 and 運算。</mark><br />
 3. imm 是直接進來 IFU，不是經過 busB，所以 ALUSrc 是 0。</p>
 </div>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="5-branch-target-address-怎麼算">5. Branch target address 怎麼算？<a class="headerlink" href="#5-branch-target-address-怎麼算" title="Permanent link"></a></h4>
 <p><code>beq</code> 的 target address(目標位址)不是單純 <code>imm16</code>。</p>
@@ -5670,7 +5671,7 @@ Data Memory 在 <code>MemWr=1</code> 時把資料寫進去</p>
 <p>如果 <code>zero = 1</code>，下一個 PC 是 <code>0x00400030</code>。<br />
 如果 <code>zero = 0</code>，下一個 PC 是 <code>0x00400024</code>。</p>
 </div>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-6" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="6-beq-的控制訊號總整理">6. <code>beq</code> 的控制訊號總整理<a class="headerlink" href="#6-beq-的控制訊號總整理" title="Permanent link"></a></h4>
 <p>對 <code>beq rs, rt, imm16</code>：</p>
@@ -5826,7 +5827,7 @@ branch target address 產生器：必須 sign-extend <code>imm16</code> 並左�
 <p><strong>datapath 是硬體路線，control signals 是開關。控制器根據 instruction bits 決定哪些開關要打開。</strong></p>
 <h3 id="3-控制訊號總表怎麼看">3. 控制訊號總表怎麼看？<a class="headerlink" href="#3-控制訊號總表怎麼看" title="Permanent link"></a></h3>
 <p>講義把目前這些指令的控制訊號整理成一張表。核心可以整理如下：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-7" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><mark>可以看一下這表格哪些有 don't care</mark></p>
 <table>
@@ -6013,7 +6014,7 @@ branch target address 產生器：必須 sign-extend <code>imm16</code> 並左�
 <p>第一，給你一條 instruction，問你控制訊號。<br />
 第二，給你控制表，問你某個訊號的 Boolean expression。<br />
 第三，問你為什麼某些訊號是 <code>don't care(x)</code>。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-8" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="結論-控制信號">結論-控制信號<a class="headerlink" href="#結論-控制信號" title="Permanent link"></a></h4>
 <p><img alt="alt text" data-peicd-optimized-image="lossless" decoding="async" height="207" loading="lazy" src="../../../assets/generated/optimized-images/0d/0d90d3d3c7c3e8f0ff315bb814376076eefdf68f1045095de83daaa05c67539b.webp" width="407"/></p>
@@ -6109,7 +6110,7 @@ branch target address 產生器：必須 sign-extend <code>imm16</code> 並左�
 </div>
 <h2 id="控制訊號小整理">⭐控制訊號小整理<a class="headerlink" href="#控制訊號小整理" title="Permanent link"></a></h2>
 <p><img alt="alt text" data-peicd-full-src="../../../assets/generated/optimized-images/f6/f6dcd6db419adcba7ccb9467e449a59ec41f58536468095261974c8593703ed2.webp" data-peicd-optimized-image="lossless" data-peicd-original-src="images/ch%204-4.png" decoding="async" height="630" loading="lazy" sizes="(max-width: 959px) calc(100vw - 48px), (max-width: 1219px) calc(70vw - 210px), 500px" src="../../../assets/generated/optimized-images/f6/f6dcd6db419adcba7ccb9467e449a59ec41f58536468095261974c8593703ed2.webp" srcset="../../../assets/generated/optimized-images/75/758747b2f02f15862dfe019c92093b3e1c863c211e04d8241cc4d2661a0e73d0.webp 480w, ../../../assets/generated/optimized-images/24/248cb4526a65f0a7f72d1c707274b3ba75edb0796f3a2e0760c2aed2769055cd.webp 960w, ../../../assets/generated/optimized-images/f6/f6dcd6db419adcba7ccb9467e449a59ec41f58536468095261974c8593703ed2.webp 1466w" width="1466"/></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-9" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>以下整理所有的訊號用途。</p>
 <h3 id="1-先給你總覽這張圖分成-5-類">1. 先給你總覽：這張圖分成 5 類<a class="headerlink" href="#1-先給你總覽這張圖分成-5-類" title="Permanent link"></a></h3>
@@ -6692,7 +6693,7 @@ branch target address 產生器：必須 sign-extend <code>imm16</code> 並左�
 </tr>
 </tbody>
 </table>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-10" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h5 id="4-考試辨識口訣">4. 考試辨識口訣<a class="headerlink" href="#4-考試辨識口訣" title="Permanent link"></a></h5>
 <table>
@@ -7182,9 +7183,10 @@ branch target address 產生器：必須 sign-extend <code>imm16</code> 並左�
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

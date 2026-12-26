@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>期末考重點 ch8 - PEICD100</title>
-      
-    
+  <title>其他學期筆記 · 114-2 · 電機_作業系統 · 期末考整理 · 期末考重點 ch8 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -5656,7 +5657,7 @@
 <p>第三個錯法：把這一頁和前一頁割裂。其實 p.7 是 p.6 execution-time binding 的延伸：p.6 說 local address 加 base register 得 physical address；p.7 正式把 CPU 產生的 address 稱為 logical address，把 memory 看到的 address 稱為 physical address。</p>
 <p>最短記法：</p>
 <p><strong>CPU 產生 logical address；memory 看到 physical address；MMU 負責中間轉換。</strong></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="mmumemory-management-unit記憶體管理單元-是啥">MMU(Memory-Management Unit，記憶體管理單元) 是啥？<a class="headerlink" href="#mmumemory-management-unit記憶體管理單元-是啥" title="Permanent link"></a></h4>
 <p>MMU 主要做 address translation(位址轉換) 和 protection check(保護檢查)</p>
@@ -5917,7 +5918,7 @@ CPU 產生 logical address = 346</p>
 </table>
 <p>最短記法：</p>
 <p><strong>Dynamic Loading 偏「程式設計師手動安排載入」；Dynamic Linking 偏「OS 幫多個程式共享函式庫」。</strong></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="bindinglinkingloading-要怎麼區分">Binding、Linking、Loading 要怎麼區分<a class="headerlink" href="#bindinglinkingloading-要怎麼區分" title="Permanent link"></a></h4>
 <h5 id="1-直接區分法">1. 直接區分法<a class="headerlink" href="#1-直接區分法" title="Permanent link"></a></h5>
@@ -6032,7 +6033,7 @@ Swapping 不是把 process 刪掉，也不是 process 結束。<br />
 <p><strong>Swapping temporarily moves a process out of main memory to a backing store and later brings it back into memory for continued execution.</strong></p>
 <hr />
 <h3 id="3-為什麼-swapping-很花時間">3. 為什麼 Swapping 很花時間？<a class="headerlink" href="#3-為什麼-swapping-很花時間" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>p.13 接著算 swapping transfer time(置換傳輸時間)。</p>
 <p>核心公式很直覺：</p>
@@ -6525,7 +6526,7 @@ Swapping 不是把 process 刪掉，也不是 process 結束。<br />
 <p><strong>External fragmentation 不是小問題，它可能造成相當比例的記憶體被浪費。</strong></p>
 <p>考試寫概念時可以說：</p>
 <p><strong>The 50-percent rule states that for N allocated blocks, about 0.5N additional blocks may be lost due to fragmentation, so roughly one-third of memory may be unusable.</strong></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>N 是有分配，可能有 0.5N 沒分配，總共是 1.5N ，0.5N 在 1.5N裡面佔了 &#8531;，所以總空間會有 &#8531; 沒有被利用</p>
 </div>
@@ -6680,7 +6681,7 @@ Page memory management 的方向是把 process 切成固定大小的 pieces，�
 <p>前面 contiguous allocation(連續配置)把 process 當成「一整塊」記憶體來配置。</p>
 <p>Segmentation(分段)換一個角度：</p>
 <p><strong>程式本來就不是一團混在一起的東西，而是由不同 logical parts(邏輯部分)組成。</strong></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>例如 C 程式編譯後，常見可以分成：</p>
 <table>
@@ -6743,7 +6744,7 @@ Page memory management 的方向是把 process 切成固定大小的 pieces，�
 </tbody>
 </table>
 <p>這跟前面 relocation register / limit register 很像，但差別是：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-6" data-review="danger">
 <p class="admonition-title">Danger</p>
 <ul>
 <li>前面 contiguous allocation 是整個 process 一組 base / limit。</li>
@@ -6828,7 +6829,7 @@ Page memory management 的方向是把 process 切成固定大小的 pieces，�
 <p>所以若 length = <code>600</code>，合法 offset 是 <code>0 ~ 599</code>。<br />
 offset = <code>600</code> 本身不合法。</p>
 <hr />
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-7" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="5-非題目型示範先看一個簡化版">5. 非題目型示範：先看一個簡化版<a class="headerlink" href="#5-非題目型示範先看一個簡化版" title="Permanent link"></a></h4>
 <p>假設 segment table 是：</p>
@@ -7132,7 +7133,7 @@ Paging 只把 <code>page number p</code> 換成 <code>frame number f</code>。</
 </ul>
 <p><code>3085</code> 落在 page 3，而且距離 page 3 開頭 <code>3072</code> 差 <code>13</code>。</p>
 <hr />
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-8" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="7-paging-的優點與缺點">7. Paging 的優點與缺點<a class="headerlink" href="#7-paging-的優點與缺點" title="Permanent link"></a></h4>
 <p>講義 p.28 ~ p.29 列出 Paging 的優缺點。</p>
@@ -7483,7 +7484,7 @@ Paging 只把 <code>page number p</code> 換成 <code>frame number f</code>。</
 <p><code>TLB hit</code>：TLB 找到 <code>p → f</code>，直接形成 <code>&lt;f, d&gt;</code>。<br />
 <code>TLB miss</code>：TLB 找不到，必須查 page table，再形成 <code>&lt;f, d&gt;</code>。</p>
 <p>TLB 的目的：減少每次 address translation 都要查 memory 中 page table 的成本。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-9" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="所以-tlbtranslation-look-aside-buffer-只是一個類似-cache-一樣輔助加速的東西對不對實際上資料還是在-main-memory">所以 TLB(Translation Look-aside Buffer) 只是一個類似 cache 一樣，輔助加速的東西對不對，實際上資料還是在 main memory。<a class="headerlink" href="#所以-tlbtranslation-look-aside-buffer-只是一個類似-cache-一樣輔助加速的東西對不對實際上資料還是在-main-memory" title="Permanent link"></a></h4>
 <p>對，你的理解正確</p>
@@ -7661,7 +7662,7 @@ Paging 只把 <code>page number p</code> 換成 <code>frame number f</code>。</
 <li>P3 正在編輯 C 檔案。</li>
 </ul>
 <p>它們雖然執行同一份 editor code，但各自的檔案內容、游標位置、變數狀態不同，所以 data pages 不能全部指到同一份 frame。否則一個 process 改資料，其他 process 也會被影響。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-10" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="5-這一頁和前面-fragmentation-比較的連結">5. 這一頁和前面 fragmentation 比較的連結<a class="headerlink" href="#5-這一頁和前面-fragmentation-比較的連結" title="Permanent link"></a></h4>
 <p>到目前為止，三種 memory allocation 可以這樣先記：</p>
@@ -7845,7 +7846,7 @@ outer page table 只會告訴你去哪一個 second-level page table，還沒有
 <code>d</code>：offset，不變。</p>
 <p>目的：減少巨大且稀疏 page table 必須整張常駐 memory 的浪費。</p>
 <h3 id="錯題">錯題<a class="headerlink" href="#錯題" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-11" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="q"><mark>Q:</mark><a class="headerlink" href="#q" title="Permanent link"></a></h4>
 <p>In a two-level paging system with 4-KB pages and 4-byte page table entries, explain why one page table page can contain 2^10 entries. Your answer should show the calculation.</p>
@@ -8322,7 +8323,7 @@ P2 entry 指到 P1 table。<br />
 <p>第三個錯法是把 P4/P3/P2/P1 當成 frame number。它們不是 frame number，而是每一層 page table 的 index(索引)。</p>
 <h3 id="考古題">考古題<a class="headerlink" href="#考古題" title="Permanent link"></a></h3>
 <h4 id="q_1"><mark>Q:</mark><a class="headerlink" href="#q_1" title="Permanent link"></a></h4>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-12" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>Compare the main memory organization schemes of contiguous memory allocation, pure segmentation, and pure paging with respect to the following issues:</p>
 <p>external fragmentation<br />
@@ -8776,9 +8777,10 @@ ability to share code across processes</p>
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

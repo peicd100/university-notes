@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>L09 - PEICD100</title>
-      
-    
+  <title>離散 · L09 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -4914,43 +4915,43 @@
 </ol>
 <h3 id="11-先理解生成函數"><strong>1.1 先理解生成函數</strong><a class="headerlink" href="#11-先理解生成函數" title="Permanent link"></a></h3>
 <p>假設我們有一個數列：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-1" data-review="formula">\[
 1,1,1,1,1,\ldots 
 \]</pre>
 <p>我們可以把它寫成：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-2" data-review="formula">\[
 f(x)=1+x+x^2+x^3+\cdots 
 \]</pre>
 <p>這就是它的 Generating Function（生成函數）。</p>
 <p>利用無限等比級數公式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-3" data-review="formula">\[
 1+r+r^2+r^3+\cdots=\frac{1}{1-r} 
 \]</pre>
 <p>令 <span class="arithmatex">\(r=x\)</span>，就得到：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-4" data-review="formula">\[
 \boxed{f(x)=\frac{1}{1-x}} 
 \]</pre>
 <p><strong>重要觀念：</strong></p>
 <p>生成函數中，<span class="arithmatex">\(x^n\)</span> 前面的係數，就是數列第 <span class="arithmatex">\(n\)</span> 項。</p>
 <p>例如：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-5" data-review="formula">\[
 f(x)=1+2x+4x^2+8x^3+\cdots 
 \]</pre>
 <p>對應的數列就是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-6" data-review="formula">\[
 1,2,4,8,\ldots 
 \]</pre>
 <h3 id="12-老師的技巧把-x-替換成-2x"><strong>1.2 老師的技巧：把&#x20;</strong><span class="arithmatex">\(x\)</span><strong>&#x20;替換成&#x20;</strong><span class="arithmatex">\(2x\)</span><a class="headerlink" href="#12-老師的技巧把-x-替換成-2x" title="Permanent link"></a></h3>
 <p>原本：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-7" data-review="formula">\[
 f(x)=1+x+x^2+x^3+\cdots 
 \]</pre>
 <p>現在把每個 <span class="arithmatex">\(x\)</span> 替換成 <span class="arithmatex">\(2x\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-8" data-review="formula">\[
 \begin{aligned} f(2x) &amp;=1+2x+(2x)^2+(2x)^3+\cdots\\\ &amp;=1+2x+4x^2+8x^3+\cdots \end{aligned} 
 \]</pre>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-9" data-review="formula">\[
 \boxed{f(2x)=\frac{1}{1-2x}} 
 \]</pre>
 <p><strong>觀察替換前後的變化</strong></p>
@@ -4993,46 +4994,46 @@ f(x)=1+x+x^2+x^3+\cdots
 <p><strong>替換後產生了 1、2、4、8、16……</strong></p>
 <h3 id="13-為什麼替換後會變成-2n"><strong>1.3 為什麼替換後會變成&#x20;</strong><span class="arithmatex">\(2^n\)</span><strong>？</strong><a class="headerlink" href="#13-為什麼替換後會變成-2n" title="Permanent link"></a></h3>
 <p>關鍵在於：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-10" data-review="formula">\[
 x^n\longrightarrow(2x)^n 
 \]</pre>
 <p>利用次方運算：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-11" data-review="formula">\[
 (2x)^n=2^n x^n 
 \]</pre>
 <p>所以每一項的係數都會乘上 <span class="arithmatex">\(2^n\)</span>。</p>
 <p>這就是為什麼我們能夠產生：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-12" data-review="formula">\[
 1,2,2^2,2^3,\ldots 
 \]</pre>
 <h3 id="14-推廣成一般公式"><strong>1.4 推廣成一般公式</strong><a class="headerlink" href="#14-推廣成一般公式" title="Permanent link"></a></h3>
 <p>如果我們不是替換成 <span class="arithmatex">\(2x\)</span>，而是替換成 <span class="arithmatex">\(ax\)</span>，就會得到：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-13" data-review="formula">\[
 \begin{aligned} f(ax) &amp;=1+ax+(ax)^2+(ax)^3+\cdots\\\ &amp;=1+ax+a^2x^2+a^3x^3+\cdots \end{aligned} 
 \]</pre>
 <p>因此：</p>
 <p>必須記住</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-14" data-review="formula">\[
 \boxed{ 1+ax+a^2x^2+\cdots =\frac{1}{1-ax} } 
 \]</pre>
 <p>對應的數列：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-15" data-review="formula">\[
 \boxed{1,a,a^2,a^3,\ldots} 
 \]</pre>
 <p><strong>考試速記：</strong></p>
 <p>看到數列：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-16" data-review="formula">\[
 1,a,a^2,a^3,\ldots 
 \]</pre>
 <p>直接寫：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-17" data-review="formula">\[
 \boxed{f(x)=\frac{1}{1-ax}} 
 \]</pre>
 <p>這是利用無限等比級數與變數代換得到的。</p>
 <h2 id="15-輪到你練習"><strong>1.5 輪到你練習</strong><a class="headerlink" href="#15-輪到你練習" title="Permanent link"></a></h2>
 <p>[Generated: 依照老師 Example 9.5 的變數代換技巧]</p>
 <p>已知數列：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-18" data-review="formula">\[
 1,5,25,125,625,\ldots 
 \]</pre>
 <p>請寫出這個數列的 Generating Function（生成函數）。</p>
@@ -5046,36 +5047,36 @@ x^n\longrightarrow(2x)^n
 <p><strong>我們可以透過生成函數的加減，直接修改數列中指定位置的係數，而不影響其他位置。</strong></p>
 <h3 id="21-從上一個生成函數開始"><strong>2.1 從上一個生成函數開始</strong><a class="headerlink" href="#21-從上一個生成函數開始" title="Permanent link"></a></h3>
 <p>我們已經知道：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-19" data-review="formula">\[
 f(x)=\frac{1}{1-x} 
 \]</pre>
 <p>展開：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-20" data-review="formula">\[
 f(x)=1+x+x^2+x^3+x^4+\cdots 
 \]</pre>
 <p>對應數列：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-21" data-review="formula">\[
 \boxed{1,1,1,1,1,\ldots} 
 \]</pre>
 <h3 id="22-第一個例子減掉-x2"><strong>2.2 第一個例子：減掉&#x20;</strong><span class="arithmatex">\(x^2\)</span><a class="headerlink" href="#22-第一個例子減掉-x2" title="Permanent link"></a></h3>
 <p>老師定義：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-22" data-review="formula">\[
 g(x)=f(x)-x^2 
 \]</pre>
 <p>代入：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-23" data-review="formula">\[
 g(x)=\frac{1}{1-x}-x^2 
 \]</pre>
 <p>因為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-24" data-review="formula">\[
 f(x)=1+x+x^2+x^3+x^4+\cdots 
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-25" data-review="formula">\[
 \begin{aligned} g(x) &amp;=1+x+x^2+x^3+\cdots-x^2\\\ &amp;=1+x+0x^2+x^3+x^4+\cdots \end{aligned} 
 \]</pre>
 <p>因此新的數列是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-26" data-review="formula">\[
 \boxed{1,1,0,1,1,\ldots} 
 \]</pre>
 <p><strong>觀察係數的變化</strong></p>
@@ -5120,45 +5121,45 @@ f(x)=1+x+x^2+x^3+x^4+\cdots
 <p>注意：<span class="arithmatex">\(x^2\)</span> 的係數是數列的第三個位置，因為生成函數從 <span class="arithmatex">\(x^0\)</span> 開始。</p>
 <h3 id="23-第二個例子加上-2x3"><strong>2.3 第二個例子：加上&#x20;</strong><span class="arithmatex">\(2x^3\)</span><a class="headerlink" href="#23-第二個例子加上-2x3" title="Permanent link"></a></h3>
 <p>老師接著定義：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-27" data-review="formula">\[
 h(x)=f(x)+2x^3 
 \]</pre>
 <p>代入：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-28" data-review="formula">\[
 h(x)=1+x+x^2+x^3+\cdots+2x^3 
 \]</pre>
 <p>整理：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-29" data-review="formula">\[
 \begin{aligned} h(x) &amp;=1+x+x^2+(1+2)x^3+x^4+\cdots\\\ &amp;=1+x+x^2+3x^3+x^4+\cdots \end{aligned} 
 \]</pre>
 <p>因此新的數列：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-30" data-review="formula">\[
 \boxed{1,1,1,3,1,\ldots} 
 \]</pre>
 <p>為什麼第三個例子變成 3？</p>
 <p>因為原本 <span class="arithmatex">\(x^3\)</span> 的係數就是 1，現在再加上 2：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-31" data-review="formula">\[
 1+2=3 
 \]</pre>
 <h3 id="24-推廣成一般規則"><strong>2.4 推廣成一般規則</strong><a class="headerlink" href="#24-推廣成一般規則" title="Permanent link"></a></h3>
 <p>假設：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-32" data-review="formula">\[
 f(x)=a_0+a_1x+a_2x^2+\cdots 
 \]</pre>
 <p>如果我們加上：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-33" data-review="formula">\[
 cx^k 
 \]</pre>
 <p>就只有第 <span class="arithmatex">\(k\)</span> 次方的係數會增加 <span class="arithmatex">\(c\)</span>。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-34" data-review="formula">\[
 \boxed{f(x)+cx^k} 
 \]</pre>
 <p>代表：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-35" data-review="formula">\[
 \boxed{a_k\longrightarrow a_k+c} 
 \]</pre>
 <p>同理，減去 <span class="arithmatex">\(cx^k\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-36" data-review="formula">\[
 \boxed{a_k\longrightarrow a_k-c} 
 \]</pre>
 <p>這就是老師所說，透過生成函數的組合，可以製造出不同的數列。</p>
@@ -5186,11 +5187,11 @@ cx^k
 <h3 id="26-輪到你練習"><strong>2.6 輪到你練習</strong><a class="headerlink" href="#26-輪到你練習" title="Permanent link"></a></h3>
 <p>[Generated: 依照老師本段加減生成函數的技巧]</p>
 <p>已知：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-37" data-review="formula">\[
 f(x)=\frac{1}{1-x} 
 \]</pre>
 <p>現在定義：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-38" data-review="formula">\[
 g(x)=f(x)-x^3+4x^5 
 \]</pre>
 <p>請寫出：</p>
@@ -5206,7 +5207,7 @@ g(x)=f(x)-x^3+4x^5
 <p>主線位置：逐字稿_09_1211.txt／Session 09／字幕 80–108／00:10:07.500–00:13:33.200</p>
 <h3 id="31-老師提出的問題"><strong>3.1 老師提出的問題</strong><a class="headerlink" href="#31-老師提出的問題" title="Permanent link"></a></h3>
 <p>老師給了一個數列：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-39" data-review="formula">\[
 0,2,6,12,20,30,42,\ldots 
 \]</pre>
 <p>如果今天要你算第 10001 項，直接一個一個算顯然很麻煩。</p>
@@ -5259,38 +5260,38 @@ g(x)=f(x)-x^3+4x^5
 </tbody>
 </table>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-40" data-review="formula">\[
 \boxed{a_n=n^2+n} 
 \]</pre>
 <h3 id="32-回顧老師已經教過的兩個公式"><strong>3.2 回顧老師已經教過的兩個公式</strong><a class="headerlink" href="#32-回顧老師已經教過的兩個公式" title="Permanent link"></a></h3>
 <p>老師從 Example 9.5(c)、(d) 使用兩個已知的生成函數。</p>
 <p><strong>公式一：數列&#x20;</strong><span class="arithmatex">\(0,1,2,3,4,\ldots\)</span></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-41" data-review="formula">\[
 0+x+2x^2+3x^3+4x^4+\cdots 
 \]</pre>
 <p>它的生成函數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-42" data-review="formula">\[
 \boxed{\frac{x}{(1-x)^2}} 
 \]</pre>
 <p>也就是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-43" data-review="formula">\[
 \sum_{n=0}^{\infty}nx^n =\frac{x}{(1-x)^2} 
 \]</pre>
 <p><strong>公式二：平方數列&#x20;</strong><span class="arithmatex">\(0,1,4,9,16,\ldots\)</span></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-44" data-review="formula">\[
 0+x+4x^2+9x^3+16x^4+\cdots 
 \]</pre>
 <p>它的生成函數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-45" data-review="formula">\[
 \boxed{\frac{x(x+1)}{(1-x)^3}} 
 \]</pre>
 <p>也就是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-46" data-review="formula">\[
 \sum_{n=0}^{\infty}n^2x^n =\frac{x(x+1)}{(1-x)^3} 
 \]</pre>
 <h3 id="33-老師的核心技巧把兩個生成函數相加"><strong>3.3 老師的核心技巧：把兩個生成函數相加</strong><a class="headerlink" href="#33-老師的核心技巧把兩個生成函數相加" title="Permanent link"></a></h3>
 <p>我們想要的是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-47" data-review="formula">\[
 a_n=n^2+n 
 \]</pre>
 <p>而我們已經有：</p>
@@ -5299,30 +5300,30 @@ a_n=n^2+n
 <li><span class="arithmatex">\(n\)</span> 的生成函數。</li>
 </ul>
 <p>既然兩個數列相加可以得到 <span class="arithmatex">\(n^2+n\)</span>，那麼它們的生成函數也可以相加！</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-48" data-review="formula">\[
 \begin{aligned} G(x) &amp;=\frac{x(x+1)}{(1-x)^3} +\frac{x}{(1-x)^2} \end{aligned} 
 \]</pre>
 <p>這裡的原理其實很簡單：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-49" data-review="formula">\[
 \begin{aligned} &amp;(x+4x^2+9x^3+\cdots)\\\ +&amp;(x+2x^2+3x^3+\cdots)\\\ ={}&amp;2x+6x^2+12x^3+\cdots \end{aligned} 
 \]</pre>
 <p>每個相同次方的係數直接相加。</p>
 <p>因此就會得到：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-50" data-review="formula">\[
 0,2,6,12,20,\ldots 
 \]</pre>
 <h3 id="34-老師最後的化簡"><strong>3.4 老師最後的化簡</strong><a class="headerlink" href="#34-老師最後的化簡" title="Permanent link"></a></h3>
 <p>接下來把兩個分式通分：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-51" data-review="formula">\[
 \begin{aligned} G(x) &amp;=\frac{x(x+1)}{(1-x)^3} +\frac{x}{(1-x)^2}\\[6pt] &amp;=\frac{x(x+1)+x(1-x)}{(1-x)^3}\\[6pt] &amp;=\frac{x^2+x+x-x^2}{(1-x)^3}\\[6pt] &amp;=\boxed{\frac{2x}{(1-x)^3}} \end{aligned} 
 \]</pre>
 <p>本知識點最重要的結論</p>
 <p>如果：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-52" data-review="formula">\[
 a_n=n^2+n 
 \]</pre>
 <p>那麼它的生成函數就是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-53" data-review="formula">\[
 \boxed{G(x)=\frac{2x}{(1-x)^3}} 
 \]</pre>
 <p><strong>記住：數列相加，對應生成函數相加。</strong></p>
@@ -5352,11 +5353,11 @@ a_n=n^2+n
 <h3 id="36-輪到你練習"><strong>3.6 輪到你練習</strong><a class="headerlink" href="#36-輪到你練習" title="Permanent link"></a></h3>
 <p>[Generated: 依照老師 Example 9.5(c)、(d) 的組合技巧]</p>
 <p>假設：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-54" data-review="formula">\[
 a_n=2n^2+n 
 \]</pre>
 <p>請利用剛剛學過的兩個生成函數公式，求出：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-55" data-review="formula">\[
 \boxed{G(x)=\sum_{n=0}^{\infty}(2n^2+n)x^n} 
 \]</pre>
 <p>要求：寫出兩個生成函數的組合過程，並化簡成一個分式。</p>
@@ -5364,10 +5365,10 @@ a_n=2n^2+n
 <p>上一題（<span class="arithmatex">\(2n^2+n\)</span> 的生成函數）先標記為 <strong>SKIPPED（跳過／未評量）</strong>，我們繼續。</p>
 <h2 id="-4-負次方二項式展開negative-binomial-expansion-如何求無限展開式中的特定係數"><strong>⭐ 4. 負次方二項式展開（Negative Binomial Expansion）— 如何求無限展開式中的特定係數？</strong><a class="headerlink" href="#-4-負次方二項式展開negative-binomial-expansion-如何求無限展開式中的特定係數" title="Permanent link"></a></h2>
 <p>主線位置：逐字稿_09_1211.txt／Session 09／字幕 109–159／00:13:39.500–00:23:59.800</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
 <p class="admonition-title">Danger | 這公式要背</p>
 <p>這一段老師開始介紹一個很重要的公式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-56" data-review="formula">\[
 \boxed{
 (1+x)^{-n}
 =
@@ -5379,27 +5380,27 @@ a_n=2n^2+n
 </div>
 <h3 id="41-先回顧普通組合公式"><strong>4.1 先回顧普通組合公式</strong><a class="headerlink" href="#41-先回顧普通組合公式" title="Permanent link"></a></h3>
 <p>你以前學過：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-57" data-review="formula">\[
 \boxed{
 \binom nr=\frac{n!}{r!(n-r)!}
 }
 \]</pre>
 <p>例如：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-58" data-review="formula">\[
 \binom 52=\frac{5!}{2!3!}=10
 \]</pre>
 <p>這裡的 <span class="arithmatex">\(n,r\)</span> 都是一般非負整數，且 <span class="arithmatex">\(0\leq r\leq n\)</span>。</p>
 <p>但是老師現在要介紹：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-59" data-review="formula">\[
 \binom{-n}{r}
 \]</pre>
 <p>上面這個負數當作上標的組合符號，是什麼意思？</p>
 <h3 id="42-負數也可以放在組合符號上面"><strong>4.2 負數也可以放在組合符號上面？</strong><a class="headerlink" href="#42-負數也可以放在組合符號上面" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
 <p class="admonition-title">Danger | 這定義對於分數和負數可以用</p>
 <p>這裡使用的是 Generalized Binomial Coefficient（廣義二項式係數）。</p>
 <p>它的定義是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-60" data-review="formula">\[
 \boxed{
 \binom ar
 =
@@ -5409,7 +5410,7 @@ a_n=2n^2+n
 </div>
 <p>注意，這是廣義定義，不代表真的從負數個物品中選東西。</p>
 <p>例如：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-61" data-review="formula">\[
 \begin{aligned}
 \binom{-3}{2}
 &amp;=\frac{(-3)(-4)}{2!}\\
@@ -5420,27 +5421,27 @@ a_n=2n^2+n
 <h3 id="43-老師介紹的重要公式"><strong>4.3 老師介紹的重要公式</strong><a class="headerlink" href="#43-老師介紹的重要公式" title="Permanent link"></a></h3>
 <p>現在假設上面是負的整數 <span class="arithmatex">\(-n\)</span>。</p>
 <p>根據剛剛的定義：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-62" data-review="formula">\[
 \binom{-n}{r}
 =
 \frac{(-n)(-n-1)\cdots(-n-r+1)}{r!}
 \]</pre>
 <p>把每個負號提出來：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-63" data-review="formula">\[
 =(-1)^r
 \frac{n(n+1)\cdots(n+r-1)}{r!}
 \]</pre>
 <p>而後面的部分，其實就是普通的組合公式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-64" data-review="formula">\[
 \frac{n(n+1)\cdots(n+r-1)}{r!}
 =
 \binom{n+r-1}{r}
 \]</pre>
 <p>所以：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
 <p class="admonition-title">Danger | 這也要背</p>
 <p>老師這段的重要公式</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-65" data-review="formula">\[
 \boxed{
 \binom{-n}{r}
 =
@@ -5453,17 +5454,17 @@ a_n=2n^2+n
 <p>因為普通組合公式比較容易計算，而且可以把負數上標轉換成正數上標。</p>
 <h3 id="44-推導出負次方的生成函數"><strong>4.4 推導出負次方的生成函數</strong><a class="headerlink" href="#44-推導出負次方的生成函數" title="Permanent link"></a></h3>
 <p>老師接著介紹：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-66" data-review="formula">\[
 (1+x)^{-n}
 \]</pre>
 <p>利用二項式展開：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-67" data-review="formula">\[
 (1+x)^{-n}
 =
 \sum_{r=0}^{\infty}\binom{-n}{r}x^r
 \]</pre>
 <p>再把剛剛的公式代入：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-68" data-review="formula">\[
 \boxed{
 (1+x)^{-n}
 =
@@ -5473,14 +5474,14 @@ a_n=2n^2+n
 \]</pre>
 <p>這就是 Negative Binomial Expansion。</p>
 <p>例如令 <span class="arithmatex">\(n=2\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-69" data-review="formula">\[
 \begin{aligned}
 (1+x)^{-2}
 &amp;=1-2x+3x^2-4x^3+5x^4+\cdots
 \end{aligned}
 \]</pre>
 <p>對應係數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-70" data-review="formula">\[
 1,-2,3,-4,5,\ldots
 \]</pre>
 <p>你可以看到：</p>
@@ -5492,33 +5493,33 @@ a_n=2n^2+n
 <p>Transcript 133–156</p>
 <p>老師提出：</p>
 <p>求下面展開式中，<span class="arithmatex">\(x^5\)</span> 的係數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-71" data-review="formula">\[
 \boxed{(1-2x)^{-7}}
 \]</pre>
 <p>這題如果直接展開會很麻煩。</p>
 <p>老師使用的是前面學過的 Substitution（變數代換）。</p>
 <p><strong>Step 1：把它變成我們熟悉的形式</strong></p>
 <p>我們已經知道：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-72" data-review="formula">\[
 (1+x)^{-n}
 \]</pre>
 <p>所以令：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-73" data-review="formula">\[
 y=-2x
 \]</pre>
 <p>原式就變成：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-74" data-review="formula">\[
 (1+y)^{-7}
 \]</pre>
 <p><strong>Step 2：套用負次方二項式公式</strong></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-75" data-review="formula">\[
 (1+y)^{-7}
 =
 \sum_{r=0}^{\infty}
 \binom{-7}{r}y^r
 \]</pre>
 <p>代入 <span class="arithmatex">\(y=-2x\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-76" data-review="formula">\[
 (1-2x)^{-7}
 =
 \sum_{r=0}^{\infty}
@@ -5526,15 +5527,15 @@ y=-2x
 \]</pre>
 <p><strong>Step 3：找出 <span class="arithmatex">\(x^5\)</span> 的係數</strong></p>
 <p>我們要的是 <span class="arithmatex">\(x^5\)</span>，所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-77" data-review="formula">\[
 r=5
 \]</pre>
 <p>因此係數就是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-78" data-review="formula">\[
 \binom{-7}{5}(-2)^5
 \]</pre>
 <p>利用剛剛的公式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-79" data-review="formula">\[
 \begin{aligned}
 &amp;=(-1)^5\binom{7+5-1}{5}(-2)^5\\
 &amp;=-\binom{11}{5}\times(-32)\\
@@ -5543,19 +5544,19 @@ r=5
 \end{aligned}
 \]</pre>
 <p>最後答案</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-80" data-review="formula">\[
 \boxed{[x^5](1-2x)^{-7}=14784}
 \]</pre>
 <p><span class="arithmatex">\([x^5]\)</span> 表示取出 <span class="arithmatex">\(x^5\)</span> 的係數。</p>
 <h3 id="46-考試速記"><strong>4.6 考試速記</strong><a class="headerlink" href="#46-考試速記" title="Permanent link"></a></h3>
 <p>遇到這種形式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-81" data-review="formula">\[
 (1-ax)^{-n}
 \]</pre>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
 <p class="admonition-title">Danger | 最重要的公式</p>
 <p>可以直接使用：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-82" data-review="formula">\[
 \boxed{
 [x^r](1-ax)^{-n}
 =
@@ -5573,7 +5574,7 @@ r=5
 <h3 id="47-輪到你練習"><strong>4.7 輪到你練習</strong><a class="headerlink" href="#47-輪到你練習" title="Permanent link"></a></h3>
 <p>&#91;Adapted from: 老師 12/11 課堂例題&#93;</p>
 <p>求下面展開式中，<span class="arithmatex">\(x^4\)</span> 的係數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-83" data-review="formula">\[
 \boxed{(1-3x)^{-5}}
 \]</pre>
 <p>要求：使用今天學的 Negative Binomial Expansion，寫出組合公式與代入過程。</p>
@@ -5584,18 +5585,18 @@ r=5
 <h3 id="61-課本原題"><strong>6.1 課本原題</strong><a class="headerlink" href="#61-課本原題" title="Permanent link"></a></h3>
 <p><strong>Example 9.10</strong></p>
 <p>Determine the coefficient of <span class="arithmatex">\(x^{15}\)</span> in</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-84" data-review="formula">\[
 f(x)=(x^2+x^3+x^4+\cdots)^4.
 \]</pre>
 <p>中文：求下列生成函數中 <span class="arithmatex">\(x^{15}\)</span> 的係數。</p>
 <h3 id="62-核心觀念乘上-xk-會造成次方位移"><strong>6.2 核心觀念：乘上</strong> <span class="arithmatex">\(x^k\)</span> <strong>會造成次方位移</strong><a class="headerlink" href="#62-核心觀念乘上-xk-會造成次方位移" title="Permanent link"></a></h3>
 <p>我們已經知道：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-85" data-review="formula">\[
 1+x+x^2+x^3+\cdots=\frac{1}{1-x}
 \]</pre>
 <p>但是這道題目的括號內是從 <span class="arithmatex">\(x^2\)</span> 開始，而不是從 1 開始。</p>
 <p>因此老師先提出 <span class="arithmatex">\(x^2\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-86" data-review="formula">\[
 \begin{aligned}
 x^2+x^3+x^4+\cdots
 &amp;=x^2(1+x+x^2+\cdots)\\
@@ -5605,7 +5606,7 @@ x^2+x^3+x^4+\cdots
 <p><img alt="" decoding="async" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22%26quot%3BPEICD%20Local%203%20Latin%26quot%3B%2C%20%26quot%3BPEICD%20Local%204%20CJK%26quot%3B%2C%20%26quot%3BNoto%20Sans%20TC%26quot%3B%2C%20%26quot%3BNoto%20Sans%20CJK%20TC%26quot%3B%2C%20%26quot%3BCascadia%20Mono%26quot%3B%2C%20%26quot%3BMicrosoft%20JhengHei%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb%28237%2C%20237%2C%20237%29%22%20viewBox%3D%220%200%20340%20145%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctext%20x%3D%226%22%20y%3D%2218%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%3E%E5%8E%9F%E6%9C%AC%E7%9A%84%E7%94%9F%E6%88%90%E5%87%BD%E6%95%B8%3C%2Ftext%3E%3Crect%20x%3D%228%22%20y%3D%2228%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2248%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Crect%20x%3D%2262%22%20y%3D%2228%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2284%22%20y%3D%2248%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%3C%2Ftext%3E%3Crect%20x%3D%22116%22%20y%3D%2228%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22138%22%20y%3D%2248%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%C2%B2%3C%2Ftext%3E%3Crect%20x%3D%22170%22%20y%3D%2228%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22192%22%20y%3D%2248%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%C2%B3%3C%2Ftext%3E%3Crect%20x%3D%22224%22%20y%3D%2228%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22246%22%20y%3D%2248%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%E2%81%B4%3C%2Ftext%3E%3Crect%20x%3D%22278%22%20y%3D%2228%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%2248%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%E2%81%B5%3C%2Ftext%3E%3Cpath%20d%3D%22M30%2062%20L138%20102%22%20fill%3D%22none%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M131%20102%20L138%20102%20L133%2096%22%20fill%3D%22none%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M84%2062%20L192%20102%22%20fill%3D%22none%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M185%20102%20L192%20102%20L187%2096%22%20fill%3D%22none%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M138%2062%20L246%20102%22%20fill%3D%22none%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M239%20102%20L246%20102%20L241%2096%22%20fill%3D%22none%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M192%2062%20L300%20102%22%20fill%3D%22none%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M293%20102%20L300%20102%20L295%2096%22%20fill%3D%22none%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22115%22%20y%3D%2268%22%20width%3D%22110%22%20height%3D%2225%22%20rx%3D%225%22%20fill%3D%22%23101010%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%2285%22%20fill%3D%22%23ffffff%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3E%C3%97%20x%C2%B2%EF%BC%9A%E5%90%91%E5%8F%B3%E7%A7%BB%E5%85%A9%E6%A0%BC%3C%2Ftext%3E%3Crect%20x%3D%228%22%20y%3D%22108%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22none%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23888888%22%20stroke-dasharray%3D%223%203%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%22128%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E0%3C%2Ftext%3E%3Crect%20x%3D%2262%22%20y%3D%22108%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22none%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23888888%22%20stroke-dasharray%3D%223%203%22%2F%3E%3Ctext%20x%3D%2284%22%20y%3D%22128%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E0%3C%2Ftext%3E%3Crect%20x%3D%22116%22%20y%3D%22108%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%230891b2%22%20stroke-dasharray%3D%220%22%2F%3E%3Ctext%20x%3D%22138%22%20y%3D%22128%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%C2%B2%3C%2Ftext%3E%3Crect%20x%3D%22170%22%20y%3D%22108%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%230891b2%22%20stroke-dasharray%3D%220%22%2F%3E%3Ctext%20x%3D%22192%22%20y%3D%22128%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%C2%B3%3C%2Ftext%3E%3Crect%20x%3D%22224%22%20y%3D%22108%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%230891b2%22%20stroke-dasharray%3D%220%22%2F%3E%3Ctext%20x%3D%22246%22%20y%3D%22128%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%E2%81%B4%3C%2Ftext%3E%3Crect%20x%3D%22278%22%20y%3D%22108%22%20width%3D%2244%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%230891b2%22%20stroke-dasharray%3D%220%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22128%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%E2%81%B5%3C%2Ftext%3E%3C%2Fsvg%3E"/>係數的數值沒有改變，只是每一項的次方都增加 2。</p>
 <h3 id="63-老師的解題方法"><strong>6.3 老師的解題方法</strong><a class="headerlink" href="#63-老師的解題方法" title="Permanent link"></a></h3>
 <p><strong>Step 1：利用等比級數化簡。</strong></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-87" data-review="formula">\[
 \begin{aligned}
 f(x)
 &amp;=(x^2+x^3+x^4+\cdots)^4\\
@@ -5616,27 +5617,27 @@ f(x)
 \]</pre>
 <p><strong>Step 2：找出真正需要計算的次方。</strong></p>
 <p>因為外面已經乘上 <span class="arithmatex">\(x^8\)</span>，而我們想要 <span class="arithmatex">\(x^{15}\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-88" data-review="formula">\[
 x^8\cdot x^7=x^{15}
 \]</pre>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-89" data-review="formula">\[
 \boxed{
 [x^{15}]f(x)=[x^7](1-x)^{-4}
 }
 \]</pre>
 <p><strong>Step 3：使用上一個知識點學過的二項式展開。</strong></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-90" data-review="formula">\[
 (1-x)^{-n}
 =\sum_{r=0}^{\infty}
 \binom{n+r-1}{r}x^r
 \]</pre>
 <p>代入：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-91" data-review="formula">\[
 n=4,\qquad r=7
 \]</pre>
 <p>得到：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-92" data-review="formula">\[
 \begin{aligned}
 [x^7](1-x)^{-4}
 &amp;=\binom{4+7-1}{7}\\
@@ -5645,7 +5646,7 @@ n=4,\qquad r=7
 \end{aligned}
 \]</pre>
 <h3 id="64-最重要的通用規則"><strong>6.4 最重要的通用規則</strong><a class="headerlink" href="#64-最重要的通用規則" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-93" data-review="formula">\[
 \boxed{
 [x^n]\bigl(x^kf(x)\bigr)
 =[x^{n-k}]f(x)
@@ -5654,7 +5655,7 @@ n=4,\qquad r=7
 <p>其中 <span class="arithmatex">\(n\geq k\)</span>；若 <span class="arithmatex">\(n&lt;k\)</span>，係數為零。</p>
 <p>簡單來說，<strong>外面已經提供多少次方，就從目標次方扣掉多少。</strong></p>
 <h3 id="65-考試最精簡寫法"><strong>6.5 考試最精簡寫法</strong><a class="headerlink" href="#65-考試最精簡寫法" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-94" data-review="formula">\[
 \begin{aligned}
 f(x)
 &amp;=\left(\frac{x^2}{1-x}\right)^4\\
@@ -5669,7 +5670,7 @@ f(x)
 <h3 id="66-練習題"><strong>6.6 練習題</strong><a class="headerlink" href="#66-練習題" title="Permanent link"></a></h3>
 <p>&#91;Adapted from: 課本 Example 9.10&#93;</p>
 <p>Determine the coefficient of <span class="arithmatex">\(x^{20}\)</span> in</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-95" data-review="formula">\[
 \boxed{
 f(x)=(x^3+x^4+x^5+\cdots)^5
 }
@@ -5707,7 +5708,7 @@ f(x)=(x^3+x^4+x^5+\cdots)^5
 </table>
 <p>其實公式 2、3 都是由公式 1 進行變數代換得到的。</p>
 <p>例如：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-96" data-review="formula">\[
 \begin{aligned}
 (1+x)^3
 &amp;=1+3x+3x^2+x^3\\
@@ -5747,11 +5748,11 @@ f(x)=(x^3+x^4+x^5+\cdots)^5
 </table>
 <p>老師特別提醒不要搞混公式 4 和公式 5。</p>
 <p>另外，你剛剛做錯的正負號問題，也要特別記住：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-97" data-review="formula">\[
 \boxed{\frac1{1-x}=1+x+x^2+x^3+\cdots}
 \]</pre>
 <h3 id="83-負整數次方負二項式展開"><strong>8.3 負整數次方：負二項式展開</strong><a class="headerlink" href="#83-負整數次方負二項式展開" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
 <p class="admonition-title">Danger | 這兩個公式很重要</p>
 <table>
 <thead>
@@ -5774,7 +5775,7 @@ f(x)=(x^3+x^4+x^5+\cdots)^5
 </div>
 <p>這兩個就是我們前面反覆練習的公式。</p>
 <p>特別注意：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-98" data-review="formula">\[
 \begin{aligned}
 (1+x)^{-2}&amp;=1-2x+3x^2-4x^3+\cdots\\
 (1-x)^{-2}&amp;=1+2x+3x^2+4x^3+\cdots
@@ -5810,7 +5811,7 @@ f(x)=(x^3+x^4+x^5+\cdots)^5
 <h3 id="85-練習題"><strong>8.5 練習題</strong><a class="headerlink" href="#85-練習題" title="Permanent link"></a></h3>
 <p>&#91;Generated: 結合 Table 9.2 的公式 2、3&#93;</p>
 <p>Determine the coefficient of <span class="arithmatex">\(x^6\)</span> in</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-99" data-review="formula">\[
 \boxed{f(x)=(1+2x^3)^5}
 \]</pre>
 <p>中文：求上述生成函數中 <span class="arithmatex">\(x^6\)</span> 的係數。</p>
@@ -5818,15 +5819,15 @@ f(x)=(x^3+x^4+x^5+\cdots)^5
 <p>✅ <strong>正確！你的解法很精簡，依照給分標準，預估可拿滿分（100%）。</strong></p>
 <h3 id="1-檢查你的解法"><strong>1. 檢查你的解法</strong><a class="headerlink" href="#1-檢查你的解法" title="Permanent link"></a></h3>
 <p>因為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-100" data-review="formula">\[
 (2x^3)^r=2^rx^{3r}
 \]</pre>
 <p>要取得 <span class="arithmatex">\(x^6\)</span>，所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-101" data-review="formula">\[
 3r=6\Rightarrow r=2
 \]</pre>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-102" data-review="formula">\[
 \begin{aligned}
 [x^6](1+2x^3)^5
 &amp;=\binom52 2^2\\
@@ -5846,43 +5847,43 @@ f(x)=(x^3+x^4+x^5+\cdots)^5
 <p>主線位置：逐字稿_09_1211.txt／Session 09／L1509–1531／第二段錄音 00:13:48–00:14:51.500對齊參考：課本 §9.2／Table 9.2 最下方／印刷第 424 頁／PDF 第 445 頁。本輪已核對逐字稿及課本原始頁面。</p>
 <h3 id="91-核心觀念"><strong>9.1 核心觀念</strong><a class="headerlink" href="#91-核心觀念" title="Permanent link"></a></h3>
 <p>假設有兩個生成函數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-103" data-review="formula">\[
 \begin{aligned}
 f(x)&amp;=a_0+a_1x+a_2x^2+\cdots\\
 g(x)&amp;=b_0+b_1x+b_2x^2+\cdots
 \end{aligned}
 \]</pre>
 <p>現在將它們相乘：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-104" data-review="formula">\[
 h(x)=f(x)g(x)=\sum_{k=0}^{\infty}c_kx^k
 \]</pre>
 <p>我們要如何求出 <span class="arithmatex">\(c_k\)</span>？</p>
 <p>關鍵就是找出<strong>所有相乘後次方等於 <span class="arithmatex">\(k\)</span> 的項目</strong>。</p>
 <h3 id="92-課本公式"><strong>9.2 課本公式</strong><a class="headerlink" href="#92-課本公式" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-105" data-review="formula">\[
 \boxed{
 c_k=\sum_{j=0}^{k}a_jb_{k-j}
 }
 \]</pre>
 <p>展開就是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-106" data-review="formula">\[
 c_k=a_0b_k+a_1b_{k-1}+\cdots+a_kb_0
 \]</pre>
 <p>這個運算就叫做 Convolution（卷積），也稱為 Cauchy Product（柯西乘積）。</p>
 <h3 id="93-為什麼公式成立"><strong>9.3 為什麼公式成立？</strong><a class="headerlink" href="#93-為什麼公式成立" title="Permanent link"></a></h3>
 <p>假設我們要找 <span class="arithmatex">\(x^3\)</span> 的係數。</p>
 <p><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22%26quot%3BPEICD%20Local%203%20Latin%26quot%3B%2C%20%26quot%3BPEICD%20Local%204%20CJK%26quot%3B%2C%20%26quot%3BNoto%20Sans%20TC%26quot%3B%2C%20%26quot%3BNoto%20Sans%20CJK%20TC%26quot%3B%2C%20%26quot%3BCascadia%20Mono%26quot%3B%2C%20%26quot%3BMicrosoft%20JhengHei%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb%28237%2C%20237%2C%20237%29%22%20viewBox%3D%220%200%20320%20202%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctext%20x%3D%2212%22%20y%3D%2218%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Ef%28x%29%20%E7%9A%84%E9%A0%85%E7%9B%AE%3C%2Ftext%3E%3Ctext%20x%3D%22308%22%20y%3D%2218%22%20font-size%3D%2212%22%20text-anchor%3D%22end%22%20fill%3D%22currentColor%22%3Eg%28x%29%20%E7%9A%84%E9%A0%85%E7%9B%AE%3C%2Ftext%3E%3Crect%20x%3D%2212%22%20y%3D%2232%22%20width%3D%2272%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2251%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%3Ea%E2%82%80%3C%2Ftext%3E%3Crect%20x%3D%22236%22%20y%3D%2232%22%20width%3D%2272%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%23DCA52F%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23DCA52F%22%2F%3E%3Ctext%20x%3D%22272%22%20y%3D%2251%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%3Eb%E2%82%80%3C%2Ftext%3E%3Cline%20x1%3D%2284%22%20y1%3D%2247%22%20x2%3D%22236%22%20y2%3D%22176%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.6%22%20opacity%3D%22.85%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2275%22%20width%3D%2272%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2294%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%3Ea%E2%82%81x%3C%2Ftext%3E%3Crect%20x%3D%22236%22%20y%3D%2275%22%20width%3D%2272%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%23DCA52F%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23DCA52F%22%2F%3E%3Ctext%20x%3D%22272%22%20y%3D%2294%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%3Eb%E2%82%81x%3C%2Ftext%3E%3Cline%20x1%3D%2284%22%20y1%3D%2290%22%20x2%3D%22236%22%20y2%3D%22133%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.6%22%20opacity%3D%22.85%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%22118%22%20width%3D%2272%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%22137%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%3Ea%E2%82%82x%C2%B2%3C%2Ftext%3E%3Crect%20x%3D%22236%22%20y%3D%22118%22%20width%3D%2272%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%23DCA52F%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23DCA52F%22%2F%3E%3Ctext%20x%3D%22272%22%20y%3D%22137%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%3Eb%E2%82%82x%C2%B2%3C%2Ftext%3E%3Cline%20x1%3D%2284%22%20y1%3D%22133%22%20x2%3D%22236%22%20y2%3D%2290%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.6%22%20opacity%3D%22.85%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%22161%22%20width%3D%2272%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%22180%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%3Ea%E2%82%83x%C2%B3%3C%2Ftext%3E%3Crect%20x%3D%22236%22%20y%3D%22161%22%20width%3D%2272%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%23DCA52F%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23DCA52F%22%2F%3E%3Ctext%20x%3D%22272%22%20y%3D%22180%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%3Eb%E2%82%83x%C2%B3%3C%2Ftext%3E%3Cline%20x1%3D%2284%22%20y1%3D%22176%22%20x2%3D%22236%22%20y2%3D%2247%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%221.6%22%20opacity%3D%22.85%22%2F%3E%3C%2Fsvg%3E"/>每條連線代表一組次方相加等於 3 的配對。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-107" data-review="formula">\[
 \boxed{c_3=a_0b_3+a_1b_2+a_2b_1+a_3b_0}
 \]</pre>
 <p>因為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-108" data-review="formula">\[
 x^0x^3=x^1x^2=x^2x^1=x^3x^0=x^3
 \]</pre>
 <p>所以這四種配對產生的係數都必須相加。</p>
 <h3 id="94-實際範例"><strong>9.4 實際範例</strong><a class="headerlink" href="#94-實際範例" title="Permanent link"></a></h3>
 <p>假設：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-109" data-review="formula">\[
 \begin{aligned}
 f(x)&amp;=1+2x+3x^2\\
 g(x)&amp;=4+5x+6x^2
@@ -5912,7 +5913,7 @@ g(x)&amp;=4+5x+6x^2
 </tbody>
 </table>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-110" data-review="formula">\[
 \begin{aligned}
 c_2&amp;=a_0b_2+a_1b_1+a_2b_0\\
 &amp;=1\times6+2\times5+3\times4\\
@@ -5921,9 +5922,9 @@ c_2&amp;=a_0b_2+a_1b_1+a_2b_0\\
 \]</pre>
 <p>完全不需要展開整個多項式。</p>
 <h3 id="95-考試速記"><strong>9.5 考試速記</strong><a class="headerlink" href="#95-考試速記" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-6" data-review="danger">
 <p class="admonition-title">Danger | 捲積公式</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-111" data-review="formula">\[
 \boxed{
 [x^k]\bigl(f(x)g(x)\bigr)
 =\sum_{j=0}^{k}a_jb_{k-j}
@@ -5935,7 +5936,7 @@ c_2&amp;=a_0b_2+a_1b_1+a_2b_0\\
 <h3 id="96-練習題"><strong>9.6 練習題</strong><a class="headerlink" href="#96-練習題" title="Permanent link"></a></h3>
 <p>&#91;Generated: 依照課本 Table 9.2 的卷積公式&#93;</p>
 <p>Let</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-112" data-review="formula">\[
 \begin{aligned}
 f(x)&amp;=2+3x+4x^2+5x^3\\
 g(x)&amp;=1+2x+3x^2+4x^3
@@ -5946,7 +5947,7 @@ g(x)&amp;=1+2x+3x^2+4x^3
 <p>請使用卷積公式解題，不需要展開整個多項式。</p>
 <p>✅ <strong>完全正確，預估可以拿滿分（100%）。</strong></p>
 <p>你有完整列出所有次方相加等於 3 的配對，符合老師教的 Convolution（卷積）公式。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-113" data-review="formula">\[
 \begin{aligned}
 [x^3]f(x)g(x)
 &amp;=2\cdot4+3\cdot3+4\cdot2+5\cdot1\\
@@ -5999,22 +6000,22 @@ g(x)&amp;=1+2x+3x^2+4x^3
 </tbody>
 </table>
 <p>老師特別強調：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-114" data-review="formula">\[
 1+3\quad\text{與}\quad3+1
 \]</pre>
 <p>是兩種不同的方式，因為 Composition 考慮順序。</p>
 <h3 id="102-如何使用生成函數表示"><strong>10.2 如何使用生成函數表示？</strong><a class="headerlink" href="#102-如何使用生成函數表示" title="Permanent link"></a></h3>
 <p>因為每個被加數必須是正整數，所以每個被加數對應的生成函數為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-115" data-review="formula">\[
 \boxed{x+x^2+x^3+\cdots=\frac{x}{1-x}}
 \]</pre>
 <p>注意，這裡<strong>不能有常數項 1</strong>，因為不允許被加數為 0。</p>
 <p>假設要將 4 拆成兩個正整數相加：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-116" data-review="formula">\[
 f(x)=(x+x^2+x^3+\cdots)^2
 \]</pre>
 <p><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22%26quot%3BPEICD%20Local%203%20Latin%26quot%3B%2C%20%26quot%3BPEICD%20Local%204%20CJK%26quot%3B%2C%20%26quot%3BNoto%20Sans%20TC%26quot%3B%2C%20%26quot%3BNoto%20Sans%20CJK%20TC%26quot%3B%2C%20%26quot%3BCascadia%20Mono%26quot%3B%2C%20%26quot%3BMicrosoft%20JhengHei%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb%28237%2C%20237%2C%20237%29%22%20viewBox%3D%220%200%20320%20155%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctext%20x%3D%2248%22%20y%3D%2217%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E7%AC%AC%E4%B8%80%E5%80%8B%E6%95%B8%3C%2Ftext%3E%3Ctext%20x%3D%22272%22%20y%3D%2217%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E7%AC%AC%E4%BA%8C%E5%80%8B%E6%95%B8%3C%2Ftext%3E%3Crect%20x%3D%2215%22%20y%3D%2230%22%20width%3D%2266%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2250%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%3C%2Ftext%3E%3Crect%20x%3D%22239%22%20y%3D%2230%22%20width%3D%2266%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22272%22%20y%3D%2250%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%3C%2Ftext%3E%3Cline%20x1%3D%2281%22%20y1%3D%2245%22%20x2%3D%22239%22%20y2%3D%22129%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2272%22%20width%3D%2266%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2292%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%C2%B2%3C%2Ftext%3E%3Crect%20x%3D%22239%22%20y%3D%2272%22%20width%3D%2266%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22272%22%20y%3D%2292%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%C2%B2%3C%2Ftext%3E%3Cline%20x1%3D%2281%22%20y1%3D%2287%22%20x2%3D%22239%22%20y2%3D%2287%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%22114%22%20width%3D%2266%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%22134%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%C2%B3%3C%2Ftext%3E%3Crect%20x%3D%22239%22%20y%3D%22114%22%20width%3D%2266%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22272%22%20y%3D%22134%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ex%C2%B3%3C%2Ftext%3E%3Cline%20x1%3D%2281%22%20y1%3D%22129%22%20x2%3D%22239%22%20y2%3D%2245%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"/></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-117" data-review="formula">\[
 \underbrace{x\cdot x^3}_{1+3}
 +\underbrace{x^2\cdot x^2}_{2+2}
 +\underbrace{x^3\cdot x}_{3+1}
@@ -6023,7 +6024,7 @@ f(x)=(x+x^2+x^3+\cdots)^2
 <p>三種相加方式，各自貢獻一個 x⁴。</p>
 <p>因此 <span class="arithmatex">\(x^4\)</span> 的係數就是答案。</p>
 <h3 id="103-使用之前學過的公式計算"><strong>10.3 使用之前學過的公式計算</strong><a class="headerlink" href="#103-使用之前學過的公式計算" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-118" data-review="formula">\[
 \begin{aligned}
 f(x)&amp;=(x+x^2+x^3+\cdots)^2\\
 &amp;=\left(\frac{x}{1-x}\right)^2\\
@@ -6031,7 +6032,7 @@ f(x)&amp;=(x+x^2+x^3+\cdots)^2\\
 \end{aligned}
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-119" data-review="formula">\[
 \begin{aligned}
 [x^4]f(x)
 &amp;=[x^2](1-x)^{-2}\\
@@ -6043,14 +6044,14 @@ f(x)&amp;=(x+x^2+x^3+\cdots)^2\\
 <p>其實這就是前面學過的等比級數、次方位移、負二項式展開的綜合應用。</p>
 <h3 id="104-推廣成一般公式"><strong>10.4 推廣成一般公式</strong><a class="headerlink" href="#104-推廣成一般公式" title="Permanent link"></a></h3>
 <p>若將正整數 <span class="arithmatex">\(n\)</span> 拆成 <span class="arithmatex">\(k\)</span> 個正整數相加，且考慮順序：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-120" data-review="formula">\[
 \begin{aligned}
 f(x)&amp;=(x+x^2+x^3+\cdots)^k\\
 &amp;=x^k(1-x)^{-k}
 \end{aligned}
 \]</pre>
 <p>因此，當 <span class="arithmatex">\(1\leq k\leq n\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-121" data-review="formula">\[
 \begin{aligned}
 [x^n]f(x)
 &amp;=[x^{n-k}](1-x)^{-k}\\
@@ -6092,20 +6093,20 @@ f(x)&amp;=(x+x^2+x^3+\cdots)^k\\
 <p>❌ <strong>這樣不對，你把「將 10 拆成 4 個正整數」誤寫成了求 <span class="arithmatex">\((1+x)^{10}\)</span> 中 <span class="arithmatex">\(x^4\)</span> 的係數。</strong></p>
 <h3 id="1-生成函數建立錯誤"><strong>1. 生成函數建立錯誤</strong><a class="headerlink" href="#1-生成函數建立錯誤" title="Permanent link"></a></h3>
 <p>題目要求：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-122" data-review="formula">\[
 a_1+a_2+a_3+a_4=10,\qquad a_i\geq1
 \]</pre>
 <p>因為每個被加數可以是任意正整數，所以每個被加數的生成函數是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-123" data-review="formula">\[
 x+x^2+x^3+\cdots
 \]</pre>
 <p>總共有四個被加數，因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-124" data-review="formula">\[
 \boxed{f(x)=(x+x^2+x^3+\cdots)^4}
 \]</pre>
 <p>我們要求的是 <span class="arithmatex">\([x^{10}]f(x)\)</span>，而不是 <span class="arithmatex">\([x^4]f(x)\)</span>。</p>
 <h3 id="2-正確的完整解法"><strong>2. 正確的完整解法</strong><a class="headerlink" href="#2-正確的完整解法" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-125" data-review="formula">\[
 \begin{aligned}
 f(x)&amp;=(x+x^2+x^3+\cdots)^4\\
 &amp;=\left(\frac{x}{1-x}\right)^4\\
@@ -6113,7 +6114,7 @@ f(x)&amp;=(x+x^2+x^3+\cdots)^4\\
 \end{aligned}
 \]</pre>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-126" data-review="formula">\[
 \begin{aligned}
 [x^{10}]f(x)
 &amp;=[x^6](1-x)^{-4}\\
@@ -6146,7 +6147,7 @@ f(x)&amp;=(x+x^2+x^3+\cdots)^4\\
 </tbody>
 </table>
 <p>另外，你把負次方的二項式公式用在正次方上了。即使只計算你寫的式子，正確答案也應該是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-127" data-review="formula">\[
 [x^4](1+x)^{10}=\binom{10}{4}=210
 \]</pre>
 <p><strong>記住：括號外的次方代表被加數的數量，要取出的次方代表總和。</strong></p>
@@ -6187,20 +6188,20 @@ f(x)&amp;=(x+x^2+x^3+\cdots)^4\\
 </tbody>
 </table>
 <p>每位警察的生成函數為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-128" data-review="formula">\[
 x^3+x^4+x^5+x^6+x^7+x^8
 \]</pre>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-129" data-review="formula">\[
 \boxed{f(x)=(x^3+x^4+\cdots+x^8)^4}
 \]</pre>
 <p>我們要求：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-130" data-review="formula">\[
 [x^{24}]f(x)
 \]</pre>
 <h3 id="113-利用有限等比級數化簡"><strong>11.3 利用有限等比級數化簡</strong><a class="headerlink" href="#113-利用有限等比級數化簡" title="Permanent link"></a></h3>
 <p>首先提出 <span class="arithmatex">\(x^3\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-131" data-review="formula">\[
 \begin{aligned}
 f(x)&amp;=x^{12}(1+x+x^2+\cdots+x^5)^4\\
 &amp;=x^{12}\left(\frac{1-x^6}{1-x}\right)^4\\
@@ -6208,13 +6209,13 @@ f(x)&amp;=x^{12}(1+x+x^2+\cdots+x^5)^4\\
 \end{aligned}
 \]</pre>
 <p>因此原本的問題變成：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-132" data-review="formula">\[
 [x^{24}]f(x)
 =[x^{12}](1-x^6)^4(1-x)^{-4}
 \]</pre>
 <h3 id="114-使用卷積公式找出係數"><strong>11.4 使用卷積公式找出係數</strong><a class="headerlink" href="#114-使用卷積公式找出係數" title="Permanent link"></a></h3>
 <p>現在有兩個式子：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-133" data-review="formula">\[
 \begin{aligned}
 (1-x^6)^4
 &amp;=1-4x^6+6x^{12}-4x^{18}+x^{24}\\
@@ -6225,7 +6226,7 @@ f(x)&amp;=x^{12}(1+x+x^2+\cdots+x^5)^4\\
 <p>我們只需要找出次方相加等於 12 的配對。</p>
 <p><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22%26quot%3BPEICD%20Local%203%20Latin%26quot%3B%2C%20%26quot%3BPEICD%20Local%204%20CJK%26quot%3B%2C%20%26quot%3BNoto%20Sans%20TC%26quot%3B%2C%20%26quot%3BNoto%20Sans%20CJK%20TC%26quot%3B%2C%20%26quot%3BCascadia%20Mono%26quot%3B%2C%20%26quot%3BMicrosoft%20JhengHei%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb%28237%2C%20237%2C%20237%29%22%20viewBox%3D%220%200%20340%20170%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctext%20x%3D%2265%22%20y%3D%2218%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%281%E2%88%92x%E2%81%B6%29%E2%81%B4%3C%2Ftext%3E%3Ctext%20x%3D%22275%22%20y%3D%2218%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%281%E2%88%92x%29%E2%81%BB%E2%81%B4%3C%2Ftext%3E%3Crect%20x%3D%2210%22%20y%3D%2232%22%20width%3D%22110%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2265%22%20y%3D%2253%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Crect%20x%3D%22220%22%20y%3D%2232%22%20width%3D%22110%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23DCA52F%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23DCA52F%22%2F%3E%3Ctext%20x%3D%22275%22%20y%3D%2253%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%2248%22%20x2%3D%22220%22%20y2%3D%22138%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2277%22%20width%3D%22110%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2265%22%20y%3D%2298%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E2%88%924x%E2%81%B6%3C%2Ftext%3E%3Crect%20x%3D%22220%22%20y%3D%2277%22%20width%3D%22110%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23DCA52F%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23DCA52F%22%2F%3E%3Ctext%20x%3D%22275%22%20y%3D%2298%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E84x%E2%81%B6%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%2293%22%20x2%3D%22220%22%20y2%3D%2293%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%22122%22%20width%3D%22110%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2265%22%20y%3D%22143%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E6x%C2%B9%C2%B2%3C%2Ftext%3E%3Crect%20x%3D%22220%22%20y%3D%22122%22%20width%3D%22110%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23DCA52F%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23DCA52F%22%2F%3E%3Ctext%20x%3D%22275%22%20y%3D%22143%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E455x%C2%B9%C2%B2%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22138%22%20x2%3D%22220%22%20y2%3D%2248%22%20stroke%3D%22%230891b2%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"/>只需要考慮 0+12、6+6、12+0 三種配對。</p>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-134" data-review="formula">\[
 \begin{aligned}
 [x^{24}]f(x)
 &amp;=\binom{15}{12}
@@ -6238,7 +6239,7 @@ f(x)&amp;=x^{12}(1+x+x^2+\cdots+x^5)^4\\
 <p>這與老師及課本的答案一致。</p>
 <h3 id="115-考試速記"><strong>11.5 考試速記</strong><a class="headerlink" href="#115-考試速記" title="Permanent link"></a></h3>
 <p>遇到有上下限的生成函數，記住：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-135" data-review="formula">\[
 \boxed{
 x^a+x^{a+1}+\cdots+x^b
 =\frac{x^a(1-x^{b-a+1})}{1-x}
@@ -6277,23 +6278,23 @@ x^a+x^{a+1}+\cdots+x^b
 <h3 id="121-課本原題"><strong>12.1 課本原題</strong><a class="headerlink" href="#121-課本原題" title="Permanent link"></a></h3>
 <p>&#91;Source: 課本 Example 9.16&#93;</p>
 <p>Determine the coefficient of <span class="arithmatex">\(x^8\)</span> in</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-136" data-review="formula">\[
 \frac{1}{(x-3)(x-2)^2}.
 \]</pre>
 <p>中文：求上述式子展開後 <span class="arithmatex">\(x^8\)</span> 的係數。</p>
 <h3 id="122-前置知識如何處理-x-a"><strong>12.2 前置知識：如何處理</strong> <span class="arithmatex">\(x-a\)</span><strong>？</strong><a class="headerlink" href="#122-前置知識如何處理-x-a" title="Permanent link"></a></h3>
 <p>我們熟悉的生成函數是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-137" data-review="formula">\[
 \frac{1}{1-x}=1+x+x^2+\cdots
 \]</pre>
 <p>但如果遇到：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-138" data-review="formula">\[
 \frac{1}{x-a}
 \]</pre>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-7" data-review="danger">
 <p class="admonition-title">Danger | 要背</p>
 <p>就必須先將分母轉換成我們熟悉的形式。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-139" data-review="formula">\[
 \begin{aligned}
 \frac{1}{x-a}
 &amp;=\frac{1}{-a(1-\frac xa)}\\[4pt]
@@ -6301,7 +6302,7 @@ x^a+x^{a+1}+\cdots+x^b
 \end{aligned}
 \]</pre>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-140" data-review="formula">\[
 \boxed{
 \frac{1}{x-a}
 =-\frac1a\sum_{r=0}^{\infty}
@@ -6313,7 +6314,7 @@ x^a+x^{a+1}+\cdots+x^b
 <p>這個技巧的目的就是讓分母的常數項變成 1，以方便套用生成函數公式。</p>
 <h3 id="123-老師的方法部分分式分解"><strong>12.3 老師的方法：部分分式分解</strong><a class="headerlink" href="#123-老師的方法部分分式分解" title="Permanent link"></a></h3>
 <p>原本的式子太複雜，所以老師將它拆成三個比較簡單的分式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-141" data-review="formula">\[
 \boxed{
 \frac{1}{(x-3)(x-2)^2}
 =\frac{A}{x-3}+\frac{B}{x-2}
@@ -6322,11 +6323,11 @@ x^a+x^{a+1}+\cdots+x^b
 \]</pre>
 <p>注意，因為分母有 <span class="arithmatex">\((x-2)^2\)</span>，所以必須同時保留一次方與二次方的分式。</p>
 <p>接著兩邊乘上原本的分母：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-142" data-review="formula">\[
 1=A(x-2)^2+B(x-2)(x-3)+C(x-3)
 \]</pre>
 <p>展開並整理：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-143" data-review="formula">\[
 \begin{aligned}
 1={}&amp;(A+B)x^2\\
 &amp;+(-4A-5B+C)x\\
@@ -6334,7 +6335,7 @@ x^a+x^{a+1}+\cdots+x^b
 \end{aligned}
 \]</pre>
 <p>比較左右兩邊相同次方的係數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-144" data-review="formula">\[
 \begin{cases}
 A+B=0\\
 -4A-5B+C=0\\
@@ -6342,11 +6343,11 @@ A+B=0\\
 \end{cases}
 \]</pre>
 <p>解聯立方程式得到：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-145" data-review="formula">\[
 \boxed{A=1,\quad B=-1,\quad C=-1}
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-146" data-review="formula">\[
 \frac{1}{(x-3)(x-2)^2}
 =\frac1{x-3}-\frac1{x-2}-\frac1{(x-2)^2}
 \]</pre>
@@ -6375,7 +6376,7 @@ A+B=0\\
 </tbody>
 </table>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-147" data-review="formula">\[
 \begin{aligned}
 f(x)={}&amp;-\frac13\left(1-\frac x3\right)^{-1}\\
 &amp;+\frac12\left(1-\frac x2\right)^{-1}\\
@@ -6383,7 +6384,7 @@ f(x)={}&amp;-\frac13\left(1-\frac x3\right)^{-1}\\
 \end{aligned}
 \]</pre>
 <p>這三項現在都可以套用我們之前學過的公式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-148" data-review="formula">\[
 \boxed{
 (1-ax)^{-n}
 =\sum_{r=0}^{\infty}
@@ -6392,7 +6393,7 @@ f(x)={}&amp;-\frac13\left(1-\frac x3\right)^{-1}\\
 \]</pre>
 <h3 id="125-取出-x8-的係數"><strong>12.5 取出</strong> <span class="arithmatex">\(x^8\)</span> <strong>的係數</strong><a class="headerlink" href="#125-取出-x8-的係數" title="Permanent link"></a></h3>
 <p>利用上述公式，分別求出三項的 <span class="arithmatex">\(x^8\)</span> 係數，再相加。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-149" data-review="formula">\[
 \begin{aligned}
 [x^8]f(x)
 &amp;=-\frac13\left(\frac13\right)^8\\
@@ -6406,13 +6407,13 @@ f(x)={}&amp;-\frac13\left(1-\frac x3\right)^{-1}\\
 <p>這與課本 Example 9.16 的答案一致。</p>
 <h3 id="126-考試速記"><strong>12.6 考試速記</strong><a class="headerlink" href="#126-考試速記" title="Permanent link"></a></h3>
 <p>這題最重要的是以下兩個轉換公式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-150" data-review="formula">\[
 \boxed{
 \frac1{x-a}=-\frac1a
 \left(1-\frac xa\right)^{-1}
 }
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-151" data-review="formula">\[
 \boxed{
 \frac1{(x-a)^2}=\frac1{a^2}
 \left(1-\frac xa\right)^{-2}
@@ -6428,7 +6429,7 @@ f(x)={}&amp;-\frac13\left(1-\frac x3\right)^{-1}\\
 <h3 id="127-練習題"><strong>12.7 練習題</strong><a class="headerlink" href="#127-練習題" title="Permanent link"></a></h3>
 <p>&#91;Adapted from: 課本 Example 9.16&#93;</p>
 <p>Determine the coefficient of <span class="arithmatex">\(x^3\)</span> in</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-152" data-review="formula">\[
 \boxed{
 f(x)=\frac1{(x-2)(x-1)^2}
 }
@@ -6472,30 +6473,30 @@ f(x)=\frac1{(x-2)(x-1)^2}
 </table>
 <h3 id="132-老師的核心技巧計算數字之間的差值"><strong>13.2 老師的核心技巧：計算數字之間的差值</strong><a class="headerlink" href="#132-老師的核心技巧計算數字之間的差值" title="Permanent link"></a></h3>
 <p>假設我們選擇：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-153" data-review="formula">\[
 \{1,3,7,10\}
 \]</pre>
 <p>將集合的最小值 1 與最大值 15 放在兩端，再計算相鄰數字之間的差值。</p>
 <p><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22%26quot%3BPEICD%20Local%203%20Latin%26quot%3B%2C%20%26quot%3BPEICD%20Local%204%20CJK%26quot%3B%2C%20%26quot%3BNoto%20Sans%20TC%26quot%3B%2C%20%26quot%3BNoto%20Sans%20CJK%20TC%26quot%3B%2C%20%26quot%3BCascadia%20Mono%26quot%3B%2C%20%26quot%3BMicrosoft%20JhengHei%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb%28237%2C%20237%2C%20237%29%22%20viewBox%3D%220%200%20340%20126%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%227%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22none%22%20fill-opacity%3D%220%22%20stroke%3D%22%23888888%22%2F%3E%3Ctext%20x%3D%2226.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Crect%20x%3D%2262%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2281.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Crect%20x%3D%22117%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22136.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E3%3C%2Ftext%3E%3Crect%20x%3D%22172%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22191.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E7%3C%2Ftext%3E%3Crect%20x%3D%22227%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22246.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E10%3C%2Ftext%3E%3Crect%20x%3D%22282%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22none%22%20fill-opacity%3D%220%22%20stroke%3D%22%23888888%22%2F%3E%3Ctext%20x%3D%22301.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E15%3C%2Ftext%3E%3Ctext%20x%3D%2226%22%20y%3D%2217%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E4%B8%8B%E7%95%8C%3C%2Ftext%3E%3Ctext%20x%3D%22302%22%20y%3D%2217%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E4%B8%8A%E7%95%8C%3C%2Ftext%3E%3Cpath%20d%3D%22M26.5%2068%20v9%20h55%20v-9%22%20fill%3D%22none%22%20stroke%3D%22%23DCA52F%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%2254%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20fill%3D%22%23DCA52F%22%3E0%3C%2Ftext%3E%3Ctext%20x%3D%2254%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Ec%E2%82%81%3C%2Ftext%3E%3Cpath%20d%3D%22M81.5%2068%20v9%20h55%20v-9%22%20fill%3D%22none%22%20stroke%3D%22%23DCA52F%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22109%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20fill%3D%22%23DCA52F%22%3E2%3C%2Ftext%3E%3Ctext%20x%3D%22109%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Ec%E2%82%82%3C%2Ftext%3E%3Cpath%20d%3D%22M136.5%2068%20v9%20h55%20v-9%22%20fill%3D%22none%22%20stroke%3D%22%23DCA52F%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22164%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20fill%3D%22%23DCA52F%22%3E4%3C%2Ftext%3E%3Ctext%20x%3D%22164%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Ec%E2%82%83%3C%2Ftext%3E%3Cpath%20d%3D%22M191.5%2068%20v9%20h55%20v-9%22%20fill%3D%22none%22%20stroke%3D%22%23DCA52F%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22219%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20fill%3D%22%23DCA52F%22%3E3%3C%2Ftext%3E%3Ctext%20x%3D%22219%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Ec%E2%82%84%3C%2Ftext%3E%3Cpath%20d%3D%22M246.5%2068%20v9%20h55%20v-9%22%20fill%3D%22none%22%20stroke%3D%22%23DCA52F%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22274%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20fill%3D%22%23DCA52F%22%3E5%3C%2Ftext%3E%3Ctext%20x%3D%22274%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Ec%E2%82%85%3C%2Ftext%3E%3C%2Fsvg%3E"/></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-154" data-review="formula">\[
 0+2+4+3+5=14
 \]</pre>
 <p>老師接著換另一個子集合：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-155" data-review="formula">\[
 \{2,5,11,15\}
 \]</pre>
 <p><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22%26quot%3BPEICD%20Local%203%20Latin%26quot%3B%2C%20%26quot%3BPEICD%20Local%204%20CJK%26quot%3B%2C%20%26quot%3BNoto%20Sans%20TC%26quot%3B%2C%20%26quot%3BNoto%20Sans%20CJK%20TC%26quot%3B%2C%20%26quot%3BCascadia%20Mono%26quot%3B%2C%20%26quot%3BMicrosoft%20JhengHei%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb%28237%2C%20237%2C%20237%29%22%20viewBox%3D%220%200%20340%20126%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%227%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22none%22%20fill-opacity%3D%220%22%20stroke%3D%22%23888888%22%2F%3E%3Ctext%20x%3D%2226.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Crect%20x%3D%2262%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2281.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E2%3C%2Ftext%3E%3Crect%20x%3D%22117%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22136.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E5%3C%2Ftext%3E%3Crect%20x%3D%22172%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22191.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E11%3C%2Ftext%3E%3Crect%20x%3D%22227%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22246.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E15%3C%2Ftext%3E%3Crect%20x%3D%22282%22%20y%3D%2227%22%20width%3D%2239%22%20height%3D%2236%22%20rx%3D%224%22%20fill%3D%22none%22%20fill-opacity%3D%220%22%20stroke%3D%22%23888888%22%2F%3E%3Ctext%20x%3D%22301.5%22%20y%3D%2250%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E15%3C%2Ftext%3E%3Ctext%20x%3D%2226%22%20y%3D%2217%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E4%B8%8B%E7%95%8C%3C%2Ftext%3E%3Ctext%20x%3D%22302%22%20y%3D%2217%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E4%B8%8A%E7%95%8C%3C%2Ftext%3E%3Cpath%20d%3D%22M26.5%2068%20v9%20h55%20v-9%22%20fill%3D%22none%22%20stroke%3D%22%23DCA52F%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%2254%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20fill%3D%22%23DCA52F%22%3E1%3C%2Ftext%3E%3Ctext%20x%3D%2254%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Ec%E2%82%81%3C%2Ftext%3E%3Cpath%20d%3D%22M81.5%2068%20v9%20h55%20v-9%22%20fill%3D%22none%22%20stroke%3D%22%23DCA52F%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22109%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20fill%3D%22%23DCA52F%22%3E3%3C%2Ftext%3E%3Ctext%20x%3D%22109%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Ec%E2%82%82%3C%2Ftext%3E%3Cpath%20d%3D%22M136.5%2068%20v9%20h55%20v-9%22%20fill%3D%22none%22%20stroke%3D%22%23DCA52F%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22164%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20fill%3D%22%23DCA52F%22%3E6%3C%2Ftext%3E%3Ctext%20x%3D%22164%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Ec%E2%82%83%3C%2Ftext%3E%3Cpath%20d%3D%22M191.5%2068%20v9%20h55%20v-9%22%20fill%3D%22none%22%20stroke%3D%22%23DCA52F%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22219%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20fill%3D%22%23DCA52F%22%3E4%3C%2Ftext%3E%3Ctext%20x%3D%22219%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Ec%E2%82%84%3C%2Ftext%3E%3Cpath%20d%3D%22M246.5%2068%20v9%20h55%20v-9%22%20fill%3D%22none%22%20stroke%3D%22%23DCA52F%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22274%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20fill%3D%22%23DCA52F%22%3E0%3C%2Ftext%3E%3Ctext%20x%3D%22274%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Ec%E2%82%85%3C%2Ftext%3E%3C%2Fsvg%3E"/></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-156" data-review="formula">\[
 1+3+6+4+0=14
 \]</pre>
 <p>你會發現，不管選擇哪一組符合條件的四個數字，<strong>這五個差值加起來都會等於 14。</strong></p>
 <h3 id="133-為什麼差值一定等於-14"><strong>13.3 為什麼差值一定等於 14？</strong><a class="headerlink" href="#133-為什麼差值一定等於-14" title="Permanent link"></a></h3>
 <p>假設選出的四個數字依序為 <span class="arithmatex">\(a,b,c,d\)</span>。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-157" data-review="formula">\[
 1\leq a&lt;b&lt;c&lt;d\leq15
 \]</pre>
 <p>定義五個差值：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-158" data-review="formula">\[
 \begin{aligned}
 c_1&amp;=a-1\\
 c_2&amp;=b-a\\
@@ -6505,7 +6506,7 @@ c_5&amp;=15-d
 \end{aligned}
 \]</pre>
 <p>全部相加後，中間的數字會互相抵消：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-159" data-review="formula">\[
 \begin{aligned}
 &amp;c_1+c_2+c_3+c_4+c_5\\
 &amp;=(a-1)+(b-a)+(c-b)\\
@@ -6553,7 +6554,7 @@ c_5&amp;=15-d
 </tbody>
 </table>
 <p>所以原本的集合問題就轉換成：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-160" data-review="formula">\[
 \boxed{
 \begin{cases}
 c_1+c_2+c_3+c_4+c_5=14\\
@@ -6565,14 +6566,14 @@ c_2,c_3,c_4\geq2
 <p>每組合法的差值都能唯一還原成一個符合條件的子集合，因此兩個問題的答案相同。</p>
 <h3 id="135-建立生成函數"><strong>13.5 建立生成函數</strong><a class="headerlink" href="#135-建立生成函數" title="Permanent link"></a></h3>
 <p>根據每個變數的限制：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-161" data-review="formula">\[
 \begin{aligned}
 f(x)={}&amp;\underbrace{(1+x+x^2+\cdots)^2}_{c_1,c_5}\\
 &amp;\cdot\underbrace{(x^2+x^3+x^4+\cdots)^3}_{c_2,c_3,c_4}
 \end{aligned}
 \]</pre>
 <p>利用等比級數化簡：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-162" data-review="formula">\[
 \begin{aligned}
 f(x)
 &amp;=\left(\frac1{1-x}\right)^2
@@ -6583,7 +6584,7 @@ f(x)
 \]</pre>
 <h3 id="136-求出答案"><strong>13.6 求出答案</strong><a class="headerlink" href="#136-求出答案" title="Permanent link"></a></h3>
 <p>因為五個差值的總和為 14，所以求 <span class="arithmatex">\(x^{14}\)</span> 的係數。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-163" data-review="formula">\[
 \begin{aligned}
 [x^{14}]f(x)
 &amp;=[x^8](1-x)^{-5}\\
@@ -6622,7 +6623,7 @@ f(x)
 </tbody>
 </table>
 <p>因此生成函數為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-164" data-review="formula">\[
 \begin{aligned}
 f(x)&amp;=\left(\frac1{1-x}\right)^2
 \left(\frac{x^2}{1-x}\right)^{r-1}\\
@@ -6630,7 +6631,7 @@ f(x)&amp;=\left(\frac1{1-x}\right)^2
 \end{aligned}
 \]</pre>
 <p>進一步可以推導出快速公式（當 <span class="arithmatex">\(r\geq1,\ n\geq2r-1\)</span>）：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-165" data-review="formula">\[
 \boxed{\binom{n-r+1}{r}}
 \]</pre>
 <p>不過如果題目要求使用生成函數，仍應寫出前面的推導過程。</p>
@@ -6639,7 +6640,7 @@ f(x)&amp;=\left(\frac1{1-x}\right)^2
 <h3 id="138-練習題"><strong>13.8 練習題</strong><a class="headerlink" href="#138-練習題" title="Permanent link"></a></h3>
 <p>&#91;Adapted from: 課本 Example 9.17&#93;</p>
 <p>Use generating functions to determine how many three-element subsets of</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-166" data-review="formula">\[
 S=\{1,2,3,\ldots,10\}
 \]</pre>
 <p>contain no consecutive integers.</p>
@@ -6651,7 +6652,7 @@ S=\{1,2,3,\ldots,10\}
 <h3 id="141-什麼是-partition"><strong>14.1 什麼是 Partition？</strong><a class="headerlink" href="#141-什麼是-partition" title="Permanent link"></a></h3>
 <p>將正整數 <span class="arithmatex">\(n\)</span> 拆成數個正整數相加，<strong>不考慮順序</strong>，其方法數記為 <span class="arithmatex">\(p(n)\)</span>。</p>
 <p>例如，將 4 分割：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-167" data-review="formula">\[
 \begin{aligned}
 &amp;4\\
 &amp;3+1\\
@@ -6661,7 +6662,7 @@ S=\{1,2,3,\ldots,10\}
 \end{aligned}
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-168" data-review="formula">\[
 \boxed{p(4)=5}
 \]</pre>
 <p>注意，<span class="arithmatex">\(1+3\)</span> 和 <span class="arithmatex">\(3+1\)</span> 在 Partition 中是同一種方法。</p>
@@ -6671,21 +6672,21 @@ S=\{1,2,3,\ldots,10\}
 <p>兩者都要求被加數為正整數，唯一核心差別就是是否考慮順序。</p>
 <h3 id="143-如何建立生成函數重要"><strong>14.3 如何建立生成函數？（重要）</strong><a class="headerlink" href="#143-如何建立生成函數重要" title="Permanent link"></a></h3>
 <p>這次不能直接使用之前學過的：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-169" data-review="formula">\[
 (x+x^2+x^3+\cdots)^k
 \]</pre>
 <p>因為這樣會考慮順序，而且限制被加數的數量。</p>
 <p>老師採用另一個想法：<strong>分別記錄每個數字被選了幾次。</strong></p>
 <p>數字 1 的生成函數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-170" data-review="formula">\[
 1+x+x^2+x^3+\cdots
 \]</pre>
 <p>數字 2 的生成函數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-171" data-review="formula">\[
 1+x^2+x^4+x^6+\cdots
 \]</pre>
 <p>數字 3 的生成函數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-172" data-review="formula">\[
 1+x^3+x^6+x^9+\cdots
 \]</pre>
 <table>
@@ -6730,7 +6731,7 @@ S=\{1,2,3,\ldots,10\}
 </tbody>
 </table>
 <p>因此，數字 <span class="arithmatex">\(i\)</span> 的生成函數為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-173" data-review="formula">\[
 \boxed{
 1+x^i+x^{2i}+x^{3i}+\cdots
 =\frac1{1-x^i}
@@ -6738,7 +6739,7 @@ S=\{1,2,3,\ldots,10\}
 \]</pre>
 <h3 id="145-老師的例子如何求-p10"><strong>14.5 老師的例子：如何求</strong> <span class="arithmatex">\(p(10)\)</span><strong>？</strong><a class="headerlink" href="#145-老師的例子如何求-p10" title="Permanent link"></a></h3>
 <p>因為要分割的數字是 10，所以只需要考慮數字 1 到 10。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-174" data-review="formula">\[
 \begin{aligned}
 f(x)={}&amp;(1+x+x^2+\cdots)\\
 &amp;\cdot(1+x^2+x^4+\cdots)\\
@@ -6748,7 +6749,7 @@ f(x)={}&amp;(1+x+x^2+\cdots)\\
 \end{aligned}
 \]</pre>
 <p>利用等比級數公式化簡：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-175" data-review="formula">\[
 \begin{aligned}
 f(x)
 &amp;=\frac1{1-x}\cdot\frac1{1-x^2}
@@ -6757,30 +6758,30 @@ f(x)
 \end{aligned}
 \]</pre>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-176" data-review="formula">\[
 \boxed{p(10)=[x^{10}]f(x)}
 \]</pre>
 <p><strong>老師特別提醒：</strong> 每個括號寫成無限級數，或者只保留次方不超過 10 的項目，都不會影響 <span class="arithmatex">\(x^{10}\)</span> 的係數。</p>
 <h3 id="146-推廣成一般公式必記"><strong>14.6 推廣成一般公式（必記）</strong><a class="headerlink" href="#146-推廣成一般公式必記" title="Permanent link"></a></h3>
 <p>如果希望建立所有 <span class="arithmatex">\(p(n)\)</span> 的生成函數，就將所有正整數的生成函數相乘：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-8" data-review="danger">
 <p class="admonition-title">Danger | 要背</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-177" data-review="formula">\[
 \boxed{
 P(x)=\prod_{i=1}^{\infty}\frac1{1-x^i}
 }
 \]</pre>
 </div>
 <p>也就是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-178" data-review="formula">\[
 P(x)=\sum_{n=0}^{\infty}p(n)x^n
 \]</pre>
 <p>課本另外定義：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-179" data-review="formula">\[
 p(0)=1
 \]</pre>
 <p>所以展開後的前幾項為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-180" data-review="formula">\[
 P(x)=1+x+2x^2+3x^3+5x^4+7x^5+\cdots
 \]</pre>
 <h3 id="147-考試速記"><strong>14.7 考試速記</strong><a class="headerlink" href="#147-考試速記" title="Permanent link"></a></h3>
@@ -6821,14 +6822,14 @@ P(x)=1+x+2x^2+3x^3+5x^4+7x^5+\cdots
 <p><strong>中文：</strong> 廣告商可以購買 30 秒、60 秒或 120 秒的廣告時段。求購買總共 <span class="arithmatex">\(n\)</span> 分鐘廣告時段的方法數所對應的生成函數。</p>
 <h3 id="152-老師的技巧統一時間單位"><strong>15.2 老師的技巧：統一時間單位</strong><a class="headerlink" href="#152-老師的技巧統一時間單位" title="Permanent link"></a></h3>
 <p>因為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-181" data-review="formula">\[
 \gcd(30,60,120)=30
 \]</pre>
 <p>所以老師將 30 秒定義為一個時間單位（Time Unit）。<br />
 <img alt="alt text" data-peicd-full-src="../../../assets/generated/optimized-images/5b/5b8640577f8bb8bdba08b42c1e746f802b23e3f045582432e101b288e96abe40.webp" data-peicd-optimized-image="lossless" data-peicd-original-src="images/L09-2.png" decoding="async" height="275" loading="lazy" sizes="(max-width: 959px) calc(100vw - 48px), (max-width: 1219px) calc(70vw - 210px), 500px" src="../../../assets/generated/optimized-images/5b/5b8640577f8bb8bdba08b42c1e746f802b23e3f045582432e101b288e96abe40.webp" srcset="../../../assets/generated/optimized-images/c2/c28fe2e08aebd93bec1e6d1ad54406c858d44436ff57b5b9ec22c06044ca0d88.webp 480w, ../../../assets/generated/optimized-images/5b/5b8640577f8bb8bdba08b42c1e746f802b23e3f045582432e101b288e96abe40.webp 1011w" width="1011"/><br />
 令 <span class="arithmatex">\(a,b,c\)</span> 分別代表購買三種廣告時段的次數。</p>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-182" data-review="formula">\[
 \boxed{a+2b+4c=2n}
 \]</pre>
 <p>其中 <span class="arithmatex">\(a,b,c\)</span> 皆為非負整數。</p>
@@ -6856,7 +6857,7 @@ P(x)=1+x+2x^2+3x^3+5x^4+7x^5+\cdots
 </tbody>
 </table>
 <p>因為三種廣告都可以購買任意次，所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-183" data-review="formula">\[
 \begin{aligned}
 f(x)={}&amp;(1+x+x^2+\cdots)\\
 &amp;\cdot(1+x^2+x^4+\cdots)\\
@@ -6864,26 +6865,26 @@ f(x)={}&amp;(1+x+x^2+\cdots)\\
 \end{aligned}
 \]</pre>
 <p>利用等比級數化簡：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-184" data-review="formula">\[
 \boxed{
 f(x)=\frac{1}{(1-x)(1-x^2)(1-x^4)}
 }
 \]</pre>
 <p>因此購買 <span class="arithmatex">\(n\)</span> 分鐘廣告的方法數為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-185" data-review="formula">\[
 \boxed{[x^{2n}]f(x)}
 \]</pre>
 <p><strong>課本與老師都只要求建立這個生成函數並指出要取哪個係數，不需要進一步計算。</strong> 老師也很快帶過這道例題。</p>
 <h3 id="154-考試速記"><strong>15.4 考試速記</strong><a class="headerlink" href="#154-考試速記" title="Permanent link"></a></h3>
 <p>如果只允許使用特定的被加數，且每個被加數可以重複出現：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-186" data-review="formula">\[
 \boxed{
 f(x)=\prod_{i\in S}\frac1{1-x^i}
 }
 \]</pre>
 <p>其中 <span class="arithmatex">\(S\)</span> 是允許使用的被加數集合。</p>
 <p>例如本題：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-187" data-review="formula">\[
 S=\{1,2,4\}
 \]</pre>
 <p><strong>和前面一般整數分割的差別，就只是限制哪些數字可以使用。</strong></p>
@@ -6957,7 +6958,7 @@ S=\{1,2,4\}
 </tbody>
 </table>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-188" data-review="formula">\[
 \boxed{p_d(6)=4}
 \]</pre>
 <p>注意，這仍然是 Partition（整數分割），所以不考慮順序。</p>
@@ -7006,11 +7007,11 @@ S=\{1,2,4\}
 </tbody>
 </table>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-189" data-review="formula">\[
 P_d(x)=(1+x)(1+x^2)(1+x^3)\cdots
 \]</pre>
 <p>寫成連乘符號：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-190" data-review="formula">\[
 \boxed{P_d(x)=\prod_{i=1}^{\infty}(1+x^i)}
 \]</pre>
 <p>這就是課本的答案。</p>
@@ -7018,11 +7019,11 @@ P_d(x)=(1+x)(1+x^2)(1+x^3)\cdots
 <p><strong>試著選取互不相同的被加數</strong></p>
 <p>【原本是互動網頁】</p>
 <p>對應的整數分割</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-191" data-review="formula">\[
 1+2+3=6
 \]</pre>
 <p>各個生成函數中選出的項目</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-192" data-review="formula">\[
 x\cdot x^{2}\cdot x^{3}\cdot 1\cdot 1\cdot 1=x^{6}
 \]</pre>
 <p>✅ 這是 6 的合法相異分割之一。</p>
@@ -7062,13 +7063,13 @@ x\cdot x^{2}\cdot x^{3}\cdot 1\cdot 1\cdot 1=x^{6}
 </table>
 <h3 id="166-考試速記"><strong>16.6 考試速記</strong><a class="headerlink" href="#166-考試速記" title="Permanent link"></a></h3>
 <p>看到 <strong>distinct summands</strong>，直接想到：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-193" data-review="formula">\[
 \boxed{
 P_d(x)=\prod_{i=1}^{\infty}(1+x^i)
 }
 \]</pre>
 <p>如果只要求某個特定的 <span class="arithmatex">\(p_d(n)\)</span>，則只需要乘到 <span class="arithmatex">\(i=n\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-194" data-review="formula">\[
 \boxed{
 p_d(n)=[x^n]\prod_{i=1}^{n}(1+x^i)
 }
@@ -7126,7 +7127,7 @@ p_d(n)=[x^n]\prod_{i=1}^{n}(1+x^i)
 </tbody>
 </table>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-195" data-review="formula">\[
 \boxed{p_o(6)=4}
 \]</pre>
 <p><strong>注意：被加數必須是奇數，不代表總和必須是奇數。</strong></p>
@@ -7159,7 +7160,7 @@ p_d(n)=[x^n]\prod_{i=1}^{n}(1+x^i)
 </tbody>
 </table>
 <p>全部相乘：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-196" data-review="formula">\[
 \begin{aligned}
 P_o(x)={}&amp;(1+x+x^2+\cdots)\\
 &amp;\cdot(1+x^3+x^6+\cdots)\\
@@ -7168,13 +7169,13 @@ P_o(x)={}&amp;(1+x+x^2+\cdots)\\
 \end{aligned}
 \]</pre>
 <p>利用無限等比級數化簡：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-197" data-review="formula">\[
 P_o(x)=\frac1{1-x}\cdot
 \frac1{1-x^3}\cdot
 \frac1{1-x^5}\cdots
 \]</pre>
 <p>因此得到：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-198" data-review="formula">\[
 \boxed{
 P_o(x)=\prod_{i=0}^{\infty}
 \frac1{1-x^{2i+1}}
@@ -7183,7 +7184,7 @@ P_o(x)=\prod_{i=0}^{\infty}
 <p>其中 <span class="arithmatex">\(2i+1\)</span> 就是用來產生所有奇數的公式。</p>
 <h3 id="173-為什麼可以求出分割方法數"><strong>17.3 為什麼可以求出分割方法數？</strong><a class="headerlink" href="#173-為什麼可以求出分割方法數" title="Permanent link"></a></h3>
 <p>以 <span class="arithmatex">\(p_o(6)\)</span> 為例，只需要考慮 1、3、5。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-199" data-review="formula">\[
 f(x)=\frac1{(1-x)(1-x^3)(1-x^5)}
 \]</pre>
 <table>
@@ -7213,7 +7214,7 @@ f(x)=\frac1{(1-x)(1-x^3)(1-x^5)}
 </tbody>
 </table>
 <p>四種方式都會產生 <span class="arithmatex">\(x^6\)</span>，所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-200" data-review="formula">\[
 [x^6]f(x)=4
 \]</pre>
 <h3 id="174-三種整數分割比較必記"><strong>17.4 三種整數分割比較（必記）</strong><a class="headerlink" href="#174-三種整數分割比較必記" title="Permanent link"></a></h3>
@@ -7241,11 +7242,11 @@ f(x)=\frac1{(1-x)(1-x^3)(1-x^5)}
 </table>
 <h3 id="175-老師提出的問題"><strong>17.5 老師提出的問題</strong><a class="headerlink" href="#175-老師提出的問題" title="Permanent link"></a></h3>
 <p>你有沒有發現，上一個知識點的答案是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-201" data-review="formula">\[
 p_d(6)=4
 \]</pre>
 <p>而這個知識點的答案也是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-202" data-review="formula">\[
 p_o(6)=4
 \]</pre>
 <p>課本與老師都提出了同一個問題：</p>
@@ -7292,31 +7293,31 @@ p_o(6)=4
 </tbody>
 </table>
 <p>老師要證明這不是巧合，而是對所有非負整數 <span class="arithmatex">\(n\)</span> 都成立：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-203" data-review="formula">\[
 \boxed{p_d(n)=p_o(n)}
 \]</pre>
 <h3 id="182-回顧兩個生成函數"><strong>18.2 回顧兩個生成函數</strong><a class="headerlink" href="#182-回顧兩個生成函數" title="Permanent link"></a></h3>
 <p>相異被加數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-204" data-review="formula">\[
 P_d(x)=\prod_{i=1}^{\infty}(1+x^i)
 \]</pre>
 <p>奇數被加數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-205" data-review="formula">\[
 P_o(x)=\prod_{i=0}^{\infty}
 \frac1{1-x^{2i+1}}
 \]</pre>
 <p>只要證明兩個生成函數相等，就代表每個次方的係數都相等。</p>
 <h3 id="183-老師的關鍵技巧平方差公式"><strong>18.3 老師的關鍵技巧：平方差公式</strong><a class="headerlink" href="#183-老師的關鍵技巧平方差公式" title="Permanent link"></a></h3>
 <p>利用：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-206" data-review="formula">\[
 a^2-b^2=(a+b)(a-b)
 \]</pre>
 <p>可以得到：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-207" data-review="formula">\[
 \boxed{1+x^i=\frac{1-x^{2i}}{1-x^i}}
 \]</pre>
 <p>例如：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-208" data-review="formula">\[
 \begin{aligned}
 1+x&amp;=\frac{1-x^2}{1-x}\\[6pt]
 1+x^2&amp;=\frac{1-x^4}{1-x^2}\\[6pt]
@@ -7325,7 +7326,7 @@ a^2-b^2=(a+b)(a-b)
 \]</pre>
 <p>接下來只需要將這個公式代入 <span class="arithmatex">\(P_d(x)\)</span>。</p>
 <h3 id="184-老師的證明方法消去偶數次方"><strong>18.4 老師的證明方法：消去偶數次方</strong><a class="headerlink" href="#184-老師的證明方法消去偶數次方" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-209" data-review="formula">\[
 \begin{aligned}
 P_d(x)
 &amp;=(1+x)(1+x^2)(1+x^3)\cdots\\[6pt]
@@ -7337,11 +7338,11 @@ P_d(x)
 \]</pre>
 <p>將所有分子與分母整理在一起：</p>
 <p><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22%26quot%3BPEICD%20Local%203%20Latin%26quot%3B%2C%20%26quot%3BPEICD%20Local%204%20CJK%26quot%3B%2C%20%26quot%3BNoto%20Sans%20TC%26quot%3B%2C%20%26quot%3BNoto%20Sans%20CJK%20TC%26quot%3B%2C%20%26quot%3BCascadia%20Mono%26quot%3B%2C%20%26quot%3BMicrosoft%20JhengHei%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb%28237%2C%20237%2C%20237%29%22%20viewBox%3D%220%200%20350%20168%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctext%20x%3D%228%22%20y%3D%2215%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%3E%E5%88%86%E5%AD%90%EF%BC%9A%E5%8F%AA%E6%9C%89%E5%81%B6%E6%95%B8%E6%AC%A1%E6%96%B9%3C%2Ftext%3E%3Crect%20x%3D%228%22%20y%3D%2225%22%20width%3D%2273%22%20height%3D%2229%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2244.5%22%20y%3D%2244%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E1%E2%88%92x%C2%B2%3C%2Ftext%3E%3Cline%20x1%3D%2214%22%20y1%3D%2247%22%20x2%3D%2274%22%20y2%3D%2231%22%20stroke%3D%22%23dc5252%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2293%22%20y%3D%2225%22%20width%3D%2273%22%20height%3D%2229%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22129.5%22%20y%3D%2244%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E1%E2%88%92x%E2%81%B4%3C%2Ftext%3E%3Cline%20x1%3D%2299%22%20y1%3D%2247%22%20x2%3D%22159%22%20y2%3D%2231%22%20stroke%3D%22%23dc5252%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22178%22%20y%3D%2225%22%20width%3D%2273%22%20height%3D%2229%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22214.5%22%20y%3D%2244%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E1%E2%88%92x%E2%81%B6%3C%2Ftext%3E%3Cline%20x1%3D%22184%22%20y1%3D%2247%22%20x2%3D%22244%22%20y2%3D%2231%22%20stroke%3D%22%23dc5252%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22263%22%20y%3D%2225%22%20width%3D%2273%22%20height%3D%2229%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22299.5%22%20y%3D%2244%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E1%E2%88%92x%E2%81%B8%3C%2Ftext%3E%3Cline%20x1%3D%22269%22%20y1%3D%2247%22%20x2%3D%22329%22%20y2%3D%2231%22%20stroke%3D%22%23dc5252%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%225%22%20y1%3D%2268%22%20x2%3D%22345%22%20y2%3D%2268%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2282%22%20width%3D%2239%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%2316a34a%22%2F%3E%3Ctext%20x%3D%2224.5%22%20y%3D%22101%22%20font-size%3D%2210.5%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%E2%88%92x%3C%2Ftext%3E%3Crect%20x%3D%2248%22%20y%3D%2282%22%20width%3D%2239%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22none%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%23888888%22%2F%3E%3Ctext%20x%3D%2267.5%22%20y%3D%22101%22%20font-size%3D%2210.5%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%E2%88%92x%C2%B2%3C%2Ftext%3E%3Cline%20x1%3D%2251%22%20y1%3D%22106%22%20x2%3D%2283%22%20y2%3D%2287%22%20stroke%3D%22%23dc5252%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%2282%22%20width%3D%2239%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%2316a34a%22%2F%3E%3Ctext%20x%3D%22110.5%22%20y%3D%22101%22%20font-size%3D%2210.5%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%E2%88%92x%C2%B3%3C%2Ftext%3E%3Crect%20x%3D%22134%22%20y%3D%2282%22%20width%3D%2239%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22none%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%23888888%22%2F%3E%3Ctext%20x%3D%22153.5%22%20y%3D%22101%22%20font-size%3D%2210.5%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%E2%88%92x%E2%81%B4%3C%2Ftext%3E%3Cline%20x1%3D%22137%22%20y1%3D%22106%22%20x2%3D%22169%22%20y2%3D%2287%22%20stroke%3D%22%23dc5252%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22177%22%20y%3D%2282%22%20width%3D%2239%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%2316a34a%22%2F%3E%3Ctext%20x%3D%22196.5%22%20y%3D%22101%22%20font-size%3D%2210.5%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%E2%88%92x%E2%81%B5%3C%2Ftext%3E%3Crect%20x%3D%22220%22%20y%3D%2282%22%20width%3D%2239%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22none%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%23888888%22%2F%3E%3Ctext%20x%3D%22239.5%22%20y%3D%22101%22%20font-size%3D%2210.5%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%E2%88%92x%E2%81%B6%3C%2Ftext%3E%3Cline%20x1%3D%22223%22%20y1%3D%22106%22%20x2%3D%22255%22%20y2%3D%2287%22%20stroke%3D%22%23dc5252%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22263%22%20y%3D%2282%22%20width%3D%2239%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%2316a34a%22%2F%3E%3Ctext%20x%3D%22282.5%22%20y%3D%22101%22%20font-size%3D%2210.5%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%E2%88%92x%E2%81%B7%3C%2Ftext%3E%3Crect%20x%3D%22306%22%20y%3D%2282%22%20width%3D%2239%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22none%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%23888888%22%2F%3E%3Ctext%20x%3D%22325.5%22%20y%3D%22101%22%20font-size%3D%2210.5%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%E2%88%92x%E2%81%B8%3C%2Ftext%3E%3Cline%20x1%3D%22309%22%20y1%3D%22106%22%20x2%3D%22341%22%20y2%3D%2287%22%20stroke%3D%22%23dc5252%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%228%22%20y%3D%22130%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%3E%E5%88%86%E6%AF%8D%EF%BC%9A%E6%89%80%E6%9C%89%E6%AD%A3%E6%95%B4%E6%95%B8%E6%AC%A1%E6%96%B9%3C%2Ftext%3E%3Ctext%20x%3D%22175%22%20y%3D%22155%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22%2316a34a%22%3E%E5%81%B6%E6%95%B8%E6%AC%A1%E6%96%B9%E6%B6%88%E5%8E%BB%EF%BC%8C%E5%8F%AA%E5%89%A9%E5%A5%87%E6%95%B8%E6%AC%A1%E6%96%B9%3C%2Ftext%3E%3C%2Fsvg%3E"/></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-210" data-review="formula">\[
 =\frac1{(1-x)(1-x^3)(1-x^5)\cdots}
 \]</pre>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-211" data-review="formula">\[
 \begin{aligned}
 P_d(x)
 &amp;=\frac{\displaystyle\prod_{i=1}^{\infty}(1-x^{2i})}
@@ -7353,25 +7354,25 @@ P_d(x)
 <p>這裡的無限乘積是以形式冪級數理解，因此可以依各次方係數進行上述化簡。</p>
 <h3 id="185-為什麼生成函數相等就證明完成"><strong>18.5 為什麼生成函數相等就證明完成？</strong><a class="headerlink" href="#185-為什麼生成函數相等就證明完成" title="Permanent link"></a></h3>
 <p>因為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-212" data-review="formula">\[
 \begin{aligned}
 P_d(x)&amp;=\sum_{n=0}^{\infty}p_d(n)x^n\\
 P_o(x)&amp;=\sum_{n=0}^{\infty}p_o(n)x^n
 \end{aligned}
 \]</pre>
 <p>既然：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-213" data-review="formula">\[
 P_d(x)=P_o(x)
 \]</pre>
 <p>那麼相同次方的係數必然相等。</p>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-214" data-review="formula">\[
 \boxed{p_d(n)=p_o(n),\quad\forall n\geq0}
 \]</pre>
 <p>證明完成。</p>
 <h3 id="186-考試最精簡證明版本"><strong>18.6 考試最精簡證明版本</strong><a class="headerlink" href="#186-考試最精簡證明版本" title="Permanent link"></a></h3>
 <p>這題建議記熟整個 Proof Skeleton（證明骨架），其實只需要幾行：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-215" data-review="formula">\[
 \begin{aligned}
 P_d(x)
 &amp;=\prod_{i=1}^{\infty}(1+x^i)\\[6pt]
@@ -7380,7 +7381,7 @@ P_d(x)
 &amp;=P_o(x)
 \end{aligned}
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-216" data-review="formula">\[
 \therefore\boxed{p_d(n)=p_o(n),\quad\forall n\geq0}
 \]</pre>
 <p>這個版本保留了課本與老師的關鍵證明步驟，依照給分標準預估可拿滿分。</p>
@@ -7444,7 +7445,7 @@ P_d(x)
 <p>例如 <span class="arithmatex">\(3+1=4\)</span> 仍然符合條件。</p>
 <h3 id="192-建立生成函數"><strong>19.2 建立生成函數</strong><a class="headerlink" href="#192-建立生成函數" title="Permanent link"></a></h3>
 <p>每個奇數允許出現的次數為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-217" data-review="formula">\[
 0,1,3,5,7,\ldots
 \]</pre>
 <p>因此：</p>
@@ -7475,7 +7476,7 @@ P_d(x)
 </tbody>
 </table>
 <p>注意，對於被加數 3：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-218" data-review="formula">\[
 \begin{aligned}
 3\times0&amp;=0\\
 3\times1&amp;=3\\
@@ -7509,7 +7510,7 @@ P_d(x)
 </tbody>
 </table>
 <p>所以全部的生成函數為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-219" data-review="formula">\[
 \begin{aligned}
 f(x)={}&amp;(1+x+x^3+x^5+\cdots)\\
 &amp;\cdot(1+x^3+x^9+x^{15}+\cdots)\\
@@ -7518,7 +7519,7 @@ f(x)={}&amp;(1+x+x^3+x^5+\cdots)\\
 \end{aligned}
 \]</pre>
 <p>寫成課本的答案：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-220" data-review="formula">\[
 \boxed{
 f(x)=\prod_{k=0}^{\infty}
 \left(1+\sum_{i=0}^{\infty}
@@ -7529,18 +7530,18 @@ x^{(2k+1)(2i+1)}\right)
 <h3 id="194-為什麼括號內一定要有-1"><strong>19.4 為什麼括號內一定要有 1？</strong><a class="headerlink" href="#194-為什麼括號內一定要有-1" title="Permanent link"></a></h3>
 <p>這是課本特別強調的地方。</p>
 <p>假設沒有 1：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-221" data-review="formula">\[
 (x+x^3+\cdots)(x^3+x^9+\cdots)
 (x^5+x^{15}+\cdots)\cdots
 \]</pre>
 <p>就代表每一種奇數都必須至少出現一次。</p>
 <p>如此一來，總和至少為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-222" data-review="formula">\[
 1+3+5+7+\cdots
 \]</pre>
 <p>不可能得到有限的整數分割。</p>
 <p>所以必須保留：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-223" data-review="formula">\[
 \boxed{1=x^0}
 \]</pre>
 <p>代表該被加數可以完全不出現。</p>
@@ -7585,29 +7586,29 @@ x^{(2k+1)(2i+1)}\right)
 <p>老師在這裡開始從<strong>組合問題轉向排列問題</strong>。</p>
 <p>先回顧第一章的兩個公式：</p>
 <p>組合（不考慮順序）：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-224" data-review="formula">\[
 C(n,r)=\frac{n!}{r!(n-r)!}
 \]</pre>
 <p>排列（考慮順序）：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-225" data-review="formula">\[
 P(n,r)=\frac{n!}{(n-r)!}
 \]</pre>
 <p>兩者的關係為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-226" data-review="formula">\[
 \boxed{C(n,r)=\frac{P(n,r)}{r!}}
 \]</pre>
 <p>也就是說，排列與組合剛好相差一個 <span class="arithmatex">\(r!\)</span>。</p>
 <h3 id="202-老師如何從二項式定理推導"><strong>20.2 老師如何從二項式定理推導？</strong><a class="headerlink" href="#202-老師如何從二項式定理推導" title="Permanent link"></a></h3>
 <p>我們已經學過：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-227" data-review="formula">\[
 (1+x)^n=\sum_{r=0}^{n}C(n,r)x^r
 \]</pre>
 <p>現在利用：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-228" data-review="formula">\[
 C(n,r)=\frac{P(n,r)}{r!}
 \]</pre>
 <p>代入原本的公式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-229" data-review="formula">\[
 \begin{aligned}
 (1+x)^n
 &amp;=\sum_{r=0}^{n}\frac{P(n,r)}{r!}x^r\\
@@ -7615,7 +7616,7 @@ C(n,r)=\frac{P(n,r)}{r!}
 \end{aligned}
 \]</pre>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-230" data-review="formula">\[
 \boxed{
 (1+x)^n=\sum_{r=0}^{n}P(n,r)\frac{x^r}{r!}
 }
@@ -7623,76 +7624,76 @@ C(n,r)=\frac{P(n,r)}{r!}
 <p>你會發現，<strong>只要改變我們讀取係數的方式，同一個生成函數就可以表示排列數。</strong></p>
 <h3 id="203-definition-92必記"><strong>20.3 Definition 9.2（必記）</strong><a class="headerlink" href="#203-definition-92必記" title="Permanent link"></a></h3>
 <p>給定數列：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-231" data-review="formula">\[
 a_0,a_1,a_2,a_3,\ldots
 \]</pre>
 <p>它的 Exponential Generating Function（指數型生成函數，EGF）定義為：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-9" data-review="danger">
 <p class="admonition-title">Danger | p 排列的生成函數</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-232" data-review="formula">\[
 \boxed{
 f(x)=\sum_{r=0}^{\infty}a_r\frac{x^r}{r!}
 }
 \]</pre>
 </div>
 <p>展開後為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-233" data-review="formula">\[
 f(x)=a_0+a_1x+a_2\frac{x^2}{2!}
 +a_3\frac{x^3}{3!}+\cdots
 \]</pre>
 <p>與普通生成函數相比，只差在每一項多除以一個階乘。</p>
 <p><strong>普通生成函數（OGF）</strong></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-234" data-review="formula">\[
 a_0+a_1x+a_2x^2+a_3x^3+\cdots
 \]</pre>
 <p><strong>指數型生成函數（EGF）</strong></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-235" data-review="formula">\[
 a_0+a_1x+a_2\frac{x^2}{\textcolor{#0891b2}{2!}}
 +a_3\frac{x^3}{\textcolor{#0891b2}{3!}}+\cdots
 \]</pre>
 <p>數列相同，但表示數列的方式不同。</p>
 <h3 id="204-實際範例"><strong>20.4 實際範例</strong><a class="headerlink" href="#204-實際範例" title="Permanent link"></a></h3>
 <p>假設有一個數列：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-236" data-review="formula">\[
 1,2,3,4,\ldots
 \]</pre>
 <p>它的普通生成函數為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-237" data-review="formula">\[
 f(x)=1+2x+3x^2+4x^3+\cdots
 \]</pre>
 <p>它的指數型生成函數則為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-238" data-review="formula">\[
 g(x)=1+2x+3\frac{x^2}{2!}
 +4\frac{x^3}{3!}+\cdots
 \]</pre>
 <p>整理後：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-239" data-review="formula">\[
 g(x)=1+2x+\frac32x^2+\frac23x^3+\cdots
 \]</pre>
 <p>雖然 <span class="arithmatex">\(x^3\)</span> 的普通係數是 <span class="arithmatex">\(\frac23\)</span>，但它所代表的 EGF 數列項目仍然是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-240" data-review="formula">\[
 a_3=\frac23\cdot3!=4
 \]</pre>
 <h3 id="205-如何從-egf-取出答案"><strong>20.5 如何從 EGF 取出答案？</strong><a class="headerlink" href="#205-如何從-egf-取出答案" title="Permanent link"></a></h3>
 <p>這是你最需要注意的新觀念。</p>
 <p>普通生成函數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-241" data-review="formula">\[
 \boxed{a_r=[x^r]f(x)}
 \]</pre>
 <p>指數型生成函數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-242" data-review="formula">\[
 \boxed{a_r=r![x^r]f(x)}
 \]</pre>
 <p>也就是說，使用 EGF 時，取出普通係數後要再乘回階乘。</p>
 <h3 id="206-為什麼叫做指數型生成函數"><strong>20.6 為什麼叫做指數型生成函數？</strong><a class="headerlink" href="#206-為什麼叫做指數型生成函數" title="Permanent link"></a></h3>
 <p>老師在課堂上也回顧了微積分學過的 Maclaurin Series（麥克勞林級數）：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-243" data-review="formula">\[
 \boxed{
 e^x=\sum_{r=0}^{\infty}\frac{x^r}{r!}
 }
 \]</pre>
 <p>展開：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-244" data-review="formula">\[
 e^x=1+x+\frac{x^2}{2!}
 +\frac{x^3}{3!}+\cdots
 \]</pre>
@@ -7734,7 +7735,7 @@ e^x=1+x+\frac{x^2}{2!}
 <h3 id="208-練習題"><strong>20.8 練習題</strong><a class="headerlink" href="#208-練習題" title="Permanent link"></a></h3>
 <p>&#91;Generated: 依照 Definition 9.2&#93;</p>
 <p>Find the exponential generating function for the sequence</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-245" data-review="formula">\[
 2,3,5,7,0,0,\ldots
 \]</pre>
 <p><strong>中文：</strong> 求上述數列的指數型生成函數。</p>
@@ -7744,11 +7745,11 @@ e^x=1+x+\frac{x^2}{2!}
 <p>主線位置：逐字稿_09_1211.txt／Session 09／L3638–3656／第三段錄音 00:31:14–00:31:58.500。對齊參考：課本 §9.4／Example 9.25／印刷第 436 頁／PDF 第 457 頁。本輪已核對逐字稿及課本原始頁面。</p>
 <h3 id="211-老師提出的問題"><strong>21.1 老師提出的問題</strong><a class="headerlink" href="#211-老師提出的問題" title="Permanent link"></a></h3>
 <p>假設有一個函數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-246" data-review="formula">\[
 f(x)=e^x
 \]</pre>
 <p>利用 Maclaurin Series（麥克勞林級數）展開：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-247" data-review="formula">\[
 e^x=1+x+\frac{x^2}{2!}
 +\frac{x^3}{3!}+\frac{x^4}{4!}+\cdots
 \]</pre>
@@ -7756,41 +7757,41 @@ e^x=1+x+\frac{x^2}{2!}
 <p><strong>答案取決於題目問的是 OGF 還是 EGF。</strong></p>
 <h3 id="212-如果是-ogf"><strong>21.2 如果是 OGF</strong><a class="headerlink" href="#212-如果是-ogf" title="Permanent link"></a></h3>
 <p>根據定義：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-248" data-review="formula">\[
 f(x)=\sum_{r=0}^{\infty}a_rx^r
 \]</pre>
 <p>直接讀取每一項的係數即可。</p>
 <p>因此 <span class="arithmatex">\(e^x\)</span> 所代表的數列為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-249" data-review="formula">\[
 \boxed{
 1,1,\frac1{2!},\frac1{3!},\frac1{4!},\ldots
 }
 \]</pre>
 <p>通項為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-250" data-review="formula">\[
 \boxed{a_r=\frac1{r!}}
 \]</pre>
 <h3 id="213-如果是-egf"><strong>21.3 如果是 EGF</strong><a class="headerlink" href="#213-如果是-egf" title="Permanent link"></a></h3>
 <p>根據定義：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-251" data-review="formula">\[
 f(x)=\sum_{r=0}^{\infty}a_r\frac{x^r}{r!}
 \]</pre>
 <p>我們要讀取的是 <span class="arithmatex">\(\frac{x^r}{r!}\)</span> 前面的係數。</p>
 <p>因此 <span class="arithmatex">\(e^x\)</span> 所代表的數列為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-252" data-review="formula">\[
 \boxed{1,1,1,1,1,\ldots}
 \]</pre>
 <p>通項為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-253" data-review="formula">\[
 \boxed{a_r=1}
 \]</pre>
 <h3 id="214-直觀比較"><strong>21.4 直觀比較</strong><a class="headerlink" href="#214-直觀比較" title="Permanent link"></a></h3>
 <p>【原本是互動網頁】</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-254" data-review="formula">\[
 f(x)=e^x
 \]</pre>
 <p><img alt="" decoding="async" loading="lazy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22%26quot%3BPEICD%20Local%203%20Latin%26quot%3B%2C%20%26quot%3BPEICD%20Local%204%20CJK%26quot%3B%2C%20%26quot%3BNoto%20Sans%20TC%26quot%3B%2C%20%26quot%3BNoto%20Sans%20CJK%20TC%26quot%3B%2C%20%26quot%3BCascadia%20Mono%26quot%3B%2C%20%26quot%3BMicrosoft%20JhengHei%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb%28237%2C%20237%2C%20237%29%22%20viewBox%3D%220%200%20320%20122%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctext%20x%3D%2232%22%20y%3D%2216%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ea%E2%82%80%3C%2Ftext%3E%3Crect%20x%3D%225%22%20y%3D%2226%22%20width%3D%2254%22%20height%3D%2234%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2248%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Ctext%20x%3D%2232%22%20y%3D%2277%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%C3%97%200!%3C%2Ftext%3E%3Crect%20x%3D%225%22%20y%3D%2286%22%20width%3D%2254%22%20height%3D%2230%22%20rx%3D%224%22%20stroke%3D%22%2316a34a%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.12%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%22106%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Ctext%20x%3D%2296%22%20y%3D%2216%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ea%E2%82%81%3C%2Ftext%3E%3Crect%20x%3D%2269%22%20y%3D%2226%22%20width%3D%2254%22%20height%3D%2234%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%2296%22%20y%3D%2248%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Ctext%20x%3D%2296%22%20y%3D%2277%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%C3%97%201!%3C%2Ftext%3E%3Crect%20x%3D%2269%22%20y%3D%2286%22%20width%3D%2254%22%20height%3D%2230%22%20rx%3D%224%22%20stroke%3D%22%2316a34a%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.12%22%2F%3E%3Ctext%20x%3D%2296%22%20y%3D%22106%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%2216%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ea%E2%82%82%3C%2Ftext%3E%3Crect%20x%3D%22133%22%20y%3D%2226%22%20width%3D%2254%22%20height%3D%2234%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%2248%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%2F2%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%2277%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%C3%97%202!%3C%2Ftext%3E%3Crect%20x%3D%22133%22%20y%3D%2286%22%20width%3D%2254%22%20height%3D%2230%22%20rx%3D%224%22%20stroke%3D%22%2316a34a%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.12%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22106%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Ctext%20x%3D%22224%22%20y%3D%2216%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ea%E2%82%83%3C%2Ftext%3E%3Crect%20x%3D%22197%22%20y%3D%2226%22%20width%3D%2254%22%20height%3D%2234%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22224%22%20y%3D%2248%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%2F6%3C%2Ftext%3E%3Ctext%20x%3D%22224%22%20y%3D%2277%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%C3%97%203!%3C%2Ftext%3E%3Crect%20x%3D%22197%22%20y%3D%2286%22%20width%3D%2254%22%20height%3D%2230%22%20rx%3D%224%22%20stroke%3D%22%2316a34a%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.12%22%2F%3E%3Ctext%20x%3D%22224%22%20y%3D%22106%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3Ctext%20x%3D%22288%22%20y%3D%2216%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3Ea%E2%82%84%3C%2Ftext%3E%3Crect%20x%3D%22261%22%20y%3D%2226%22%20width%3D%2254%22%20height%3D%2234%22%20rx%3D%224%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%230891b2%22%2F%3E%3Ctext%20x%3D%22288%22%20y%3D%2248%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%2F24%3C%2Ftext%3E%3Ctext%20x%3D%22288%22%20y%3D%2277%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%C3%97%204!%3C%2Ftext%3E%3Crect%20x%3D%22261%22%20y%3D%2286%22%20width%3D%2254%22%20height%3D%2230%22%20rx%3D%224%22%20stroke%3D%22%2316a34a%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.12%22%2F%3E%3Ctext%20x%3D%22288%22%20y%3D%22106%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1%3C%2Ftext%3E%3C%2Fsvg%3E"/></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-255" data-review="formula">\[
 a_r=r!\cdot\frac{1}{r!}=1
 \]</pre>
 <p>切換 OGF、EGF，觀察同一個函數如何對應到不同的數列。</p>
@@ -7823,7 +7824,7 @@ a_r=r!\cdot\frac{1}{r!}=1
 </table>
 <p>後兩列是依照課本定義推導的延伸例子。</p>
 <p><strong>最重要的是：函數本身沒有改變，改變的是讀取數列的規則。</strong></p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-256" data-review="formula">\[
 \begin{aligned}
 \text{OGF:}\quad &amp;a_r=[x^r]f(x)\\
 \text{EGF:}\quad &amp;a_r=r![x^r]f(x)
@@ -7832,7 +7833,7 @@ a_r=r!\cdot\frac{1}{r!}=1
 <h3 id="216-練習題"><strong>21.6 練習題</strong><a class="headerlink" href="#216-練習題" title="Permanent link"></a></h3>
 <p>&#91;Adapted from: 課本 Example 9.25&#93;</p>
 <p>Given</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-257" data-review="formula">\[
 f(x)=1+2x+3x^2+4x^3
 \]</pre>
 <p>Determine the sequences represented by <span class="arithmatex">\(f(x)\)</span> when it is interpreted as:</p>
@@ -7938,15 +7939,15 @@ f(x)=1+2x+3x^2+4x^3
 </tbody>
 </table>
 <p>因此 ENGINE 各字母的 EGF 為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-258" data-review="formula">\[
 \begin{aligned} E &amp;: 1+x+\frac{x^2}{2!}\\\ N &amp;: 1+x+\frac{x^2}{2!}\\\ G &amp;: 1+x\\\ I &amp;: 1+x \end{aligned} 
 \]</pre>
 <p>全部相乘：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-259" data-review="formula">\[
 \begin{aligned} f(x)={}&amp; \underbrace{\left(1+x+\frac{x^2}{2!}\right)}_E \underbrace{\left(1+x+\frac{x^2}{2!}\right)}_N\\\ &amp;\cdot\underbrace{(1+x)}_G \underbrace{(1+x)}_I \end{aligned} 
 \]</pre>
 <p>化簡得到：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-260" data-review="formula">\[
 \boxed{ f(x)=\left(1+x+\frac{x^2}{2!}\right)^2(1+x)^2 } 
 \]</pre>
 <h3 id="225-為什麼-egf-可以自動處理重複排列"><strong>22.5 為什麼 EGF 可以自動處理重複排列？</strong><a class="headerlink" href="#225-為什麼-egf-可以自動處理重複排列" title="Permanent link"></a></h3>
@@ -7956,13 +7957,13 @@ f(x)=1+2x+3x^2+4x^3
 <h3 id="226-如何取出答案"><strong>22.6 如何取出答案？</strong><a class="headerlink" href="#226-如何取出答案" title="Permanent link"></a></h3>
 <p>因為要排列四個字母，所以答案是 <span class="arithmatex">\(f(x)\)</span> 中 <span class="arithmatex">\(\frac{x^4}{4!}\)</span> 的係數。</p>
 <p>等價寫法為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-261" data-review="formula">\[
 \boxed{ 4![x^4]\left(1+x+\frac{x^2}{2!}\right)^2(1+x)^2 } 
 \]</pre>
 <p><strong>老師本堂課講到這裡就結束了。</strong> 逐字稿明確說明，實際如何算出係數會在下一堂課繼續介紹，因此本次先不展開計算。</p>
 <h3 id="227-考試速記"><strong>22.7 考試速記</strong><a class="headerlink" href="#227-考試速記" title="Permanent link"></a></h3>
 <p>假設某種字母最多可以使用 <span class="arithmatex">\(k\)</span> 次，其 EGF 為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-262" data-review="formula">\[
 \boxed{\sum_{i=0}^{k}\frac{x^i}{i!}} 
 \]</pre>
 <table>
@@ -7992,7 +7993,7 @@ f(x)=1+2x+3x^2+4x^3
 </tbody>
 </table>
 <p>排列 <span class="arithmatex">\(n\)</span> 個物件的方法數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-263" data-review="formula">\[
 \boxed{n![x^n]f(x)} 
 \]</pre>
 <p>依照目前的 22 個知識點切分，<strong>第 9 堂課已講解至老師下課的位置（22/22）</strong>。這代表教學主線已走完，不代表所有知識點都已通過評量或穩定掌握。</p>
@@ -8001,7 +8002,7 @@ f(x)=1+2x+3x^2+4x^3
 <p>In how many ways can four of the letters in BANANA be arranged?</p>
 <p><strong>中文：</strong> 從 BANANA 的字母中選取四個字母進行排列，共有多少種排列方式？</p>
 <p>請使用 EGF 建立生成函數，並寫出要取哪個係數。依照本堂授課範圍，<strong>不需要實際計算出數值。</strong></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-10" data-review="danger">
 <p class="admonition-title">Danger | 加數整理</p>
 <h4 id="partition-vs-composition-小整理"><strong>Partition vs. Composition 小整理</strong><a class="headerlink" href="#partition-vs-composition-小整理" title="Permanent link"></a></h4>
 <table>
@@ -8457,9 +8458,10 @@ f(x)=1+2x+3x^2+4x^3
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

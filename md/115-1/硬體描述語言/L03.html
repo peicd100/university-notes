@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>L03 - PEICD100</title>
-      
-    
+  <title>硬體描述語言 · L03 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -2051,8 +2052,8 @@
 
   <h1>L03</h1>
 
-<div class="highlight"><pre><span></span><code>TEXT HANDOFF | STATE={GOAL=依實際授課主線複習HDL; COMPLETED=Session02 Reset含Async/Sync差異之Generated練習依使用者明確要求視為全對且無Weakness; CURRENT=Session03 FSM入門; NEXT=Testbench; BLOCKER=NONE} | PLAN={THIS_RESPONSE=依Session03實際授課深度教FSM高階概念並安排2題輕量練習; EXPECTED_NEXT=Testbench} | Phase A — Internal Control Surface（控制面輸出） | TURN=第 1 次對話 | PROMPT=1.16.1 | REFRESH=MANUAL_PROMPT_REFRESH | REFRESH_REMINDER=NONE | STATE={MainlineMode=Transcript; MainlineSource=逐字稿_03_0922.txt; Locator=Session03/L8-L15; KP=Finite_State_Machine_Intro; Boundary=已核對，L15切換Testbench; Transcript={File=逐字稿_03_0922.txt; Session=03; SessionSource=FilenamePrefix; Span=L8-L15; Coverage=FULL_FOR_CURRENT_SPAN; TeachingState=TAUGHT_BRIEF; Signals=Explanation+Scope; Scope=FSM用途、state隨clock cycle變化、S0/S1/S2例子、traffic-light直覺; Residual=Testbench}; Reference={Aligned=ch01 PDF viewer p31; PrecisionStatus=HIGH_FOR_TOPIC}; Practice={LearningObjective=理解FSM解決控制問題及state/cycle關係; Modality=ConceptClassification+SimpleStateTrace; RequiredModality=NO; TaskOrigin=Generated; AssessmentFidelity=Learning}; TeachingMainlineDebt=後續Session03; AssessmentRequirementDebt=NONE_NEW; ReferenceResolutionDebt=NONE; Weakness=NONE; NextLegal=FSM練習→Testbench} | PLAN={ThisResponse=FSM入門＋2題Generated Practice; ExpectedNext=Testbench}
-</code></pre></div>
+<details class="reader-source"><summary>對話紀錄</summary><div class="highlight"><pre><span></span><code>TEXT HANDOFF | STATE={GOAL=依實際授課主線複習HDL; COMPLETED=Session02 Reset含Async/Sync差異之Generated練習依使用者明確要求視為全對且無Weakness; CURRENT=Session03 FSM入門; NEXT=Testbench; BLOCKER=NONE} | PLAN={THIS_RESPONSE=依Session03實際授課深度教FSM高階概念並安排2題輕量練習; EXPECTED_NEXT=Testbench} | Phase A — Internal Control Surface（控制面輸出） | TURN=第 1 次對話 | PROMPT=1.16.1 | REFRESH=MANUAL_PROMPT_REFRESH | REFRESH_REMINDER=NONE | STATE={MainlineMode=Transcript; MainlineSource=逐字稿_03_0922.txt; Locator=Session03/L8-L15; KP=Finite_State_Machine_Intro; Boundary=已核對，L15切換Testbench; Transcript={File=逐字稿_03_0922.txt; Session=03; SessionSource=FilenamePrefix; Span=L8-L15; Coverage=FULL_FOR_CURRENT_SPAN; TeachingState=TAUGHT_BRIEF; Signals=Explanation+Scope; Scope=FSM用途、state隨clock cycle變化、S0/S1/S2例子、traffic-light直覺; Residual=Testbench}; Reference={Aligned=ch01 PDF viewer p31; PrecisionStatus=HIGH_FOR_TOPIC}; Practice={LearningObjective=理解FSM解決控制問題及state/cycle關係; Modality=ConceptClassification+SimpleStateTrace; RequiredModality=NO; TaskOrigin=Generated; AssessmentFidelity=Learning}; TeachingMainlineDebt=後續Session03; AssessmentRequirementDebt=NONE_NEW; ReferenceResolutionDebt=NONE; Weakness=NONE; NextLegal=FSM練習→Testbench} | PLAN={ThisResponse=FSM入門＋2題Generated Practice; ExpectedNext=Testbench}
+</code></pre></div></details>
 <h2 id="finite-state-machinefsm有限狀態機--為什麼電路需要現在處於哪個狀態">⭐Finite State Machine(FSM，有限狀態機) — 為什麼電路需要「現在處於哪個狀態」？<a class="headerlink" href="#finite-state-machinefsm有限狀態機--為什麼電路需要現在處於哪個狀態" title="Permanent link"></a></h2>
 <p>主線位置：Teacher Transcript／<code>逐字稿_03_0922.txt</code>／Session=03／L8–L15<br />
 對齊參考：<code>講義_ch01_Verilog structural and dataflow modeling</code>／PDF viewer page 31</p>
@@ -2075,7 +2076,7 @@
 </ul>
 <p>老師用這個角度介紹 FSM：把系統分成幾個 State(狀態)，再依目前狀態控制哪些部分要運作。</p>
 <p>所以最簡單的 mental model 是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-1" data-review="formula">\[
 \boxed{\text{FSM = 用「狀態」管理電路現在應該做什麼}}
 \]</pre>
 <hr />
@@ -2122,11 +2123,11 @@ S2 = 紅燈
 </ul>
 <p>所以現在<strong>不用先背這些</strong>。</p>
 <p>本段只要掌握：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-2" data-review="formula">\[
 \boxed{\text{State = 系統目前所處的工作階段}}
 \]</pre>
 <p>以及：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-3" data-review="formula">\[
 \boxed{\text{FSM = 依 State 控制系統行為，並隨時間切換 State}}
 \]</pre>
 <p>講義 page 31 將這個主題標為 <code>Finite State Machine (FSM)</code>，並放了 divide-by-3 counter 的例子；但老師這裡只做入門介紹，沒有深入該電路。</p>
@@ -2147,8 +2148,8 @@ Cycle 3 → S2
 <p><strong>What is the state during Cycle 3?</strong></p>
 <p>[Generated: basic state/cycle check]</p>
 <p>只要回 1、2 即可。</p>
-<div class="highlight"><pre><span></span><code>TEXT HANDOFF | STATE=FSM入門之2題Generated練習依使用者指示視為全對；未驗證實際作答artifact；下一主線為Session03 Testbench | PLAN=教Testbench基本架構及DUT、initial測試輸入，產出Exam Quick Sheet和3題練習 | Phase A — Internal Control Surface（控制面輸出） | TURN=第 1 次對話 | PROMPT=1.17.0 | REFRESH=MANUAL_PROMPT_REFRESH | REFRESH_REMINDER=NONE | STATE={MainlineMode=Transcript; MainlineSource=逐字稿_03_0922.txt; Locator=Session03/L15-L28; SessionSource=FilenamePrefix; Coverage=FULL_FOR_CURRENT_SPAN; KP=Testbench基本概念與DUT; Boundary=已核對，L29起轉入兩種測試資料方式; TeachingState=TAUGHT_CORE; Signals=Explanation+HomeworkSignal; Reference=ch01 PDF p33-p34 HIGH; QuickSheet=PENDING; Practice=Generated/CodeReading+CodeWriting/AssessmentFidelity=Learning/SubmissionStatus=NOT_SUBMITTED; ExerciseDebt=本KP待出題; TeachingMainlineDebt=Session03後續Testvectors與Self-checking; AssessmentRequirementDebt=作業Testbench能力尚未單獨驗證; ReferenceResolutionDebt=NONE; PastExamDebt=既有FF/Reset原題未清償，Testbench直接考古題UNKNOWN; Weakness=NONE; NextLegal=Testbench教學與練習} | PLAN={ThisResponse=教學+QuickSheet+3題Generated練習; ExpectedNext=Self-checking Testbench及Testvectors}
-</code></pre></div>
+<details class="reader-source"><summary>對話紀錄</summary><div class="highlight"><pre><span></span><code>TEXT HANDOFF | STATE=FSM入門之2題Generated練習依使用者指示視為全對；未驗證實際作答artifact；下一主線為Session03 Testbench | PLAN=教Testbench基本架構及DUT、initial測試輸入，產出Exam Quick Sheet和3題練習 | Phase A — Internal Control Surface（控制面輸出） | TURN=第 1 次對話 | PROMPT=1.17.0 | REFRESH=MANUAL_PROMPT_REFRESH | REFRESH_REMINDER=NONE | STATE={MainlineMode=Transcript; MainlineSource=逐字稿_03_0922.txt; Locator=Session03/L15-L28; SessionSource=FilenamePrefix; Coverage=FULL_FOR_CURRENT_SPAN; KP=Testbench基本概念與DUT; Boundary=已核對，L29起轉入兩種測試資料方式; TeachingState=TAUGHT_CORE; Signals=Explanation+HomeworkSignal; Reference=ch01 PDF p33-p34 HIGH; QuickSheet=PENDING; Practice=Generated/CodeReading+CodeWriting/AssessmentFidelity=Learning/SubmissionStatus=NOT_SUBMITTED; ExerciseDebt=本KP待出題; TeachingMainlineDebt=Session03後續Testvectors與Self-checking; AssessmentRequirementDebt=作業Testbench能力尚未單獨驗證; ReferenceResolutionDebt=NONE; PastExamDebt=既有FF/Reset原題未清償，Testbench直接考古題UNKNOWN; Weakness=NONE; NextLegal=Testbench教學與練習} | PLAN={ThisResponse=教學+QuickSheet+3題Generated練習; ExpectedNext=Self-checking Testbench及Testvectors}
+</code></pre></div></details>
 <h2 id="testbench測試平台--為什麼寫完-verilog-電路還需要另外寫一份-verilog">⭐Testbench(測試平台) — 為什麼寫完 Verilog 電路，還需要另外寫一份 Verilog？<a class="headerlink" href="#testbench測試平台--為什麼寫完-verilog-電路還需要另外寫一份-verilog" title="Permanent link"></a></h2>
 <p>主線位置：Teacher Transcript／<code>逐字稿_03_0922.txt</code>／Session=03／L15–L28 對齊參考：<code>講義_ch01_Verilog structural and dataflow modeling</code>／PDF viewer page 33–34</p>
 <p>老師在這裡正式開始介紹 Testbench，也稱為 Test Fixture(測試環境)。</p>
@@ -2159,7 +2160,7 @@ Cycle 3 → S2
 <span class="k">endmodule</span>
 </code></pre></div>
 <p>從程式碼看起來，它的功能是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-4" data-review="formula">\[
 y=a\land b 
 \]</pre>
 <p>但我們不能只因為程式碼看起來正確，就認定電路一定正確。</p>
@@ -2173,7 +2174,7 @@ y=a\land b
 <p>這個模組就是 Testbench(測試平台)。</p>
 <h3 id="2-dutdesign-under-test被測試的設計">2. DUT(Design Under Test，被測試的設計)<a class="headerlink" href="#2-dutdesign-under-test被測試的設計" title="Permanent link"></a></h3>
 <p>老師這裡介紹了一個重要縮寫：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-5" data-review="formula">\[
 \boxed{\text{DUT = Design Under Test}} 
 \]</pre>
 <p>意思就是「我們真正要測試的電路」。</p>
@@ -2296,7 +2297,7 @@ y=a\land b
 <p>注意：<code>#10</code> 不一定等於 10 ns，實際時間單位還要看模擬的 time scale 設定。</p>
 <h3 id="5-怎麼判斷-testbench-有沒有測對">5. 怎麼判斷 Testbench 有沒有測對？<a class="headerlink" href="#5-怎麼判斷-testbench-有沒有測對" title="Permanent link"></a></h3>
 <p>前面的 AND Gate：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-6" data-review="formula">\[
 y=a\land b 
 \]</pre>
 <p>套進剛剛的兩組輸入：</p>
@@ -2388,8 +2389,8 @@ y=a\land b
 <p>Assume the <code>and2</code> module has inputs <code>a</code>, <code>b</code> and output <code>y</code>, connected in that order.</p>
 <p>Expected Artifact：Verilog 程式碼片段。這題是 Code Writing(程式撰寫)練習，請直接貼寫好的 <code>initial</code> block；也可提供可讀的程式截圖。</p>
 <p>[Generated: Testbench stimulus writing]</p>
-<div class="highlight"><pre><span></span><code>Phase A — Internal Control Surface（控制面輸出） | TURN=第 1 次對話 | PROMPT=1.17.0 | REFRESH=MANUAL_PROMPT_REFRESH | REFRESH_REMINDER=NONE | STATE={MainlineMode=Transcript; MainlineSource=逐字稿_03_0922.txt; Locator=Session03/L29–L62; KP=Self-checking Testbench與Testvectors; Boundary=已核對，L64開始另一個測試範例; Transcript={Session=03; SessionSource=FilenamePrefix; Coverage=FULL_FOR_CURRENT_SPAN; TeachingState=TAUGHT_CORE; Signals=Explanation+HomeworkRelevance+Emphasis_$finish; Residual=Fixed-point adder測試範例}; Reference={Aligned=ch01 PDF p36–42; PrecisionStatus=HIGH}; QuickSheet={Status=PENDING; Type=ProcedureSkeleton+MustKnow; SourceScope=VERIFIED_ONLY}; Practice={LearningObjective=讀取Testvectors、理解Clock與Self-checking流程、撰寫比較程式; Modality=CodeReading+Trace+CodeWriting; ExpectedArtifact=短答與Verilog片段; AcceptedSubmission=文字或可讀程式圖片; RequiredModality=YES_FOR_CODE_TASK; TaskOrigin=Generated; ContentFidelity=GENERATED; SourceMatch=NA; AssessmentFidelity=Learning; SubmissionStatus=NOT_SUBMITTED}; AdjQueue=SelfChecking→FixedPointAdderTestbench→SystemTasks; ExerciseDebt=本KP待出題; TeachingMainlineDebt=Session03後續; AssessmentRequirementDebt=Homework Testbench能力尚未獨立驗證; ReferenceResolutionDebt=NONE; PastExamDebt=既有FF/Reset原題仍待校準; Weakness=NONE; Completion=前一KP基礎Testbench依使用者指示算對但CodeArtifact未實際驗證; NextLegal=SelfChecking教學與練習} | PLAN={ThisResponse=完整講解Self-checking與Testvectors並輸出ExamQuickSheet和3題Generated練習; ExpectedNext=Fixed-point adder的Testbench範例}
-</code></pre></div>
+<details class="reader-source"><summary>對話紀錄</summary><div class="highlight"><pre><span></span><code>Phase A — Internal Control Surface（控制面輸出） | TURN=第 1 次對話 | PROMPT=1.17.0 | REFRESH=MANUAL_PROMPT_REFRESH | REFRESH_REMINDER=NONE | STATE={MainlineMode=Transcript; MainlineSource=逐字稿_03_0922.txt; Locator=Session03/L29–L62; KP=Self-checking Testbench與Testvectors; Boundary=已核對，L64開始另一個測試範例; Transcript={Session=03; SessionSource=FilenamePrefix; Coverage=FULL_FOR_CURRENT_SPAN; TeachingState=TAUGHT_CORE; Signals=Explanation+HomeworkRelevance+Emphasis_$finish; Residual=Fixed-point adder測試範例}; Reference={Aligned=ch01 PDF p36–42; PrecisionStatus=HIGH}; QuickSheet={Status=PENDING; Type=ProcedureSkeleton+MustKnow; SourceScope=VERIFIED_ONLY}; Practice={LearningObjective=讀取Testvectors、理解Clock與Self-checking流程、撰寫比較程式; Modality=CodeReading+Trace+CodeWriting; ExpectedArtifact=短答與Verilog片段; AcceptedSubmission=文字或可讀程式圖片; RequiredModality=YES_FOR_CODE_TASK; TaskOrigin=Generated; ContentFidelity=GENERATED; SourceMatch=NA; AssessmentFidelity=Learning; SubmissionStatus=NOT_SUBMITTED}; AdjQueue=SelfChecking→FixedPointAdderTestbench→SystemTasks; ExerciseDebt=本KP待出題; TeachingMainlineDebt=Session03後續; AssessmentRequirementDebt=Homework Testbench能力尚未獨立驗證; ReferenceResolutionDebt=NONE; PastExamDebt=既有FF/Reset原題仍待校準; Weakness=NONE; Completion=前一KP基礎Testbench依使用者指示算對但CodeArtifact未實際驗證; NextLegal=SelfChecking教學與練習} | PLAN={ThisResponse=完整講解Self-checking與Testvectors並輸出ExamQuickSheet和3題Generated練習; ExpectedNext=Fixed-point adder的Testbench範例}
+</code></pre></div></details>
 <h2 id="self-checking-testbench自動檢查測試平台-與-test-vectors測試向量--如何讓模擬程式自己找出電路錯誤">⭐Self-checking Testbench(自動檢查測試平台) 與 Test Vectors(測試向量) — 如何讓模擬程式自己找出電路錯誤？<a class="headerlink" href="#self-checking-testbench自動檢查測試平台-與-test-vectors測試向量--如何讓模擬程式自己找出電路錯誤" title="Permanent link"></a></h2>
 <p>主線位置：Teacher Transcript／<code>逐字稿_03_0922.txt</code>／Session=03／L29–L62 對齊參考：<code>講義_ch01_Verilog structural and dataflow modeling.pdf</code>／PDF viewer page 36–42</p>
 <p>上一部分我們學會了用 Testbench(測試平台)提供輸入、觀察輸出。</p>
@@ -2398,7 +2399,7 @@ y=a\land b
 <p>答案是不用，可以讓 Testbench 自動比較答案。</p>
 <h3 id="1-self-checking-testbench-是什麼">1. Self-checking Testbench 是什麼？<a class="headerlink" href="#1-self-checking-testbench-是什麼" title="Permanent link"></a></h3>
 <p>Self-checking(自動檢查)的核心就是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-7" data-review="formula">\[
 \boxed{\text{Actual Output(實際輸出)} \stackrel{?}{=} \text{Expected Output(預期輸出)}} 
 \]</pre>
 <p>老師介紹的方法就是：把正確答案準備好，在模擬時直接比較 DUT 的輸出。</p>
@@ -2571,11 +2572,11 @@ yexpected = 0
 <li>由 <code>0 → 1 → 0</code> 需要 10 個時間單位。</li>
 </ul>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-8" data-review="formula">\[
 T=5+5=10\text{ time units} 
 \]</pre>
 <p>假設模擬設定為每個時間單位 1 ns：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-9" data-review="formula">\[
 T=10\text{ ns}, \qquad f=100\text{ MHz} 
 \]</pre>
 <p>接著可以用：</p>
@@ -2658,7 +2659,7 @@ T=10\text{ ns}, \qquad f=100\text{ MHz}
 <li><code>$display</code>：印出訊息；<code>$finish</code>：結束模擬。</li>
 </ul>
 <p>Procedure Skeleton</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-10" data-review="formula">\[
 \boxed{\text{Instantiate DUT}\rightarrow\text{讀取／產生測試資料}\rightarrow\text{指定輸入}\rightarrow\text{比較輸出}\rightarrow\text{結束模擬}} 
 \]</pre>
 <p>Common Trap</p>
@@ -3143,9 +3144,10 @@ initial
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

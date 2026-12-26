@@ -12,14 +12,14 @@
     markdownEmbed: "markdown-embed.js?v=20260516-1",
     sourceNote: "source-note.js?v=20261116-fidelity-1",
     partition: "note-partition.js?v=20261213-1",
-    mathjaxRefresh: "mathjax-refresh.js?v=20261115-nav-1",
+    mathjaxRefresh: "mathjax-refresh.js?v=20261226",
     mermaidConfig: "mermaid-config-override.js?v=20260523-1",
     mermaidLegacy: "mermaid-legacy-flowchart-compat.js?v=20260614-1",
     mermaidRender: "mermaid-render-fix.js?v=20261115-ux-1",
     mermaidZoom: "mermaid-zoom.js?v=20261115-ux-1",
     scrollBottom: "scroll-bottom.js?v=20261118-scroll-1",
     sourceJump: "source-jump.js?v=20261018-direct-1",
-    tocFold: "toc-fold.js?v=20261118-scroll-1"
+    tocFold: "toc-fold.js?v=20261226"
   };
 
   const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost", "::1"]);
@@ -159,6 +159,10 @@
   }
 
   window.addEventListener("load", scheduleScan, { once: true });
+  window.addEventListener("peicd:review-math", event => {
+    const nodes = event.detail;
+    loadScriptOnce(ASSETS.mathjaxRefresh).then(() => window.__PEICD_MATH__?.preview(nodes)).catch(() => {});
+  });
   document.addEventListener("toggle", (event) => {
     if (event.target.matches?.("details.peicd-note-markdown[open]")) scheduleScan();
   }, true);

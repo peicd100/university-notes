@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>Ch 4.1 - PEICD100</title>
-      
-    
+  <title>其他學期筆記 · 114-2 · 科技_計算機結構 · Ch 4.1 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -4423,7 +4424,7 @@
     B["Target Address&lt;br&gt;分支目標位址"] --&gt; MUX
     MUX --&gt; PC["PC&lt;br&gt;下一拍更新"]</code></pre>
 <p>控制這個 mux 的訊號在講義圖上叫 <code>nPC_sel</code>，可理解為 next PC select(下一個 PC 選擇訊號)。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>branch 存的 offset 是 <code>PC ← PC + 4 + (SignExt(imm16) || 00)</code> 裡面的 imm16，所以上面流程圖的 Target address 是 PC + 4 + (SignExt(imm16) &lt;&lt; 2) 不是單純的 branch 的 offset</p>
 <p>這邊是先知道 PC 如何切換就好，所以沒有畫出 <code>PC ← PC + 4 + (SignExt(imm16) || 00)</code> 計算。</p>
@@ -5334,7 +5335,7 @@
 </tr>
 </tbody>
 </table>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="rsp是啥意思">R[$sp]是啥意思<a class="headerlink" href="#rsp是啥意思" title="Permanent link"></a></h4>
 <p>R[$sp] 的意思是：暫存器 $sp 裡面存的值。</p>
@@ -5892,7 +5893,7 @@ PC 是 <code>PC + 4</code> 還是 branch target？</p>
 <hr />
 <h3 id="3-rt-的角色要看指令不是只看-i-型格式">3. <code>rt</code> 的角色要看指令，不是只看 I 型格式<a class="headerlink" href="#3-rt-的角色要看指令不是只看-i-型格式" title="Permanent link"></a></h3>
 <p>同樣都是 I-type instruction，<code>rt</code> 可能扮演不同角色：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
 <p class="admonition-title">Danger</p>
 <table>
 <thead>
@@ -6413,13 +6414,13 @@ ALU 做減法只是檢查差異；如果差異是 0，就代表相等。</p>
 </tbody>
 </table>
 <h3 id="aluctr-sub-是-01那其他的呢">ALUctr sub 是 01，那其他的呢？<a class="headerlink" href="#aluctr-sub-是-01那其他的呢" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>可以大概記一下：</p>
 <p>add 是 00(ADD)、sub 是 01(SUB)、ori 是 10(OR)、lw/sw 都是 00(ADD)、beq 是 01(SUB)。</p>
 </div>
 <h3 id="為何-beq-的-memtoreg--x">為何 <code>beq</code> 的 <code>MemtoReg = x</code>？<a class="headerlink" href="#為何-beq-的-memtoreg--x" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><img alt="alt text" data-peicd-full-src="../../../assets/generated/optimized-images/f3/f3581d586acd3e9c54bf35aaee4012f49bb577997959b11d69d47b623916cc1c.webp" data-peicd-optimized-image="lossless" data-peicd-original-src="images/ch%204-3.png" decoding="async" height="332" loading="lazy" sizes="(max-width: 959px) calc(100vw - 48px), (max-width: 1219px) calc(70vw - 210px), 500px" src="../../../assets/generated/optimized-images/f3/f3581d586acd3e9c54bf35aaee4012f49bb577997959b11d69d47b623916cc1c.webp" srcset="../../../assets/generated/optimized-images/48/481fc904c89b1c7c0631bd1a6fd6a755df230a3db68280ee662241953c6eb05b.webp 480w, ../../../assets/generated/optimized-images/f3/f3581d586acd3e9c54bf35aaee4012f49bb577997959b11d69d47b623916cc1c.webp 656w" width="656"/><br />
 因為 RegWr = 0 ， 所以選 MemtoReg 完全沒有意義，MemtoReg = 0 時是把 AUL result 作為 busW，MemtoReg = 0 時是把 Data Memory out 作為 busW，但是用不到 busW，所以 MemtoReg = x (don't care)。</p>
@@ -6435,7 +6436,7 @@ ALU 做減法只是檢查差異；如果差異是 0，就代表相等。</p>
     MUX --&gt; NPC[更新 PC]</code></pre>
 <h2 id="控制訊號小整理">⭐控制訊號小整理<a class="headerlink" href="#控制訊號小整理" title="Permanent link"></a></h2>
 <p><img alt="alt text" data-peicd-full-src="../../../assets/generated/optimized-images/f6/f6dcd6db419adcba7ccb9467e449a59ec41f58536468095261974c8593703ed2.webp" data-peicd-optimized-image="lossless" data-peicd-original-src="images/ch%204-4.png" decoding="async" height="630" loading="lazy" sizes="(max-width: 959px) calc(100vw - 48px), (max-width: 1219px) calc(70vw - 210px), 500px" src="../../../assets/generated/optimized-images/f6/f6dcd6db419adcba7ccb9467e449a59ec41f58536468095261974c8593703ed2.webp" srcset="../../../assets/generated/optimized-images/75/758747b2f02f15862dfe019c92093b3e1c863c211e04d8241cc4d2661a0e73d0.webp 480w, ../../../assets/generated/optimized-images/24/248cb4526a65f0a7f72d1c707274b3ba75edb0796f3a2e0760c2aed2769055cd.webp 960w, ../../../assets/generated/optimized-images/f6/f6dcd6db419adcba7ccb9467e449a59ec41f58536468095261974c8593703ed2.webp 1466w" width="1466"/></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-6" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>以下整理所有的訊號用途。</p>
 </div>
@@ -7245,7 +7246,7 @@ CPU 只能看 instruction word(指令位元) 裡的欄位，例如 <code>opcode<
 </tbody>
 </table>
 <h3 id="結論">結論<a class="headerlink" href="#結論" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-7" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><img alt="alt text" data-peicd-optimized-image="lossless" decoding="async" height="207" loading="lazy" src="../../../assets/generated/optimized-images/0d/0d90d3d3c7c3e8f0ff315bb814376076eefdf68f1045095de83daaa05c67539b.webp" width="407"/></p>
 <p><img alt="alt text" data-peicd-optimized-image="lossless" decoding="async" height="321" loading="lazy" src="../../../assets/generated/optimized-images/d4/d41b1924a666c727408ba4e0bf4b98554f4e062eb929ab6201f3677fc2e025c4.webp" width="463"/></p>
@@ -7757,9 +7758,10 @@ CPU 只能看 instruction word(指令位元) 裡的欄位，例如 <code>opcode<
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

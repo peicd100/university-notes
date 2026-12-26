@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>期末考重點 ch6 - PEICD100</title>
-      
-    
+  <title>其他學期筆記 · 114-2 · 電機_作業系統 · 期末考整理 · 期末考重點 ch6 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -2424,7 +2425,7 @@
   <h1>期末考重點 ch6</h1>
 
 <h2 id="preemptive-scheduling可搶先排班-和-nonpreemptive-scheduling不可搶先排班">preemptive scheduling(可搶先排班) 和 nonpreemptive scheduling(不可搶先排班)<a class="headerlink" href="#preemptive-scheduling可搶先排班-和-nonpreemptive-scheduling不可搶先排班" title="Permanent link"></a></h2>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
 <p class="admonition-title">Danger</p>
 <table>
 <thead>
@@ -2465,7 +2466,7 @@
 <p>只要是 <code>→ ready</code> 的都是 preemptive scheduling(可搶先排班)，所以 2 和 3 是 preemptive，1 和 4 是 nonpreemptive。</p>
 </div>
 <h2 id="dispatcher--scheduler-選好-process-之後誰真的把-cpu-交出去">Dispatcher — scheduler 選好 process 之後，誰真的把 CPU 交出去？<a class="headerlink" href="#dispatcher--scheduler-選好-process-之後誰真的把-cpu-交出去" title="Permanent link"></a></h2>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>Dispatcher 主要做三件事：</p>
 <table>
@@ -2497,7 +2498,7 @@
 <p>scheduler 負責選誰；dispatcher 負責交接 CPU 給他。</p>
 </div>
 <h2 id="scheduling-criteria--我們怎麼判斷一個排班演算法好不好">Scheduling Criteria — 我們怎麼判斷一個排班演算法好不好？<a class="headerlink" href="#scheduling-criteria--我們怎麼判斷一個排班演算法好不好" title="Permanent link"></a></h2>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
 <p class="admonition-title">Danger</p>
 <div class="highlight"><pre><span></span><code>0      2      5      7      10
 |  P2  |  P1  |  P3  |  P1  |
@@ -2548,7 +2549,7 @@
 <strong>Turnaround Time：整個 process 從到達到完成花多久。</strong></p>
 </div>
 <h3 id="考古題">考古題<a class="headerlink" href="#考古題" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><mark>Q:</mark><br />
 Discuss how CPU utilization and response time can conflict in a CPU scheduling system. Give one concrete example.<br />
@@ -2583,7 +2584,7 @@ Rewrite item (c) in 2–4 sentences. Explain both directions of the conflict: ho
 <hr />
 </div>
 <h2 id="fcfs--os-只照誰先進-ready-queue排班會發生什麼事">FCFS — OS 只照「誰先進 ready queue」排班會發生什麼事？<a class="headerlink" href="#fcfs--os-只照誰先進-ready-queue排班會發生什麼事" title="Permanent link"></a></h2>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><mark>Q</mark></p>
 <p>Consider the following processes.</p>
@@ -2625,7 +2626,7 @@ p3:11-4=7,7,8</p>
 <p><mark>要記得減去 arrival time</mark></p>
 </div>
 <h2 id="multilevel-queue-scheduling--為什麼-ready-queue-要分成好幾條隊伍">Multilevel Queue Scheduling — 為什麼 ready queue 要分成好幾條隊伍？<a class="headerlink" href="#multilevel-queue-scheduling--為什麼-ready-queue-要分成好幾條隊伍" title="Permanent link"></a></h2>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-6" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><img alt="alt text" data-peicd-full-src="../../../assets/generated/optimized-images/6a/6a0ce822e8765d55e12cb54a76658e430bbcf6cb262a744a60cff5bb9fe564b1.webp" data-peicd-optimized-image="lossless" data-peicd-original-src="images/%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E.png" decoding="async" height="521" sizes="(max-width: 959px) calc(100vw - 48px), (max-width: 1219px) calc(70vw - 210px), 500px" src="../../../assets/generated/optimized-images/6a/6a0ce822e8765d55e12cb54a76658e430bbcf6cb262a744a60cff5bb9fe564b1.webp" srcset="../../../assets/generated/optimized-images/ee/eecdc810594f697e2932ac2780e095c71baf7e08f11841e4d3475ce631452c7e.webp 480w, ../../../assets/generated/optimized-images/6a/6a0ce822e8765d55e12cb54a76658e430bbcf6cb262a744a60cff5bb9fe564b1.webp 741w" width="741"/></p>
 <p>兩層決策：queue 內怎麼排、queue 之間怎麼排</p>
@@ -2659,7 +2660,7 @@ p3:11-4=7,7,8</p>
 <p>這個分類也和網路公開作業系統課程講義中的說法一致：queue 內可以各自用不同演算法，queue 之間則常見 fixed-priority 或 time slice between queues，例如 foreground 80%、background 20%。<a href="https://www.csie.ntu.edu.tw/~ktw/uos/uos2005-Chp5.pdf?utm_source=chatgpt.com">國立臺灣大學資訊工程學系</a></p>
 </div>
 <h2 id="multilevel-feedback-queue-scheduling--系統怎麼用行為回饋調整-process-的優先隊伍">Multilevel Feedback Queue Scheduling — 系統怎麼用「行為回饋」調整 process 的優先隊伍？<a class="headerlink" href="#multilevel-feedback-queue-scheduling--系統怎麼用行為回饋調整-process-的優先隊伍" title="Permanent link"></a></h2>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-7" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h3 id="核心規則太常吃-cpu-就下降等太久就上升">核心規則：太常吃 CPU 就下降，等太久就上升<a class="headerlink" href="#核心規則太常吃-cpu-就下降等太久就上升" title="Permanent link"></a></h3>
 <p>我們可以用兩個方向記：</p>
@@ -2694,7 +2695,7 @@ p3:11-4=7,7,8</p>
 <p>只要題目說 process 可以在 queues 之間移動，那就不是單純 MLQ，而是 MLFQ。</p>
 </div>
 <h2 id="thread-scheduling--執行緒到底是跟誰競爭-cpu">Thread Scheduling — 執行緒到底是跟誰競爭 CPU？<a class="headerlink" href="#thread-scheduling--執行緒到底是跟誰競爭-cpu" title="Permanent link"></a></h2>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-8" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>PCS(Process-contention scope，行程競爭範圍)、SCS(System-contention scope，系統競爭範圍)</p>
 <table>
@@ -2723,7 +2724,7 @@ p3:11-4=7,7,8</p>
 </table>
 </div>
 <h2 id="earliest-deadline-first-schedulingedf">Earliest Deadline First Scheduling(EDF)<a class="headerlink" href="#earliest-deadline-first-schedulingedf" title="Permanent link"></a></h2>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-9" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><mark>Q:</mark><br />
 所以在 EDF ，只要使用率小於 1 ，就一定不會有process 超過 deadline 對不對？</p>
@@ -2732,7 +2733,7 @@ p3:11-4=7,7,8</p>
 <p><strong>在單一 CPU、preemptive EDF(可搶先 EDF)、週期性工作彼此獨立、每個 job 的 relative deadline(相對期限) 等於 period(週期)、忽略 context switch overhead(內容切換成本) 的理想模型下，總 CPU utilization(使用率) ≤ 1，EDF 就可以排出不 miss deadline 的排程。</strong></p>
 </div>
 <h2 id="littles-formula-怎麼算">Little’s Formula 怎麼算？<a class="headerlink" href="#littles-formula-怎麼算" title="Permanent link"></a></h2>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-10" data-review="danger">
 <p class="admonition-title">Danger</p>
 <table>
 <thead>
@@ -2787,7 +2788,7 @@ p3:11-4=7,7,8</p>
 <p><mark>平均排隊人數 = 平均每秒進來幾人 × 每人平均等多久。</mark></p>
 </div>
 <h3 id="考古">考古<a class="headerlink" href="#考古" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-11" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="q"><mark>Q:</mark><a class="headerlink" href="#q" title="Permanent link"></a></h4>
 <p>Draw the Gantt charts and compute the turnaround time and waiting time for each process under the four scheduling algorithms below.</p>
@@ -3490,9 +3491,10 @@ time 105：P6 到達，priority 10 &gt; P5 的 5，所以<strong>立刻搶先</s
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

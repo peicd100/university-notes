@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>Ch 8 - PEICD100</title>
-      
-    
+  <title>其他學期筆記 · 114-2 · 電機_作業系統 · Ch 8 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -6758,7 +6759,7 @@ Limit Register(界限暫存器) 可以想成「這個 process 合法使用的範
 <li>若合法：<code>PA = base + LA</code></li>
 <li>若不合法：trap to OS</li>
 </ol>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="physical-address-是啥">physical address 是啥<a class="headerlink" href="#physical-address-是啥" title="Permanent link"></a></h4>
 <p><code>Physical address(實體位址)</code> 是：</p>
@@ -6803,7 +6804,7 @@ Base/Limit 的主要目的，是防止越界與互相破壞；但之後的 pagin
 </ul>
 <p>社群問答裡也常用同一種說法：CPU 產生的 address 稱為 logical address，memory unit 看到的 address 稱為 physical address；若是 execution-time binding，兩者會不同，並透過 MMU 做轉換。<a href="https://stackoverflow.com/questions/3697729/difference-between-logical-addresses-and-physical-addresses?utm_source=chatgpt.com">Stack Overflow</a></p>
 <h3 id="錯題">錯題<a class="headerlink" href="#錯題" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="1">1<a class="headerlink" href="#1" title="Permanent link"></a></h4>
 <h5 id="q">Q:<a class="headerlink" href="#q" title="Permanent link"></a></h5>
@@ -6889,7 +6890,7 @@ d. 15000</p>
 <h3 id="1-這個概念在解決什麼問題">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題" title="Permanent link"></a></h3>
 <p>程式寫出來時，裡面會有很多 address(位址)：例如某個變數在哪裡、某段 code 從哪裡開始執行。</p>
 <p>但問題是：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><strong>程式還沒真的執行前，我們不一定知道它會被放到 <mark>main memory(主記憶體)</mark> 的哪個位置。</strong></p>
 </div>
@@ -6907,7 +6908,7 @@ d. 15000</p>
 <hr/>
 <h3 id="22-load-time-binding載入時間連結">2.2 Load Time Binding(載入時間連結)<a class="headerlink" href="#22-load-time-binding載入時間連結" title="Permanent link"></a></h3>
 <p>在 load time(載入時間)，由 linking loader / linkage editor 決定程式載入 memory 的起始位置。</p>
-<div class="admonition note">
+<div class="admonition note" id="peicd-note-block-1" data-review="note">
 <p class="admonition-title">Note</p>
 <p>Load Time Binding(載入時間連結) 的 load time(載入時間) 是指：</p>
 <p>程式從 disk 上的 executable file(可執行檔) 被 loader(載入器) 載入到 main memory(主記憶體)，準備成為可執行 process 的那個階段。</p>
@@ -7122,7 +7123,7 @@ CPU 產生 logical address = 346</p>
 <p><strong>Linking 不是等於載入 main memory。</strong><br/>
 它的核心是「接引用」。</p>
 <hr/>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="23-mapping映射">2.3 Mapping(映射)<a class="headerlink" href="#23-mapping映射" title="Permanent link"></a></h4>
 <p><code>Mapping</code> 解決的是：</p>
@@ -7663,7 +7664,7 @@ memory unit 用 physical address 存取 RAM。</p>
 <p>直覺是：<br/>
 「不要把小洞切得更破碎，從最大洞切，剩下來的洞比較可能還能用。」</p>
 <p>講義 page 15 說 Worst fit 是找所有 free block 中 <code>size - n</code> 最大者，長期結果每個洞大小差不多。</p>
-<div class="admonition note">
+<div class="admonition note" id="peicd-note-block-2" data-review="note">
 <p class="admonition-title">Note</p>
 <p>之所以說 <code>size - n</code> 是為了保留 「放的下」 的意思。</p>
 </div>
@@ -7700,7 +7701,7 @@ memory unit 用 physical address 存取 RAM。</p>
 <p><strong>同樣的 free blocks 和 process requests，不同策略會造成不同剩餘空洞，最後可能影響後面的 process 能不能被配置。</strong> </p>
 <hr/>
 <h3 id="8-external-fragmentation外部碎裂">8. External Fragmentation(外部碎裂)<a class="headerlink" href="#8-external-fragmentation外部碎裂" title="Permanent link"></a></h3>
-<div class="admonition note">
+<div class="admonition note" id="peicd-note-block-3" data-review="note">
 <p class="admonition-title">Note</p>
 <p>這裡指的 Fragmentation 可以解釋成 memory waste(記憶體浪費)。</p>
 </div>
@@ -7755,7 +7756,7 @@ memory unit 用 physical address 存取 RAM。</p>
 <li>剩下 0.4 KB 卡在這塊配置裡，別人不能用</li>
 </ul>
 <p>這就叫 internal fragmentation。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>為何 OS 配給 process 的 memory 大於 process 真正需要的 memory？</p>
 <hr/>
@@ -7823,7 +7824,7 @@ memory unit 用 physical address 存取 RAM。</p>
 <h3 id="3-segment-table分段表在做什麼">3. Segment Table(分段表)在做什麼？<a class="headerlink" href="#3-segment-table分段表在做什麼" title="Permanent link"></a></h3>
 <p>一個 logical address 在 segmentation 裡通常可以想成：</p>
 <p><code>&lt;segment number, offset&gt;</code></p>
-<div class="admonition note">
+<div class="admonition note" id="peicd-note-block-4" data-review="note">
 <p class="admonition-title">Note</p>
 <p>offset：偏移量</p>
 <p>offset：位移、偏移量；抵銷、補償<br/>
@@ -8014,7 +8015,7 @@ Segmentation 的 segment size 可以依照實際邏輯段大小配置，所以�
 <p>對，你這句方向是正確的。</p>
 <p><code>Segmentation(分段)</code> 在講義模型中「無 internal fragmentation」，就是因為它<strong>不是把一個固定大小 block / page 硬塞給 process 或 segment</strong>，而是讓每個 segment 依照自己的 <code>limit(界限／長度)</code> 需要多大，就配置多大的連續空間。講義先定義 <code>Internal Fragmentation</code> 是「OS 配給 process 的 memory 空間大於 process 真正所需」，多出來的空間用不到也不能給別人用；接著在 segmentation 優點直接列出「無 internal fragmentation」。</p>
 <h3 id="錯題_1">錯題<a class="headerlink" href="#錯題_1" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-6" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="q_2">Q:<a class="headerlink" href="#q_2" title="Permanent link"></a></h4>
 <p>Explain why segmentation can support memory sharing and protection more naturally than treating the whole process as one contiguous block.<br/>
@@ -8429,7 +8430,7 @@ Segmentation 比較容易支援 sharing/protection，因為每個 segment 有明
 <p><code>physical address bits = 6 + 12 = 18 bits</code></p>
 <hr/>
 <h3 id="4-最短記法">4. 最短記法<a class="headerlink" href="#4-最短記法" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-7" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><code>page number bits</code> 看有幾個 pages。<br/>
 <code>frame number bits</code> 看有幾個 frames。<br/>
@@ -8534,7 +8535,7 @@ page size 和 frame size 相同，所以 offset bits 一樣是 <code>13 bits</co
 <p><code>page number = address // 1024</code></p>
 <p><code>offset = address % 1024</code></p>
 <p>這和一般 OS paging 教材一致：page number 可由 address 除以 page size 取整數部分，offset 是 address 對 page size 取餘數。(<a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf?utm_source=chatgpt.com" title="Paging: Introduction">www2.cs.uregina.ca</a>)</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-8" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>例如：1-KB page，十進位 address <code>3085</code> 是多少 <code>&lt;page number, offset&gt;</code>？</p>
 <p><code>1 KB = 1 × 2^10 bytes = 2^10 bytes = 1024 bytes</code></p>
@@ -9344,7 +9345,7 @@ process 需要 n 個 pages → OS 找 n 個 free frames。<br/>
 <p>代表 P1 和 P2 共用同一份 physical code。</p>
 <p>但 data 通常不共享，因為每個 process 要保有自己的變數與狀態。</p>
 <h3 id="錯題_2">錯題：<a class="headerlink" href="#錯題_2" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-9" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p><mark>Q:</mark><br/>
 Compare <code>contiguous memory allocation</code>, <code>pure segmentation</code>, and <code>pure paging</code> with respect to the following three issues:<br/>
@@ -9384,7 +9385,7 @@ c. <code>Ability to share code across processes</code></p>
 </table>
 </div>
 <h3 id="contiguous-memory-allocation-沒有-contiguous-table-對不對">contiguous memory allocation 沒有 contiguous table 對不對<a class="headerlink" href="#contiguous-memory-allocation-沒有-contiguous-table-對不對" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-10" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>對，講義裡沒有 <code>contiguous table</code></p>
 <p>你的理解是對的：<strong><code>Contiguous Memory Allocation(連續記憶體配置)</code> 沒有一個叫 <code>contiguous table</code> 的表。</strong></p>
@@ -9418,7 +9419,7 @@ c. <code>Ability to share code across processes</code></p>
 <p>講義在 <code>8.3 Contiguous Memory Allocation</code> 說的是：OS 依 process 大小找一塊夠大的連續可用記憶體，並用 <code>Linked List</code> 管理 <code>Free Blocks</code>，稱為 <code>Available list</code>；同頁也說用 <code>relocation register</code> 與 <code>limit register</code> 做位址保護與轉換。</p>
 </div>
 <h3 id="所以-segmentation-和-paging-都可以共享就是把多個-segmentationpage-對應到相同的-block-對不對">所以 Segmentation 和 Paging 都可以共享，就是把多個 segmentation/page 對應到相同的 block 對不對<a class="headerlink" href="#所以-segmentation-和-paging-都可以共享就是把多個-segmentationpage-對應到相同的-block-對不對" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-11" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>1.對，核心理解正確，但用詞要修正</p>
 <p>你可以這樣想：</p>
@@ -9695,7 +9696,7 @@ c. <code>Ability to share code across processes</code></p>
 <p>所以如果 process 只用到少數區域，就不用把所有第二層 page tables 都建立或載入。這就是講義說的「只抓所需的 page table 進 memory」。</p>
 <hr/>
 <h3 id="7-流程圖">7. 流程圖<a class="headerlink" href="#7-流程圖" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-12" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>P1 在 P1 tabe 上面查到的是 P2 table 的位置，不是 P2 的 index，P2 的 index 在 <code>&lt;p1, p2, d&gt;</code> 已經提供了。 因為每個 P1 的 P2 都不同，位置不一樣，所以 P1 table 查到的是 P2 table 的位置。</p>
 <pre class="diagram"><code>flowchart TD
@@ -9720,7 +9721,7 @@ c. <code>Ability to share code across processes</code></p>
 <p>最重要：</p>
 <p><strong>multilevel paging 不改變 paging 的本質；它只是把「查 page table」這件事拆成多層，避免一次建立或載入太大的 page table。</strong></p>
 <h3 id="所以意思是第一層一定會建立然後第二層是需要時才建立嗎">所以意思是第一層一定會建立，然後第二層是需要時才建立嗎<a class="headerlink" href="#所以意思是第一層一定會建立然後第二層是需要時才建立嗎" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-13" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>對，可以這樣理解，但要加一個「概念模型 vs 實作細節」的修正</p>
 <p>你的理解方向正確：</p>
@@ -10067,7 +10068,7 @@ c. <code>Ability to share code across processes</code></p>
 <p><code>9 × page size + 120</code></p>
 <h3 id="所以我可以想成-hash-只是將全部有用到的-page-number-分成-n-組然後對於這-n-組裡面用-link-list-去查找--最後就會得到-frame-number-嗎">所以我可以想成 hash 只是將全部有用到的 page number 分成 n 組，然後對於這 n 組裡面用 link list 去查找 <code>&lt;page number,frame number&gt;</code> ，最後就會得到 frame number 嗎？<a class="headerlink" href="#所以我可以想成-hash-只是將全部有用到的-page-number-分成-n-組然後對於這-n-組裡面用-link-list-去查找--最後就會得到-frame-number-嗎" title="Permanent link"></a></h3>
 <p><img alt="alt text" data-peicd-optimized-image="lossless" decoding="async" height="367" loading="lazy" src="../../../assets/generated/optimized-images/e4/e429e85688e07d763dcedb1b1cc8a009d95622e0790cf8e919f3e94c09ada605.webp" width="632"/></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-14" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>大致上沒錯。</p>
 <p>Hash page table 可以想成：用 hash(p) 把有 mapping 的 virtual page numbers 分到不同 buckets；每個 bucket 裡用 linked list 儲存多個 <code>&lt;virtual page number, frame number&gt;</code> mapping。查詢時，先算 hash(p) 找到 bucket，再沿著 linked list 比對 virtual page number，找到後取出 frame number，最後和 offset 組成 <code>&lt;frame number, offset&gt;</code>。</p>
@@ -10467,7 +10468,7 @@ c. <code>Ability to share code across processes</code></p>
 <p><strong>缺頁發生當下，這個 page 還沒有 frame number。</strong></p>
 <p><code>frame number(頁框編號)</code> 是 OS 找到可用 frame 或替換出 victim page 之後，才填回 page table 的。</p>
 <h4 id="錯題_3">錯題<a class="headerlink" href="#錯題_3" title="Permanent link"></a></h4>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-15" data-review="danger">
 <p class="admonition-title">Danger</p>
 </div>
 <p><mark>Q:</mark><br/>
@@ -10576,7 +10577,7 @@ Conventional single-level page table：</p>
 <li>用 <code>P1 index</code> 查 <code>P1 table</code>，找到真正的 <code>physical frame / 4K memory page</code>。</li>
 <li>用 <code>offset</code> 找到該 4KB page 裡的 byte。</li>
 </ol>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-16" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>用 <code>P4 index</code> 查 <code>P4 table</code>， 找到的是 <code>P3 table</code> 的 <mark>位置</mark>  而不是 index，因為每個 P4 都有不同的 P3。P3 的 index 是已經存在於那 64 bit 的 P3 中了。</p>
 <p>然後因為每個 Process 的 P4 table 的位置不固定，所以要用 CR3 register(暫存器) 來存。</p>
@@ -10658,7 +10659,7 @@ Conventional single-level page table：</p>
 </table>
 <hr/>
 <h3 id="7-最短記法_3">7. 最短記法<a class="headerlink" href="#7-最短記法_3" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-17" data-review="danger">
 <p class="admonition-title">Danger</p>
 <p>x86-64 4-level page table：</p>
 <p><mark>16</mark> / 9 / 9 / 9 / 9 / 12</p>
@@ -11209,9 +11210,10 @@ Conventional single-level page table：</p>
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

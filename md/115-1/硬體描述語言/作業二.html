@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>作業二 - PEICD100</title>
-      
-    
+  <title>硬體描述語言 · 作業二 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -3418,15 +3419,15 @@
 <h3 id="11-這一題到底要我們做什麼">1.1 這一題到底要我們做什麼？<a class="headerlink" href="#11-這一題到底要我們做什麼" title="Permanent link"></a></h3>
 <p>老師給了兩種數學寫法：</p>
 <p>設計 A：Multiply-Add</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-1" data-review="formula">\[
 d=a\times c+b\times c 
 \]</pre>
 <p>設計 B：Common Factor Extraction（提出公因數）</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-2" data-review="formula">\[
 d=(a+b)\times c 
 \]</pre>
 <p>利用數學的 Distributive Property（分配律），我們知道：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-3" data-review="formula">\[
 ac+bc=(a+b)c 
 \]</pre>
 <p>例如，假設 <span class="arithmatex">\(a=2\)</span>、<span class="arithmatex">\(b=3\)</span>、<span class="arithmatex">\(c=4\)</span>：</p>
@@ -3495,15 +3496,15 @@ ac+bc=(a+b)c
 <p>先理解 Critical Path（關鍵路徑）的概念。</p>
 <p>Critical Path 是電路中最慢、決定整體 Timing Performance 的路徑。</p>
 <p>對設計 A，直觀上的路徑是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-4" data-review="formula">\[
 T_A\approx T\_{\mathrm{mul}}+T\_{\mathrm{add}} 
 \]</pre>
 <p>但兩個乘法器可以平行執行，並不是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-5" data-review="formula">\[
 2T\_{\mathrm{mul}}+T\_{\mathrm{add}} 
 \]</pre>
 <p>對設計 B，路徑則是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-6" data-review="formula">\[
 T_B\approx T\_{\mathrm{add}}+T\_{\mathrm{mul}} 
 \]</pre>
 <p>你可能會注意到，這兩個粗略式子看起來很像。</p>
@@ -3605,11 +3606,11 @@ T_B\approx T\_{\mathrm{add}}+T\_{\mathrm{mul}}
 </tbody>
 </table>
 <p>這裡你需要認識一個重要公式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-7" data-review="formula">\[
 \text{Slack}=\text{Required Time}-\text{Arrival Time} 
 \]</pre>
 <p>以設計 A 為例：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-8" data-review="formula">\[
 1.000000-0.500517=0.499483\text{ ns} 
 \]</pre>
 <p>因為 Slack 是正數，所以代表路徑符合這次的 Timing Constraint。</p>
@@ -3618,7 +3619,7 @@ T_B\approx T\_{\mathrm{add}}+T\_{\mathrm{mul}}
 <p>這兩個數學算式雖然等價，但在 Verilog 中還要考慮訊號的位元寬度。</p>
 <p>老師給的是 8-bit 輸入、16-bit 輸出。如果你額外建立一個 8-bit 暫存結果來存放 <code>a+b</code>，當加法結果超過 255 時，就可能遺失進位。</p>
 <p>例如：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-9" data-review="formula">\[
 200+200=400 
 \]</pre>
 <p>400 需要 9 bits 才能完整表示，8-bit 無法保存全部結果。</p>
@@ -3678,16 +3679,16 @@ T_B\approx T\_{\mathrm{add}}+T\_{\mathrm{mul}}
 </tbody>
 </table>
 <p>老師規定：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-10" data-review="formula">\[
 d= \begin{cases} a+b,&amp;s=1\\\ a-b,&amp;s=0 \end{cases} 
 \]</pre>
 <p>例如，假設 <span class="arithmatex">\(a=10\)</span>、<span class="arithmatex">\(b=3\)</span>：</p>
 <p>當 <code>s=1</code>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-11" data-review="formula">\[
 d=10+3=13 
 \]</pre>
 <p>當 <code>s=0</code>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-12" data-review="formula">\[
 d=10-3=7 
 \]</pre>
 <p>所以 <code>s</code> 就像一個開關，決定使用哪一種運算。</p>
@@ -3712,7 +3713,7 @@ d=10-3=7
 <p>這個版本的想法很有意思：</p>
 <p>我們可以把減法改寫成加法。</p>
 <p>因為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-13" data-review="formula">\[
 a-b=a+(-b) 
 \]</pre>
 <p>所以不管是加法或減法，最後都使用 <code>a + tmp</code>。</p>
@@ -3809,18 +3810,18 @@ else
 <div class="highlight"><pre><span></span><code>tmp = -b;
 </code></pre></div>
 <p>假設：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-14" data-review="formula">\[
 a=3,\quad b=5,\quad s=0 
 \]</pre>
 <p>數學上應該得到：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-15" data-review="formula">\[
 d=3-5=-2 
 \]</pre>
 <p>但是 Verilog 使用固定寬度的二進位資料，我們必須考慮 <code>tmp</code> 的 8-bit 限制。</p>
 <h5 id="第一步將--5-表示成-8-bit">第一步：將 -5 表示成 8-bit<a class="headerlink" href="#第一步將--5-表示成-8-bit" title="Permanent link"></a></h5>
 <p>電腦常使用 Two's Complement（二補數）表示負數。</p>
 <p>在 8-bit 下：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-16" data-review="formula">\[
 -5\bmod256=251 
 \]</pre>
 <p>因此：</p>
@@ -3836,7 +3837,7 @@ d=3-5=-2
 <p><a href="https://www.google.com/s2/favicons?domain=https://bonany.cc\&amp;sz=32">image</a></p>
 <p>bonany.cc</p>
 <p>所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-17" data-review="formula">\[
 3+251=254 
 \]</pre>
 <p>結果：</p>
@@ -3847,7 +3848,7 @@ d=3-5=-2
 </code></pre></div>
 <p>當 <code>s=0</code>，直接進行 <code>a-b</code>。</p>
 <p>在這個 16-bit 輸出情境下：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-18" data-review="formula">\[
 3-5=-2 
 \]</pre>
 <p>以 16-bit 二補數位元型態表示：</p>
@@ -4023,7 +4024,7 @@ d=3-5=-2
 <p>前面兩部分只是比較不同的 Verilog 寫法。從這一部分開始，我們要真正設計一個完整的運算電路，並驗證它的功能、面積、延遲和功耗。</p>
 <h3 id="21-這一部分要做什麼">2.1 這一部分要做什麼？<a class="headerlink" href="#21-這一部分要做什麼" title="Permanent link"></a></h3>
 <p>老師要求設計一個叫做 <code>hw2_nonpipe</code> 的模組，執行：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-19" data-review="formula">\[
 d= \begin{cases} (a+b)\times c,&amp;s=1\\\ (a-b)\times c,&amp;s=0 \end{cases} 
 \]</pre>
 <table>
@@ -4154,19 +4155,19 @@ d= \begin{cases} (a+b)\times c,&amp;s=1\\\ (a-b)\times c,&amp;s=0 \end{cases}
 </tbody>
 </table>
 <p>因為 <code>s=1</code>，所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-20" data-review="formula">\[
 d=(58+213)\times199 
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-21" data-review="formula">\[
 =271\times199=53929 
 \]</pre>
 <p>換算成十六進位：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-22" data-review="formula">\[
 53929=16'hD2A9 
 \]</pre>
 <p>結果與你的波形一致。</p>
 <p>你也會看到，當 <code>c=0</code> 時：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-23" data-review="formula">\[
 d=(a\pm b)\times0=0 
 \]</pre>
 <p>這裡有一個重要細節：即使 <code>c=0</code>，前面的加減法電路仍然可能隨著 <code>a</code>、<code>b</code>、<code>s</code> 改變而切換。</p>
@@ -4177,7 +4178,7 @@ d=(a\pm b)\times0=0
 <p>電路不會在真實物理時間的同一瞬間讓 <code>d</code> 完成變化。</p>
 <p>因為訊號必須通過加減法邏輯，再通過乘法器。</p>
 <p>所以存在：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-24" data-review="formula">\[
 T\_{\mathrm{total}}\approx T\_{\mathrm{add/sub}}+T\_{\mathrm{mult}} 
 \]</pre>
 <p>這是概念性估算，實際延遲由合成後的 Critical Path 決定。</p>
@@ -4225,14 +4226,14 @@ T\_{\mathrm{total}}\approx T\_{\mathrm{add/sub}}+T\_{\mathrm{mult}}
 <p>這正好驗證我們在 Part 2 學到的概念：沒有時脈暫存器的算術運算可以直接由組合邏輯實現。</p>
 <h4 id="2-延遲0716388-ns-代表什麼">(2) 延遲：0.716388 ns 代表什麼？<a class="headerlink" href="#2-延遲0716388-ns-代表什麼" title="Permanent link"></a></h4>
 <p>這表示在此次合成模型與約束下，最長資料路徑的 Data Arrival Time 約為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-25" data-review="formula">\[
 T\_{\mathrm{critical}}=0.716388\text{ ns} 
 \]</pre>
 <p>Design Compiler 設定的限制是 1 ns，因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-26" data-review="formula">\[
 \text{Slack}=1-0.716388 
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-27" data-review="formula">\[
 \boxed{\text{Slack}=+0.283612\text{ ns}} 
 \]</pre>
 <p>Slack 為正，表示這條路徑符合目前的 1 ns Timing Constraint。</p>
@@ -4363,14 +4364,14 @@ T\_{\mathrm{critical}}=0.716388\text{ ns}
 <p>為什麼 Pipeline 加入更多暫存器、面積變大，卻能提高 Throughput（吞吐量），而且不一定降低 Latency（延遲時間）？</p>
 <h3 id="41-為什麼需要-pipeline">4.1 為什麼需要 Pipeline？<a class="headerlink" href="#41-為什麼需要-pipeline" title="Permanent link"></a></h3>
 <p>先回想 Part 3 的運算：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-28" data-review="formula">\[
 d= \begin{cases} (a+b)c,&amp;s=1\\\ (a-b)c,&amp;s=0 \end{cases} 
 \]</pre>
 <p>原本 Non-Pipelined 的資料路徑是：</p>
 <p>#chatgpt-mermaid-_r_2gh_{font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;font-size:18px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_2gh_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2gh_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2gh_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_2gh_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gh_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_2gh_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_2gh_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_2gh_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_2gh_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_2gh_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_2gh_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2gh_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2gh_ svg{font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;font-size:18px;}#chatgpt-mermaid-_r_2gh_ p{margin:0;}#chatgpt-mermaid-_r_2gh_ .label{font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gh_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gh_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gh_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_2gh_ .label text,#chatgpt-mermaid-_r_2gh_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gh_ .node rect,#chatgpt-mermaid-_r_2gh_ .node circle,#chatgpt-mermaid-_r_2gh_ .node ellipse,#chatgpt-mermaid-_r_2gh_ .node polygon,#chatgpt-mermaid-_r_2gh_ .node path{fill:rgb(61, 34, 46);stroke:rgb(171, 79, 122);stroke-width:1px;}#chatgpt-mermaid-_r_2gh_ .rough-node .label text,#chatgpt-mermaid-_r_2gh_ .node .label text,#chatgpt-mermaid-_r_2gh_ .image-shape .label,#chatgpt-mermaid-_r_2gh_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_2gh_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_2gh_ .rough-node .label,#chatgpt-mermaid-_r_2gh_ .node .label,#chatgpt-mermaid-_r_2gh_ .image-shape .label,#chatgpt-mermaid-_r_2gh_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_2gh_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_2gh_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2gh_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2gh_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_2gh_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_2gh_ .edgeLabel{background-color:rgb(14, 14, 14);text-align:center;}#chatgpt-mermaid-_r_2gh_ .edgeLabel p{background-color:rgb(14, 14, 14);}#chatgpt-mermaid-_r_2gh_ .edgeLabel rect{opacity:0.5;background-color:rgb(14, 14, 14);fill:rgb(14, 14, 14);}#chatgpt-mermaid-_r_2gh_ .labelBkg{background-color:rgba(14, 14, 14, 0.5);}#chatgpt-mermaid-_r_2gh_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_2gh_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gh_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gh_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_2gh_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gh_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_2gh_ .icon-shape,#chatgpt-mermaid-_r_2gh_ .image-shape{background-color:rgb(14, 14, 14);text-align:center;}#chatgpt-mermaid-_r_2gh_ .icon-shape p,#chatgpt-mermaid-_r_2gh_ .image-shape p{background-color:rgb(14, 14, 14);padding:2px;}#chatgpt-mermaid-_r_2gh_ .icon-shape .label rect,#chatgpt-mermaid-_r_2gh_ .image-shape .label rect{opacity:0.5;background-color:rgb(14, 14, 14);fill:rgb(14, 14, 14);}#chatgpt-mermaid-_r_2gh_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_2gh_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_2gh_ .node .neo-node{stroke:rgb(171, 79, 122);}#chatgpt-mermaid-_r_2gh_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_2gh_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_2gh_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_2gh_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2gh_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_2gh_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_2gh_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_2gh_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2gh_ [data-look="neo"].node .neo-line path{stroke:rgb(171, 79, 122);filter:none;}#chatgpt-mermaid-_r_2gh_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_2gh_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2gh_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_2gh_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_2gh_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2gh_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_2gh_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2gh_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(255, 186, 218);}#chatgpt-mermaid-_r_2gh_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(255, 186, 218);}#chatgpt-mermaid-_r_2gh_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_2gh_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_2gh_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(41, 16, 28);stroke:rgb(95, 53, 72);stroke-width:1px;}#chatgpt-mermaid-_r_2gh_ .node rect,#chatgpt-mermaid-_r_2gh_ .node circle,#chatgpt-mermaid-_r_2gh_ .node ellipse,#chatgpt-mermaid-_r_2gh_ .node polygon,#chatgpt-mermaid-_r_2gh_ .node path{fill:rgb(77, 31, 52);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_2gh_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_2gh_ .node.mermaid-decision .label-container{fill:rgb(41, 16, 28);stroke:rgb(95, 53, 72);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_2gh_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_2gh_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2gh_ :root{&ndash;mermaid-font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;}a、b、s加法／減法乘法器c輸出 d</p>
 <p>加減法的結果必須先算出來，乘法器才能得到正確的輸入。</p>
 <p>因此，整條路徑的延遲約為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-29" data-review="formula">\[
 T\_{\text{nonpipe}}\approx T\_{\text{add/sub}}+T\_{\text{multiply}} 
 \]</pre>
 <p>這有什麼問題？</p>
@@ -4383,14 +4384,14 @@ T\_{\text{nonpipe}}\approx T\_{\text{add/sub}}+T\_{\text{multiply}}
 <p>#chatgpt-mermaid-_r_2gq_{font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;font-size:18px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_2gq_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2gq_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2gq_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_2gq_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gq_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_2gq_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_2gq_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_2gq_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_2gq_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_2gq_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_2gq_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2gq_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2gq_ svg{font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;font-size:18px;}#chatgpt-mermaid-_r_2gq_ p{margin:0;}#chatgpt-mermaid-_r_2gq_ .label{font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gq_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gq_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gq_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_2gq_ .label text,#chatgpt-mermaid-_r_2gq_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gq_ .node rect,#chatgpt-mermaid-_r_2gq_ .node circle,#chatgpt-mermaid-_r_2gq_ .node ellipse,#chatgpt-mermaid-_r_2gq_ .node polygon,#chatgpt-mermaid-_r_2gq_ .node path{fill:rgb(61, 34, 46);stroke:rgb(171, 79, 122);stroke-width:1px;}#chatgpt-mermaid-_r_2gq_ .rough-node .label text,#chatgpt-mermaid-_r_2gq_ .node .label text,#chatgpt-mermaid-_r_2gq_ .image-shape .label,#chatgpt-mermaid-_r_2gq_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_2gq_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_2gq_ .rough-node .label,#chatgpt-mermaid-_r_2gq_ .node .label,#chatgpt-mermaid-_r_2gq_ .image-shape .label,#chatgpt-mermaid-_r_2gq_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_2gq_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_2gq_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2gq_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2gq_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_2gq_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_2gq_ .edgeLabel{background-color:rgb(14, 14, 14);text-align:center;}#chatgpt-mermaid-_r_2gq_ .edgeLabel p{background-color:rgb(14, 14, 14);}#chatgpt-mermaid-_r_2gq_ .edgeLabel rect{opacity:0.5;background-color:rgb(14, 14, 14);fill:rgb(14, 14, 14);}#chatgpt-mermaid-_r_2gq_ .labelBkg{background-color:rgba(14, 14, 14, 0.5);}#chatgpt-mermaid-_r_2gq_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_2gq_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gq_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gq_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_2gq_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2gq_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_2gq_ .icon-shape,#chatgpt-mermaid-_r_2gq_ .image-shape{background-color:rgb(14, 14, 14);text-align:center;}#chatgpt-mermaid-_r_2gq_ .icon-shape p,#chatgpt-mermaid-_r_2gq_ .image-shape p{background-color:rgb(14, 14, 14);padding:2px;}#chatgpt-mermaid-_r_2gq_ .icon-shape .label rect,#chatgpt-mermaid-_r_2gq_ .image-shape .label rect{opacity:0.5;background-color:rgb(14, 14, 14);fill:rgb(14, 14, 14);}#chatgpt-mermaid-_r_2gq_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_2gq_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_2gq_ .node .neo-node{stroke:rgb(171, 79, 122);}#chatgpt-mermaid-_r_2gq_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_2gq_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_2gq_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_2gq_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2gq_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_2gq_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_2gq_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_2gq_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2gq_ [data-look="neo"].node .neo-line path{stroke:rgb(171, 79, 122);filter:none;}#chatgpt-mermaid-_r_2gq_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_2gq_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2gq_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_2gq_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_2gq_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2gq_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_2gq_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2gq_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(255, 186, 218);}#chatgpt-mermaid-_r_2gq_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(255, 186, 218);}#chatgpt-mermaid-_r_2gq_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_2gq_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_2gq_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(41, 16, 28);stroke:rgb(95, 53, 72);stroke-width:1px;}#chatgpt-mermaid-_r_2gq_ .node rect,#chatgpt-mermaid-_r_2gq_ .node circle,#chatgpt-mermaid-_r_2gq_ .node ellipse,#chatgpt-mermaid-_r_2gq_ .node polygon,#chatgpt-mermaid-_r_2gq_ .node path{fill:rgb(77, 31, 52);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_2gq_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_2gq_ .node.mermaid-decision .label-container{fill:rgb(41, 16, 28);stroke:rgb(95, 53, 72);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_2gq_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_2gq_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2gq_ :root{&ndash;mermaid-font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;}a、b、sStage 1加法／減法FFadd_sub_qcFFc_qStage 2乘法器FFdclk、reset</p>
 <h4 id="stage-1加法減法">Stage 1：加法／減法<a class="headerlink" href="#stage-1加法減法" title="Permanent link"></a></h4>
 <p>第一級計算：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-30" data-review="formula">\[
 x= \begin{cases} a+b,&amp;s=1\\\ a-b,&amp;s=0 \end{cases} 
 \]</pre>
 <p>接著將 <code>x</code> 保存到 <code>add_sub_q</code> 暫存器中。</p>
 <p>同時，也把輸入 <code>c</code> 保存到 <code>c_q</code> 暫存器中。</p>
 <h4 id="stage-2乘法">Stage 2：乘法<a class="headerlink" href="#stage-2乘法" title="Permanent link"></a></h4>
 <p>第二級取得上一級保存的資料：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-31" data-review="formula">\[
 d=add\\\_sub\\\_q\times c_q 
 \]</pre>
 <p>並將結果寫入輸出暫存器 <code>d</code>。</p>
@@ -4430,16 +4431,16 @@ d=add\\\_sub\\\_q\times c_q
 </tbody>
 </table>
 <p>資料 A 的正確計算是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-32" data-review="formula">\[
 (7+3)\times5=50 
 \]</pre>
 <p>資料 B 的正確計算是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-33" data-review="formula">\[
 (9-4)\times2=10 
 \]</pre>
 <p>假設 Stage 1 已經保存 A 的 <code>a+b=10</code>，而外部輸入開始切換成資料 B。</p>
 <p>如果 Stage 2 直接讀取外部輸入的 <code>c</code>，就可能錯誤地執行：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-34" data-review="formula">\[
 10\times2=20 
 \]</pre>
 <p>這樣等於把資料 A 的加法結果，和資料 B 的乘數混在一起。</p>
@@ -4568,20 +4569,20 @@ d=add\\\_sub\\\_q\times c_q
 <p>這是老師 HW2 第 8 題要求計算的重點。</p>
 <h4 id="1-critical-path-delay關鍵路徑延遲">(1) Critical Path Delay（關鍵路徑延遲）<a class="headerlink" href="#1-critical-path-delay關鍵路徑延遲" title="Permanent link"></a></h4>
 <p>假設每個 Stage 所需的最小時脈週期分別為：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-35" data-review="formula">\[
 T_1,\quad T_2 
 \]</pre>
 <p>因為兩級 Pipeline 會同時工作，所以整個設計能使用的時脈週期，必須滿足最慢的那一級。</p>
 <p>因此老師給的公式是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-36" data-review="formula">\[
 \boxed{T=\max(T_1,T_2)} 
 \]</pre>
 <p>例如：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-37" data-review="formula">\[
 T_1=2\text{ ns},\quad T_2=5\text{ ns} 
 \]</pre>
 <p>那麼：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-38" data-review="formula">\[
 T=\max(2,5)=5\text{ ns} 
 \]</pre>
 <p>不是 7 ns。</p>
@@ -4589,11 +4590,11 @@ T=\max(2,5)=5\text{ ns}
 <h4 id="2-latency延遲時間">(2) Latency（延遲時間）<a class="headerlink" href="#2-latency延遲時間" title="Permanent link"></a></h4>
 <p>Latency 是一筆資料從進入電路到產生輸出所需的時間。</p>
 <p>老師本題的比較表指定：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-39" data-review="formula">\[
 \boxed{T\_{\text{latency}}=T_1+T_2} 
 \]</pre>
 <p>以剛才的例子：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-40" data-review="formula">\[
 T\_{\text{latency}}=2+5=7\text{ ns} 
 \]</pre>
 <p>這是老師要求的各級運算延遲加總。</p>
@@ -4603,14 +4604,14 @@ T\_{\text{latency}}=2+5=7\text{ ns}
 <p>Throughput 衡量的是：</p>
 <p>電路在單位時間內，可以完成多少筆資料？</p>
 <p>老師給的公式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-41" data-review="formula">\[
 \boxed{\text{Throughput}=\frac{1}{T}} 
 \]</pre>
 <p>假設時脈週期是 5 ns：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-42" data-review="formula">\[
 \text{Throughput}=\frac{1}{5\times10^{-9}} 
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-43" data-review="formula">\[
 =2\times10^8\text{ operations/s} 
 \]</pre>
 <p>也就是在 Pipeline 填滿以後，理想情況下每秒可以完成約兩億筆運算。</p>
@@ -4672,47 +4673,47 @@ T\_{\text{latency}}=2+5=7\text{ ns}
 </tbody>
 </table>
 <p>每個 Stage 的週期估計：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-44" data-review="formula">\[
 T_i=T\_{\text{arrival}}+T\_{\text{setup}} 
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-45" data-review="formula">\[
 T_1=0.266127+0.014270=0.280397\text{ ns} 
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-46" data-review="formula">\[
 T_2=0.617391+0.015038=0.632429\text{ ns} 
 \]</pre>
 <h4 id="1-critical-path">(1) Critical Path<a class="headerlink" href="#1-critical-path" title="Permanent link"></a></h4>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-47" data-review="formula">\[
 T=\max(0.280397,0.632429) 
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-48" data-review="formula">\[
 \boxed{T=0.632429\text{ ns}} 
 \]</pre>
 <p>因此，你這個 Pipeline 的 Critical Stage 是 Stage 2，也就是乘法器所在的階段。</p>
 <p>這符合老師上課提到的現象：乘法器通常比一般加減法運算需要更長的邏輯路徑。</p>
 <h4 id="2-maximum-working-frequency">(2) Maximum Working Frequency<a class="headerlink" href="#2-maximum-working-frequency" title="Permanent link"></a></h4>
 <p>老師要求：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-49" data-review="formula">\[
 f\_{\max}=\frac{1}{T} 
 \]</pre>
 <p>代入：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-50" data-review="formula">\[
 f\_{\max}=\frac{1}{0.632429\times10^{-9}} 
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-51" data-review="formula">\[
 \boxed{f\_{\max}\approx1.581\text{ GHz}} 
 \]</pre>
 <p>這是以本次 Design Compiler 使用的標準元件庫、理想時脈與時序模型得到的估計，不是 Vivado FPGA 實作的最高頻率。</p>
 <h4 id="3-latency">(3) Latency<a class="headerlink" href="#3-latency" title="Permanent link"></a></h4>
 <p>按照老師指定的延遲加總公式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-52" data-review="formula">\[
 T\_{\text{latency}}=T_1+T_2 
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-53" data-review="formula">\[
 =0.280397+0.632429 
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-54" data-review="formula">\[
 \boxed{T\_{\text{latency}}=0.912826\text{ ns}} 
 \]</pre>
 <p>這就是你最後報告的 PPA 表格中所使用的 DC Latency 數值。</p>
@@ -4774,7 +4775,7 @@ T\_{\text{latency}}=T_1+T_2
 <li>Stage 2：<code>d</code> 16 bits，共 16 個資料暫存位元。</li>
 </ul>
 <p>總計：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-55" data-review="formula">\[
 24+16=\boxed{40\text{ 個 Flip-Flops}} 
 \]</pre>
 <p>而 Non-Pipelined 沒有這些暫存器。</p>
@@ -4858,15 +4859,15 @@ end
 <p>先回想我們之前的 Pipeline：</p>
 <p>#chatgpt-mermaid-_r_33c_{font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;font-size:18px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_33c_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_33c_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_33c_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_33c_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_33c_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_33c_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_33c_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_33c_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_33c_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_33c_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_33c_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_33c_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_33c_ svg{font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;font-size:18px;}#chatgpt-mermaid-_r_33c_ p{margin:0;}#chatgpt-mermaid-_r_33c_ .label{font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_33c_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_33c_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_33c_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_33c_ .label text,#chatgpt-mermaid-_r_33c_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_33c_ .node rect,#chatgpt-mermaid-_r_33c_ .node circle,#chatgpt-mermaid-_r_33c_ .node ellipse,#chatgpt-mermaid-_r_33c_ .node polygon,#chatgpt-mermaid-_r_33c_ .node path{fill:rgb(61, 34, 46);stroke:rgb(171, 79, 122);stroke-width:1px;}#chatgpt-mermaid-_r_33c_ .rough-node .label text,#chatgpt-mermaid-_r_33c_ .node .label text,#chatgpt-mermaid-_r_33c_ .image-shape .label,#chatgpt-mermaid-_r_33c_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_33c_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_33c_ .rough-node .label,#chatgpt-mermaid-_r_33c_ .node .label,#chatgpt-mermaid-_r_33c_ .image-shape .label,#chatgpt-mermaid-_r_33c_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_33c_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_33c_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_33c_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_33c_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_33c_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_33c_ .edgeLabel{background-color:rgb(14, 14, 14);text-align:center;}#chatgpt-mermaid-_r_33c_ .edgeLabel p{background-color:rgb(14, 14, 14);}#chatgpt-mermaid-_r_33c_ .edgeLabel rect{opacity:0.5;background-color:rgb(14, 14, 14);fill:rgb(14, 14, 14);}#chatgpt-mermaid-_r_33c_ .labelBkg{background-color:rgba(14, 14, 14, 0.5);}#chatgpt-mermaid-_r_33c_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_33c_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_33c_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_33c_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_33c_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_33c_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_33c_ .icon-shape,#chatgpt-mermaid-_r_33c_ .image-shape{background-color:rgb(14, 14, 14);text-align:center;}#chatgpt-mermaid-_r_33c_ .icon-shape p,#chatgpt-mermaid-_r_33c_ .image-shape p{background-color:rgb(14, 14, 14);padding:2px;}#chatgpt-mermaid-_r_33c_ .icon-shape .label rect,#chatgpt-mermaid-_r_33c_ .image-shape .label rect{opacity:0.5;background-color:rgb(14, 14, 14);fill:rgb(14, 14, 14);}#chatgpt-mermaid-_r_33c_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_33c_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_33c_ .node .neo-node{stroke:rgb(171, 79, 122);}#chatgpt-mermaid-_r_33c_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_33c_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_33c_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_33c_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_33c_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_33c_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_33c_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_33c_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_33c_ [data-look="neo"].node .neo-line path{stroke:rgb(171, 79, 122);filter:none;}#chatgpt-mermaid-_r_33c_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_33c_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_33c_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_33c_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_33c_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_33c_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_33c_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_33c_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(255, 186, 218);}#chatgpt-mermaid-_r_33c_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(255, 186, 218);}#chatgpt-mermaid-_r_33c_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_33c_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_33c_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(41, 16, 28);stroke:rgb(95, 53, 72);stroke-width:1px;}#chatgpt-mermaid-_r_33c_ .node rect,#chatgpt-mermaid-_r_33c_ .node circle,#chatgpt-mermaid-_r_33c_ .node ellipse,#chatgpt-mermaid-_r_33c_ .node polygon,#chatgpt-mermaid-_r_33c_ .node path{fill:rgb(77, 31, 52);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_33c_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_33c_ .node.mermaid-decision .label-container{fill:rgb(41, 16, 28);stroke:rgb(95, 53, 72);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_33c_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_33c_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_33c_ :root{&ndash;mermaid-font-family:"PEICD Local 3 Latin","PEICD Web 4 CJK",JasonHandwriting9,清松手寫體9,"Cascadia Mono","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Segoe UI",sans-serif;}輸入 a、b、s、cStage 1加減法暫存器add_sub_q、c_qStage 2乘法器輸出暫存器 d</p>
 <p>假設：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-56" data-review="formula">\[
 d=(a+b)\times c 
 \]</pre>
 <p>如果：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-57" data-review="formula">\[
 c=0 
 \]</pre>
 <p>我們立刻就知道：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-58" data-review="formula">\[
 d=(a+b)\times0=0 
 \]</pre>
 <p>不管 <code>a</code>、<code>b</code> 是什麼，都不影響最後答案。</p>
@@ -4882,7 +4883,7 @@ d=(a+b)\times0=0
 <p>這裡要認識 Dynamic Power（動態功耗）。</p>
 <p>在 CMOS 數位電路中，訊號由 0 變 1、再由 1 變 0 時，電路內部電容會充放電，消耗能量。</p>
 <p>簡化後常用這個式子描述：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-59" data-review="formula">\[
 \boxed{P\_{\text{dynamic}}\approx\alpha CV^2f} 
 \]</pre>
 <table>
@@ -4918,7 +4919,7 @@ d=(a+b)\times0=0
 <p>Clock Gating 的核心方法是：</p>
 <p>當某些暫存器不需要更新時，暫時阻止 Clock 傳到這些暫存器。</p>
 <p>最簡單的概念可以用一個 AND Gate（反及閘以外的「及閘」）實現：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-60" data-review="formula">\[
 \boxed{gclk=clk\land en} 
 \]</pre>
 <p>其中：</p>
@@ -4929,12 +4930,12 @@ d=(a+b)\times0=0
 </ul>
 <h4 id="兩種情況">兩種情況<a class="headerlink" href="#兩種情況" title="Permanent link"></a></h4>
 <p>當 <code>en=1</code>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-61" data-review="formula">\[
 gclk=clk\land1=clk 
 \]</pre>
 <p>Clock 正常通過，暫存器可以更新。</p>
 <p>當 <code>en=0</code>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-62" data-review="formula">\[
 gclk=clk\land0=0 
 \]</pre>
 <p><code>gclk</code> 維持在 0，不再產生時脈上升沿。</p>
@@ -5016,14 +5017,14 @@ compile
 <li><code>c_q</code>：8 bits。</li>
 </ul>
 <p>合計：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-63" data-review="formula">\[
 16+8=24\text{ bits} 
 \]</pre>
 <p>Clock Gating 要控制的就是這 24 個暫存位元。</p>
 <p>當 <code>c=0</code>，不更新它們，Stage 2 乘法器看到的兩個輸入便保持原本數值。</p>
 <h4 id="2-但輸出仍然要能變成-0">(2) 但輸出仍然要能變成 0<a class="headerlink" href="#2-但輸出仍然要能變成-0" title="Permanent link"></a></h4>
 <p>想像前一筆資料 A：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-64" data-review="formula">\[
 (a+b)c=(7+3)\times5=50 
 \]</pre>
 <p>下一筆資料 B 的 <code>c=0</code>。</p>
@@ -5133,10 +5134,10 @@ compile
 <p>Total DFF</p>
 <p>41</p>
 <p>因此：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-65" data-review="formula">\[
 \text{Gated Ratio}=\frac{24}{41}\times100\\% 
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-66" data-review="formula">\[
 \boxed{58.54\\%} 
 \]</pre>
 <p>這個結果很有意義。</p>
@@ -5161,13 +5162,13 @@ compile
 <p>Clock Gating 的總功耗降幅</p>
 <p>19.58%</p>
 <p>我們手算一次：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-67" data-review="formula">\[
 \text{Power Reduction}= \frac{P\_{\text{pipe}}-P\_{\text{gating}}}{P\_{\text{pipe}}}\times100\\% 
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-68" data-review="formula">\[
 =\frac{37.8-30.4}{37.8}\times100\\% 
 \]</pre>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-69" data-review="formula">\[
 \boxed{19.58\\%} 
 \]</pre>
 <p>也就是說，在這次相同 Clock、相同 200 筆測試資料下，Clock Gating 的 PrimeTime 平均總功耗估計下降約 19.58%。</p>
@@ -5663,9 +5664,10 @@ compile
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>期末考複習 ch4.2 - PEICD100</title>
-      
-    
+  <title>其他學期筆記 · 114-2 · 科技_計算機結構 · 期末考整理 · 期末考複習 ch4.2 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -3403,7 +3404,7 @@
 </tbody>
 </table>
 <p>理想、平衡 Pipeline 的總時間是：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
 <p class="admonition-title">Danger | 這個公式可以記一下</p>
 <p><code>(k + n - 1) × T</code></p>
 </div>
@@ -3590,7 +3591,7 @@
     D --&gt; E["WB&lt;br&gt;寫回&lt;br&gt;結果寫回 RegFile"]</code></pre>
 <p>對初學者來說，最重要的是不要把五階段背成空名詞，而是要知道每個 stage 在「搬什麼資料」：</p>
 <p><img alt="alt text" data-peicd-full-src="../../../assets/generated/optimized-images/ed/eda2c4401b2f7f50106262d3c754197da8c19f427fe332a9706b1cbe54af4ea3.webp" data-peicd-optimized-image="lossless" data-peicd-original-src="images/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.2-1.png" decoding="async" height="477" loading="lazy" sizes="(max-width: 959px) calc(100vw - 48px), (max-width: 1219px) calc(70vw - 210px), 500px" src="../../../assets/generated/optimized-images/ed/eda2c4401b2f7f50106262d3c754197da8c19f427fe332a9706b1cbe54af4ea3.webp" srcset="../../../assets/generated/optimized-images/a9/a92da1f3d948dc3ad0f373eb8c9050ba7973affdaca7fad26dbbebd977da2bac.webp 480w, ../../../assets/generated/optimized-images/ed/eda2c4401b2f7f50106262d3c754197da8c19f427fe332a9706b1cbe54af4ea3.webp 702w" width="702"/></p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
 <p class="admonition-title">Danger | ID 和 WB 會碰暫存器堆</p>
 <table>
 <thead>
@@ -3888,7 +3889,7 @@ Pipelined processor(管道化處理器)：把 datapath 切成 IF、ID、EX、MEM
 <h3 id="5-pipeline-register-delay管道化暫存器延遲為什麼單條指令可能變慢">5. Pipeline Register Delay(管道化暫存器延遲)：為什麼單條指令可能變慢？<a class="headerlink" href="#5-pipeline-register-delay管道化暫存器延遲為什麼單條指令可能變慢" title="Permanent link"></a></h3>
 <p>PDF viewer page 20 開始提醒：pipeline registers(管道化暫存器) 自身也有 delay(延遲)。PDF viewer page 21 ~ 22 進一步比較：未考慮管道化暫存器延遲時，clock cycle 是 200ps，單條指令是 1000ps；若假設 pipeline register delay 是 50ps，clock cycle 會變成 250ps，單條指令就變成 1250ps。</p>
 <p>原因是每一段 stage 不是只有「計算邏輯」本身，還要加上 pipeline register 的保存與傳遞成本。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
 <p class="admonition-title">Danger | clock cycle 會加上 pipeline register delay</p>
 <table>
 <thead>
@@ -4134,7 +4135,7 @@ Pipelined processor(管道化處理器)：把 datapath 切成 IF、ID、EX、MEM
 <hr />
 <h3 id="5-pipeline-adjustment管道化調整把慢-stage-拆開">5. Pipeline adjustment(管道化調整)：把慢 stage 拆開<a class="headerlink" href="#5-pipeline-adjustment管道化調整把慢-stage-拆開" title="Permanent link"></a></h3>
 <p>PDF viewer page 27 的做法是把原本 2 分鐘的「切菜」拆成兩個 1 分鐘 stage：切菜1、切菜2。這樣原本的 4-stage pipeline 變成 5-stage pipeline，但每個 stage 都接近 1 分鐘。講義稱這是平衡的管道化。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
 <p class="admonition-title">Danger | 不平衡的解決方法要記下來，<mark>就是把他切開</mark></p>
 <table>
 <thead>
@@ -4321,7 +4322,7 @@ Pipeline adjustment(管道化調整) 的核心是把慢 stage 拆開，讓各 st
 <h3 id="3-但-stage-不是越多越好pipeline-register-delay-會變重">3. 但 stage 不是越多越好：pipeline register delay 會變重<a class="headerlink" href="#3-但-stage-不是越多越好pipeline-register-delay-會變重" title="Permanent link"></a></h3>
 <p>PDF viewer page 29 直接問：「管道化的級數是越多越好嗎？」答案是否定的。講義比較五級與十級 pipeline：五級 pipeline 的單條指令 latency 是 1250ps，pipeline register delay 比例是 <code>50ps / 250ps = 20%</code>；十級 pipeline 的單條指令 latency 是 1500ps，pipeline register delay 比例是 <code>50ps / 150ps = 33%</code>。</p>
 <p>重點是：你把 stage 切細後，logic delay(邏輯延遲) 變短了，但每一級之間仍然要付 pipeline register delay(管道化暫存器延遲)。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
 <p class="admonition-title">Danger | 計算方法要記</p>
 <table>
 <thead>
@@ -4386,7 +4387,7 @@ Pipeline adjustment(管道化調整) 的核心是把慢 stage 拆開，讓各 st
 <h3 id="5-pdf-viewer-page-30-的意義真實處理器也不會固定一種深度">5. PDF viewer page 30 的意義：真實處理器也不會固定一種深度<a class="headerlink" href="#5-pdf-viewer-page-30-的意義真實處理器也不會固定一種深度" title="Permanent link"></a></h3>
 <p>PDF viewer page 30 列出不同年代處理器的 pipeline depth(管道化深度)變化，例如 R2000、R3000 是 5 級，R4000 是 8 級，Pentium Pro 是 12 級，Pentium 4 Prescott 是 31 級，Core i7 Haswell 是 14 級，Cortex-A15 與 Cortex-A57 是 15 級。</p>
 <p>這頁不是要你背所有年份，而是要你看懂一個現象：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-6" data-review="danger">
 <p class="admonition-title">Danger | 結論</p>
 <p>處理器設計不是「越深越好」，而是要在 throughput(吞吐率)、latency(延遲)、pipeline register overhead(管道化暫存器成本)、hazard penalty(危障懲罰)與實作複雜度之間取平衡。</p>
 </div>
@@ -4434,7 +4435,7 @@ Pipeline adjustment(管道化調整) 的核心是把慢 stage 拆開，讓各 st
 <p>Super Pipelining(超級管道化) 是把 pipeline 切成更多 stage，讓 clock cycle 變短，進而提高 throughput(吞吐率)。但是 stage 越多，pipeline register delay(管道化暫存器延遲)的比例越高，單條指令 latency(延遲)可能變長，所以 pipeline depth(管道化深度)不是越多越好。</p>
 <p>英文考試版：</p>
 <p>Super pipelining increases the pipeline depth by dividing the datapath into more stages. This can reduce the clock cycle time and improve throughput. However, deeper pipelines increase the relative overhead of pipeline register delay, and the latency of a single instruction may increase. Therefore, more pipeline stages are not always better.</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-7" data-review="danger">
 <p class="admonition-title">Danger</p>
 <h4 id="錯題">錯題<a class="headerlink" href="#錯題" title="Permanent link"></a></h4>
 <p><mark>Q:</mark><br />
@@ -4454,7 +4455,7 @@ A student says: “A processor should always use as many pipeline stages as poss
 <hr />
 <h3 id="2-scalar-pipeline標量管道化-vs-superscalar-pipeline超標量管道化">2. Scalar Pipeline(標量管道化) vs Superscalar Pipeline(超標量管道化)<a class="headerlink" href="#2-scalar-pipeline標量管道化-vs-superscalar-pipeline超標量管道化" title="Permanent link"></a></h3>
 <p>Scalar Pipeline(標量管道化) 可以想成只有一條生產線。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-8" data-review="danger">
 <p class="admonition-title">Danger | <mark>2-issue 是雙發射的意思</mark></p>
 <table>
 <thead>
@@ -4665,7 +4666,7 @@ Multi-core 是「一顆 CPU 裡面有多個核心」。</p>
 <p>直覺上，pipeline 像很多人分工做菜：洗菜、切菜、炒菜、裝盤本來可以重疊。但如果「刀只有一把」、「前一道菜的材料還沒準備好」、「下一道菜要不要做還不知道」，整條流程就會卡住。</p>
 <hr />
 <h3 id="2-structural-hazard結構危障硬體資源不夠用">2. Structural Hazard(結構危障)：硬體資源不夠用<a class="headerlink" href="#2-structural-hazard結構危障硬體資源不夠用" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-9" data-review="danger">
 <p class="admonition-title">Danger | 為何結構危障叫做"結構"危障</p>
 <p>Structural hazard(結構危障) 叫「結構」危障，是因為問題出在 CPU 硬體結構／硬體資源配置本身，不是出在資料相依，也不是出在分支方向不確定。</p>
 </div>
@@ -4721,7 +4722,7 @@ Multi-core 是「一顆 CPU 裡面有多個核心」。</p>
 </tbody>
 </table>
 <p>最重要的考試版句子是：Pipeline hazard is a situation that prevents the next instruction from starting in the next clock cycle. Structural hazards come from hardware resource conflicts, data hazards come from data dependences, and control hazards come from unresolved control-flow decisions.</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-10" data-review="danger">
 <p class="admonition-title">Danger | 三種 hazard 與解決方法</p>
 <table>
 <thead>
@@ -4766,7 +4767,7 @@ Multi-core 是「一顆 CPU 裡面有多個核心」。</p>
 </table>
 </div>
 <h3 id="錯題_1">錯題<a class="headerlink" href="#錯題_1" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-11" data-review="danger">
 <p class="admonition-title">Danger | 錯題</p>
 <p><mark>Q</mark></p>
 <ol>
@@ -4806,7 +4807,7 @@ Pipeline 理想 CPI 約 1，但遇到 hazard、stall、bubble 時 CPI 可能大�
 <p>也就是：</p>
 <p><strong>平均執行一條 instruction(指令) 要花幾個 clock cycle(時脈週期)。</strong></p>
 </div>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-12" data-review="danger">
 <p class="admonition-title">Danger | 解釋一下題目中的"多重週期的時脈頻率最慢"裡面的"多重週期"是啥</p>
 <p>「多重週期 multicycle」是什麼？</p>
 <p><code>Multicycle(多重週期)</code> 的意思是：<strong>一條 instruction(指令) 不在一個 clock cycle(時脈週期) 內做完，而是拆成多個 clock cycles 分段完成。</strong></p>
@@ -5269,9 +5270,10 @@ Pipeline 理想 CPI 約 1，但遇到 hazard、stall、bubble 時 CPI 可能大�
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

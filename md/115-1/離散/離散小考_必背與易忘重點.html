@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>離散數學小考：必背與易忘重點 - PEICD100</title>
-      
-    
+  <title>離散 · 離散數學小考：必背與易忘重點 — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -3299,50 +3300,50 @@
 <p>把「小於」轉成「等於」，再增加一個變數表示剩餘量。</p>
 <h4 id="1-為什麼要變成-le-n-1">1. 為什麼要變成 <span class="arithmatex">\(\le N-1\)</span>？<a class="headerlink" href="#1-為什麼要變成-le-n-1" title="Permanent link"></a></h4>
 <p>假設題目是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-1" data-review="formula">\[
 x_1+x_2+x_3&lt;N 
 \]</pre>
 <p>其中 <span class="arithmatex">\(x_1,x_2,x_3\)</span> 都是非負整數。</p>
 <p>因為總和一定是整數，所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-2" data-review="formula">\[
 \boxed{x_1+x_2+x_3\le N-1} 
 \]</pre>
 <p>例如 <span class="arithmatex">\(N=10\)</span>，總和只能是 <span class="arithmatex">\(0,1,\ldots,9\)</span>，不可能是 <span class="arithmatex">\(9.5\)</span>。</p>
 <h4 id="2-為什麼要增加負剩餘量">2. 為什麼要增加負剩餘量？<a class="headerlink" href="#2-為什麼要增加負剩餘量" title="Permanent link"></a></h4>
 <p>這裡的「負剩餘量」不是指負數，而是指 不使用的剩餘量（Slack Variable，鬆弛變數）。</p>
 <p>假設：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-3" data-review="formula">\[
 x_1+x_2+x_3\le 9 
 \]</pre>
 <p>增加一個非負整數 <span class="arithmatex">\(s\ge0\)</span>，表示還剩多少：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-4" data-review="formula">\[
 \boxed{x_1+x_2+x_3+s=9} 
 \]</pre>
 <p>例如：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-5" data-review="formula">\[
 x_1=2,\quad x_2=3,\quad x_3=1 
 \]</pre>
 <p>原本總和：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-6" data-review="formula">\[
 2+3+1=6\le9 
 \]</pre>
 <p>剩餘量：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-7" data-review="formula">\[
 s=9-6=3 
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-8" data-review="formula">\[
 2+3+1+3=9 
 \]</pre>
 <p>這樣就把「不等式」轉成「等式」了。</p>
 <h4 id="3-如何使用隔板法">3. 如何使用隔板法？<a class="headerlink" href="#3-如何使用隔板法" title="Permanent link"></a></h4>
 <p>現在要計算：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-9" data-review="formula">\[
 x_1+x_2+x_3+s=9 
 \]</pre>
 <p>四個變數都是非負整數。</p>
 <p>利用 Stars and Bars：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-10" data-review="formula">\[
 \binom{n+k-1}{k-1} 
 \]</pre>
 <p>其中：</p>
@@ -3351,7 +3352,7 @@ x_1+x_2+x_3+s=9
 <li><span class="arithmatex">\(k=4\)</span>：變數數量（包含新增的 <span class="arithmatex">\(s\)</span>）。</li>
 </ul>
 <p>代入：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-11" data-review="formula">\[
 \binom{9+4-1}{4-1} =\boxed{\binom{12}{3}=220} 
 \]</pre>
 <p>因此原本的不等式共有 220 組非負整數解。</p>
@@ -3392,32 +3393,32 @@ x_1+x_2+x_3+s=9
 <p>這個是在講 Composition（正整數拆分），也就是：</p>
 <p>把正整數 <span class="arithmatex">\(N\)</span> 拆成恰好 <span class="arithmatex">\(k\)</span> 個正整數相加，有幾種方法？</p>
 <p>公式是：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-12" data-review="formula">\[
 \boxed{\binom{N-1}{k-1}} 
 \]</pre>
 <p>我們用一個例子理解為什麼是 <span class="arithmatex">\(N-1\)</span> 和 <span class="arithmatex">\(k-1\)</span>。</p>
 <h4 id="1-舉例把-5-拆成恰好-3-個正整數相加">1. 舉例：把 5 拆成恰好 3 個正整數相加<a class="headerlink" href="#1-舉例把-5-拆成恰好-3-個正整數相加" title="Permanent link"></a></h4>
 <p>題目：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-13" data-review="formula">\[
 x_1+x_2+x_3=5 
 \]</pre>
 <p>條件：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-14" data-review="formula">\[
 x_1,x_2,x_3\ge1 
 \]</pre>
 <p>因為每個數都至少是 1，所以可以把 5 想成五個點：</p>
 <p>5 個點，中間只有 4 個可以插入隔板的位置</p>
 <p>我們要拆成 3 個正整數，代表要分成 3 組。</p>
 <p>因此只需要插入：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-15" data-review="formula">\[
 k-1=3-1=2\text{ 個隔板} 
 \]</pre>
 <p>而可以插隔板的位置共有：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-16" data-review="formula">\[
 N-1=5-1=4\text{ 個位置} 
 \]</pre>
 <p>所以答案：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-17" data-review="formula">\[
 \boxed{\binom{4}{2}=6} 
 \]</pre>
 <h4 id="2-互動示範選-2-個隔板的位置">2. 互動示範：選 2 個隔板的位置<a class="headerlink" href="#2-互動示範選-2-個隔板的位置" title="Permanent link"></a></h4>
@@ -3432,7 +3433,7 @@ N-1=5-1=4\text{ 個位置}
 <p>1 + 2 + 2 = 5</p>
 <p>每一種選隔板的方法，都對應唯一的一組正整數解。</p>
 <p>所以共有 6 種：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-18" data-review="formula">\[
 \begin{aligned} 1+1+3&amp;=5\\\ 1+2+2&amp;=5\\\ 1+3+1&amp;=5\\\ 2+1+2&amp;=5\\\ 2+2+1&amp;=5\\\ 3+1+1&amp;=5 \end{aligned} 
 \]</pre>
 <p>注意：順序不同算不同種，例如 <span class="arithmatex">\(1+1+3\)</span> 和 <span class="arithmatex">\(3+1+1\)</span> 是不同的解。</p>
@@ -3458,7 +3459,7 @@ N-1=5-1=4\text{ 個位置}
 <p>因為正整數不能是 0，所以 隔板不能放在最前面、最後面，也不能兩個緊貼在一起，否則會產生空組。</p>
 <p>因此直接從 <span class="arithmatex">\(N-1\)</span> 個內部空隙中選 <span class="arithmatex">\(k-1\)</span> 個即可。</p>
 <h4 id="4-考試速記">4. 考試速記<a class="headerlink" href="#4-考試速記" title="Permanent link"></a></h4>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-19" data-review="formula">\[
 \boxed{ \underbrace{x_1+x_2+\cdots+x_k=N}_{x_i\ge1} \quad\Longrightarrow\quad \binom{N-1}{k-1} } 
 \]</pre>
 <p>記住：</p>
@@ -3665,7 +3666,7 @@ N-1=5-1=4\text{ 個位置}
 <p><strong>易忘：</strong><span class="arithmatex">\(x\in B\cap C\iff(x\in B\land x\in C)\)</span>。<span class="arithmatex">\(\cap\)</span> 與 <span class="arithmatex">\(\land\)</span> 不是同一種符號，但可透過元素條件連接。重複同一個條件合法：<span class="arithmatex">\(P\land P\iff P\)</span>；不能任意加一個不同條件。</p>
 </blockquote>
 <h3 id="23-sigma-操作">2.3 Sigma 操作<a class="headerlink" href="#23-sigma-操作" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-20" data-review="formula">\[
 \sum_{i=1}^n(ca_i+db_i)=c\sum_{i=1}^n a_i+d\sum_{i=1}^n b_i,
 \qquad
 \sum_{i=1}^{k+1}a_i=\sum_{i=1}^{k}a_i+a_{k+1}.
@@ -3751,29 +3752,29 @@ N-1=5-1=4\text{ 個位置}
 <p><strong>不能用「先選1位醫師，再任選其他人」算至少1位。</strong>若結果有2位醫師，就可能被先選兩次。</p>
 <p>菜單英文只允許題目列出的選項。例如茶為 plain、cream、sugar、cream+sugar、lemon、lemon+sugar，共6種；不能擅自補出 cream+lemon。題目已指定 medium，就不再乘尺寸數。你原題的 bakery 為 <span class="arithmatex">\(8+6=14\)</span> 種，中杯飲料為 <span class="arithmatex">\(4+6+1+1=12\)</span> 種。</p>
 <h3 id="34-二項式多項式與係數">3.4 二項式、多項式與係數<a class="headerlink" href="#34-二項式多項式與係數" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-21" data-review="formula">\[
 (x+y)^n=\sum_{k=0}^{n}\binom nkx^{n-k}y^k.
 \]</pre>
 <p>若有常數、負號或不同次方，<strong>選取次數與最後的變數次方要分開</strong>。例如：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-22" data-review="formula">\[
 [x^2y^3](2x-3y)^5
 =\binom53 2^2(-3)^3=-1080.
 \]</pre>
 <p>多項式中，若 <span class="arithmatex">\(r_1,\ldots,r_t\in\mathbb Z_{\ge0}\)</span> 且 <span class="arithmatex">\(r_1+\cdots+r_t=n\)</span>，則</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-23" data-review="formula">\[
 [x_1^{r_1}\cdots x_t^{r_t}](a_1x_1+\cdots+a_tx_t)^n
 =\frac{n!}{r_1!\cdots r_t!}a_1^{r_1}\cdots a_t^{r_t}.
 \]</pre>
 <p><span class="arithmatex">\(\binom n{r_1,\ldots,r_t}\)</span> 下方的逗號只是分隔各種類的選取數量。<strong>常數項也是一個選取種類</strong>，其選取次數也要放進分母階乘。</p>
 <p>多項係數的推導是依序選各種類的位置：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-24" data-review="formula">\[
 \binom n{r_1}\binom{n-r_1}{r_2}\cdots
 \binom{n-r_1-\cdots-r_{t-1}}{r_t}
 =\frac{n!}{r_1!\cdots r_t!},\qquad\sum r_i=n.
 \]</pre>
 <p>先選哪一種類只改變選取順序，階乘消去後得到相同結果。題目問 coefficient（係數）時交數字或數字式；問 term（項）時才連變數一起寫。</p>
 <p>必背恆等式：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-25" data-review="formula">\[
 \binom nr=\binom n{n-r},\qquad
 P(n,r)=r!\binom nr,\qquad
 \binom nr+\binom n{r+1}=\binom{n+1}{r+1}.
@@ -3781,11 +3782,11 @@ P(n,r)=r!\binom nr,\qquad
 <p>最後一式在此先取 <span class="arithmatex">\(0\le r&lt;n\)</span>，使各組合數都落在前述階乘公式的範圍內。</p>
 <p><strong>題目：證明 <span class="arithmatex">\(\sum_{k=0}^n\binom nk=2^n\)</span>。</strong></p>
 <p>由二項式定理，令 <span class="arithmatex">\(x=y=1\)</span>，得到</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-26" data-review="formula">\[
 2^n=(1+1)^n=\sum_{k=0}^n\binom nk1^{n-k}1^k=\sum_{k=0}^n\binom nk.
 \]</pre>
 <p><strong>變形：</strong>當 <span class="arithmatex">\(n\ge1\)</span>，令 <span class="arithmatex">\(x=1,y=-1\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-27" data-review="formula">\[
 0=(1-1)^n=\sum_{k=0}^n(-1)^k\binom nk.
 \]</pre>
 <p>所以偶數索引的係數和、奇數索引的係數和各為 <span class="arithmatex">\(2^{n-1}\)</span>。交錯和為0的條件是 <span class="arithmatex">\(n\ge1\)</span>；<span class="arithmatex">\(n=0\)</span> 時該和為1。</p>
@@ -3848,7 +3849,7 @@ P(n,r)=r!\binom nr,\qquad
 <li>求 <span class="arithmatex">\(x_1+\cdots+x_k=N\)</span> 的非負整數解。</li>
 </ul>
 <p>用 <span class="arithmatex">\(N\)</span> 顆星表示物件、<span class="arithmatex">\(k-1\)</span> 塊隔板分成 <span class="arithmatex">\(k\)</span> 類，總位置數為 <span class="arithmatex">\(N+k-1\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-28" data-review="formula">\[
 \boxed{\binom{N+k-1}{k-1}=\binom{N+k-1}{N}}.
 \]</pre>
 <p><strong>容許0時，隔板可以相鄰，也可以放在兩端。</strong>容器／種類的順序固定，空段代表對應種類的數量為0。</p>
@@ -3856,12 +3857,12 @@ P(n,r)=r!\binom nr,\qquad
 <p><strong>重複組合不能用 <span class="arithmatex">\(k^N/N!\)</span> 取代。</strong>例如全選同口味與各選不同口味，被有序選法重複計算的次數不同，不能統一除以同一個階乘。</p>
 <h3 id="42-下界先給足最低量">4.2 下界：先給足最低量<a class="headerlink" href="#42-下界先給足最低量" title="Permanent link"></a></h3>
 <p>若 <span class="arithmatex">\(x_i\ge\ell_i\)</span>，令 <span class="arithmatex">\(y_i=x_i-\ell_i\ge0\)</span>，則</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-29" data-review="formula">\[
 \sum_{i=1}^k y_i=N-\sum_{i=1}^k\ell_i=M.
 \]</pre>
 <p>若 <span class="arithmatex">\(M\ge0\)</span>，答案為 <span class="arithmatex">\(\binom{M+k-1}{k-1}\)</span>；若 <span class="arithmatex">\(M&lt;0\)</span>，答案為0。</p>
 <p><strong>骰子例：</strong>100顆相同骰子，每個點數至少3次。令 <span class="arithmatex">\(x_i\)</span> 為點數 <span class="arithmatex">\(i\)</span> 出現次數：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-30" data-review="formula">\[
 \sum_{i=1}^6x_i=100,\ x_i\ge3
 \quad\Longrightarrow\quad
 \sum_{i=1}^6(x_i-3)=82.
@@ -3928,7 +3929,7 @@ P(n,r)=r!\binom nr,\qquad
 </tbody>
 </table>
 <p>一個上界的短例：<span class="arithmatex">\(x+y+z=10\)</span>，皆非負且 <span class="arithmatex">\(x\le3\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-31" data-review="formula">\[
 \binom{12}{2}-\binom{8}{2}=66-28=38.
 \]</pre>
 <p>被扣掉的是 <span class="arithmatex">\(x\ge4\)</span>，令 <span class="arithmatex">\(x'=x-4\)</span> 後，剩餘總量為6。</p>
@@ -4003,7 +4004,7 @@ P(n,r)=r!\binom nr,\qquad
 <h3 id="47-run極大連續同符號區塊">4.7 Run（極大連續同符號區塊）<a class="headerlink" href="#47-run極大連續同符號區塊" title="Permanent link"></a></h3>
 <p><code>HHHTTH</code> 有3個 Runs：<code>HHH</code>、<code>TT</code>、<code>H</code>。Run 內不能空，鄰接 Runs 的符號不同。</p>
 <p>有 <span class="arithmatex">\(a\)</span> 個相同H、<span class="arithmatex">\(b\)</span> 個相同T，且兩者皆正。若分成 <span class="arithmatex">\(r_H\)</span> 個H-runs、<span class="arithmatex">\(r_T\)</span> 個T-runs，先固定合法的交替模式，數量為</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-32" data-review="formula">\[
 \binom{a-1}{r_H-1}\binom{b-1}{r_T-1}.
 \]</pre>
 <p>總 Runs 為偶數時，H與T的 Runs 數相同，有兩種起始符號；總 Runs 為奇數時，起始和結尾相同的一方多1個 Run，分兩個情況相加。</p>
@@ -4014,7 +4015,7 @@ P(n,r)=r!\binom nr,\qquad
 </ul>
 <p>詳解 Ex1.4 #27(a) 誤把HTH三段計入兩個 Runs；此處依原題定義計為2。</p>
 <p>若題目改問<strong>長度 <span class="arithmatex">\(n\)</span> 的二進位字串中，子字串 <code>01</code> 恰出現 <span class="arithmatex">\(r\)</span> 次</strong>，答案為</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-33" data-review="formula">\[
 \boxed{\binom{n+1}{2r+1}},\qquad 0\le r\le\lfloor n/2\rfloor.
 \]</pre>
 <p>理由：字串可唯一寫成「開頭一段1（可空），接 <span class="arithmatex">\(r\)</span> 組非空0段、非空1段，最後一段0（可空）」。內部 <span class="arithmatex">\(2r\)</span> 段各先放1，再分配剩下 <span class="arithmatex">\(n-2r\)</span> 個符號到 <span class="arithmatex">\(2r+2\)</span> 段。<strong><code>01</code> 次數與總 Runs 數不是同一個量。</strong></p>
@@ -4057,28 +4058,28 @@ P(n,r)=r!\binom nr,\qquad
 <p>普通歸納原理的良序證法相同：驗證起點後，最小反例 <span class="arithmatex">\(m\)</span> 的前一項 <span class="arithmatex">\(S(m-1)\)</span> 成立，再推出 <span class="arithmatex">\(S(m)\)</span>。這是在<strong>證明歸納原理為何正確</strong>，與使用歸納法證某個公式不同。</p>
 <h3 id="54-三種必會重建的歸納步驟">5.4 三種必會重建的歸納步驟<a class="headerlink" href="#54-三種必會重建的歸納步驟" title="Permanent link"></a></h3>
 <p><strong>求和：</strong>要證 <span class="arithmatex">\(\sum_{i=1}^n2^{i-1}=2^n-1\)</span>。基礎 <span class="arithmatex">\(n=1\)</span> 成立；假設 <span class="arithmatex">\(k\)</span> 成立，則</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-34" data-review="formula">\[
 \sum_{i=1}^{k+1}2^{i-1}
 =\left(\sum_{i=1}^{k}2^{i-1}\right)+2^k
 =(2^k-1)+2^k=2^{k+1}-1.
 \]</pre>
 <p><strong>整除：</strong>要證 <span class="arithmatex">\(3\mid7^n-4^n\)</span>，<span class="arithmatex">\(n\ge0\)</span>。基礎 <span class="arithmatex">\(n=0\)</span> 時差為0；假設 <span class="arithmatex">\(3\mid7^k-4^k\)</span>，利用</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-35" data-review="formula">\[
 7^{k+1}-4^{k+1}=7(7^k-4^k)+3\cdot4^k.
 \]</pre>
 <p>右邊兩項皆為3的倍數，因此下一項成立。最後均要補「由歸納法得證」。</p>
 <p><strong>可表示成 <span class="arithmatex">\(3a+8b\)</span>：</strong>證明每個 <span class="arithmatex">\(n\ge14\)</span> 都可表示，<span class="arithmatex">\(a,b\in\mathbb Z_{\ge0}\)</span>。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-36" data-review="formula">\[
 14=2\cdot3+8,\qquad15=5\cdot3,\qquad16=2\cdot8.
 \]</pre>
 <p>假設14到 <span class="arithmatex">\(k\)</span> 均可表示，其中 <span class="arithmatex">\(k\ge16\)</span>。因 <span class="arithmatex">\(k-2\ge14\)</span>，可寫 <span class="arithmatex">\(k-2=3a+8b\)</span>，所以</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-37" data-review="formula">\[
 k+1=(k-2)+3=3(a+1)+8b.
 \]</pre>
 <p>故由強歸納法得證。<strong>需要3個連續基礎值，是因為這個構造一次加3。</strong></p>
 <p>不等式題也要從已知方向推到目標。例如要證 <span class="arithmatex">\(2^n&gt;n\)</span>，可用 <span class="arithmatex">\(2^{k+1}=2\cdot2^k&gt;2k\ge k+1\)</span>（<span class="arithmatex">\(k\ge1\)</span>），並另外驗起點。</p>
 <h3 id="55-常用求和公式">5.5 常用求和公式<a class="headerlink" href="#55-常用求和公式" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-38" data-review="formula">\[
 \begin{aligned}
 \sum_{i=1}^n i&amp;=\frac{n(n+1)}2,\\
 \sum_{i=1}^n i^2&amp;=\frac{n(n+1)(2n+1)}6,\\
@@ -4138,7 +4139,7 @@ k+1=(k-2)+3=3(a+1)+8b.
 <h2 id="6-整除質數與-gcdch4344">6. 整除、質數與 GCD：Ch4.3–4.4<a class="headerlink" href="#6-整除質數與-gcdch4344" title="Permanent link"></a></h2>
 <h3 id="61-divisibility整除的方向與規則">6.1 Divisibility（整除）的方向與規則<a class="headerlink" href="#61-divisibility整除的方向與規則" title="Permanent link"></a></h3>
 <p>本課依課本 Definition 4.1，整除符號左邊的除數須非零：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-39" data-review="formula">\[
 a\mid b\iff \exists t\in\mathbb Z,\ b=at,\qquad a\ne0.
 \]</pre>
 <p>讀作「<span class="arithmatex">\(a\)</span> 整除 <span class="arithmatex">\(b\)</span>」「<span class="arithmatex">\(b\)</span> 是 <span class="arithmatex">\(a\)</span> 的倍數」。<span class="arithmatex">\(3\mid12\)</span> 成立；不是說 <span class="arithmatex">\(3/12\)</span> 是整數。</p>
@@ -4182,14 +4183,14 @@ a\mid b\iff \exists t\in\mathbb Z,\ b=at,\qquad a\ne0.
 </table>
 <p><strong>不能反向亂拆：</strong><span class="arithmatex">\(d\mid(a+b)\)</span> 不代表 <span class="arithmatex">\(d\mid a,d\mid b\)</span>。例如 <span class="arithmatex">\(3\mid(1+2)\)</span>，卻不整除1或2。</p>
 <p>線性組合證法：若 <span class="arithmatex">\(13\mid(2a+5b)\)</span>，要證 <span class="arithmatex">\(13\mid(9a+3b)\)</span>，可寫</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-40" data-review="formula">\[
 9a+3b=13(a+b)-2(2a+5b).
 \]</pre>
 <p>右側兩項皆可被13整除，因此結論成立。<strong>把目標改寫成「已知可整除的式子」與「明顯倍數」的整數線性組合。</strong></p>
 <p>普通等式的 Cancellation Law（消去律）為 <span class="arithmatex">\(ax=ay\)</span> 且 <span class="arithmatex">\(a\ne0\Rightarrow x=y\)</span>，因 <span class="arithmatex">\(a(x-y)=0\)</span>。它與整除式中的「互質消去」是不同命題。</p>
 <h3 id="62-division-algorithm除法演算法">6.2 Division Algorithm（除法演算法）<a class="headerlink" href="#62-division-algorithm除法演算法" title="Permanent link"></a></h3>
 <p>給定 <span class="arithmatex">\(a\in\mathbb Z\)</span>、<span class="arithmatex">\(b\in\mathbb Z^+\)</span>，存在唯一 <span class="arithmatex">\(q,r\in\mathbb Z\)</span>，使</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-41" data-review="formula">\[
 \boxed{a=bq+r,\qquad0\le r&lt;b}.
 \]</pre>
 <p>負數例：<span class="arithmatex">\(-17=5(-4)+3\)</span>。不能寫 <span class="arithmatex">\(q=-3,r=-2\)</span> 作為標準餘數，因為 <span class="arithmatex">\(r\)</span> 必須非負。</p>
@@ -4225,7 +4226,7 @@ a\mid b\iff \exists t\in\mathbb Z,\ b=at,\qquad a\ne0.
 </ol>
 <p><strong>只證 <span class="arithmatex">\(g\)</span> 同時整除 <span class="arithmatex">\(a,b\)</span> 還不夠。</strong><span class="arithmatex">\(\gcd(a,0)=\lvert a\rvert\)</span>（<span class="arithmatex">\(a\ne0\)</span>）；本課 <span class="arithmatex">\(\gcd(0,0)\)</span> 未定義。</p>
 <p>Bézout's Identity（貝祖等式）：存在整數 <span class="arithmatex">\(s,t\)</span>，使</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-42" data-review="formula">\[
 \boxed{as+bt=\gcd(a,b)}.
 \]</pre>
 <p><span class="arithmatex">\(s,t\)</span> 可以是負數或0；通常不唯一。<span class="arithmatex">\(\gcd(a,b)\)</span> 本身是唯一的正整數。</p>
@@ -4240,7 +4241,7 @@ a\mid b\iff \exists t\in\mathbb Z,\ b=at,\qquad a\ne0.
 </ul>
 <h3 id="65-euclidean-algorithm輾轉相除與回代">6.5 Euclidean Algorithm（輾轉相除）與回代<a class="headerlink" href="#65-euclidean-algorithm輾轉相除與回代" title="Permanent link"></a></h3>
 <p>核心不變量：若 <span class="arithmatex">\(a=bq+r\)</span>，則 <span class="arithmatex">\(\gcd(a,b)=\gcd(b,r)\)</span>，因兩組有相同公因數。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-43" data-review="formula">\[
 \begin{aligned}
 250&amp;=2(111)+28,\\
 111&amp;=3(28)+27,\\
@@ -4249,7 +4250,7 @@ a\mid b\iff \exists t\in\mathbb Z,\ b=at,\qquad a\ne0.
 \end{aligned}
 \]</pre>
 <p>GCD是<strong>最後一個非零餘數</strong>，所以 <span class="arithmatex">\(\gcd(250,111)=1\)</span>。從最後非零餘數往回代：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-44" data-review="formula">\[
 1=28-27=28-(111-3\cdot28)=4\cdot28-111=4\cdot250-9\cdot111.
 \]</pre>
 <p>找 Bézout 係數不必猜；先輾轉相除，再回代。每次下一組是「上一個除數、上一個餘數」，不是每次都拿250再除。</p>
@@ -4289,23 +4290,23 @@ a\mid b\iff \exists t\in\mathbb Z,\ b=at,\qquad a\ne0.
 <p><strong>互質消去不能省條件。</strong><span class="arithmatex">\(6\mid2\cdot3\)</span> 並不能推出 <span class="arithmatex">\(6\mid3\)</span>，因 <span class="arithmatex">\(\gcd(6,2)\ne1\)</span>。</p>
 <h3 id="67-linear-diophantine-equation線性整數方程">6.7 Linear Diophantine Equation（線性整數方程）<a class="headerlink" href="#67-linear-diophantine-equation線性整數方程" title="Permanent link"></a></h3>
 <p>對正整數 <span class="arithmatex">\(a,b\)</span>，<span class="arithmatex">\(ax+by=c\)</span> 有整數解，當且僅當</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-45" data-review="formula">\[
 \gcd(a,b)\mid c.
 \]</pre>
 <p>理由：有解時GCD必整除左式；反過來將 Bézout 等式乘 <span class="arithmatex">\(c/\gcd(a,b)\)</span>，即可得到一組解。</p>
 <p>若已知特解 <span class="arithmatex">\((x_0,y_0)\)</span>，令 <span class="arithmatex">\(g=\gcd(a,b)\)</span>，所有整數解為</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-46" data-review="formula">\[
 x=x_0+\frac bg t,\qquad y=y_0-\frac ag t,\qquad t\in\mathbb Z.
 \]</pre>
 <p><strong>整數解不等於非負整數解。</strong>錢幣、數量題最後還要用 <span class="arithmatex">\(x,y\ge0\)</span> 篩選 <span class="arithmatex">\(t\)</span>。</p>
 <p>你問過的 <span class="arithmatex">\(2x+5y=102\)</span>：兩邊看奇偶可知 <span class="arithmatex">\(y\)</span> 必須為偶數。取接近 <span class="arithmatex">\(102/5\)</span> 的偶數 <span class="arithmatex">\(y=20\)</span>，便有 <span class="arithmatex">\(x=(102-100)/2=1\)</span>。因此一組特解為 <span class="arithmatex">\((1,20)\)</span>，不是無理由猜出來。</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-47" data-review="formula">\[
 x=1+5t,\qquad y=20-2t.
 \]</pre>
 <p>非負解的條件為 <span class="arithmatex">\(0\le t\le10\)</span>，共11組。</p>
 <h3 id="68-lcm最小公倍數">6.8 LCM（最小公倍數）<a class="headerlink" href="#68-lcm最小公倍數" title="Permanent link"></a></h3>
 <p>對正整數 <span class="arithmatex">\(a,b\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-48" data-review="formula">\[
 \boxed{\gcd(a,b)\operatorname{lcm}(a,b)=ab}.
 \]</pre>
 <p>LCM是正的共同倍數，而且整除每個共同倍數。此乘積公式是<strong>兩個正整數</strong>的公式，不要直接照抄成三個數的 <span class="arithmatex">\(\gcd\times\operatorname{lcm}=abc\)</span>。</p>
@@ -4377,12 +4378,12 @@ x=1+5t,\qquad y=20-2t.
 <p>對齊兩個整數的所有質因數，缺少者補指數0：<strong>GCD取各指數最小值，LCM取最大值。</strong></p>
 <h3 id="74-perfect-integer完全數與你的-ex45-27">7.4 Perfect Integer（完全數）與你的 Ex4.5 #27<a class="headerlink" href="#74-perfect-integer完全數與你的-ex45-27" title="Permanent link"></a></h3>
 <p>完全數的定義是「除自己以外的所有正因數總和等於自己」，等價於</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-49" data-review="formula">\[
 \boxed{\sigma(N)=2N}.
 \]</pre>
 <p><span class="arithmatex">\(\sigma\)</span> 是<strong>因數和</strong>，不是因數個數。例：<span class="arithmatex">\(\sigma(28)=56\)</span>、<span class="arithmatex">\(\sigma(496)=992\)</span>。</p>
 <p>設 <span class="arithmatex">\(m\ge2\)</span> 為整數。若 <span class="arithmatex">\(p=2^m-1\)</span> 是質數，令 <span class="arithmatex">\(N=2^{m-1}p\)</span>。其所有正因數為 <span class="arithmatex">\(2^j\)</span>、<span class="arithmatex">\(p2^j\)</span>，<span class="arithmatex">\(0\le j\le m-1\)</span>，所以</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-50" data-review="formula">\[
 \sigma(N)=(1+2+\cdots+2^{m-1})(1+p)
 =(2^m-1)2^m=2N.
 \]</pre>
@@ -4390,7 +4391,7 @@ x=1+5t,\qquad y=20-2t.
 <h3 id="75-你的三角形錯題先把文字轉成限制">7.5 你的三角形錯題：先把文字轉成限制<a class="headerlink" href="#75-你的三角形錯題先把文字轉成限制" title="Permanent link"></a></h3>
 <p>Ex4.5 #21：<span class="arithmatex">\(BC=293\)</span>，<span class="arithmatex">\(AC=2AB\)</span>；<span class="arithmatex">\(AB\)</span> 是完全平方，<span class="arithmatex">\(AC\)</span> 是2的冪。</p>
 <p><span class="arithmatex">\(AC\)</span> 是2的冪，所以 <span class="arithmatex">\(AB\)</span> 也是；再因 <span class="arithmatex">\(AB\)</span> 是平方，得 <span class="arithmatex">\(AB=2^{2k}=4^k\)</span>。三角不等式給</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-51" data-review="formula">\[
 AB+AC&gt;293,\quad AB+293&gt;AC
 \quad\Longrightarrow\quad
 \frac{293}{3}&lt;AB&lt;293.
@@ -4401,7 +4402,7 @@ AB+AC&gt;293,\quad AB+293&gt;AC
 <p><a id="s8"></a></p>
 <h2 id="8-笛卡兒積關係與函數ch5152">8. 笛卡兒積、關係與函數：Ch5.1–5.2<a class="headerlink" href="#8-笛卡兒積關係與函數ch5152" title="Permanent link"></a></h2>
 <h3 id="81-cartesian-product笛卡兒積與-relation關係">8.1 Cartesian Product（笛卡兒積）與 Relation（關係）<a class="headerlink" href="#81-cartesian-product笛卡兒積與-relation關係" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-52" data-review="formula">\[
 A\times B=\{(a,b):a\in A,\ b\in B\}.
 \]</pre>
 <p>有序對的相等條件：<span class="arithmatex">\((a,b)=(c,d)\iff a=c\text{ 且 }b=d\)</span>。一般 <span class="arithmatex">\(A\times B\ne B\times A\)</span>，但有限集合時兩者的元素數相同。</p>
@@ -4440,24 +4441,24 @@ A\times B=\{(a,b):a\in A,\ b\in B\}.
 <li><span class="arithmatex">\(A\)</span> 上所有關係：<span class="arithmatex">\(2^{m^2}\)</span>。</li>
 </ul>
 <h3 id="82-必背空集合乘積與相同乘積">8.2 必背：空集合乘積與相同乘積<a class="headerlink" href="#82-必背空集合乘積與相同乘積" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-53" data-review="formula">\[
 A\times\varnothing=\varnothing\times A=\varnothing.
 \]</pre>
 <p><strong>證明 <span class="arithmatex">\(A\times\varnothing=\varnothing\)</span>：</strong>反設其非空，則存在 <span class="arithmatex">\((a,b)\in A\times\varnothing\)</span>。依定義，<span class="arithmatex">\(a\in A\)</span> 且 <span class="arithmatex">\(b\in\varnothing\)</span>。但空集合沒有任何元素，不可能有 <span class="arithmatex">\(b\in\varnothing\)</span>，矛盾。因此乘積為空。另一方向同理。</p>
 <p>若 <span class="arithmatex">\(A=\{1,2\}\)</span>，則</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-54" data-review="formula">\[
 A\times\{\varnothing\}=\{(1,\varnothing),(2,\varnothing)\}\ne\varnothing.
 \]</pre>
 <blockquote>
 <p><strong>易忘：</strong><span class="arithmatex">\(\varnothing\)</span> 是集合；<span class="arithmatex">\(\{\varnothing\}\)</span> 是含一個元素的集合；「<span class="arithmatex">\(b\in\varnothing\)</span>」是一個永遠為假的命題，不能把它當成空集合的寫法。</p>
 </blockquote>
 <p>你的 Ex5.1 #4：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-55" data-review="formula">\[
 \boxed{A\times B=B\times A\iff A=B\text{ 或 }A=\varnothing\text{ 或 }B=\varnothing}.
 \]</pre>
 <p>充分性直接代入。必要性：若兩集合皆非空，固定 <span class="arithmatex">\(b_0\in B\)</span>；任取 <span class="arithmatex">\(a\in A\)</span>，<span class="arithmatex">\((a,b_0)\in A\times B=B\times A\)</span>，得 <span class="arithmatex">\(a\in B\)</span>，故 <span class="arithmatex">\(A\subseteq B\)</span>。同理 <span class="arithmatex">\(B\subseteq A\)</span>，所以 <span class="arithmatex">\(A=B\)</span>。<strong>不能漏掉任一集合為空的情況。</strong></p>
 <h3 id="83-必背theorem-51-四個分配律">8.3 必背：Theorem 5.1 四個分配律<a class="headerlink" href="#83-必背theorem-51-四個分配律" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-56" data-review="formula">\[
 \begin{aligned}
 A\times(B\cap C)&amp;=(A\times B)\cap(A\times C),\\
 A\times(B\cup C)&amp;=(A\times B)\cup(A\times C),\\
@@ -4466,7 +4467,7 @@ A\times(B\cup C)&amp;=(A\times B)\cup(A\times C),\\
 \end{aligned}
 \]</pre>
 <p><strong>(a) 完整短證明：</strong>對任意有序對 <span class="arithmatex">\((x,y)\)</span>，</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-57" data-review="formula">\[
 \begin{aligned}
 (x,y)\in A\times(B\cap C)
 &amp;\iff x\in A\land(y\in B\land y\in C)\\
@@ -4521,7 +4522,7 @@ A\times(B\cup C)&amp;=(A\times B)\cup(A\times C),\\
 <p>例如 <span class="arithmatex">\(f=\{(1,w),(2,x),(3,x)\}\)</span>，<span class="arithmatex">\(A=\{1,2,3\}\)</span>、<span class="arithmatex">\(B=\{w,x,y,z\}\)</span>，則 Range 是 <span class="arithmatex">\(\{w,x\}\)</span>。輸出重複只列一次；<span class="arithmatex">\(y,z\)</span> 不必被用到。</p>
 <p>你的 Ex5.2 #2：<span class="arithmatex">\(f(x)=1/(x^2-2)\)</span> <strong>不能</strong>定義成 <span class="arithmatex">\(\mathbb R\to\mathbb R\)</span>，因 <span class="arithmatex">\(x=\pm\sqrt2\)</span> 時分母為0；<strong>可以</strong>定義成 <span class="arithmatex">\(\mathbb Z\to\mathbb R\)</span>，因沒有整數平方等於2。<span class="arithmatex">\(1/0\)</span> 是未定義，不是可拿來比較的數。</p>
 <h3 id="85-injectiveone-to-one單射">8.5 Injective／One-to-one（單射）<a class="headerlink" href="#85-injectiveone-to-one單射" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-58" data-review="formula">\[
 \boxed{f(a)=f(b)\Rightarrow a=b}
 \quad\text{等價於}\quad
 a\ne b\Rightarrow f(a)\ne f(b).
@@ -4532,7 +4533,7 @@ a\ne b\Rightarrow f(a)\ne f(b).
 <p>有限集合若存在單射 <span class="arithmatex">\(A\to B\)</span>，必有 <span class="arithmatex">\(\lvert A\rvert\le\lvert B\rvert\)</span>；但大小條件本身不能證明某個指定函數是單射。</p>
 <h3 id="86-函數計數與固定輸出">8.6 函數計數與固定輸出<a class="headerlink" href="#86-函數計數與固定輸出" title="Permanent link"></a></h3>
 <p>設 <span class="arithmatex">\(\lvert A\rvert=m,\lvert B\rvert=n\)</span>，兩者非空：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-59" data-review="formula">\[
 \#\{f:A\to B\}=n^m,\qquad
 \#\{f:A\to B\text{ 單射}\}=\begin{cases}\dfrac{n!}{(n-m)!},&amp;m\le n,\\0,&amp;m&gt;n.\end{cases}
 \]</pre>
@@ -4541,12 +4542,12 @@ a\ne b\Rightarrow f(a)\ne f(b).
 <p>例如3元素到5元素：一般函數 <span class="arithmatex">\(5^3=125\)</span>、單射 <span class="arithmatex">\(5\cdot4\cdot3=60\)</span>；5元素到3元素無單射。</p>
 <p>若 <span class="arithmatex">\(s\)</span> 個不同輸入的輸出已合法固定，剩下 <span class="arithmatex">\(m-s\)</span> 個輸入各有 <span class="arithmatex">\(n\)</span> 種選擇，共 <span class="arithmatex">\(n^{m-s}\)</span>。若要求單射，先檢查已固定的輸出是否互異，再對剩下位置使用不重複選取。</p>
 <h3 id="87-image-of-a-subset子集合的像">8.7 Image of a Subset（子集合的像）<a class="headerlink" href="#87-image-of-a-subset子集合的像" title="Permanent link"></a></h3>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-60" data-review="formula">\[
 f(C)=\{f(x):x\in C\},\qquad C\subseteq A.
 \]</pre>
 <p>有限集合逐項代入、去除重複；若輸入是區間，須找完整範圍，不能只算兩端。</p>
 <p>例如 <span class="arithmatex">\(g(x)=2x^2+1\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-61" data-review="formula">\[
 g(\mathbb R)=[1,\infty),\qquad g([-2,1])=[1,9].
 \]</pre>
 <p>因區間包含0，最小值在0，不在端點；平方在此區間涵蓋0到4，因此像涵蓋1到9。<span class="arithmatex">\([1,\infty)\)</span> 是實數集合，不是只列整數1、2、3；無窮端永遠不用閉括號。</p>
@@ -4582,7 +4583,7 @@ g(\mathbb R)=[1,\infty),\qquad g([-2,1])=[1,9].
 <p>一般 <span class="arithmatex">\(\lfloor x+y\rfloor\)</span> 不等於 <span class="arithmatex">\(\lfloor x\rfloor+\lfloor y\rfloor\)</span>。例：<span class="arithmatex">\(\lfloor0.7+0.7\rfloor=1\)</span>，而兩個 floor 相加為0。</p>
 <h3 id="89-52-後半範圍補齊">8.9 §5.2 後半：範圍補齊<a class="headerlink" href="#89-52-後半範圍補齊" title="Permanent link"></a></h3>
 <p><strong>Theorem 5.2：</strong>對 <span class="arithmatex">\(C,D\subseteq A\)</span>：</p>
-<pre class="arithmatex">\[
+<pre class="arithmatex" id="peicd-formula-block-62" data-review="formula">\[
 f(C\cup D)=f(C)\cup f(D),\qquad
 f(C\cap D)\subseteq f(C)\cap f(D).
 \]</pre>
@@ -5256,9 +5257,10 @@ f(C\cap D)\subseteq f(C)\cap f(D).
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>

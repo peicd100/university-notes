@@ -104,12 +104,32 @@
       : setTimeout(work, 80);
   }
 
+  const previews = new Set();
+  function preview(nodes) {
+    for (const node of nodes) if (node.isConnected) previews.add(node);
+    pump();
+  }
   async function pump() {
-    if (running || !current?.queue.size) return;
+    if (running || (!current?.queue.size && !previews.size)) return;
     running = true;
     try {
       const math = await loadMathJax();
-      while (current?.queue.size) {
+      while (current?.queue.size || previews.size) {
+        // The review dialog shares the serial MathJax queue, never the article's registry.
+        if (previews.size) {
+          const node = previews.values().next().value;
+          previews.delete(node);
+          if (!node.isConnected || !math.tex2chtmlPromise) continue;
+          const raw = node.textContent.trim();
+          if (!raw.startsWith("\\[") || !raw.endsWith("\\]") || SEMANTIC_TEX.test(raw)) continue;
+          try {
+            const output = await math.tex2chtmlPromise(raw.slice(2, -2), { display: true });
+            if (!document.getElementById("MJX-CHTML-styles")) document.head.appendChild(math.chtmlStylesheet());
+            if (node.isConnected) node.replaceChildren(output);
+          } catch { /* TeX stays readable. */ }
+          await yieldToBrowser();
+          continue;
+        }
         const state = current;
         if (!state.initialized) {
           if (previous && previous !== state) math.typesetClear?.([previous.target]);
@@ -411,6 +431,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan, { once: true });
   else scan();
   window.document$?.subscribe(scan);
-  window.__PEICD_MATH__ = { renderAll, prioritize, metrics };
+  window.__PEICD_MATH__ = { renderAll, prioritize, metrics, preview };
   window.dispatchEvent(new CustomEvent("peicd:math-ready"));
 })();

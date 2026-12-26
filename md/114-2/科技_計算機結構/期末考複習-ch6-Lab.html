@@ -27,10 +27,8 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
-      
-        <title>期末考複習 ch6 Lab - PEICD100</title>
-      
-    
+  <title>其他學期筆記 · 114-2 · 科技_計算機結構 · 期末考整理 · 期末考複習 ch6 Lab — PEICD100</title>
+
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
@@ -55,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c6df513cb53ecadbc2cb.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.2bb21a1c5dc6c466027f.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,6 +126,9 @@
         </div>
       </div>
     </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
     <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
       <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
     </button>
@@ -3386,7 +3387,7 @@
   <h1>期末考複習 ch6 Lab</h1>
 
 <h2 id="如果考試問buffer-overflow-是什麼要怎麼回答">⭐如果考試問"buffer overflow 是什麼"，要怎麼回答<a class="headerlink" href="#如果考試問buffer-overflow-是什麼要怎麼回答" title="Permanent link"></a></h2>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
 <p class="admonition-title">Danger | 如果考試問"buffer overflow 是什麼"，要怎麼回答</p>
 <p>Buffer overflow(緩衝區溢位) 是指程式把超過 buffer(緩衝區) 容量的資料寫進固定大小的記憶體區塊，導致多出來的資料覆蓋到相鄰的記憶體內容。</p>
 </div>
@@ -3639,7 +3640,7 @@
 </tr>
 </tbody>
 </table>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
 <p class="admonition-title">Danger | %ebp 到底是啥？</p>
 <p>%ebp 是目前 function 的 frame pointer register，通常指向目前 stack frame 中 Previous Frame Pointer 那個位置；而 Previous Frame Pointer 裡存的是上一層 caller function 的 %ebp 值。</p>
 <hr />
@@ -3663,7 +3664,7 @@
 <code>%ebp - offset</code> 找 local variable 和 buffer。</p>
 </div>
 <h3 id="為何需要-previous-frame-pointer">為何需要 Previous Frame Pointer<a class="headerlink" href="#為何需要-previous-frame-pointer" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
 <p class="admonition-title">Danger | 為何需要 Previous Frame Pointer</p>
 <h4 id="1-直接答案">1. 直接答案<a class="headerlink" href="#1-直接答案" title="Permanent link"></a></h4>
 <p>需要 <code>Previous Frame Pointer(前一層框架指標)</code> 的原因是：<strong>現在這個 function 結束時，要能把 <code>%ebp</code> 恢復成 caller(呼叫者) 的 stack frame 基準點</strong>。</p>
@@ -3727,7 +3728,7 @@
 </ul>
 <p>所以它的用途不是「決定下一條指令去哪裡」，而是「恢復上一層 function 的 stack frame 定位能力」。</p>
 </div>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
 <p class="admonition-title">Danger | 用表格比較一下 return address 和 Previous Frame Pointer 用途</p>
 <table>
 <thead>
@@ -3779,7 +3780,7 @@
 <hr />
 <h3 id="5-多層-function-callmain--foo--bar">5. 多層 function call：<code>main()</code> → <code>foo()</code> → <code>bar()</code><a class="headerlink" href="#5-多層-function-callmain--foo--bar" title="Permanent link"></a></h3>
 <p>PDF viewer page 6 顯示 <code>main()</code> 呼叫 <code>foo()</code>，<code>foo()</code> 再呼叫 <code>bar()</code> 的 stack layout。圖中每一層 function 都有自己的 stack frame，而且 <code>Current Frame Pointer(目前 frame pointer)</code> 指向目前正在執行的那一層。</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
 <p class="admonition-title">Danger | <code>Current Frame Pointer(目前 frame pointer)</code> 用來存現在函數的 %ebp。</p>
 </div>
 <pre class="diagram"><code>flowchart TD
@@ -3802,7 +3803,7 @@
     E --&gt; F["function return 時&lt;br&gt;CPU 可能跳到錯誤位置"]</code></pre>
 <p>考試看到 stack 圖時，要先找三個東西：<code>buffer</code>、<code>Previous Frame Pointer</code>、<code>Return Address</code>。只要你能說出它們的相對位置，就能解釋為什麼 overflow 會變成控制流程攻擊。</p>
 <h3 id="function-argumentslocal-variables-有差嗎">function arguments、local variables 有差嗎？<a class="headerlink" href="#function-argumentslocal-variables-有差嗎" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-6" data-review="danger">
 <p class="admonition-title">Danger | function arguments、local variables 有差嗎？</p>
 <table>
 <thead>
@@ -3846,7 +3847,7 @@
 </tbody>
 </table>
 </div>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-7" data-review="danger">
 <p class="admonition-title">Danger | 這裡指的 Frame 和 page/frame 的 Frame 不一樣對不對，這邊指的 Frame 是整個函數資料的範圍？</p>
 <p>對，完全不一樣。</p>
 <table>
@@ -4037,7 +4038,7 @@ Buffer overflow 只是讓你有機會改到 return address；但 return address 
 </tr>
 </tbody>
 </table>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-8" data-review="danger">
 <p class="admonition-title">Danger | caller 是啥？</p>
 <p>caller(呼叫者) 就是「發出 function call 的那個函式」。</p>
 </div>
@@ -4234,7 +4235,7 @@ Buffer overflow 只是讓你有機會改到 return address；但 return address 
 <p>本輪只處理 Task A。</p>
 <h3 id="2-offset-distance-是什麼">2. Offset distance 是什麼？<a class="headerlink" href="#2-offset-distance-是什麼" title="Permanent link"></a></h3>
 <p><code>Offset distance(偏移距離)</code> 可以想成：</p>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-9" data-review="danger">
 <p class="admonition-title">Danger | Offset distance 是什麼？</p>
 <p>從 <code>buffer[0]</code> 開始往後數，數到第幾個 byte 會碰到 <code>Return Address</code> 欄位。</p>
 </div>
@@ -4293,7 +4294,7 @@ Buffer overflow 只是讓你有機會改到 return address；但 return address 
 </tr>
 </tbody>
 </table>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-10" data-review="danger">
 <p class="admonition-title">Danger | 108 是不是 buffer 到 %ebp 的距離？</p>
 <p>對，<strong>可以這樣理解：<code>108</code> 是從 <code>buffer</code> 起點到 saved <code>%ebp</code> / <code>Previous Frame Pointer(前一個 frame pointer)</code> 起點的距離</strong>。</p>
 <p>但講義真正要找的是：</p>
@@ -4488,7 +4489,7 @@ Buffer overflow 只是讓你有機會改到 return address；但 return address 
 <h3 id="6-最短考試版">6. 最短考試版<a class="headerlink" href="#6-最短考試版" title="Permanent link"></a></h3>
 <p>Task B is to decide what address should be written into the overwritten Return Address field. The attacker does not only need the offset to the Return Address; they also need a target address that points to attacker-controlled data, such as a NOP sled or malicious code inside the buffer. A NOP sled increases the chance of success because the CPU can land anywhere in the NOP area and continue executing until it reaches the malicious code. Therefore, Task A finds where to overwrite, while Task B decides where the overwritten Return Address should jump.</p>
 <h3 id="nop-和-shell-code-到底如何配置">NOP 和 shell code 到底如何配置？<a class="headerlink" href="#nop-和-shell-code-到底如何配置" title="Permanent link"></a></h3>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-11" data-review="danger">
 <p class="admonition-title">Danger | NOP 和 shell code 到底如何配置？</p>
 <p><mark>Q</mark></p>
 <p>所以你的意思是說其實有兩種版本的，第一種是把shell code 放到後段的 NOP 後面，像是：</p>
@@ -4633,7 +4634,7 @@ CPU 落在 NOP sled 後，才會一路往較高位址滑到 shellcode。</p>
 <p>你可以這樣背：</p>
 <p><strong>有兩種配置思路。講義版是把 shellcode 放在 Return Address 後方的較高位址，Return Address 跳到後方 NOP sled 再滑到 shellcode。另一種常見版是把 shellcode 放在 Return Address 前方的 buffer 區，Return Address 指回前方 NOP sled，再滑到 shellcode。共同規則是：Return Address 裡放 target address，不是 shellcode；target address 要指到 NOP sled，且 NOP sled 後面要接 shellcode。</strong></p>
 </div>
-<div class="admonition danger">
+<div class="admonition danger" id="peicd-danger-block-12" data-review="danger">
 <p class="admonition-title">Danger | 如何確定 Return Address 欄位的位置、確定 RT 內容，以及到底如何寫出 Bad file？</p>
 <h4 id="如何確定-return-address-欄位的位置確定-rt-內容以及到底如何寫出-bad-file">如何確定 Return Address 欄位的位置、確定 RT 內容，以及到底如何寫出 Bad file？<a class="headerlink" href="#如何確定-return-address-欄位的位置確定-rt-內容以及到底如何寫出-bad-file" title="Permanent link"></a></h4>
 <p>我們先執行指令：</p>
@@ -5125,9 +5126,10 @@ CPU 落在 NOP sled 後，才會一路往較高位址滑到 shellcode。</p>
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261213-note-1"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261226"></script>
       
     
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261226"></script>
 
   </body>
 </html>
