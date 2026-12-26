@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% block htmltitle %}
+  {% if reader_title %}<title>{{ reader_title | e }} — {{ config.site_name | e }}</title>{% else %}{{ super() }}{% endif %}
+{% endblock %}
 
 {% block libs %}
 {{ super() }}
@@ -17,6 +20,7 @@
   <script id="__peicd_eager_routes" type="application/json">{{ peicd_eager_links | default("[]") | safe }}</script>
   <script>{% include "assets/pymdownx-extras/page-ux.js" %}</script>
   {{ super() }}
+  <script defer src="{{ 'assets/pymdownx-extras/reader.js?v=20261226' | url }}"></script>
 {% endblock %}
 
 <!-- google 朗讀和翻譯 -->

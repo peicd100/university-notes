@@ -1,59 +1,40 @@
 {% extends "main.html" %}
+{% macro list_tree(items, path='') %}
+  {% for item in items %}
+    {% set key = path ~ '-' ~ loop.index %}
+    {% if item.children %}
+      <details class="library-course" data-branch="{{ key }}">
+        <summary><span>{{ item.title | e }}</span><small>{{ item.count }} 項</small><i class="library-plus" aria-hidden="true"></i></summary>
+        <div class="library-children">{{ list_tree(item.children, key) }}</div>
+      </details>
+    {% else %}
+      <a class="library-entry" href="{{ item.href | e }}">{{ item.title | e }}{% if item.kind and item.kind not in item.title %}<small>{{ item.kind }}</small>{% endif %}</a>
+    {% endif %}
+  {% endfor %}
+{% endmacro %}
 {% block container %}
-  <div class="md-content" data-md-component="content"><article class="md-content__inner">
-  <div class="note-library">
-    <div class="library-hero">
+<div class="md-content" data-md-component="content">
+  <article class="md-content__inner">
+    <div class="note-library">
       <div class="library-intro">
-        <h1>大學課程筆記</h1>
-        <p>按學期瀏覽課堂講義與練習，或直接搜尋筆記裡的觀念。</p>
+        <h1>{{ config.extra.library_title | default(page.title) | e }}</h1>
         {% if "material/search" in config.plugins %}
           <button class="library-search" type="button" data-library-search>
-            <span class="md-icon">{% include ".icons/material/magnify.svg" %}</span>
-            搜尋課程、觀念或題目
-            <kbd>/</kbd>
+            <span class="md-icon">{% include ".icons/material/magnify.svg" %}</span>搜尋全部筆記<kbd>/</kbd>
           </button>
         {% endif %}
-        <a href="#courses" class="library-browse">依課程瀏覽 <span aria-hidden="true">↓</span></a>
       </div>
-      {% set featured = namespace(notes=[]) %}
-      {% for courses in library_terms.values() %}
-        {% if not featured.notes and courses.get('硬體描述語言') %}
-          {% set featured.notes = courses['硬體描述語言'] %}
-        {% endif %}
-      {% endfor %}
-      {% if featured.notes %}
-        <a class="library-feature" href="{{ featured.notes[0].href | e }}">
-          <div class="library-wave" aria-hidden="true">
-            <div><small>CLK</small><span>{% for i in range(6) %}<i></i>{% endfor %}</span></div>
-            <div><small>Q</small><span>{% for i in range(3) %}<i></i>{% endfor %}</span></div>
-          </div>
-          <div class="library-feature-caption"><span>硬體描述語言</span><span aria-hidden="true">↗</span></div>
-        </a>
-      {% endif %}
+      <div data-reading-list></div>
+      <section class="library-catalog" id="courses" aria-label="筆記目錄">
+        <div class="library-caption">
+          <h2>目錄 <small>{{ catalogue | sum(attribute='count') }} 項</small></h2>
+          <button type="button" data-reader="switch">切換筆記 <kbd>Ctrl K</kbd></button>
+          <button type="button" data-reader="review">複習</button>
+        </div>
+        {{ list_tree(catalogue) }}
+      </section>
+      <div class="library-contact">{{ page.content }}</div>
     </div>
-    <section class="library-catalog" id="courses" aria-labelledby="library-title">
-      <h2 id="library-title">課程目錄</h2>
-      {% for term, courses in library_terms.items() %}
-        <section class="library-term" aria-label="{{ term | e }}">
-          <h3>{{ term | e }}{% if term != '專題' %}<small>學期</small>{% endif %}</h3>
-          <div class="library-rows">
-            {% for course, notes in courses.items() %}
-              <details class="library-course">
-                <summary>
-                  <span>{{ course.replace('_', ' · ') | e }}</span>
-                  <small>{{ notes | length }} 份筆記</small>
-                  <span class="library-plus" aria-hidden="true"></span>
-                </summary>
-                <ul>
-                  {% for note in notes %}<li><a href="{{ note.href | e }}">{{ note.title | e }}</a></li>{% endfor %}
-                </ul>
-              </details>
-            {% endfor %}
-          </div>
-        </section>
-      {% endfor %}
-    </section>
-    <div class="library-contact">{{ page.content }}</div>
-  </div>
-  </article></div>
+  </article>
+</div>
 {% endblock %}

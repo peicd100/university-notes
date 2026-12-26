@@ -9,20 +9,31 @@ from urllib.parse import unquote, urlsplit
 
 from bs4 import BeautifulSoup
 from mkdocs.utils import get_relative_url
-from bs4 import BeautifulSoup
+from tools import reader
 from tools.optimized_images import derive_image
 from tools.preview_stages import transform_text
 
 
 _PAGES = []
 _EAGER_PAGES = None
+_NAV = None
 
 
 def on_nav(nav, /, *, config, files):
-    global _PAGES, _EAGER_PAGES
+    global _PAGES, _EAGER_PAGES, _NAV
+    _NAV = nav
     _PAGES = list(files.documentation_pages())  # Keep File refs: orphan Pages are populated later.
     _EAGER_PAGES = None
     return nav
+
+
+def on_page_content(html, /, *, page, config, files):
+    return reader.prepare(html)
+
+
+def on_post_build(*, config):
+    if _NAV is not None:
+        reader.write_directory(_NAV, config)
 
 
 def _label(value):
@@ -67,7 +78,7 @@ def on_page_context(context, /, *, page, config, nav):
                         re.search(r'class=["\x27][^"\x27]*\b(?:annotate|select)\b', str(item.content or ''))]
     context['peicd_eager_links'] = json.dumps([get_relative_url(url, page.url) for url in _EAGER_PAGES], ensure_ascii=False).replace('<', '\\u003c')
     if page.file.src_uri == 'index.md':
-        context['library_terms'] = _library_terms(nav, page.url)
+        context['catalogue'] = reader.catalogue(reader.configured_nav(nav, config).items, page.url)
     # The shell exists before the first paint. Option lists are built on demand.
     top = next((item for item in nav.items if getattr(item, 'active', False)), None)
     if top is None:
@@ -76,6 +87,8 @@ def on_page_context(context, /, *, page, config, nav):
     current = next((item for item in pages if item['current']), None)
     if current is None:
         return context
+    if not getattr(page, 'is_homepage', False):
+        context['reader_title'] = ' · '.join(dict.fromkeys([_label(top.title), *current['label'].split(' / ')]))
     courses = []
     for item in nav.items:
         first = next(_iter_options(getattr(item, 'children', None) or [item], page.url), None)
@@ -104,7 +117,11 @@ def _stable_toc(output, page_key=''):
     end = output.find('<div class="md-content"', start) if start >= 0 else -1
     if end < 0:
         return output
-    sidebar = transform_text(_toc_fragment, output[start:end], page_key)
+    fragment = output[start:end]
+    if 'data-md-component="toc"' not in fragment and 'data-review="' in output[end:]:
+        if re.search(r'data-review="(?!formula)', output[end:]):
+            fragment = fragment.replace('</nav>', '<ul class="md-nav__list" data-md-component="toc" data-blocks-only></ul></nav>', 1)
+    sidebar = transform_text(_toc_fragment, fragment, page_key)
     return output[:start] + sidebar + output[end:]
 
 
