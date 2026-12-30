@@ -1,0 +1,3935 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://peicd100.github.io/university-notes/md/114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch5.html">
+      
+      
+        <link rel="prev" href="%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.2.html">
+      
+      
+        <link rel="next" href="%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch6-Lab.html">
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS 訂閱" href="../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="RSS 訂閱內容已更新" href="../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../assets/generated/optimized-images/92/92bbfb3cbbbc39f4311e673ea5e14fd9bf6630386422ff4d78273ed4b8ad76f6.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+  <title>其他學期筆記 · 114-2 · 科技_計算機結構 · 期末考整理 · 期末考複習 ch5 — PEICD100</title>
+
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+
+      
+    
+<script>!function () { "use strict"; var e; e = function (e) { "true" === localStorage.getItem("data-md-prefers-color-scheme") && document.querySelector("body").setAttribute("data-md-color-scheme", e.matches ? "dracula" : "default") }, new MutationObserver((function (t) { t.forEach((function (t) { if ("childList" === t.type && t.addedNodes.length) for (var a = 0; a < t.addedNodes.length; a++) { var r = t.addedNodes[a]; if (1 === r.nodeType && "body" === r.tagName.toLowerCase()) { d = r, o = void 0, c = void 0, l = void 0, o = "not all" !== window.matchMedia("(prefers-color-scheme)").media, c = localStorage.getItem("data-md-color-scheme"), l = localStorage.getItem("data-md-prefers-color-scheme"), c || (c = "dracula"), l || (l = "false"), "true" === l && o ? c = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dracula" : "default" : l = "false", d.setAttribute("data-md-prefers-color-scheme", l), d.setAttribute("data-md-color-scheme", c), o && window.matchMedia("(prefers-color-scheme: dark)").addListener(e); break } } var d, o, c, l })) })).observe(document.querySelector("html"), { childList: !0 }), window.toggleScheme = function () { var e = document.querySelector("body"), t = "not all" !== window.matchMedia("(prefers-color-scheme)").media, a = e.getAttribute("data-md-color-scheme"), r = e.getAttribute("data-md-prefers-color-scheme"); t && "default" === a && "true" !== r ? (r = "true", a = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dracula" : "default") : t && "true" === r ? (r = "false", a = "dracula") : "dracula" === a ? (r = "false", a = "default") : (r = "false", a = "dracula"), localStorage.setItem("data-md-prefers-color-scheme", r), e.setAttribute("data-md-prefers-color-scheme", r), e.setAttribute("data-md-color-scheme", a) } }();
+//# sourceMappingURL=material-extra-theme-2ek1P7jT.js.map</script>
+<script defer src="../../../assets/pymdownx-extras/material-extra-3rdparty-BUCF4rjN.js"></script>
+
+
+
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.58bb70d66d2c6cc913c4.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#記憶體的需求與特性--為什麼電腦不能只靠一種記憶體" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+
+<header class="md-header" data-md-component="header">
+  <nav
+    class="md-header__inner md-grid"
+    aria-label="header.title"
+  >
+    <a
+      href="../../../index.html"
+      title="PEICD100"
+      class="md-header__button md-logo"
+      aria-label="PEICD100"
+    >
+      
+  <img src="../../../assets/generated/optimized-images/00/00fc3f1c24e8bc2c57e2cc2f094dd75cce7dbb1b477b9d484dd97e4418cbed53.webp" alt="logo"
+       width="96" height="96" decoding="async">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PEICD100
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              期末考複習 ch5
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
+    <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
+      <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
+    </button>
+    
+      <button type="button" class="search-return" title="返回搜尋結果" aria-label="返回搜尋結果" hidden>
+        <span aria-hidden="true">↶</span> 搜尋結果
+      </button>
+    
+    <div class="md-header__options">
+      <div class="md-header-nav__scheme md-header-nav__button md-source__icon md-icon">
+          <a
+            href="javascript:toggleScheme();"
+            title="Light mode"
+            class="light-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="Dark mode"
+            class="dark-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="System preference"
+            class="system-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07zm-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13zm-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87zM19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35zm4.33-2.7 1.15-2.77 2.2 2.54zm1.15-4.96-1.14-2.78 3.34.24zM9.63 18.93l2.77 1.15-2.53 2.19z"/></svg>
+          </a>
+           <a
+            href="javascript:toggleScheme();"
+            title="Unknown scheme"
+            class="unknown-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15.07 11.25-.9.92C13.45 12.89 13 13.5 13 15h-2v-.5c0-1.11.45-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a4 4 0 0 1 4-4 4 4 0 0 1 4 4 3.2 3.2 0 0 1-.93 2.25M13 19h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg>
+          </a>
+      </div>
+    </div>
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  首頁
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體描述語言
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  C程式設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  離散
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  實用數位系統設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  其他學期筆記
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Else
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="PEICD100" class="md-nav__button md-logo" aria-label="PEICD100" data-md-component="logo">
+      
+  <img src="../../../assets/generated/optimized-images/00/00fc3f1c24e8bc2c57e2cc2f094dd75cce7dbb1b477b9d484dd97e4418cbed53.webp" alt="logo"
+       width="96" height="96" decoding="async">
+
+    </a>
+    PEICD100
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../index.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    硬體描述語言
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C程式設計
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    離散
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    實用數位系統設計
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    其他學期筆記
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    其他學期筆記
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    114-2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    114-2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    科大_數位邏輯設計實習
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    電機_作業系統
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    機電_數位邏輯實驗
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%95%99%E6%9D%90.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    資工_電腦輔助 VLSI 設計
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_5" id="__nav_6_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    科技_計算機結構
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    科技_計算機結構
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SI%20%E5%89%8D%E7%B6%B4%E8%A1%A8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SI 前綴表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E4%BD%9C%E6%A5%AD%201%20%E9%85%8D%E5%B0%8D.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業 1 配對
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%200.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%201.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%202.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考重點整理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="MIPS%20%E6%AC%84%E4%BD%8D%E8%A1%A8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MIPS 欄位表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%203.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%204.1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%204.2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%205.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%206-Lab.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch 6 Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_5_13" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_5_13" id="__nav_6_1_5_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考整理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_1_5_13_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_1_5_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    期末考整理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch4.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch4.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch5
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch5.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#記憶體的需求與特性--為什麼電腦不能只靠一種記憶體" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐記憶體的需求與特性 — 為什麼電腦不能只靠一種記憶體？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐記憶體的需求與特性 — 為什麼電腦不能只靠一種記憶體？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ch5-一開始真正想解決的問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Ch5 一開始真正想解決的問題
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-馮諾依曼架構裡記憶體不是只有主記憶體" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 馮·諾依曼架構裡，記憶體不是只有主記憶體
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-記憶體的第一個需求斷電後資料是否還在" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 記憶體的第一個需求：斷電後資料是否還在
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-第二個需求可讀可寫不只是能讀" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 第二個需求：可讀可寫，不只是能讀
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-第三個需求random-access隨機存取" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 第三個需求：Random Access(隨機存取)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-第四個需求access-time存取時間" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 第四個需求：Access Time(存取時間)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-本輪必背表記憶體特性七件事" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 本輪必背表：記憶體特性七件事
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-本輪核心流程圖" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 本輪核心流程圖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-常見錯法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 常見錯法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cpu-和記憶體速度落差--為什麼需要-cache-和-memory-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐CPU 和記憶體速度落差 — 為什麼需要 Cache 和 Memory Hierarchy？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐CPU 和記憶體速度落差 — 為什麼需要 Cache 和 Memory Hierarchy？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-這一段真正想解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 這一段真正想解決什麼問題？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-cpu-速度成長遠快於-dram-和-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. CPU 速度成長遠快於 DRAM 和 Disk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-為什麼-cpu-會被記憶體拖慢" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 為什麼 CPU 會被記憶體拖慢？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-cache-的角色用-sram-擋在-cpu-和-dram-中間" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cache 的角色：用 SRAM 擋在 CPU 和 DRAM 中間
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-memory-hierarchy-的核心不變量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Memory Hierarchy 的核心不變量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-本輪核心流程圖" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 本輪核心流程圖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-考試最短記法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 考試最短記法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-常見錯法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 常見錯法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sram-和-dram--為什麼-cache-用-sram主記憶體用-dram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐SRAM 和 DRAM — 為什麼 Cache 用 SRAM，主記憶體用 DRAM？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐SRAM 和 DRAM — 為什麼 Cache 用 SRAM，主記憶體用 DRAM？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-這一段真正想解決什麼問題_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 這一段真正想解決什麼問題？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-sram-的static是什麼意思" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. SRAM 的「Static」是什麼意思？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-sram-為什麼快但貴" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. SRAM 為什麼快但貴？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-dram-的dynamic是什麼意思" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. DRAM 的「Dynamic」是什麼意思？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-dram-為什麼慢但便宜" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. DRAM 為什麼慢但便宜？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-sram-vs-dram考試必背表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. SRAM vs DRAM：考試必背表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-最容易錯的三句話" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 最容易錯的三句話
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sram-結構與原理" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SRAM 結構與原理
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SRAM 結構與原理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-口語化小整理" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 口語化小整理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-維持資料時" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 維持資料時
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-修改資料時" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 修改資料時
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-讀取資料時" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 讀取資料時
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-最短總結" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 最短總結
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch6-Lab.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch6 Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92%E7%B8%BD%E6%95%B4%E7%90%86.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習總整理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Else
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary peicd-toc-sidebar" data-md-component="sidebar" data-md-type="toc" data-peicd-toc-mode="auto" data-peicd-toc-view="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="目錄" class="md-nav md-nav--secondary"><div aria-busy="true" class="peicd-toc-head" data-peicd-toc-shell="server"><div class="peicd-toc-head__row peicd-toc-head__row--titleless"><label aria-hidden="true" class="md-nav__title peicd-toc-title" hidden=""></label><button aria-label="關閉目錄" class="peicd-toc-close" disabled="" type="button">×</button></div><div class="peicd-toc-toolbar"><div aria-label="目錄操作" class="peicd-toc-toolbar__group" role="group"><button class="peicd-toc-control" disabled="" type="button">展開</button><button class="peicd-toc-control" disabled="" type="button">收合</button></div><div aria-label="目錄模式" class="peicd-toc-toolbar__group" role="group"><button aria-pressed="true" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">自動</button><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">手動</button></div><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--danger" disabled="" type="button">Danger</button></div></div>
+
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#記憶體的需求與特性--為什麼電腦不能只靠一種記憶體">
+<span class="md-ellipsis">
+      
+        ⭐記憶體的需求與特性 — 為什麼電腦不能只靠一種記憶體？
+      
+    </span>
+</a>
+<nav aria-label="⭐記憶體的需求與特性 — 為什麼電腦不能只靠一種記憶體？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-ch5-一開始真正想解決的問題">
+<span class="md-ellipsis">
+      
+        1. Ch5 一開始真正想解決的問題
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-馮諾依曼架構裡記憶體不是只有主記憶體">
+<span class="md-ellipsis">
+      
+        2. 馮·諾依曼架構裡，記憶體不是只有主記憶體
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-記憶體的第一個需求斷電後資料是否還在">
+<span class="md-ellipsis">
+      
+        3. 記憶體的第一個需求：斷電後資料是否還在
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-第二個需求可讀可寫不只是能讀">
+<span class="md-ellipsis">
+      
+        4. 第二個需求：可讀可寫，不只是能讀
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-第三個需求random-access隨機存取">
+<span class="md-ellipsis">
+      
+        5. 第三個需求：Random Access(隨機存取)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-第四個需求access-time存取時間">
+<span class="md-ellipsis">
+      
+        6. 第四個需求：Access Time(存取時間)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-本輪必背表記憶體特性七件事">
+<span class="md-ellipsis">
+      
+        7. 本輪必背表：記憶體特性七件事
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-本輪核心流程圖">
+<span class="md-ellipsis">
+      
+        8. 本輪核心流程圖
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9-常見錯法">
+<span class="md-ellipsis">
+      
+        9. 常見錯法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#cpu-和記憶體速度落差--為什麼需要-cache-和-memory-hierarchy">
+<span class="md-ellipsis">
+      
+        ⭐CPU 和記憶體速度落差 — 為什麼需要 Cache 和 Memory Hierarchy？
+      
+    </span>
+</a>
+<nav aria-label="⭐CPU 和記憶體速度落差 — 為什麼需要 Cache 和 Memory Hierarchy？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-這一段真正想解決什麼問題">
+<span class="md-ellipsis">
+      
+        1. 這一段真正想解決什麼問題？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-cpu-速度成長遠快於-dram-和-disk">
+<span class="md-ellipsis">
+      
+        2. CPU 速度成長遠快於 DRAM 和 Disk
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-為什麼-cpu-會被記憶體拖慢">
+<span class="md-ellipsis">
+      
+        3. 為什麼 CPU 會被記憶體拖慢？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-cache-的角色用-sram-擋在-cpu-和-dram-中間">
+<span class="md-ellipsis">
+      
+        4. Cache 的角色：用 SRAM 擋在 CPU 和 DRAM 中間
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-memory-hierarchy-的核心不變量">
+<span class="md-ellipsis">
+      
+        5. Memory Hierarchy 的核心不變量
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-本輪核心流程圖">
+<span class="md-ellipsis">
+      
+        6. 本輪核心流程圖
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-考試最短記法">
+<span class="md-ellipsis">
+      
+        7. 考試最短記法
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-常見錯法">
+<span class="md-ellipsis">
+      
+        8. 常見錯法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#sram-和-dram--為什麼-cache-用-sram主記憶體用-dram">
+<span class="md-ellipsis">
+      
+        ⭐SRAM 和 DRAM — 為什麼 Cache 用 SRAM，主記憶體用 DRAM？
+      
+    </span>
+</a>
+<nav aria-label="⭐SRAM 和 DRAM — 為什麼 Cache 用 SRAM，主記憶體用 DRAM？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-這一段真正想解決什麼問題_1">
+<span class="md-ellipsis">
+      
+        1. 這一段真正想解決什麼問題？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-sram-的static是什麼意思">
+<span class="md-ellipsis">
+      
+        2. SRAM 的「Static」是什麼意思？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-sram-為什麼快但貴">
+<span class="md-ellipsis">
+      
+        3. SRAM 為什麼快但貴？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-dram-的dynamic是什麼意思">
+<span class="md-ellipsis">
+      
+        4. DRAM 的「Dynamic」是什麼意思？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-dram-為什麼慢但便宜">
+<span class="md-ellipsis">
+      
+        5. DRAM 為什麼慢但便宜？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-sram-vs-dram考試必背表">
+<span class="md-ellipsis">
+      
+        6. SRAM vs DRAM：考試必背表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-最容易錯的三句話">
+<span class="md-ellipsis">
+      
+        7. 最容易錯的三句話
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#sram-結構與原理">
+<span class="md-ellipsis">
+      
+        SRAM 結構與原理
+      
+    </span>
+</a>
+<nav aria-label="SRAM 結構與原理" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-口語化小整理">
+<span class="md-ellipsis">
+      
+        1. 口語化小整理
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-維持資料時">
+<span class="md-ellipsis">
+      
+        2. 維持資料時
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-修改資料時">
+<span class="md-ellipsis">
+      
+        3. 修改資料時
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-讀取資料時">
+<span class="md-ellipsis">
+      
+        4. 讀取資料時
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-最短總結">
+<span class="md-ellipsis">
+      
+        5. 最短總結
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+<noscript><style>.md-sidebar--secondary .peicd-toc-head{display:none}.md-sidebar--secondary .peicd-toc-item--collapsed>nav{display:block!important}</style></noscript></div>
+<div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<nav class="peicd-folder-pathbar" aria-label="目前筆記位置" data-peicd-pathbar="server"><span class="peicd-folder-pathbar__prefix">114-2</span><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;首頁&quot;,&quot;href&quot;:&quot;../../../index.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;硬體描述語言&quot;,&quot;href&quot;:&quot;../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;C程式設計&quot;,&quot;href&quot;:&quot;../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散&quot;,&quot;href&quot;:&quot;../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;實用數位系統設計&quot;,&quot;href&quot;:&quot;../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;其他學期筆記&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;Else&quot;,&quot;href&quot;:&quot;../../Verilog/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-0" aria-label="切換課程：其他學期筆記"><span class="peicd-folder-pathbar__label">其他學期筆記</span><span class="peicd-folder-pathbar__caret" aria-hidden="true">▾</span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-0" hidden data-caption="切換課程"></div></div><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / 教材&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / Vivado 專案&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/Vivado%20%E5%B0%88%E6%A1%88.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / 燒錄板子&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E7%87%92%E9%8C%84%E6%9D%BF%E5%AD%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 相關資訊&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / windows CLI 指令&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/windows%20CLI%20%E6%8C%87%E4%BB%A4.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Linux CLI 指令&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/Linux%20CLI%20%E6%8C%87%E4%BB%A4.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Vim&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/vim.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 1&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%201.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 3&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%203.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 4&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%204.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 5&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%205.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期中考整理 / 期中考英文&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E4%B8%AD%E8%80%83%E8%8B%B1%E6%96%87.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期中考整理 / 期中考重點&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 6&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%206.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 7&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%207.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 8&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%208.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 9&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%209.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch6&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch7&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch7.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch8&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch9&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch9.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考所有重點&quot;,&quot;href&quot;:&quot;../%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%80%E6%9C%89%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 首頁&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 創建專案&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/Quartus%20%E5%89%B5%E5%BB%BA%E5%B0%88%E6%A1%88.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 安裝 usb&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E5%AE%89%E8%A3%9D%20usb.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 跑 tb&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E8%B7%91%20tb.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 選腳位&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%81%B8%E8%85%B3%E4%BD%8D.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 上傳電路板&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E4%B8%8A%E5%82%B3%E9%9B%BB%E8%B7%AF%E6%9D%BF.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 期中考&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E6%9C%9F%E4%B8%AD%E8%80%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / moodle&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / 正負電源&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%AD%A3%E8%B2%A0%E9%9B%BB%E6%BA%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / VHDL&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/VHDL.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / Quartus 9.0&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/Quartus%209.0.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / 期中考&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / SI 前綴表&quot;,&quot;href&quot;:&quot;SI%20%E5%89%8D%E7%B6%B4%E8%A1%A8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 作業 1 配對&quot;,&quot;href&quot;:&quot;%E4%BD%9C%E6%A5%AD%201%20%E9%85%8D%E5%B0%8D.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 0&quot;,&quot;href&quot;:&quot;ch%200.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 1&quot;,&quot;href&quot;:&quot;ch%201.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 2&quot;,&quot;href&quot;:&quot;ch%202.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期中考重點整理&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / MIPS 欄位表&quot;,&quot;href&quot;:&quot;MIPS%20%E6%AC%84%E4%BD%8D%E8%A1%A8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 3&quot;,&quot;href&quot;:&quot;ch%203.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 4.1&quot;,&quot;href&quot;:&quot;ch%204.1.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 4.2&quot;,&quot;href&quot;:&quot;ch%204.2.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 5&quot;,&quot;href&quot;:&quot;ch%205.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / ch 6 Lab&quot;,&quot;href&quot;:&quot;ch%206-Lab.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch3&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch3.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch4.1&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.1.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch4.2&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.2.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch5&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch5.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch6 Lab&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch6-Lab.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習總整理&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92%E7%B8%BD%E6%95%B4%E7%90%86.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-1" aria-label="切換頁面：114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch5"><span class="peicd-folder-pathbar__label">114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch5</span><span class="peicd-folder-pathbar__caret" aria-hidden="true">▾</span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-1" hidden data-caption="切換頁面"></div></div></nav>
+
+  <h1>期末考複習 ch5</h1>
+
+<blockquote>
+<p>本頁保留整理筆記。部分原題、講義或課堂圖片請對照原教材閱讀。</p>
+</blockquote>
+<h2 id="記憶體的需求與特性--為什麼電腦不能只靠一種記憶體">⭐記憶體的需求與特性 — 為什麼電腦不能只靠一種記憶體？<a class="headerlink" href="#記憶體的需求與特性--為什麼電腦不能只靠一種記憶體" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 2 ~ PDF viewer page 6／輔助：Chapter 5 — Memory — 2 ~ 6 </p></details>
+<h3 id="1-ch5-一開始真正想解決的問題">1. Ch5 一開始真正想解決的問題<a class="headerlink" href="#1-ch5-一開始真正想解決的問題" title="Permanent link"></a></h3>
+<p>Ch5 不是只在背 <code>SRAM</code>、<code>DRAM</code>、<code>Disk</code> 這些名詞。它真正想問的是：</p>
+<p>電腦需要「放資料」的地方，但為什麼不能只買一種超大、超快、斷電不會不見、又便宜的記憶體，全部事情都靠它？</p>
+<p>答案是：現實世界沒有這種完美記憶體。每種儲存元件都在 <code>speed(速度)</code>、<code>capacity(容量)</code>、<code>cost(成本)</code>、<code>volatility(揮發性)</code>、<code>power(功耗)</code> 之間取捨。所以電腦才會做成 <code>Memory Hierarchy(儲存層次結構)</code>。</p>
+<hr />
+<h3 id="2-馮諾依曼架構裡記憶體不是只有主記憶體">2. 馮·諾依曼架構裡，記憶體不是只有主記憶體<a class="headerlink" href="#2-馮諾依曼架構裡記憶體不是只有主記憶體" title="Permanent link"></a></h3>
+<p>講義先用 <code>Von Neumann Architecture(馮·諾依曼電腦結構)</code>提醒你：電腦有五大部分：<code>CA(運算器)</code>、<code>CC(控制器)</code>、<code>M(記憶體)</code>、<code>I(輸入裝置)</code>、<code>O(輸出設備)</code>。圖中也補充：CPU 裡面的 <code>general-purpose registers(通用暫存器)</code>雖然屬於運算器，但它也暫時存放資料，所以也可看成一種記憶體；外部記錄介質也有儲存功能。</p>
+<p>用生活例子講：</p>
+<table>
+<thead>
+<tr>
+<th>電腦元件</th>
+<th>像生活中的什麼</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Register(暫存器)</code></td>
+<td>手上正在拿的便條紙</td>
+<td>最快，但容量極小</td>
+</tr>
+<tr>
+<td><code>Main Memory(主記憶體)</code></td>
+<td>書桌桌面</td>
+<td>放正在用的資料</td>
+</tr>
+<tr>
+<td><code>BIOS chip(BIOS 晶片)</code></td>
+<td>開機說明書</td>
+<td>斷電後仍保留</td>
+</tr>
+<tr>
+<td><code>Disk(硬碟／儲存裝置)</code></td>
+<td>書櫃或倉庫</td>
+<td>很大，但慢</td>
+</tr>
+</tbody>
+</table>
+<p>所以從 Ch5 開始，我們不要把「記憶體」只理解成 RAM。廣義上，只要能存資料，都可放到這個討論裡。</p>
+<hr />
+<h3 id="3-記憶體的第一個需求斷電後資料是否還在">3. 記憶體的第一個需求：斷電後資料是否還在<a class="headerlink" href="#3-記憶體的第一個需求斷電後資料是否還在" title="Permanent link"></a></h3>
+<p>講義說，系統通電啟動時，需要有程式和資料已經存在某些記憶體中，而且斷電後也不能遺失，這種叫 <code>Non-volatile Memory(非揮發性記憶體／非易失性記憶體)</code>。相反地，斷電後資料會不見的叫 <code>Volatile Memory(揮發性記憶體)</code>。主記憶體和 CPU 通用暫存器屬於揮發性；BIOS 晶片和硬碟屬於非揮發性。</p>
+<p>最重要的考試句：</p>
+<table>
+<thead>
+<tr>
+<th>類型</th>
+<th style="text-align: right;">斷電後資料</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Volatile Memory(揮發性記憶體)</code></td>
+<td style="text-align: right;">會消失</td>
+<td><code>Register(暫存器)</code>、<code>Main Memory(主記憶體／DRAM)</code></td>
+</tr>
+<tr>
+<td><code>Non-volatile Memory(非揮發性記憶體)</code></td>
+<td style="text-align: right;">不會消失</td>
+<td><code>BIOS chip(BIOS 晶片)</code>、<code>Disk(硬碟／儲存裝置)</code></td>
+</tr>
+</tbody>
+</table>
+<p>開機流程的直覺是：CPU 不能一開機就從主記憶體拿完整作業系統，因為主記憶體斷電後是空的；所以它要先從 BIOS 這類非揮發性記憶體開始執行，再把更多程式和資料從硬碟搬到主記憶體。</p>
+<hr />
+<h3 id="4-第二個需求可讀可寫不只是能讀">4. 第二個需求：可讀可寫，不只是能讀<a class="headerlink" href="#4-第二個需求可讀可寫不只是能讀" title="Permanent link"></a></h3>
+<p>講義說，電腦中的記憶體最好能 <code>read and write(可讀又可寫)</code>。硬碟和主記憶體通常可讀可寫；BIOS 晶片比較接近唯讀，並不是完全不能寫，而是寫入需要特殊設備或特殊流程，不適合頻繁寫入。</p>
+<p>考試容易考的陷阱是：</p>
+<p>不要把「BIOS 是唯讀」理解成物理上永遠不能改。比較精確的說法是：它不支援一般程式頻繁、方便地寫入。</p>
+<hr />
+<h3 id="5-第三個需求random-access隨機存取">5. 第三個需求：Random Access(隨機存取)<a class="headerlink" href="#5-第三個需求random-access隨機存取" title="Permanent link"></a></h3>
+<p><code>Random Access(隨機存取)</code>的意思是：存取某個資料所花的時間，理想上不應該跟資料放在哪個位置有關。講義用磁帶當反例：如果要聽第十首歌，必須快轉跳過前九首，這就是位置會影響存取時間。講義也說，硬碟因為有旋轉碟片與機械讀寫頭，尋找資料位置會很慢，所以不像主記憶體那樣適合作為 CPU 直接工作的快速記憶體。</p>
+<p>這裡要小心講法：</p>
+<p>硬碟在作業系統層面可以指定某個 block 去讀，但物理上讀取時間會受到磁頭位置、旋轉延遲影響。因此在這份講義語境中，它被拿來當「不像 RAM 那樣真正快速隨機存取」的例子。</p>
+<hr />
+<h3 id="6-第四個需求access-time存取時間">6. 第四個需求：Access Time(存取時間)<a class="headerlink" href="#6-第四個需求access-time存取時間" title="Permanent link"></a></h3>
+<p><code>Access Time(存取時間)</code>就是從 CPU 想要資料，到記憶體把資料拿出來所需的時間。講義強調：CPU 很快，所以如果每次存取資料都要等很久，CPU 後續操作就會被卡住。</p>
+<p>直覺例子：</p>
+<p>CPU 像一個算很快的同學；記憶體像他翻資料的地方。如果資料就在手邊便條紙上，他可以馬上算；如果資料在桌上，還算快；如果資料在地下室倉庫，每算一步都要跑去地下室，整體速度就崩了。</p>
+<p>所以 Ch5 後面才會引出 <code>cache(快取記憶體)</code>：把常用資料放在比較靠近 CPU、比較快但比較小的地方。</p>
+<hr />
+<h3 id="7-本輪必背表記憶體特性七件事">7. 本輪必背表：記憶體特性七件事<a class="headerlink" href="#7-本輪必背表記憶體特性七件事" title="Permanent link"></a></h3>
+<p>講義 page 5 列出記憶體特性：非易失性、可讀可寫、隨機存取、存取時間、容量、價格、功耗。</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>English(中文)</th>
+<th>你要會說的重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>Volatility(揮發性)</code></td>
+<td>斷電後資料會不會消失</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>Read/Write(可讀可寫)</code></td>
+<td>能不能讀，也能不能方便寫</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>Random Access(隨機存取)</code></td>
+<td>存取時間是否與資料位置無關</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>Access Time(存取時間)</code></td>
+<td>CPU 要等多久才能拿到資料</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>Capacity(容量)</code></td>
+<td>能放多少資料</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>Cost(價格／成本)</code></td>
+<td>每 byte 或每 MB 成本多少</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>Power(功耗)</code></td>
+<td>使用時耗電多少</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：</p>
+<blockquote>
+<p>記憶體設計不是只問「多大」，而是同時問：會不會斷電消失、能不能讀寫、能不能快速隨機存取、夠不夠快、夠不夠大、夠不夠便宜、功耗能不能接受。</p>
+</blockquote>
+<hr />
+<h3 id="8-本輪核心流程圖">8. 本輪核心流程圖<a class="headerlink" href="#8-本輪核心流程圖" title="Permanent link"></a></h3>
+<pre class="diagram"><code>flowchart TD
+    A["電腦需要存放程式與資料"] --&gt; B["需求 1：斷電後是否保留&lt;br&gt;Non-volatile / Volatile"]
+    A --&gt; C["需求 2：是否可讀可寫&lt;br&gt;Read / Write"]
+    A --&gt; D["需求 3：是否支援隨機存取&lt;br&gt;Random Access"]
+    A --&gt; E["需求 4：存取時間夠不夠短&lt;br&gt;Access Time"]
+    A --&gt; F["還要考慮容量、價格、功耗"]
+    B --&gt; G["沒有單一記憶體能全部最好"]
+    C --&gt; G
+    D --&gt; G
+    E --&gt; G
+    F --&gt; G
+    G --&gt; H["因此需要 Memory Hierarchy&lt;br&gt;儲存層次結構"]</code></pre>
+<hr />
+<h3 id="9-常見錯法">9. 常見錯法<a class="headerlink" href="#9-常見錯法" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>錯誤說法</th>
+<th>為什麼錯</th>
+<th>正確修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>記憶體就是 RAM</td>
+<td>太窄</td>
+<td>暫存器、主記憶體、BIOS、硬碟都可從儲存功能角度討論</td>
+</tr>
+<tr>
+<td>主記憶體斷電後資料還在</td>
+<td>錯</td>
+<td>主記憶體通常是揮發性</td>
+</tr>
+<tr>
+<td>BIOS 完全不能寫</td>
+<td>太絕對</td>
+<td>講義說 BIOS 寫入麻煩，不支援經常性寫入</td>
+</tr>
+<tr>
+<td>硬碟跟 RAM 一樣適合 CPU 直接存取</td>
+<td>錯</td>
+<td>硬碟機械延遲高，存取時間遠慢於主記憶體</td>
+</tr>
+<tr>
+<td>只要容量大就是好記憶體</td>
+<td>錯</td>
+<td>還要看速度、成本、功耗、揮發性等取捨</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cpu-和記憶體速度落差--為什麼需要-cache-和-memory-hierarchy">⭐CPU 和記憶體速度落差 — 為什麼需要 Cache 和 Memory Hierarchy？<a class="headerlink" href="#cpu-和記憶體速度落差--為什麼需要-cache-和-memory-hierarchy" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 7 ~ PDF viewer page 14／輔助：Chapter 5 — Memory — 7 ~ 14</p></details>
+<h3 id="1-這一段真正想解決什麼問題">1. 這一段真正想解決什麼問題？<a class="headerlink" href="#1-這一段真正想解決什麼問題" title="Permanent link"></a></h3>
+<p>上一段我們知道：理想記憶體要快、要大、要便宜、要可讀寫、最好還不要斷電消失。</p>
+<p>但現實是：</p>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>優點</th>
+<th>缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CPU register(暫存器)</code></td>
+<td>超快</td>
+<td>超小、昂貴</td>
+</tr>
+<tr>
+<td><code>SRAM(Cache 用)</code></td>
+<td>很快</td>
+<td>比 DRAM 貴很多、容量不可能太大</td>
+</tr>
+<tr>
+<td><code>DRAM(Main Memory 主記憶體)</code></td>
+<td>容量較大、價格可接受</td>
+<td>比 CPU 慢很多</td>
+</tr>
+<tr>
+<td><code>Disk(硬碟／儲存裝置)</code></td>
+<td>超大、便宜、非揮發</td>
+<td>慢非常多</td>
+</tr>
+</tbody>
+</table>
+<p>所以這一段的核心問題是：</p>
+<blockquote>
+<p>CPU 越來越快，但 DRAM 和 Disk 沒有跟上 CPU 速度。那 CPU 要怎麼避免一直等記憶體？</p>
+</blockquote>
+<p>答案就是：<strong>在 CPU 和慢速大容量記憶體之間，加上比較快但比較小的中間層，也就是 <code>Cache(快取記憶體)</code>，最後形成 <code>Memory Hierarchy(儲存層次結構)</code>。</strong></p>
+<hr />
+<h3 id="2-cpu-速度成長遠快於-dram-和-disk">2. CPU 速度成長遠快於 DRAM 和 Disk<a class="headerlink" href="#2-cpu-速度成長遠快於-dram-和-disk" title="Permanent link"></a></h3>
+<p>講義 page 7 的表格把 CPU、DRAM、Disk 從 1980 到 2010 的變化放在一起比較。CPU 的 <code>cycle time(時脈週期時間)</code> 從 1000 ns 變成 0.4 ns；如果考慮 2010 年四核心，<code>effective cycle time(有效週期時間)</code> 甚至可看成 0.1 ns。相對地，DRAM access time 從 375 ns 變成 40 ns，只提升 9 倍；Disk access time 從 87 ms 變成 3 ms，只提升 29 倍，而且毫秒和奈秒差了 100 萬倍。</p>
+<p>這裡最容易考的是「倍數落差」：</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th style="text-align: right;">1980</th>
+<th style="text-align: right;">2010</th>
+<th style="text-align: right;">改善倍率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU cycle time</td>
+<td style="text-align: right;">1000 ns</td>
+<td style="text-align: right;">0.4 ns</td>
+<td style="text-align: right;">2500 倍</td>
+</tr>
+<tr>
+<td>CPU effective cycle time</td>
+<td style="text-align: right;">1000 ns</td>
+<td style="text-align: right;">0.1 ns</td>
+<td style="text-align: right;">10000 倍</td>
+</tr>
+<tr>
+<td>DRAM access time</td>
+<td style="text-align: right;">375 ns</td>
+<td style="text-align: right;">40 ns</td>
+<td style="text-align: right;">9 倍</td>
+</tr>
+<tr>
+<td>Disk access time</td>
+<td style="text-align: right;">87 ms</td>
+<td style="text-align: right;">3 ms</td>
+<td style="text-align: right;">29 倍</td>
+</tr>
+</tbody>
+</table>
+<p>注意：<br />
+CPU 的速度提升是「週期時間變短」。DRAM/Disk 的速度提升是「access time 變短」。講義重點不是要你死背所有數字，而是要你看出：<strong>CPU 進步太快，記憶體跟不上。</strong></p>
+<hr />
+<h3 id="3-為什麼-cpu-會被記憶體拖慢">3. 為什麼 CPU 會被記憶體拖慢？<a class="headerlink" href="#3-為什麼-cpu-會被記憶體拖慢" title="Permanent link"></a></h3>
+<p>假設 CPU 執行一條指令，需要：</p>
+<ol>
+<li><code>Fetch(取指令)</code>：從記憶體拿指令。</li>
+<li><code>Decode(解碼)</code>：CPU 內部解碼。</li>
+<li><code>Address generation(位址生成)</code>：算資料在哪裡。</li>
+<li><code>Execute(執行)</code>：做運算或取資料。</li>
+<li><code>Write-back(回寫)</code>：結果寫回。</li>
+</ol>
+<p>如果沒有 <code>Cache(快取記憶體)</code>，CPU 直接去等 DRAM。講義用例子說：如果 DRAM 需要約 100 個 CPU cycle 才回資料，那取指令等一次、讀 operand 又等一次，一條指令大部分時間都在等記憶體。這就是 <code>memory wall(記憶體牆)</code> 的直覺：CPU 很會算，但一直在等資料。</p>
+<p>生活化例子：</p>
+<p>CPU 像很快的廚師，DRAM 像倉庫。如果每炒一道菜都要跑到倉庫拿蔥、拿鹽、拿鍋子，廚師再快也沒用。<code>Cache</code> 就像把常用食材先放在料理台旁邊。</p>
+<hr />
+<h3 id="4-cache-的角色用-sram-擋在-cpu-和-dram-中間">4. Cache 的角色：用 SRAM 擋在 CPU 和 DRAM 中間<a class="headerlink" href="#4-cache-的角色用-sram-擋在-cpu-和-dram-中間" title="Permanent link"></a></h3>
+<p><code>Cache(快取記憶體)</code> 通常由 <code>SRAM(Static RAM，靜態隨機存取記憶體)</code> 做成。SRAM 比 DRAM 快很多，所以適合放在 CPU 附近，存放 CPU 最近或最常用的資料與指令。</p>
+<p>但 SRAM 不能直接取代 DRAM，原因不是速度，而是：</p>
+<table>
+<thead>
+<tr>
+<th>比較</th>
+<th>SRAM</th>
+<th>DRAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>速度</td>
+<td>快</td>
+<td>慢</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>高</td>
+<td>低</td>
+</tr>
+<tr>
+<td>容量密度</td>
+<td>低</td>
+<td>高</td>
+</tr>
+<tr>
+<td>常見用途</td>
+<td>Cache</td>
+<td>Main Memory</td>
+</tr>
+</tbody>
+</table>
+<p>講義後面在 page 14 收束成 <code>Memory Hierarchy(儲存層次結構)</code>：越往上容量越小、速度越快、單位成本越高；越往下容量越大、速度越慢、單位成本越低。</p>
+<hr />
+<h3 id="5-memory-hierarchy-的核心不變量">5. Memory Hierarchy 的核心不變量<a class="headerlink" href="#5-memory-hierarchy-的核心不變量" title="Permanent link"></a></h3>
+<p>你可以把 <code>Memory Hierarchy(儲存層次結構)</code> 背成這個方向：</p>
+<table>
+<thead>
+<tr>
+<th>層級</th>
+<th>典型技術</th>
+<th style="text-align: right;">容量</th>
+<th style="text-align: right;">速度</th>
+<th style="text-align: right;">單位成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最上層</td>
+<td><code>Register(暫存器)</code></td>
+<td style="text-align: right;">最小</td>
+<td style="text-align: right;">最快</td>
+<td style="text-align: right;">最高</td>
+</tr>
+<tr>
+<td>中上層</td>
+<td><code>Cache(SRAM)</code></td>
+<td style="text-align: right;">小</td>
+<td style="text-align: right;">快</td>
+<td style="text-align: right;">高</td>
+</tr>
+<tr>
+<td>中下層</td>
+<td><code>Main Memory(DRAM)</code></td>
+<td style="text-align: right;">中大</td>
+<td style="text-align: right;">中慢</td>
+<td style="text-align: right;">中低</td>
+</tr>
+<tr>
+<td>最下層</td>
+<td><code>Disk/SSD(本地二級儲存)</code></td>
+<td style="text-align: right;">最大</td>
+<td style="text-align: right;">最慢</td>
+<td style="text-align: right;">最低</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
+<p class="admonition-title">Danger | 上面表格容量的意思是同體積的記憶體容量嗎？</p>
+<p>這裡的 <code>capacity(容量)</code> 指的是該記憶體層級通常能提供的總儲存量，不是嚴格的同體積容量。若討論同體積或同面積能放多少資料，應稱為 <code>density(密度)</code>。Memory hierarchy 越往上容量小、速度快、單位成本高；越往下容量大、速度慢、單位成本低。</p>
+</div>
+<p>最重要的規則：</p>
+<blockquote>
+<p>往上：更快、更小、更貴。<br />
+往下：更慢、更大、更便宜。</p>
+</blockquote>
+<p>所以現代電腦不是選一種完美記憶體，而是用很多層記憶體合作：常用資料放上面，不常用資料放下面。</p>
+<hr />
+<h3 id="6-本輪核心流程圖">6. 本輪核心流程圖<a class="headerlink" href="#6-本輪核心流程圖" title="Permanent link"></a></h3>
+<pre class="diagram"><code>flowchart TD
+    A["CPU 速度快速提升"] --&gt; B["DRAM 速度提升較慢"]
+    B --&gt; C["CPU 取指令或取資料時常等待"]
+    C --&gt; D["效能瓶頸：memory wall(記憶體牆)"]
+    D --&gt; E["在 CPU 和 DRAM 中間加入 SRAM"]
+    E --&gt; F["SRAM 作為 Cache(快取記憶體)"]
+    F --&gt; G["常用資料先放在 Cache"]
+    G --&gt; H["CPU 大多數時間可用較短 access time 取資料"]
+    H --&gt; I["形成 Memory Hierarchy(儲存層次結構)"]</code></pre>
+<hr />
+<h3 id="7-考試最短記法">7. 考試最短記法<a class="headerlink" href="#7-考試最短記法" title="Permanent link"></a></h3>
+<p>這一段你最少要會輸出：</p>
+<blockquote>
+<p>CPU 速度提升遠快於 DRAM 和 Disk，導致 CPU 存取記憶體時會大量等待。為了縮短平均存取時間，系統在 CPU 和 DRAM 之間加入較快但較小、較貴的 SRAM 作為 Cache；再往下用較慢但較大、較便宜的 DRAM 和 Disk，形成 Memory Hierarchy。</p>
+</blockquote>
+<p>英文考試版：</p>
+<blockquote>
+<p>CPU speed has improved much faster than DRAM and disk access time, so the CPU may spend many cycles waiting for memory. To reduce the average memory access time, computers place a small and fast SRAM cache between the CPU and DRAM, while using larger and cheaper but slower memories at lower levels. This forms a memory hierarchy.</p>
+</blockquote>
+<hr />
+<h3 id="8-常見錯法">8. 常見錯法<a class="headerlink" href="#8-常見錯法" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>錯誤說法</th>
+<th>為什麼錯</th>
+<th>正確觀念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRAM 比 CPU 慢一點而已</td>
+<td>錯，差距可能是數十到上百個 cycle</td>
+<td>CPU 速度成長遠快於 DRAM</td>
+</tr>
+<tr>
+<td>Disk 慢但容量大，所以可以直接餵 CPU</td>
+<td>錯，Disk access time 太長</td>
+<td>Disk 適合大量長期儲存，不適合 CPU 直接高頻存取</td>
+</tr>
+<tr>
+<td>SRAM 很快，所以應該全部主記憶體都用 SRAM</td>
+<td>忽略成本與容量</td>
+<td>SRAM 適合做小容量 Cache</td>
+</tr>
+<tr>
+<td>Memory hierarchy 只是容量排序</td>
+<td>不完整</td>
+<td>它同時是速度、容量、成本的取捨</td>
+</tr>
+<tr>
+<td>Cache 是為了讓容量變大</td>
+<td>錯</td>
+<td>Cache 主要是為了降低平均存取時間</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sram-和-dram--為什麼-cache-用-sram主記憶體用-dram">⭐SRAM 和 DRAM — 為什麼 Cache 用 SRAM，主記憶體用 DRAM？<a class="headerlink" href="#sram-和-dram--為什麼-cache-用-sram主記憶體用-dram" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 15 ~ PDF viewer page 29／輔助：Chapter 5 — Memory — 15 ~ 29</p></details>
+<h3 id="1-這一段真正想解決什麼問題_1">1. 這一段真正想解決什麼問題？<a class="headerlink" href="#1-這一段真正想解決什麼問題_1" title="Permanent link"></a></h3>
+<p>前面你已經知道結論：</p>
+<table>
+<thead>
+<tr>
+<th>記憶體</th>
+<th style="text-align: right;">速度</th>
+<th style="text-align: right;">價格</th>
+<th>常見用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SRAM(Static RAM，靜態隨機存取記憶體)</code></td>
+<td style="text-align: right;">快</td>
+<td style="text-align: right;">貴</td>
+<td>Cache</td>
+</tr>
+<tr>
+<td><code>DRAM(Dynamic RAM，動態隨機存取記憶體)</code></td>
+<td style="text-align: right;">慢</td>
+<td style="text-align: right;">便宜</td>
+<td>Main Memory</td>
+</tr>
+</tbody>
+</table>
+<p>但講義 page 15 說得很清楚：只背「SRAM 快、DRAM 慢；SRAM 貴、DRAM 便宜」很容易，真正重要的是知道<strong>為什麼</strong>。所以這一段開始從電路等級解釋差異。</p>
+<p>核心答案是：</p>
+<blockquote>
+<p>SRAM 用比較複雜的電路穩定保存 1 bit，所以快，但佔面積、成本高；DRAM 用電容存 1 bit，所以密度高、便宜，但電容會漏電，需要 refresh，因此比較慢。</p>
+</blockquote>
+<hr />
+<h3 id="2-sram-的static是什麼意思">2. SRAM 的「Static」是什麼意思？<a class="headerlink" href="#2-sram-的static是什麼意思" title="Permanent link"></a></h3>
+<p><code>Static(靜態)</code>不是指斷電後資料還在。這是最容易錯的地方。</p>
+<p>講義 page 15 說，SRAM 的「靜態」是指：<strong>只要保持通電，裡面的資料就可以恆常保持</strong>；但如果電力供應停止，SRAM 裡的資料還是會消失，所以 SRAM 仍然是 <code>volatile memory(揮發性記憶體)</code>。</p>
+<p>所以正確觀念是：</p>
+<table>
+<thead>
+<tr>
+<th>問題</th>
+<th>SRAM 的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通電時資料是否穩定？</td>
+<td>是</td>
+</tr>
+<tr>
+<td>是否需要定期 refresh？</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>斷電後資料是否保留？</td>
+<td>不保留</td>
+</tr>
+<tr>
+<td>是否為 volatile memory？</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：</p>
+<blockquote>
+<p>Static 只表示「通電時不用 refresh 就能維持」，不表示「斷電不會消失」。</p>
+</blockquote>
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
+<p class="admonition-title">Danger | DRAM 需要 refresh，refresh 是啥？</p>
+<p>refresh(刷新) 是指 DRAM 定期把原本儲存的 0/1 資料重新恢復／寫回，特別是把快漏電的 1 重新補電，避免資料因電容漏電而消失。</p>
+</div>
+<hr />
+<h3 id="3-sram-為什麼快但貴">3. SRAM 為什麼快但貴？<a class="headerlink" href="#3-sram-為什麼快但貴" title="Permanent link"></a></h3>
+<p>SRAM 的 1 bit 儲存單元通常需要多個電晶體。講義 page 16~17 強調：SRAM 的優點是通電狀況下資料不會消失；缺點是需要六個電晶體合在一起才能保存 1 bit，並且它的基本單元有 <code>standby(閒置)</code>、<code>reading(讀取)</code>、<code>writing(寫入)</code>三種狀態。 </p>
+<p>直覺可以這樣想：</p>
+<p>SRAM 像是用一組穩固的機械夾子夾住資料。夾得很穩，所以讀寫快、不用一直補救；但每個 bit 都要很多零件，所以很佔空間，也很貴。</p>
+<p>因此 SRAM 的結果是：</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>速度快</td>
+<td>電路可以穩定且快速讀寫</td>
+</tr>
+<tr>
+<td>不需 refresh</td>
+<td>通電時狀態可維持</td>
+</tr>
+<tr>
+<td>集成度低</td>
+<td>1 bit 需要較多電晶體</td>
+</tr>
+<tr>
+<td>價格高</td>
+<td>同容量需要更多硬體資源</td>
+</tr>
+<tr>
+<td>功耗較高</td>
+<td>電晶體數多、電路較複雜</td>
+</tr>
+</tbody>
+</table>
+<p>講義 page 24 直接整理 SRAM 的特點：優點是速度較快；缺點是集成度低、功耗較高、價格較高；現代 CPU 中的快取記憶體通常使用 SRAM。</p>
+<hr />
+<h3 id="4-dram-的dynamic是什麼意思">4. DRAM 的「Dynamic」是什麼意思？<a class="headerlink" href="#4-dram-的dynamic是什麼意思" title="Permanent link"></a></h3>
+<p><code>Dynamic(動態)</code>的意思是：資料不能安安穩穩一直放著，必須週期性維護。</p>
+<p>DRAM 用 <code>capacitor(電容)</code>表示 1 bit：有電荷代表一種值，沒有電荷代表另一種值。但電容會漏電，所以經過一段時間後，原本代表資料的電荷會流失；因此 DRAM 必須定期 <code>refresh(刷新)</code>，把原本代表 1 的電容重新補電。講義 page 27 就是在說這個 refresh 機制。</p>
+<p>直覺例子：</p>
+<p>DRAM 像一個會漏水的水杯。杯子有水代表 1，沒水代表 0。因為水會慢慢漏掉，所以系統要定期巡一遍，把應該有水的杯子補滿。這個「補水」就是 <code>refresh(刷新)</code>。</p>
+<hr />
+<h3 id="5-dram-為什麼慢但便宜">5. DRAM 為什麼慢但便宜？<a class="headerlink" href="#5-dram-為什麼慢但便宜" title="Permanent link"></a></h3>
+<p>DRAM 的 1 bit 儲存單元比 SRAM 簡單很多，主要靠電容儲存電荷，所以可以做得很密、很大、很便宜；但因為電容漏電，必須 refresh，而且讀寫機制也比較受限制，所以速度較慢。</p>
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
+<p class="admonition-title">Danger | 為何 refresh 會使 RAM 速度變慢？</p>
+<p>refresh(刷新) 會讓 DRAM 變慢，是因為 DRAM 必須定期花時間去維護原本資料；在某些 refresh 時段，記憶體不能正常服務 CPU 的讀寫請求，等於佔用了記憶體頻寬與時間。</p>
+</div>
+<p>講義 page 28 整理 DRAM：優點是集成度高、功耗較低、價格較低；缺點是速度較慢、需要定時刷新；現代 PC 大多採用 DRAM 作為主記憶體。</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>集成度高</td>
+<td>1 bit 儲存單元簡單</td>
+</tr>
+<tr>
+<td>容量容易做大</td>
+<td>同面積可塞更多 bit</td>
+</tr>
+<tr>
+<td>價格低</td>
+<td>同容量成本較低</td>
+</tr>
+<tr>
+<td>功耗較低</td>
+<td>儲存單元較簡單</td>
+</tr>
+<tr>
+<td>速度較慢</td>
+<td>存取與 refresh 造成額外負擔</td>
+</tr>
+<tr>
+<td>需要 refresh</td>
+<td>電容會漏電</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="6-sram-vs-dram考試必背表">6. SRAM vs DRAM：考試必背表<a class="headerlink" href="#6-sram-vs-dram考試必背表" title="Permanent link"></a></h3>
+<p>講義 page 29 的總表非常重要：DRAM 的儲存單元是電容，SRAM 是雙穩態觸發器；DRAM 集成度高、功耗低、價格低、速度慢、需要刷新；SRAM 集成度低、功耗高、價格高、速度快、不需要刷新。</p>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th><code>DRAM(動態 RAM)</code></th>
+<th><code>SRAM(靜態 RAM)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>儲存單元</td>
+<td>電容</td>
+<td>雙穩態觸發器／多電晶體電路</td>
+</tr>
+<tr>
+<td>集成度</td>
+<td>高</td>
+<td>低</td>
+</tr>
+<tr>
+<td>功耗</td>
+<td>低</td>
+<td>高</td>
+</tr>
+<tr>
+<td>價格</td>
+<td>低</td>
+<td>高</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>慢</td>
+<td>快</td>
+</tr>
+<tr>
+<td>刷新</td>
+<td>有</td>
+<td>無</td>
+</tr>
+<tr>
+<td>常見用途</td>
+<td>主記憶體</td>
+<td>Cache</td>
+</tr>
+</tbody>
+</table>
+<p>你考試時可以這樣寫：</p>
+<blockquote>
+<p>SRAM is fast but expensive and low-density, so it is used for cache. DRAM is slower but cheaper and high-density, so it is used for main memory. DRAM needs refresh because it stores data as charge in capacitors, while SRAM can keep its state as long as power is supplied.</p>
+</blockquote>
+<hr />
+<h3 id="7-最容易錯的三句話">7. 最容易錯的三句話<a class="headerlink" href="#7-最容易錯的三句話" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>錯誤說法</th>
+<th>錯在哪</th>
+<th>正確說法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRAM 是 non-volatile</td>
+<td>錯，SRAM 斷電會消失</td>
+<td>SRAM 是 volatile，只是通電時不用 refresh</td>
+</tr>
+<tr>
+<td>DRAM 慢是因為容量大</td>
+<td>不精確</td>
+<td>DRAM 慢主要和電容儲存、漏電、refresh、讀寫機制有關</td>
+</tr>
+<tr>
+<td>SRAM 比較好，所以主記憶體都該用 SRAM</td>
+<td>忽略成本與密度</td>
+<td>SRAM 快但貴且容量密度低，只適合做小容量 Cache</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sram-結構與原理">SRAM 結構與原理<a class="headerlink" href="#sram-結構與原理" title="Permanent link"></a></h3>
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
+<p class="admonition-title">Danger | SRAM 結構與原理</p>
+<h4 id="1-口語化小整理">1. 口語化小整理<a class="headerlink" href="#1-口語化小整理" title="Permanent link"></a></h4>
+<p>6T SRAM 可以想成一個很小的「雙邊互鎖開關」。</p>
+<p>它裡面有兩個值：</p>
+<p><code>Q</code> 和 <code>Q̅</code></p>
+<p>這兩個一定相反：</p>
+<p><code>Q = 0</code> 時，<code>Q̅ = 1</code><br />
+<code>Q = 1</code> 時，<code>Q̅ = 0</code></p>
+<hr />
+<h4 id="2-維持資料時">2. 維持資料時<a class="headerlink" href="#2-維持資料時" title="Permanent link"></a></h4>
+<p>假設現在存的是：</p>
+<p><code>Q = 0</code><br />
+<code>Q̅ = 1</code></p>
+<p>那可以口語化想成：</p>
+<p><code>Q</code> 這邊被 <code>GND</code> 拉住，所以它維持 <code>0</code>。<br />
+<code>Q̅</code> 這邊被 <code>VDD</code> 拉住，所以它維持 <code>1</code>。</p>
+<p>而且這兩邊不是各自獨立維持，而是互相鎖住。</p>
+<p><code>Q = 0</code> 會讓左邊的某些開關狀態固定，讓 <code>Q̅</code> 繼續被拉到 <code>1</code>。<br />
+<code>Q̅ = 1</code> 也會讓右邊的某些開關狀態固定，讓 <code>Q</code> 繼續被拉到 <code>0</code>。</p>
+<p>所以比較口語可以說：</p>
+<blockquote>
+<p><code>Q = 0</code> 被 <code>GND</code> 維持，<code>Q̅ = 1</code> 被 <code>VDD</code> 維持，兩邊互相確認對方的狀態，所以資料會被鎖住。</p>
+</blockquote>
+<hr />
+<h4 id="3-修改資料時">3. 修改資料時<a class="headerlink" href="#3-修改資料時" title="Permanent link"></a></h4>
+<p>假設原本是：</p>
+<p><code>Q = 0</code><br />
+<code>Q̅ = 1</code></p>
+<p>現在想改成：</p>
+<p><code>Q = 1</code><br />
+<code>Q̅ = 0</code></p>
+<p>這時會打開 <code>WL</code>，讓外面的 <code>BL/BL̅</code> 接進來。</p>
+<p>你可以口語化記成：</p>
+<p><code>WL = 1</code> 會打開 <code>M5/M6</code>。<br />
+<code>BL = 1</code> 透過 <code>M6</code> 去拉高 <code>Q</code>。<br />
+<code>BL̅ = 0</code> 透過 <code>M5</code> 去拉低 <code>Q̅</code>。</p>
+<p>所以寫入時是：</p>
+<blockquote>
+<p>外面的 <code>BL/BL̅</code> 進來「硬改」裡面的 <code>Q/Q̅</code>。</p>
+</blockquote>
+<p>但不要說「<code>BL</code> 電壓比 <code>GND</code> 大，所以一定壓過」。<br />
+比較正確是：</p>
+<blockquote>
+<p>寫入電路夠強，所以可以暫時壓過原本 cell 裡面維持資料的力量。</p>
+</blockquote>
+<p>也就是：</p>
+<blockquote>
+<p>不是只比電壓大小，而是比誰比較有力。</p>
+</blockquote>
+<hr />
+<h4 id="4-讀取資料時">4. 讀取資料時<a class="headerlink" href="#4-讀取資料時" title="Permanent link"></a></h4>
+<p>讀取跟寫入剛好反過來。</p>
+<p>寫入是：</p>
+<blockquote>
+<p><code>BL/BL̅</code> 改 <code>Q/Q̅</code></p>
+</blockquote>
+<p>讀取是：</p>
+<blockquote>
+<p><code>Q/Q̅</code> 影響 <code>BL/BL̅</code></p>
+</blockquote>
+<p>讀取前，會先把兩邊都拉高：</p>
+<p><code>BL = 1</code><br />
+<code>BL̅ = 1</code></p>
+<p>然後：</p>
+<p><code>WL = 1</code></p>
+<p>這時 <code>M5/M6</code> 打開，cell 連到 <code>BL/BL̅</code>。</p>
+<p>如果某一邊裡面存的是 <code>0</code>，那一邊就會有路徑通到 <code>GND</code>，所以那條 bitline 會被稍微拉低。</p>
+<p>例如：</p>
+<p>如果 <code>Q = 0</code>，那 <code>BL</code> 那邊會被稍微拉低。<br />
+如果 <code>Q̅ = 0</code>，那 <code>BL̅</code> 那邊會被稍微拉低。</p>
+<p>所以讀取時可以口語化說：</p>
+<blockquote>
+<p>兩邊一開始都拉成 <code>1</code>，然後看哪一邊掉比較多。掉比較多的那邊，就是原本存 <code>0</code> 的那邊。</p>
+</blockquote>
+<hr />
+<h4 id="5-最短總結">5. 最短總結<a class="headerlink" href="#5-最短總結" title="Permanent link"></a></h4>
+<p>維持資料：</p>
+<blockquote>
+<p><code>Q</code> 和 <code>Q̅</code> 一邊被 <code>GND</code> 拉住，一邊被 <code>VDD</code> 拉住，兩邊互相鎖住，所以資料不會自己變。</p>
+</blockquote>
+<p>寫入資料：</p>
+<blockquote>
+<p><code>WL = 1</code> 打開 <code>M5/M6</code>，讓 <code>BL/BL̅</code> 接進來。<code>BL/BL̅</code> 夠強時，就能把原本的 <code>Q/Q̅</code> 改掉。</p>
+</blockquote>
+<p>讀取資料：</p>
+<blockquote>
+<p>先把 <code>BL</code> 和 <code>BL̅</code> 都拉成 <code>1</code>，再打開 <code>WL</code>。哪一邊原本接到 <code>0</code>，哪一邊就會被 <code>GND</code> 稍微拉低。最後看哪邊掉比較多，就知道資料是 <code>0</code> 還是 <code>1</code>。</p>
+</blockquote>
+<p>最口語一句：</p>
+<blockquote>
+<p><strong>維持是自己鎖住；寫入是外面硬改裡面；讀取是裡面讓外面其中一邊稍微掉下來。</strong></p>
+</blockquote>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button
+  type="button"
+  class="peicd-scroll-top md-icon"
+  data-peicd-scroll-top
+  aria-label="Back to top"
+  title="回到頂部"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+</button>
+        
+      </main>
+      
+  
+        
+
+<footer class="md-footer">
+  
+    <nav
+      class="md-footer__inner md-grid"
+      aria-label="footer.title"
+    >
+      
+        <a
+          href="%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.2.html"
+          class="md-footer__link md-footer__link--prev"
+          rel="prev"
+        >
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              期末考複習 ch4.2
+            </div>
+          </div>
+        </a>
+      
+      
+        <a
+          href="%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch6-Lab.html"
+          class="md-footer__link md-footer__link--next"
+          rel="next"
+        >
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              期末考複習 ch6 Lab
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+        with emoji by
+        <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">
+          Twemoji
+        </a>
+      </div>
+      
+<div class="md-social">
+  
+</div>
+    </div>
+  </div>
+</footer>
+      
+  <nav class="peicd-section-jump" data-peicd-section-jump aria-label="章節快速跳轉" hidden>
+  <button type="button" data-peicd-section-direction="up" aria-label="上一個 H2" title="上一個二級標題" disabled>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  </button>
+  <button type="button" data-peicd-section-direction="down" aria-label="下一個 H2" title="下一個二級標題" disabled>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></svg>
+  </button>
+</nav>
+<button
+  type="button"
+  class="peicd-scroll-bottom md-icon is-hidden"
+  data-peicd-scroll-bottom
+  aria-label="Back to bottom"
+  hidden
+>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></svg>
+  <span class="peicd-scroll-bottom__label">Back to bottom</span>
+</button>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.prune", "navigation.indexes", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tabs", "navigation.top", "announce.dismiss", "content.tabs.link", "search.share", "content.lazy", "content.code.copy", "content.code.annotations", "content.action.edit", "content.action.view", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+  <script src="../../../assets/pymdownx-extras/search-lazy-guard.js?v=20261118-logic-1"></script>
+  <script id="__peicd_eager_routes" type="application/json">[]</script>
+  <script>/* Must run before Material reads __config. Content stays in the initial HTML. */
+(function () {
+  "use strict";
+  const config = document.getElementById("__config");
+  let eagerBoot = false, lazyActive = false;
+  const eagerRoutes = new Set();
+  try {
+    JSON.parse(document.getElementById("__peicd_eager_routes")?.textContent || "[]")
+      .forEach(url => eagerRoutes.add(new URL(url, document.baseURI).pathname));
+  } catch (_) { /* A missing optional manifest must not block the page. */ }
+  // Material 9.7.1 warns that lazy annotations cannot resolve initial anchors.
+  // Keep those pages, and direct code/annotation deep links, on its eager path.
+  const anchoredCode = /^#(?:__code|__codelineno|annotation)/.test(location.hash);
+  if (config) {
+    try {
+      const data = JSON.parse(config.textContent), features = data.features || [];
+      lazyActive = features.includes("content.lazy");
+      const nativeSelection = features.includes("content.code.select") || features.includes("content.code.annotate");
+      if (anchoredCode || nativeSelection || document.querySelector(".highlight.annotate, .codehilite.annotate, .highlight.select, .codehilite.select, .md-annotation")) {
+        eagerBoot = features.includes("content.lazy");
+        data.features = features.filter(name => name !== "content.lazy");
+        config.textContent = JSON.stringify(data);
+      }
+    } catch (_) { /* Material retains responsibility for configuration errors. */ }
+  }
+
+  let navigation = null, alignmentFrame = 0, lastRoot = null, lastPath = null, restoredURL = null;
+  const hitKey = "peicd-pending-hit";
+  try {
+    const pending = JSON.parse(sessionStorage.getItem(hitKey));
+    if (pending?.href === location.href) window.__PEICD_SEARCH_TARGET__ = pending;
+    sessionStorage.removeItem(hitKey);
+  } catch (_) { /* Storage may be disabled. */ }
+  const pathKey = () => location.pathname + location.search;
+  function cancelNavigation() {
+    navigation?.observer?.disconnect();
+    navigation = null; restoredURL = null;
+    if (alignmentFrame) cancelAnimationFrame(alignmentFrame);
+    alignmentFrame = 0;
+  }
+  function alignNavigation() {
+    if (alignmentFrame) cancelAnimationFrame(alignmentFrame);
+    alignmentFrame = 0;
+    const current = navigation;
+    if (!current?.root?.isConnected || !current.target?.isConnected) return;
+    const offset = (document.querySelector(".md-header")?.offsetHeight || 56) + 12;
+    const delta = (current.target.getClientRects()[0]?.top ?? current.target.getBoundingClientRect().top) - offset;
+    // No polling, animation or scroll lock: only react to real layout changes.
+    if (Math.abs(delta) > 1.5) window.scrollTo({ top: Math.max(0, scrollY + delta), behavior: "instant" });
+  }
+  function requestAlignment() {
+    if (navigation?.root?.isConnected && !alignmentFrame) alignmentFrame = requestAnimationFrame(alignNavigation);
+  }
+  function bindNavigation(root) {
+    if (!navigation || navigation.path !== pathKey()) return false;
+    if (navigation.replaceRoot && root === navigation.sourceRoot) return false;
+    const target = navigation.hash ? revealHash(navigation.hash) : root;
+    if (!target || !root?.contains(target)) { cancelNavigation(); return false; }
+    navigation.observer?.disconnect();
+    const landing = window.__PEICD_SEARCH_TARGET__;
+    if (landing?.path === location.pathname && landing.hash === navigation.hash) {
+      navigation.hit = highlightLanding(root, target, landing);
+      window.__PEICD_SEARCH_TARGET__ = null;
+      try { sessionStorage.removeItem(hitKey); } catch (_) {}
+    }
+    navigation.root = root; navigation.target = navigation.hit?.isConnected ? navigation.hit : target;
+    navigation.sourceRoot = null; navigation.replaceRoot = false; // Release the detached previous article.
+    if ("ResizeObserver" in window) {
+      // ResizeObserver is already batched before paint. Correct here rather than
+      // one frame later; scrolling does not resize the observed article.
+      navigation.observer = new ResizeObserver(alignNavigation);
+      navigation.observer.observe(root);
+    }
+    requestAlignment();
+    return true;
+  }
+  function beginNavigation(url) {
+    cancelNavigation();
+    if (!url.hash && window.__PEICD_SEARCH_TARGET__?.href !== url.href) return false;
+    const root = document.querySelector(".md-content__inner");
+    navigation = { path: url.pathname + url.search, hash: url.hash, sourceRoot: root,
+      replaceRoot: url.pathname !== location.pathname, root: null, target: null };
+    if (!navigation.replaceRoot) return bindNavigation(root);
+    return true;
+  }
+  window.__PEICD_PAGE_UX__ = {
+    navigateToHash(hash) {
+      if (restoredURL === location.href) return false;
+      const url = new URL(location.href); url.hash = hash;
+      const bound = navigation?.path === pathKey() && navigation.hash === url.hash
+        ? bindNavigation(document.querySelector(".md-content__inner")) : beginNavigation(url);
+      return bound;
+    },
+    isAnchoring: () => Boolean(navigation || restoredURL === location.href),
+    isRestoring: () => restoredURL === location.href
+  };
+  function userScrollIntent(event) {
+    if (event.target?.closest?.(".md-sidebar,.md-search,[role='dialog']")) return;
+    cancelNavigation();
+  }
+  function openSearch() {
+    const toggle = document.getElementById("__search");
+    const input = document.querySelector('[data-md-component="search-query"]');
+    if (!toggle || !input) return;
+    if (!toggle.checked) toggle.click();
+    input.focus({ preventScroll: true });
+  }
+  // Skip the visually hidden header on the homepage without breaking explicit
+  // focus from shortcuts, shared queries or a search-history restoration.
+  const savedTabs = new Map();
+  function searchTabs() {
+    if (document.querySelector("[data-library-search]") && !document.getElementById("__search")?.checked) {
+      for (const node of document.querySelectorAll(".md-search :is(input,a[href],button,select,[tabindex],.md-search__scrollwrap)")) {
+        if (!savedTabs.has(node)) savedTabs.set(node, node.getAttribute("tabindex"));
+        node.tabIndex = -1;
+      }
+    } else {
+      for (const [node,value] of savedTabs) {
+        if (value === null) node.removeAttribute("tabindex");
+        else node.setAttribute("tabindex", value);
+      }
+      savedTabs.clear();
+    }
+  }
+  document.addEventListener("change", event => { if (event.target.id === "__search") searchTabs(); });
+  document.addEventListener("click", event => {
+    if (event.target.closest?.("[data-library-search]")) openSearch();
+    const focus = event.target.closest?.(".reading-focus");
+    if (focus) {
+      const active = document.documentElement.classList.toggle("reading-focused");
+      focus.setAttribute("aria-pressed", String(active));
+    }
+  });
+  window.addEventListener("wheel", userScrollIntent, { capture: true, passive: true });
+  window.addEventListener("touchmove", userScrollIntent, { capture: true, passive: true });
+  window.addEventListener("pointerdown", userScrollIntent, { capture: true, passive: true });
+  window.addEventListener("keydown", event => {
+    if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) return;
+    if (event.target?.closest?.("input,textarea,select,[contenteditable='true']")) return;
+    userScrollIntent(event);
+  }, true);
+  window.addEventListener("popstate", () => {
+    cancelNavigation();
+    if (typeof history.state?.y === "number") {
+      restoredURL = location.href;
+      // Math-local history can be ahead of Material's deduplicated location$.
+      if (lastRoot?.isConnected && lastPath === pathKey()) window.scrollTo({ top: history.state.y, behavior: "instant" });
+    }
+  }, true);
+  for (const name of ["resize", "peicd:math-rendered", "peicd:mermaid-updated"]) window.addEventListener(name, requestAlignment);
+  document.addEventListener("load", event => { if (event.target?.tagName === "IMG") requestAlignment(); }, true);
+  document.fonts?.addEventListener("loadingdone", requestAlignment);
+
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.target || link.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(link.href, location.href); } catch (_) { return; }
+    if (url.origin !== location.origin) return;
+    if (link.classList.contains("peicd-danger-link")) { cancelNavigation(); return; }
+    if (link.closest('[data-md-component="search-result"]')) {
+      window.dispatchEvent(new CustomEvent("peicd:search-select", { detail: url.href }));
+      // Run before document-capture Math anchors can stop Material's close listener.
+      const hit = link.querySelector("mark");
+      window.__PEICD_SEARCH_TARGET__ = { href: url.href, path: url.pathname, hash: url.hash,
+        needle: hit?.textContent || "", bodyHit: Boolean(hit?.closest(".md-search-result__teaser")) };
+      try { sessionStorage.setItem(hitKey, JSON.stringify(window.__PEICD_SEARCH_TARGET__)); } catch (_) {}
+      const toggle = document.getElementById("__search");
+      if (toggle?.checked) { toggle.checked = false; toggle.dispatchEvent(new Event("change", { bubbles: true })); }
+      if (document.activeElement?.closest?.('[data-md-component="search"]')) document.activeElement.blur();
+    }
+    beginNavigation(url);
+    const codeHash = /^#(?:__code|__codelineno|annotation)/.test(url.hash);
+    if (codeHash && url.pathname === location.pathname && lazyActive && !eagerBoot) {
+      // Numeric code ids are assigned at mount time. Reload conservatively for
+      // a legacy deep link instead of sending it to a different lazy block.
+      event.preventDefault(); event.stopPropagation();
+      history.replaceState(history.state, "", url.href); location.reload(); return;
+    }
+    if (codeHash || eagerRoutes.has(url.pathname) || (eagerBoot && url.pathname !== location.pathname)) {
+      link.target = "_self"; // Material 9.7.1 respects explicit targets; normal pages stay instant.
+    }
+  }, true);
+
+  function revealHash(hash = location.hash) {
+    let target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch (_) { return; }
+    if (target) revealElement(target);
+    return target;
+  }
+  function revealElement(target) {
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === "DETAILS" && !parent.open) parent.open = true;
+      if (parent.classList.contains("tabbed-block")) {
+        const set = parent.closest(".tabbed-set"), blocks = set?.querySelector(".tabbed-content");
+        const index = blocks ? Array.from(blocks.children).indexOf(parent) : -1;
+        const input = index >= 0 ? set.querySelectorAll(":scope > input")[index] : null;
+        if (input && !input.checked) { input.checked = true; input.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+    }
+  }
+  function highlightLanding(root, heading, landing) {
+    // Take the term from the clicked result. OR alternatives and excluded words
+    // that did not produce this snippet must not determine the landing.
+    const normalize = value => value.normalize("NFKC").toLowerCase().replace(/[\u200b\ufeff]/g, "").replace(/\s+/gu, " ");
+    const needle = normalize(landing.needle ?? landing.query ?? "").trim();
+    root.querySelectorAll("mark.peicd-search-hit").forEach(mark => mark.replaceWith(...mark.childNodes));
+    if (!needle) return null;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    walker.currentNode = heading;
+    const level = /^H[1-6]$/.test(heading.tagName) ? Number(heading.tagName[1]) : 0;
+    let block = null, nodes = [];
+    function markBlock() {
+      if (!nodes.length || !normalize(nodes.map(node => node.data).join("")).includes(needle)) return null;
+      // Map normalized characters back to the original UTF-16 offsets. This
+      // preserves emphasis, links, full-width glyphs and split inline phrases.
+      let text = "";
+      const positions = [];
+      for (const node of nodes) {
+        let start = 0;
+        for (const char of node.data) {
+          const value = normalize(char);
+          const end = start + char.length;
+          if (value && !(value === " " && text.endsWith(" "))) {
+            text += value;
+            for (let i = 0; i < value.length; i++) positions.push({ node, start, end });
+          }
+          start = end;
+        }
+      }
+      const at = text.indexOf(needle);
+      if (at < 0) return null;
+      const spans = new Map();
+      for (const pos of positions.slice(at, at + needle.length)) {
+        const span = spans.get(pos.node);
+        if (span) span.end = pos.end; else spans.set(pos.node, { start: pos.start, end: pos.end });
+      }
+      let first;
+      for (const [node, span] of spans) {
+        const math = node.parentElement.closest(".arithmatex, mjx-container");
+        if (math) { first ||= math.closest(".arithmatex") || math; continue; }
+        const range = document.createRange();
+        range.setStart(node, span.start); range.setEnd(node, span.end);
+        const mark = document.createElement("mark"); mark.className = "peicd-search-hit";
+        range.surroundContents(mark); first ||= mark;
+      }
+      if (first) revealElement(first);
+      return first;
+    }
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      const title = parent.closest("h1,h2,h3,h4,h5,h6");
+      if (level && title && title !== heading && Number(title.tagName[1]) <= level) break;
+      if ((landing.bodyHit && title === heading) || parent.closest("script,style,button,.headerlink,.peicd-folder-pathbar,.md-code__nav")) continue;
+      const nextBlock = parent.closest("p,li,td,th,dt,dd,pre,h1,h2,h3,h4,h5,h6,summary") || parent;
+      if (nextBlock !== block) {
+        const hit = markBlock();
+        if (hit) return hit;
+        nodes = []; block = nextBlock;
+      }
+      nodes.push(node);
+    }
+    return markBlock();
+  }
+  function onPage() {
+    searchTabs();
+    const root = document.querySelector(".md-content__inner");
+    document.querySelector(".reading-focus")?.setAttribute("aria-pressed",
+      String(document.documentElement.classList.contains("reading-focused")));
+    if (navigation) bindNavigation(root);
+    else if (root !== lastRoot && (location.hash || window.__PEICD_SEARCH_TARGET__) && restoredURL !== location.href) beginNavigation(new URL(location.href));
+    lastRoot = root; lastPath = pathKey();
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    onPage();
+    window.document$?.subscribe(onPage);
+  }, { once: true });
+  window.addEventListener("hashchange", () => {
+    if (lazyActive && !eagerBoot && /^#(?:__code|__codelineno|annotation)/.test(location.hash)) {
+      location.reload(); return;
+    }
+    if (restoredURL === location.href) return;
+    window.__PEICD_PAGE_UX__.navigateToHash(location.hash);
+  });
+})();</script>
+  
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261227"></script>
+      
+    
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261227"></script>
+
+  </body>
+</html>

@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>硬體描述語言｜考古題題目與答案</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --text: #1b1f24;
+  --muted: #5f6b76;
+  --line: #d9dee5;
+  --accent: #335d92;
+  --accent-2: #eaf1fb;
+  --answer: #f4f8f4;
+  --warn-bg: #fff6dd;
+  --warn-text: #6a4b00;
+  --code-bg: #101418;
+  --code-text: #e6edf3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --panel: #171a20;
+    --text: #e8edf2;
+    --muted: #aab4bf;
+    --line: #323944;
+    --accent: #8db7ea;
+    --accent-2: #172536;
+    --answer: #172219;
+    --warn-bg: #332a10;
+    --warn-text: #f2d77b;
+    --code-bg: #090b0e;
+    --code-text: #e6edf3;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+header {
+  background: linear-gradient(135deg, #203b5f, #335d92);
+  color: white;
+  padding: 2.25rem 1.25rem 1.75rem;
+}
+header .wrap, main, footer { max-width: 1120px; margin: auto; }
+h1 { margin: 0 0 .4rem; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.subtitle { opacity: .9; margin: 0; }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.15rem;
+}
+button, .button {
+  appearance: none; border: 1px solid rgba(255,255,255,.45); color: white;
+  background: rgba(255,255,255,.10); padding: .55rem .8rem; border-radius: .5rem;
+  cursor: pointer; font: inherit; text-decoration: none;
+}
+main { padding: 1.25rem; }
+nav.toc, .card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: .75rem;
+  padding: 1rem 1.1rem; margin: 1rem 0;
+}
+nav.toc ul { columns: 2; padding-left: 1.2rem; }
+@media (max-width: 700px) { nav.toc ul { columns: 1; } }
+section.exam { margin-top: 2.25rem; }
+section.exam > h2 { border-bottom: 3px solid var(--accent); padding-bottom: .4rem; }
+.question {
+  background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+  border-radius: .6rem; margin: 1.1rem 0; overflow: hidden;
+}
+.question > .qhead { padding: .9rem 1rem .45rem; }
+.question h3 { margin: 0; font-size: 1.12rem; }
+.qbody { padding: 0 1rem .8rem; }
+.subq { margin: .65rem 0; }
+details.answer { border-top: 1px solid var(--line); background: var(--answer); }
+details.answer > summary {
+  cursor: pointer; font-weight: 700; padding: .75rem 1rem; color: var(--accent);
+}
+.answer-body { padding: 0 1rem 1rem; }
+.note, .warning {
+  border-radius: .5rem; padding: .7rem .85rem; margin: .7rem 0;
+}
+.note { background: var(--accent-2); }
+.warning { background: var(--warn-bg); color: var(--warn-text); }
+code, pre { font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace; }
+pre {
+  background: var(--code-bg); color: var(--code-text); padding: .9rem 1rem; border-radius: .55rem;
+  overflow-x: auto; font-size: .92rem; line-height: 1.5;
+}
+.inline-code { font-family: "Cascadia Mono", "Consolas", monospace; background: var(--accent-2); padding: .08rem .3rem; border-radius: .25rem; }
+.score { display: inline-block; font-size: .82rem; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: .1rem .5rem; margin-left: .5rem; }
+.diagram { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; margin: .8rem 0; }
+.block { border: 2px solid var(--muted); border-radius: .35rem; padding: .45rem .7rem; background: var(--panel); min-width: 58px; text-align: center; font-family: "Cascadia Mono", monospace; }
+.arrow { font-size: 1.4rem; color: var(--muted); }
+.small { color: var(--muted); font-size: .9rem; }
+.source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.source-card { background: var(--panel); border: 1px solid var(--line); border-radius: .65rem; padding: .7rem; }
+.source-card img { width: 100%; height: auto; border-radius: .4rem; display: block; }
+.source-card figcaption { margin-top: .5rem; font-size: .9rem; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+th, td { border: 1px solid var(--line); padding: .5rem .6rem; vertical-align: top; }
+th { background: var(--accent-2); }
+del { text-decoration-thickness: 2px; }
+footer { padding: 2rem 1.25rem 3rem; color: var(--muted); font-size: .9rem; }
+@media print {
+  header { background: white !important; color: black; border-bottom: 2px solid #444; }
+  .toolbar { display: none; }
+  body { background: white; color: black; }
+  .question, .card, nav.toc { break-inside: avoid; border-color: #bbb; }
+  details.answer { display: block; }
+  details.answer > summary { list-style: none; }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer .answer-body { display: block !important; }
+  pre { white-space: pre-wrap; }
+}
+
+h4 { font-size:1.08rem; margin:1.6rem 0 .65rem; color:var(--accent); }
+.answer-body > h4:first-child { margin-top:.5rem; }
+.answer-body p { margin:.7rem 0; }
+.answer-body code:not(pre code), .qbody code:not(pre code) { background:var(--accent-2); padding:.08rem .24rem; border-radius:3px; overflow-wrap:anywhere; }
+.technical-figure { margin:1.1rem 0; border:1px solid var(--line); border-radius:.55rem; background:var(--panel); overflow:hidden; }
+.svg-scroll { overflow-x:auto; padding:.4rem .2rem; }
+.technical-figure svg { display:block; width:100%; min-width:760px; height:auto; font-family:system-ui,"Segoe UI","Noto Sans TC",sans-serif; }
+.technical-figure svg text { fill:var(--text); }
+.technical-figure .node { fill:var(--panel); stroke:var(--muted); stroke-width:2; }
+.technical-figure .wire { stroke:var(--accent); stroke-width:2; fill:none; }
+.technical-figure .arrow-fill,.technical-figure .junction { fill:var(--accent); }
+.technical-figure .bit-on { fill:var(--accent-2); stroke:var(--accent); stroke-width:2; }
+.technical-figure .grid-line { stroke:var(--line); stroke-width:1; stroke-dasharray:4 4; fill:none; }
+.technical-figure .wave-path { stroke:var(--accent); stroke-width:2.7; fill:none; }
+.technical-figure .reset-zone { fill:var(--warn-bg); }
+.technical-figure figcaption { font-size:.93rem; padding:.7rem .9rem; border-top:1px solid var(--line); color:var(--muted); }
+.table-scroll { overflow-x:auto; }
+.table-scroll table { min-width:540px; }
+.calculation { background:var(--accent-2); color:var(--text); }
+.source-card figcaption { overflow-wrap:anywhere; }
+nav.toc a { color:var(--accent); }
+.source-card:target { outline:3px solid var(--accent); }
+.references { font-size:.93rem; }
+.references a { color:var(--accent); overflow-wrap:anywhere; }
+.verification { background:var(--panel); border:1px solid var(--line); border-radius:.55rem; padding:1rem; }
+.verification summary { cursor:pointer; color:var(--accent); font-weight:700; }
+footer p { max-width:100%; }
+@media (max-width:700px) {
+ main { padding:.75rem; }
+ .qhead,.qbody,.answer-body { overflow-wrap:anywhere; }
+ .technical-figure figcaption { font-size:.88rem; }
+ pre { font-size:.84rem; }
+}
+@media print {
+ .technical-figure { break-inside:avoid; }
+ .technical-figure svg { min-width:0; }
+ .table-scroll { overflow:visible; }
+ .table-scroll table { min-width:0; }
+ .technical-figure svg text { fill:black; }
+ .technical-figure .wire,.technical-figure .wave-path { stroke:#243f5d; }
+ .technical-figure .node { fill:white; stroke:#444; }
+ .technical-figure .arrow-fill,.technical-figure .junction { fill:#243f5d; }
+ .technical-figure .bit-on,.technical-figure .reset-zone { fill:#eceff4; }
+ .verification { break-inside:avoid; }
+ .source-card { break-inside:avoid; }
+}
+
+/* Separate the requested response from study-only explanation. */
+:root {
+  --exam-bg: #eef7ef;
+  --exam-border: #87b59b;
+  --exam-ink: #205a3b;
+  --study-bg: #eef4fd;
+  --study-border: #9ab5da;
+  --study-ink: #2f527f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --exam-bg: #142b20;
+    --exam-border: #497b5d;
+    --exam-ink: #ade2bb;
+    --study-bg: #17273c;
+    --study-border: #54729a;
+    --study-ink: #b6d1f3;
+  }
+}
+details.answer { background: var(--panel); }
+details.answer > summary { background: var(--accent-2); }
+.answer-body { padding-top: .25rem; }
+.answer-unit { margin-top: 1.5rem; }
+.answer-unit > h4 { margin: 0 0 .65rem; scroll-margin-top: 1rem; }
+.exam-answer {
+  border: 1px solid var(--exam-border);
+  border-left: 5px solid var(--exam-ink);
+  border-radius: .55rem;
+  background: var(--exam-bg);
+  padding: .85rem 1rem 1rem;
+}
+.zone-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem .8rem; }
+.zone-title { color:var(--exam-ink); font-size:1.05rem; letter-spacing:.06em; }
+.zone-kind { color:var(--exam-ink); font-size:.9rem; }
+.exam-content > :last-child { margin-bottom:0; }
+.exam-content pre { margin:.7rem 0 0; }
+.exam-condition { font-size:.94rem; }
+.final-result { font-size:1.07rem; }
+.learning-note {
+  margin-top:.65rem;
+  border:1px solid var(--study-border);
+  border-left:4px solid var(--study-border);
+  border-radius:.5rem;
+  background:var(--study-bg);
+}
+.learning-note > summary { padding:.75rem 1rem; color:var(--study-ink); cursor:pointer; }
+.learning-note > summary strong { margin-right:.75rem; }
+.learning-hint { font-size:.9rem; }
+.learning-note[open] > summary { border-bottom:1px solid var(--study-border); }
+.learning-body { padding:.3rem 1rem 1rem; }
+.learning-body > :last-child { margin-bottom:0; }
+.learning-context { font-weight:600; }
+.reading-key { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin:1rem 0; }
+.reading-key > div { padding:.8rem 1rem; border-radius:.5rem; border:1px solid; }
+.reading-key .exam-key { background:var(--exam-bg); border-color:var(--exam-border); }
+.reading-key .study-key { background:var(--study-bg); border-color:var(--study-border); }
+.exam-key strong { color:var(--exam-ink); }
+.study-key strong { color:var(--study-ink); }
+.reading-key p { margin:.3rem 0 0; font-size:.94rem; }
+.scope-card .reading-caution { margin:.5rem 0; }
+button:focus-visible,summary:focus-visible,a:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.exam-result table { min-width:380px; }
+@media (max-width:700px) {
+  .reading-key { grid-template-columns:1fr; }
+  .exam-answer { padding:.75rem; }
+  .learning-note > summary { padding:.7rem .75rem; }
+  .learning-hint { display:block; margin:.25rem 0 0 1.05rem; font-size:.84rem; }
+  .learning-body { padding:.25rem .75rem .8rem; }
+  .zone-title { font-size:1rem; }
+}
+@media print {
+  .exam-answer, .learning-note, .reading-key > div { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .exam-answer { color:#111; background:#eef7ef; border-color:#648d73; }
+  .zone-title,.zone-kind { color:#205a3b; }
+  .learning-note { background:#eef4fd; border-color:#8ca7cc; color:#111; }
+  .learning-note > summary { color:#2f527f; }
+  .learning-note:not([open]) { display:none !important; }
+  .learning-note[open] > .learning-body { display:block !important; }
+  .answer-unit > h4,.zone-heading { break-after:avoid; }
+  .exam-answer pre { white-space:pre-wrap; }
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>硬體描述語言｜考古題題目與答案</h1>
+<p class="subtitle">考古題 A、B 全題參考解答｜34 小題｜考試作答／學習講解分區｜v0.0.3</p>
+<div class="toolbar">
+<button onclick="setAll(true)" type="button">展開全部答案</button>
+<button onclick="setAll(false)" type="button">收合全部答案</button>
+<button aria-pressed="false" id="toggle-learning" onclick="toggleLearning()" type="button">展開全部講解</button><a class="button" href="#sources">查看題目來源</a>
+</div>
+</div>
+</header>
+<main>
+<div class="card scope-card"><strong>閱讀方式：綠色作答，藍色講解</strong>
+<div aria-label="答案與講解的閱讀圖例" class="reading-key"><div class="exam-key"><strong>考試作答｜題目要求的內容</strong><p>程式、結果、指定圖形，以及題目要求的功能說明，都放在這一區。</p></div><div class="study-key"><strong>學習講解｜理解用，不必照抄</strong><p>推導過程、逐拍示例、補充圖與提醒，另外收合；需要時再展開。</p></div></div><p class="reading-caution">題目若要求「說明功能」或「畫圖」，仍須作答；這些內容已保留在綠色區。程式中的教學註解不必逐字照抄。</p><p>本頁收錄考古題和整理後的參考解答。解答依題目推導，教師未公布的評分細節請以課堂說明為準。</p>
+<p>程式採 <b>Verilog-2001/2005</b> 寫法；各小題為獨立單元，重複的 dataflow／structural／behavioral／FA 模組名稱不可全部貼進同一次編譯。未指定 signed 的算術按 Unsigned 解讀；保留題目要求的輸出位寬。題面筆誤、必要介面假設及 A-5.4 的 Clock-gating 時序前提均就地標示。</p>
+<p class="small">預設展開考試作答、收合學習講解；上方按鈕可批次切換。列印時會展開各題答案，講解則依目前展開狀態保留。所有圖面、樣式與腳本仍內嵌，離線閱讀不需載入外部程式庫。</p></div>
+<nav class="toc">
+<strong>目錄</strong>
+<ul>
+<li><a href="#set-a">考古題 A：第 1–6 題＋答案</a></li>
+<li><a href="#a-q1">A-1 三種 Modeling：16-bit Adder</a></li>
+<li><a href="#a-q2">A-2 三種 Modeling：2-to-1 MUX</a></li>
+<li><a href="#a-q3">A-3 三種 Modeling：4-to-1 MUX</a></li>
+<li><a href="#a-q4">A-4 Flip-Flop</a></li>
+<li><a href="#a-q5">A-5 Clock-Gating</a></li>
+<li><a href="#a-q6">A-6 Blocking / Non-blocking / Shift Register</a></li>
+<li><a href="#set-b">考古題 B：第 1–8 題＋答案</a></li>
+<li><a href="#b-q1">B-1 Unsigned and Signed</a></li>
+<li><a href="#b-q2">B-2 Logical / Arithmetic Shift</a></li>
+<li><a href="#b-q3">B-3 Pipelined MAD</a></li>
+<li><a href="#b-q4">B-4 Clock-Gating Circuit</a></li>
+<li><a href="#b-q5">B-5 Ripple Carry Adder</a></li>
+<li><a href="#b-q6">B-6 Shift Registers</a></li>
+<li><a href="#b-q7">B-7 Dot Product</a></li>
+<li><a href="#b-q8">B-8 Verilog Code Tracing</a></li>
+<li><a href="#sources">題目來源</a></li>
+</ul>
+</nav>
+<section class="exam" id="set-a">
+<h2>1. 考古題 A：第 1–6 題＋參考答案</h2>
+<article class="question" id="a-q1">
+<div class="qhead"><h3>1. (15%) Different Modeling Methods — 16-bit Adder</h3></div>
+<div class="qbody">
+<p>Use different modeling methods (dataflow, structural, behavioral) to describe a 16-bit adder with 16-bit inputs named <span class="inline-code">a</span>, <span class="inline-code">b</span>, 1-bit carry-input named <span class="inline-code">ci</span>, 16-bit output <span class="inline-code">s</span>, and 1-bit carry-out <span class="inline-code">co</span>. Use parameter <span class="inline-code">n</span> for the bit-width of <span class="inline-code">a</span>, <span class="inline-code">b</span>, <span class="inline-code">s</span> to make the code more flexible. Write a complete Verilog code.</p>
+<div class="subq"><b>1.1</b> Use dataflow modeling method to describe the adder.</div>
+<div class="subq"><b>1.2</b> Use structural modeling method to describe the adder assuming full-adder module named <span class="inline-code">FA(cout, sum, x, y, cin)</span> is available.</div>
+<div class="subq"><b>1.3</b> Use behavioral modeling method to describe the adder.</div>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-a-1-1" class="answer-unit"><h4 id="ans-a-1-1">A-1.1　Dataflow（資料流建模）</h4><div aria-labelledby="ans-a-1-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-1-1-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a11"><code>module dataflow #(parameter n = 16)
+(
+    input  [n-1:0] a, b,
+    input          ci,
+    output [n-1:0] s,
+    output         co
+);
+    assign {co, s} = {1'b0, a} + {1'b0, b} + ci;
+endmodule</code></pre></div></div><details class="learning-note" id="ans-a-1-1-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p><code>{co, s}</code> 共 n+1 bits。將 a、b 明確補成 n+1 bits，保留最高位 Carry；n 須為正整數。原本的 <code>assign {co,s}=a+b+ci;</code> 在此賦值脈絡下也可保留 Carry。</p></div></details></section><section aria-labelledby="ans-a-1-2" class="answer-unit"><h4 id="ans-a-1-2">A-1.2　Structural（結構建模）</h4><div aria-labelledby="ans-a-1-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-1-2-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a12"><code>module structural #(parameter n = 16)
+(
+    input  [n-1:0] a, b,
+    input          ci,
+    output [n-1:0] s,
+    output         co
+);
+    wire [n:0] carry;
+    assign carry[0] = ci;
+    assign co = carry[n];
+
+    genvar i;
+    generate
+        for (i = 0; i &lt; n; i = i + 1) begin : FA_loop
+            FA u_fa(carry[i+1], s[i], a[i], b[i], carry[i]);
+        end
+    endgenerate
+endmodule</code></pre></div></div><details class="learning-note" id="ans-a-1-2-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p class="learning-context">FA 已由題目提供；以下定義僅供核對，不必在作答時重寫。</p><pre class="verilog" data-code-id="a12-given" data-original-code-id="a12"><code>// 題目已提供 FA；以下列出其介面與功能供核對。
+module FA(output cout, sum, input x, y, cin);
+    assign {cout, sum} = x + y + cin;
+endmodule</code></pre><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-a-rca" role="img" viewbox="0 0 1000 210" xmlns="http://www.w3.org/2000/svg"><title id="title-a-rca">Ripple Carry Adder：Carry 由低位元串向高位元</title><defs><marker id="arrow-a-rca" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><rect class="node" height="80" rx="5" width="140" x="140" y="60"></rect><text class="" font-size="17" text-anchor="middle" x="210.0" y="106.0">FA 0</text><rect class="node" height="80" rx="5" width="140" x="360" y="60"></rect><text class="" font-size="17" text-anchor="middle" x="430.0" y="106.0">FA 1</text><rect class="node" height="80" rx="5" width="140" x="760" y="60"></rect><text class="" font-size="17" text-anchor="middle" x="830.0" y="106.0">FA n−1</text><text class="" font-size="17" text-anchor="middle" x="40" y="105">ci / Cin</text><path class="wire" d="M90,100 H140" marker-end="url(#arrow-a-rca)"></path><path class="wire" d="M280,100 H360" marker-end="url(#arrow-a-rca)"></path><text class="" font-size="15" text-anchor="middle" x="320" y="88">c[1]</text><path class="wire" d="M500,100 H580" marker-end="url(#arrow-a-rca)"></path><text class="" font-size="26" text-anchor="middle" x="635" y="107">···</text><path class="wire" d="M690,100 H760" marker-end="url(#arrow-a-rca)"></path><path class="wire" d="M900,100 H958" marker-end="url(#arrow-a-rca)"></path><text class="" font-size="15" text-anchor="middle" x="947" y="78">co / Cout</text><text class="" font-size="16" text-anchor="middle" x="210" y="28">a[0], b[0]</text><path class="wire" d="M210,36 L210,60" marker-end="url(#arrow-a-rca)"></path><path class="wire" d="M210,140 L210,174" marker-end="url(#arrow-a-rca)"></path><text class="" font-size="16" text-anchor="middle" x="210" y="196">s[0]</text><text class="" font-size="16" text-anchor="middle" x="430" y="28">a[1], b[1]</text><path class="wire" d="M430,36 L430,60" marker-end="url(#arrow-a-rca)"></path><path class="wire" d="M430,140 L430,174" marker-end="url(#arrow-a-rca)"></path><text class="" font-size="16" text-anchor="middle" x="430" y="196">s[1]</text><text class="" font-size="16" text-anchor="middle" x="830" y="28">a[n−1], b[n−1]</text><path class="wire" d="M830,36 L830,60" marker-end="url(#arrow-a-rca)"></path><path class="wire" d="M830,140 L830,174" marker-end="url(#arrow-a-rca)"></path><text class="" font-size="16" text-anchor="middle" x="830" y="196">s[n−1]</text></svg></div><figcaption>每個方塊是一個 1-bit Full Adder。Carry 串接，Sum 從各級直接輸出；此圖沒有 Clock，也沒有暫存器。</figcaption></figure></div></details></section><section aria-labelledby="ans-a-1-3" class="answer-unit"><h4 id="ans-a-1-3">A-1.3　Behavioral（行為建模）</h4><div aria-labelledby="ans-a-1-3-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-1-3-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a13"><code>module behavioral #(parameter n = 16)
+(
+    input  [n-1:0] a, b,
+    input          ci,
+    output reg [n-1:0] s,
+    output reg         co
+);
+    always @(*) begin
+        {co, s} = {1'b0, a} + {1'b0, b} + ci;
+    end
+endmodule</code></pre></div></div><details class="learning-note" id="ans-a-1-3-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><div class="note">三種建模描述相同的加法功能。Dataflow 用 <code>assign</code>；Structural 用 Module Instantiation；Behavioral 在 <code>always @(*)</code> 中用 Blocking Assignment。<code>output reg</code> 是程序賦值所需的變數宣告，不代表一定有 FF。</div></div></details></section></div></details>
+</article>
+<article class="question" id="a-q2">
+<div class="qhead"><h3>2. (15%) Different Modeling Methods — 2-to-1 Multiplexer</h3></div>
+<div class="qbody">
+<p>Use different modeling methods (dataflow, structural, behavioral) to describe a two-to-one multiplexer with 1-bit inputs named <span class="inline-code">in0</span>, <span class="inline-code">in1</span>, 1-bit select signal <span class="inline-code">s</span>, and 1-bit output named <span class="inline-code">out</span> so that the output is <span class="inline-code">in1</span> when <span class="inline-code">s=1</span> and the output is <span class="inline-code">in0</span> when <span class="inline-code">s=0</span>. Write a complete Verilog code.</p>
+<div class="subq"><b>2.1</b> Dataflow using conditional operator.</div>
+<div class="subq"><b>2.2</b> Structural using Verilog built-in gate primitive <span class="inline-code">bufif1</span>. Hint: <span class="inline-code">bufif1 instance_name(out, in, control)</span>; <span class="inline-code">out=in</span> if <span class="inline-code">control=1</span>, otherwise <span class="inline-code">out=1'bz</span>.</div>
+<div class="subq"><b>2.3</b> Behavioral using <span class="inline-code">if ... else ...</span>.</div>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-a-2-1" class="answer-unit"><h4 id="ans-a-2-1">A-2.1　Dataflow：Conditional Operator（條件運算子）</h4><div aria-labelledby="ans-a-2-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-2-1-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a21"><code>module dataflow(input in0, in1, s, output out);
+    assign out = s ? in1 : in0;
+endmodule</code></pre></div></div></section><section aria-labelledby="ans-a-2-2" class="answer-unit"><h4 id="ans-a-2-2">A-2.2　Structural：兩個 bufif1 共接輸出</h4><div aria-labelledby="ans-a-2-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-2-2-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a22"><code>module structural(input in0, in1, s, output out);
+    bufif1 u0(out, in0, ~s);
+    bufif1 u1(out, in1,  s);
+endmodule</code></pre></div></div><details class="learning-note" id="ans-a-2-2-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><div class="table-scroll"><table><thead><tr><th>s</th><th>u0 對 out 的驅動</th><th>u1 對 out 的驅動</th><th>out</th></tr></thead><tbody><tr><td>0</td><td>in0</td><td>Z（高阻抗）</td><td>in0</td></tr><tr><td>1</td><td>Z（高阻抗）</td><td>in1</td><td>in1</td></tr></tbody></table></div><p><code>bufif1</code> 的順序是 <code>(out, in, control)</code>。兩個 Tri-state Buffer（高阻態緩衝器）並聯驅動同一個 net；正常 s=0/1 時只有一個啟用。Z 不是數值 0，而是該驅動器不驅動輸出。不能用程序式 <code>if</code> 依 out 的值來建立另一個實例。</p></div></details></section><section aria-labelledby="ans-a-2-3" class="answer-unit"><h4 id="ans-a-2-3">A-2.3　Behavioral：if ... else</h4><div aria-labelledby="ans-a-2-3-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-2-3-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a23"><code>module behavioral(input in0, in1, s, output reg out);
+    always @(*) begin
+        if (s)
+            out = in1;
+        else
+            out = in0;
+    end
+endmodule</code></pre></div></div><details class="learning-note" id="ans-a-2-3-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p>if 與 else 都賦值，因此不需要保存上一個 out。題目指定的選擇行為為 s=0 或 1；含 X/Z 的選擇訊號可能使三種建模有不同的四態模擬結果。</p></div></details></section></div></details>
+</article>
+<article class="question" id="a-q3">
+<div class="qhead"><h3>3. (15%) Different Modeling Methods — 4-to-1 Multiplexer</h3></div>
+<div class="qbody">
+<p>Use different modeling methods (dataflow, structural, behavioral) to describe a four-to-one multiplexer with 16-bit inputs named <span class="inline-code">in0</span>, <span class="inline-code">in1</span>, <span class="inline-code">in2</span>, <span class="inline-code">in3</span>, 2-bit select signal <span class="inline-code">s</span>, and 16-bit output named <span class="inline-code">out</span>. Write a complete Verilog code.</p>
+<div class="subq"><b>3.1</b> Dataflow using a “nested” conditional operator.</div>
+<div class="subq"><b>3.2</b> Structural assuming a two-to-one multiplexer <span class="inline-code">MUX2</span> is available.</div>
+<div class="subq"><b>3.3</b> Behavioral using multi-way branch <span class="inline-code">case ... endcase</span>.</div>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-a-3-1" class="answer-unit"><h4 id="ans-a-3-1">A-3.1　Dataflow：Nested Conditional Operator（巢狀條件運算子）</h4><div aria-labelledby="ans-a-3-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-3-1-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a31"><code>module dataflow
+(
+    input  [15:0] in0, in1, in2, in3,
+    input  [1:0]  s,
+    output [15:0] out
+);
+    assign out = s[1] ? (s[0] ? in3 : in2)
+                      : (s[0] ? in1 : in0);
+endmodule</code></pre></div></div><details class="learning-note" id="ans-a-3-1-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><div class="table-scroll"><table><thead><tr><th>s</th><th>00</th><th>01</th><th>10</th><th>11</th></tr></thead><tbody><tr><td>out</td><td>in0</td><td>in1</td><td>in2</td><td>in3</td></tr></tbody></table></div></div></details></section><section aria-labelledby="ans-a-3-2" class="answer-unit"><h4 id="ans-a-3-2">A-3.2　Structural：三個 16-bit MUX2</h4><div aria-labelledby="ans-a-3-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-3-2-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><p class="exam-condition">介面假設：MUX2 為 16-bit，埠名為 out、in0、in1、s；題目已提供此模組。</p><pre class="verilog" data-code-id="a32"><code>module structural
+(
+    input  [15:0] in0, in1, in2, in3,
+    input  [1:0]  s,
+    output [15:0] out
+);
+    wire [15:0] temp_0, temp_1;
+
+    MUX2 u0(.out(temp_0), .in0(in0),
+            .in1(in1), .s(s[0]));
+    MUX2 u1(.out(temp_1), .in0(in2),
+            .in1(in3), .s(s[0]));
+    MUX2 u2(.out(out), .in0(temp_0),
+            .in1(temp_1), .s(s[1]));
+endmodule</code></pre></div></div><details class="learning-note" id="ans-a-3-2-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><div class="note">原題照片只寫 <code>MUX2(in0, in1, s)</code>，未完整列出輸出埠及位寬。本解明訂 MUX2 為下列 16-bit 模組，使用具名連接，避免猜測位置式 Port 順序。</div><p class="learning-context">MUX2 為題目假設已提供的模組；下列定義用來確認本解採用的介面，不必在作答時重寫。</p><pre class="verilog" data-code-id="a32-given" data-original-code-id="a32"><code>// 本解採用的 MUX2 介面。
+module MUX2
+(
+    output [15:0] out,
+    input  [15:0] in0, in1,
+    input         s
+);
+    assign out = s ? in1 : in0;
+endmodule</code></pre><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-mux4" role="img" viewbox="0 0 940 260" xmlns="http://www.w3.org/2000/svg"><title id="title-mux4">兩層、三個 16-bit MUX2 組成 4-to-1 MUX</title><defs><marker id="arrow-mux4" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><rect class="node" height="80" rx="5" width="145" x="230" y="30"></rect><text class="" font-size="17" text-anchor="middle" x="302.5" y="64.0">MUX2 u0</text><text class="" font-size="17" text-anchor="middle" x="302.5" y="88.0">select = s[0]</text><rect class="node" height="80" rx="5" width="145" x="230" y="155"></rect><text class="" font-size="17" text-anchor="middle" x="302.5" y="189.0">MUX2 u1</text><text class="" font-size="17" text-anchor="middle" x="302.5" y="213.0">select = s[0]</text><text class="" font-size="17" text-anchor="middle" x="55" y="56">in0</text><path class="wire" d="M95,50 H230" marker-end="url(#arrow-mux4)"></path><text class="" font-size="17" text-anchor="middle" x="55" y="91">in1</text><path class="wire" d="M95,85 H230" marker-end="url(#arrow-mux4)"></path><text class="" font-size="17" text-anchor="middle" x="55" y="181">in2</text><path class="wire" d="M95,175 H230" marker-end="url(#arrow-mux4)"></path><text class="" font-size="17" text-anchor="middle" x="55" y="216">in3</text><path class="wire" d="M95,210 H230" marker-end="url(#arrow-mux4)"></path><rect class="node" height="80" rx="5" width="160" x="615" y="90"></rect><text class="" font-size="17" text-anchor="middle" x="695.0" y="124.0">MUX2 u2</text><text class="" font-size="17" text-anchor="middle" x="695.0" y="148.0">select = s[1]</text><path class="wire" d="M375,70 H500 V110 H615" marker-end="url(#arrow-mux4)"></path><text class="" font-size="15" text-anchor="middle" x="477" y="52">temp_0 [15:0]</text><path class="wire" d="M375,195 H530 V150 H615" marker-end="url(#arrow-mux4)"></path><text class="" font-size="15" text-anchor="middle" x="487" y="225">temp_1 [15:0]</text><path class="wire" d="M775,130 H865" marker-end="url(#arrow-mux4)"></path><text class="" font-size="17" text-anchor="middle" x="890" y="135">out</text></svg></div><figcaption>第一層以 s[0] 在每一組內選擇，第二層以 s[1] 選擇組別。圖中每條資料線都是 16-bit。</figcaption></figure></div></details></section><section aria-labelledby="ans-a-3-3" class="answer-unit"><h4 id="ans-a-3-3">A-3.3　Behavioral：case ... endcase</h4><div aria-labelledby="ans-a-3-3-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-3-3-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a33"><code>module behavioral
+(
+    input  [15:0] in0, in1, in2, in3,
+    input  [1:0]  s,
+    output reg [15:0] out
+);
+    always @(*) begin
+        case (s)
+            2'b00: out = in0;
+            2'b01: out = in1;
+            2'b10: out = in2;
+            2'b11: out = in3;
+            default: out = 16'd0;
+        endcase
+    end
+endmodule</code></pre></div></div><details class="learning-note" id="ans-a-3-3-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p>組合邏輯使用 <code>=</code>。四個合法選擇都已涵蓋；此處另外規定 s 含 X/Z、無分支匹配時輸出 0。這是本解的模擬預設行為，並非題目另有規定，也不能說「原本沒寫 default 就一定會合成 Latch」。</p></div></details></section></div></details>
+</article>
+<article class="question" id="a-q4">
+<div class="qhead"><h3>4. (20%) Flip-Flop (FF)</h3></div>
+<div class="qbody">
+<div class="subq"><b>4.1</b> Use Verilog to describe a flip-flop with clock signal <span class="inline-code">clk</span>, data input <span class="inline-code">d</span>, output <span class="inline-code">q</span>.</div>
+<div class="subq"><b>4.2</b> Write a Verilog code segment to describe an active-high asynchronous resettable flip-flop with clock signal <span class="inline-code">clk</span>, data input <span class="inline-code">d</span>, reset signal <span class="inline-code">rst</span>, output <span class="inline-code">q_async</span>.</div>
+<div class="subq"><b>4.3</b> Write a Verilog code segment to describe an active-high synchronous resettable flip-flop with clock signal <span class="inline-code">clk</span>, data input <span class="inline-code">d</span>, reset signal <span class="inline-code">rst</span>, output <span class="inline-code">q_sync</span>.</div>
+<div class="subq"><b>4.4</b> Draw the waveforms of <span class="inline-code">clk</span>, <span class="inline-code">d</span>, <span class="inline-code">rst</span>, <span class="inline-code">q_async</span>, <span class="inline-code">q_sync</span> to clearly show the differences of async and sync resettable FF. (Hint: draw in one plot.)</div>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-a-4-1" class="answer-unit"><h4 id="ans-a-4-1">A-4.1　Positive-edge-triggered D FF（正緣觸發 D 正反器）</h4><div aria-labelledby="ans-a-4-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-4-1-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a41"><code>module flip_flop(input clk, d, output reg q);
+    always @(posedge clk)
+        q &lt;= d;
+endmodule</code></pre></div></div></section><section aria-labelledby="ans-a-4-2" class="answer-unit"><h4 id="ans-a-4-2">A-4.2　Active-high Asynchronous Reset（高有效非同步重置）</h4><div aria-labelledby="ans-a-4-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-4-2-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a42"><code>module asynchronous(input clk, d, rst, output reg q_async);
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            q_async &lt;= 1'b0;
+        else
+            q_async &lt;= d;
+    end
+endmodule</code></pre></div></div></section><section aria-labelledby="ans-a-4-3" class="answer-unit"><h4 id="ans-a-4-3">A-4.3　Active-high Synchronous Reset（高有效同步重置）</h4><div aria-labelledby="ans-a-4-3-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-4-3-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a43"><code>module synchronous(input clk, d, rst, output reg q_sync);
+    always @(posedge clk) begin
+        if (rst)
+            q_sync &lt;= 1'b0;
+        else
+            q_sync &lt;= d;
+    end
+endmodule</code></pre></div></div></section><section aria-labelledby="ans-a-4-4" class="answer-unit"><h4 id="ans-a-4-4">A-4.4　同圖比較五條波形</h4><div aria-labelledby="ans-a-4-4-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-4-4-exam">考試作答</strong><span class="zone-kind">畫圖</span></div><div class="exam-content"><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-reset-waveform" role="img" viewbox="0 0 1040 420" xmlns="http://www.w3.org/2000/svg"><title id="title-reset-waveform">同一時間軸比較 asynchronous 與 synchronous reset 的五條波形</title><defs><marker id="arrow-reset-waveform" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><rect class="reset-zone" height="302" width="210" x="303" y="45"></rect><rect class="reset-zone" height="302" width="84" x="723" y="45"></rect><path class="grid-line" d="M135,42 V348"></path><text class="" font-size="14" text-anchor="middle" x="135" y="25">0</text><path class="grid-line" d="M240,42 V348"></path><text class="" font-size="14" text-anchor="middle" x="240" y="25">5</text><path class="grid-line" d="M345,42 V348"></path><text class="" font-size="14" text-anchor="middle" x="345" y="25">10</text><path class="grid-line" d="M450,42 V348"></path><text class="" font-size="14" text-anchor="middle" x="450" y="25">15</text><path class="grid-line" d="M555,42 V348"></path><text class="" font-size="14" text-anchor="middle" x="555" y="25">20</text><path class="grid-line" d="M660,42 V348"></path><text class="" font-size="14" text-anchor="middle" x="660" y="25">25</text><path class="grid-line" d="M765,42 V348"></path><text class="" font-size="14" text-anchor="middle" x="765" y="25">30</text><path class="grid-line" d="M870,42 V348"></path><text class="" font-size="14" text-anchor="middle" x="870" y="25">35</text><path class="grid-line" d="M975,42 V348"></path><text class="" font-size="14" text-anchor="middle" x="975" y="25">40</text><text class="" font-size="15" text-anchor="middle" x="50" y="25">時間 (ns)</text><text class="" font-size="16" text-anchor="end" x="110" y="81">clk</text><path class="wave-path" d="M135,88 H240 V60 H345 V88 H450 V60 H555 V88 H660 V60 H765 V88 H870 V60 H975 V88 H975"></path><text class="" font-size="16" text-anchor="end" x="110" y="141">d</text><path class="wave-path" d="M135,120 H975"></path><text class="" font-size="16" text-anchor="end" x="110" y="201">rst</text><path class="wave-path" d="M135,208 H303 V180 H513 V208 H723 V180 H807 V208 H975"></path><text class="" font-size="16" text-anchor="end" x="110" y="261">q_async</text><path class="wave-path" d="M135,268 H240 V240 H303 V268 H660 V240 H723 V268 H870 V240 H975"></path><text class="" font-size="16" text-anchor="end" x="110" y="321">q_sync</text><path class="wave-path" d="M135,328 H240 V300 H450 V328 H660 V300 H975"></path><text class="" font-size="14" text-anchor="middle" x="303" y="371">8</text><text class="" font-size="14" text-anchor="middle" x="513" y="371">18</text><text class="" font-size="14" text-anchor="middle" x="723" y="371">28</text><text class="" font-size="14" text-anchor="middle" x="807" y="371">32</text><text class="" font-size="14" text-anchor="middle" x="550" y="405">上方 8、18、28、32 ns 是非 Clock Edge 的 reset 變化時刻</text></svg></div><figcaption>示意假設：t=0 前兩個 Q 已為 0；d 固定為 1。黃色區間為 rst=1。未畫出實際 Clock-to-Q 延遲。</figcaption></figure></div></div><details class="learning-note" id="ans-a-4-4-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><div class="table-scroll"><table><thead><tr><th>時刻</th><th>事件</th><th>q_async</th><th>q_sync</th></tr></thead><tbody><tr><td>5 ns</td><td>clk ↑，rst=0，d=1</td><td>1</td><td>1</td></tr><tr><td>8 ns</td><td>rst ↑，尚未到下一個 clk ↑</td><td>立即清成 0</td><td>保持 1</td></tr><tr><td>15 ns</td><td>clk ↑，rst=1</td><td>0</td><td>清成 0</td></tr><tr><td>18 ns</td><td>rst ↓</td><td>保持 0</td><td>保持 0</td></tr><tr><td>25 ns</td><td>clk ↑，rst=0，d=1</td><td>1</td><td>1</td></tr><tr><td>28–32 ns</td><td>rst 短脈波，未跨任何 clk ↑</td><td>28 ns 清成 0</td><td>全程保持 1</td></tr><tr><td>35 ns</td><td>clk ↑，rst=0，d=1</td><td>1</td><td>1</td></tr></tbody></table></div><div class="note">非同步指的是 <b>Reset 的作用不必等 Clock Edge</b>，不是 q 隨 d 隨時變動。解除 rst 不會直接把 d 傳到 q；兩種 FF 都在後續有效 Clock Edge 才載入資料。</div></div></details></section></div></details>
+</article>
+<article class="question" id="a-q5">
+<div class="qhead"><h3>5. (20%) Clock-Gating</h3></div>
+<div class="qbody">
+<div class="subq"><b>5.1</b> Draw the expected synthesis results of the following code segment.</div>
+<pre><code>assign GCLK = CLK &amp; EN;
+always @(posedge GCLK)
+    Q &lt;= D;</code></pre>
+<div class="subq"><b>5.2</b> Draw the expected synthesis results of the following code segment.</div>
+<pre><code>always @(posedge CLK)
+    if (EN) Q &lt;= D;</code></pre>
+<div class="subq"><b>5.3</b> The above two clock-gating methods will be synthesized to the shown robust and efficient circuit by providing proper Synopsys synthesis scripts. Write a Verilog code segment to describe the robust clock-gating registers.</div>
+<div class="subq"><b>5.4</b> Write a complete Verilog code to model <span class="inline-code">d=(a+b)*c</span> with two pipelined stages where inputs <span class="inline-code">a, b, c</span> are 8-bit and output <span class="inline-code">d</span> is 16-bit. The first stage performs addition and the second stage performs multiplication. Use the clock-gate code shown in 5.1 to turn off multiplication in the 2nd stage in case <span class="inline-code">c=0</span>.</div>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-a-5-1" class="answer-unit"><h4 id="ans-a-5-1">A-5.1　AND 型 Clock Gating 的預期電路</h4><div aria-labelledby="ans-a-5-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-5-1-exam">考試作答</strong><span class="zone-kind">畫圖</span></div><div class="exam-content"><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-direct-gate" role="img" viewbox="0 0 930 220" xmlns="http://www.w3.org/2000/svg"><title id="title-direct-gate">CLK 與 EN 經 AND 產生 GCLK，驅動 D flip-flop 的 Clock</title><defs><marker id="arrow-direct-gate" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><text class="" font-size="17" text-anchor="middle" x="70" y="138">EN</text><path class="wire" d="M100,132 H260" marker-end="url(#arrow-direct-gate)"></path><text class="" font-size="17" text-anchor="middle" x="70" y="178">CLK</text><path class="wire" d="M100,172 H260" marker-end="url(#arrow-direct-gate)"></path><path class="node" d="M260,117 H295.0 A35.0,35.0 0 0 1 295.0,187 H260 Z"></path><text class="" font-size="20" text-anchor="middle" x="293.0" y="158.0">&amp;</text><rect class="node" height="105" rx="5" width="155" x="600" y="45"></rect><text class="" font-size="17" text-anchor="middle" x="677.5" y="103.5">D flip-flop</text><text class="" font-size="17" text-anchor="middle" x="415" y="85">D</text><path class="wire" d="M440,80 H600" marker-end="url(#arrow-direct-gate)"></path><path class="wire" d="M330,152 H677 V150" marker-end="url(#arrow-direct-gate)"></path><path class="wire" d="M669,150 L677,140 L685,150"></path><text class="" font-size="16" text-anchor="middle" x="465" y="140">GCLK = CLK &amp; EN</text><path class="wire" d="M755,80 H845" marker-end="url(#arrow-direct-gate)"></path><text class="" font-size="17" text-anchor="middle" x="870" y="86">Q</text></svg></div></figure></div></div><details class="learning-note" id="ans-a-5-1-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p><b>讀圖提示：</b>AND 輸出接 FF 的 Clock 腳，不是接資料 D。EN=0 時沒有有效 Clock Edge，Q 保持。</p><p>未考慮自動 Clock-gating 轉換時，基本結構為 AND＋FF。Clock 被關閉只表示 Q 保持，不表示 Q 自動清成 0。</p></div></details></section><section aria-labelledby="ans-a-5-2" class="answer-unit"><h4 id="ans-a-5-2">A-5.2　Clock Enable 的預期電路</h4><div aria-labelledby="ans-a-5-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-5-2-exam">考試作答</strong><span class="zone-kind">畫圖</span></div><div class="exam-content"><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-enable-mux" role="img" viewbox="0 0 940 280" xmlns="http://www.w3.org/2000/svg"><title id="title-enable-mux">Clock Enable 的等價電路：輸出回授 MUX，再接 FF</title><defs><marker id="arrow-enable-mux" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><rect class="node" height="125" rx="5" width="140" x="310" y="55"></rect><text class="" font-size="17" text-anchor="middle" x="380.0" y="111.5">MUX</text><text class="" font-size="17" text-anchor="middle" x="380.0" y="135.5">select = EN</text><text class="" font-size="14" text-anchor="middle" x="330" y="80">0</text><text class="" font-size="14" text-anchor="middle" x="330" y="155">1</text><rect class="node" height="105" rx="5" width="145" x="610" y="75"></rect><text class="" font-size="17" text-anchor="middle" x="682.5" y="133.5">D flip-flop</text><path class="wire" d="M450,115 H610" marker-end="url(#arrow-enable-mux)"></path><path class="wire" d="M755,115 H880" marker-end="url(#arrow-enable-mux)"></path><text class="" font-size="17" text-anchor="middle" x="902" y="121">Q</text><circle class="junction" cx="820" cy="115" r="4"></circle><path class="wire" d="M820,115 V25 H220 V75 H310" marker-end="url(#arrow-enable-mux)"></path><text class="" font-size="15" text-anchor="middle" x="515" y="17">Q 回授：EN=0 時選回舊值</text><text class="" font-size="17" text-anchor="middle" x="80" y="155">D</text><path class="wire" d="M110,150 H310" marker-end="url(#arrow-enable-mux)"></path><text class="" font-size="17" text-anchor="middle" x="220" y="224">EN</text><path class="wire" d="M250,218 H380 V180" marker-end="url(#arrow-enable-mux)"></path><text class="" font-size="17" text-anchor="middle" x="80" y="258">CLK</text><path class="wire" d="M115,252 H682 V180" marker-end="url(#arrow-enable-mux)"></path><path class="wire" d="M674,180 L682,170 L690,180"></path></svg></div></figure></div></div><details class="learning-note" id="ans-a-5-2-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p><b>讀圖提示：</b>EN=1：下一個上升緣載入 D。EN=0：載入自身舊 Q，因此保持。FF 的 Clock 仍然持續切換。</p><p>此處畫的是功能等價的 MUX 回授結構；實際 Cell Library 也可能提供含 Enable 的 FF，或由指定合成流程再轉換為 Clock-gating Cell。</p></div></details></section><section aria-labelledby="ans-a-5-3" class="answer-unit"><h4 id="ans-a-5-3">A-5.3　Robust Clock Gating：Low-level Latch＋AND＋FF</h4><div aria-labelledby="ans-a-5-3-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-5-3-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a53"><code>module clock_gating(input EN, CLK, D, output reg Q);
+    reg en_latched;
+    wire gclk;
+
+    // CLK=0 透明；CLK=1 時保持，刻意描述 Latch。
+    always @(*) begin
+        if (!CLK)
+            en_latched &lt;= EN;
+    end
+
+    assign gclk = CLK &amp; en_latched;
+
+    always @(posedge gclk)
+        Q &lt;= D;
+endmodule</code></pre></div></div><details class="learning-note" id="ans-a-5-3-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-robust" role="img" viewbox="0 0 970 275" xmlns="http://www.w3.org/2000/svg"><title id="title-robust">Low-level latch 加 AND 的無毛刺時脈閘控電路</title><defs><marker id="arrow-robust" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><rect class="node" height="95" rx="5" width="165" x="170" y="75"></rect><text class="" font-size="17" text-anchor="middle" x="252.5" y="116.5">Low-level LT</text><text class="" font-size="17" text-anchor="middle" x="252.5" y="140.5">CLK=0 透明</text><text class="" font-size="17" text-anchor="middle" x="55" y="111">EN</text><path class="wire" d="M85,105 H170" marker-end="url(#arrow-robust)"></path><path class="node" d="M460,90 H495.0 A35.0,40.0 0 0 1 495.0,170 H460 Z"></path><text class="" font-size="20" text-anchor="middle" x="493.0" y="136.0">&amp;</text><path class="wire" d="M335,105 H400 V110 H460" marker-end="url(#arrow-robust)"></path><text class="" font-size="14" text-anchor="middle" x="393" y="88">en_latched</text><rect class="node" height="100" rx="5" width="155" x="715" y="70"></rect><text class="" font-size="17" text-anchor="middle" x="792.5" y="126.0">D flip-flop</text><path class="wire" d="M530,130 H715" marker-end="url(#arrow-robust)"></path><text class="" font-size="15" text-anchor="middle" x="620" y="114">GCLK</text><path class="wire" d="M715,122 L725,130 L715,138"></path><text class="" font-size="17" text-anchor="middle" x="792" y="25">D</text><path class="wire" d="M792,34 L792,70" marker-end="url(#arrow-robust)"></path><path class="wire" d="M870,105 H915" marker-end="url(#arrow-robust)"></path><text class="" font-size="16" text-anchor="middle" x="942" y="111">Q</text><text class="" font-size="17" text-anchor="middle" x="55" y="227">CLK</text><path class="wire" d="M88,220 H415 V150 H460" marker-end="url(#arrow-robust)"></path><circle class="junction" cx="252" cy="220" r="4"></circle><path class="wire" d="M252,220 L252,180"></path><circle class="node" cx="252" cy="175" r="5"></circle><text class="" font-size="16" text-anchor="middle" x="550" y="253">Latch 的控制端有反相泡泡：低電位有效</text></svg></div><figcaption>CLK=0 時更新 en_latched；CLK=1 時 Latch 關閉，讓 AND 的 Enable 保持穩定。這個 Latch 是刻意設計，不是誤推導。</figcaption></figure><p>Latch 讓 EN 在 CLK 高電位期間無法改變 AND 的控制值，避免 EN 在 High Phase 中途切換形成額外邊緣或窄脈波。這不代表可以忽略 Latch 關閉邊緣的 Setup/Hold 要求。題目沒有要求 Reset，因此未加 Reset。</p></div></details></section><section aria-labelledby="ans-a-5-4" class="answer-unit"><h4 id="ans-a-5-4">A-5.4　兩級 (a+b)×c：Stage 2 乘積暫存器閘控（老師複習版）</h4><div aria-labelledby="ans-a-5-4-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-5-4-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a54"><code>module pipeline
+(
+    input  [7:0] a, b, c,
+    input        clk,
+    output [15:0] d
+);
+    reg [8:0]  sum_reg;
+    reg [7:0]  c_reg;
+    reg [15:0] product_reg;
+    reg        en_latched, zero_out;
+    wire       gclk;
+
+    // Stage 1: addition and pipeline registers
+    always @(posedge clk) begin
+        sum_reg  &lt;= {1&#x27;b0, a} + {1&#x27;b0, b};
+        c_reg    &lt;= c;
+        zero_out &lt;= (c_reg == 0);
+    end
+
+    // Clock gating: latch is transparent when clk = 0
+    always @(*) begin
+        if (!clk)
+            en_latched = (c_reg != 0);
+    end
+    assign gclk = clk &amp; en_latched;
+
+    // Stage 2: gated product register
+    always @(posedge gclk)
+        product_reg &lt;= sum_reg * c_reg;
+
+    assign d = zero_out ? 16&#x27;d0 : product_reg;
+endmodule</code></pre></div></div><details class="learning-note" id="ans-a-5-4-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p><b>依據：</b>老師《2026f HDL Midterm Review EN v4》第 33–35 頁。Stage 1 的 <code>sum_reg</code>、<code>c_reg</code> 使用原始 <code>clk</code>；Stage 2 的 <code>product_reg</code> 才使用 <code>gclk</code>。這是老師的 Latch-based Clock Gating 架構，而不是原先凍結 Stage 1 運算元的版本。</p><figure class="technical-figure"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 485" role="img" aria-labelledby="title-gated-pipeline-teacher desc-gated-pipeline-teacher">
+<title id="title-gated-pipeline-teacher">老師版本的兩級加乘 Pipeline：只有 Stage 2 的 Product Register 使用 GCLK</title>
+<desc id="desc-gated-pipeline-teacher">a、b 經加法進入 sum_reg，c 進入 c_reg；兩者由原始 clk 驅動。Stage 2 乘積儲存在由 latch-based clock gating 控制的 product_reg；zero_out 由 c_reg 的零值判斷而來，控制輸出 MUX。</desc>
+<defs><marker id="arrow-gated-pipeline-teacher" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arrow-fill"/></marker></defs>
+<text x="270" y="30" text-anchor="middle" font-size="20">Stage 1（原始 clk）</text>
+<text x="780" y="30" text-anchor="middle" font-size="20">Stage 2（gclk）</text>
+<text x="40" y="105" font-size="18">a, b</text>
+<path class="wire" d="M84 98 H115" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<rect class="node" x="115" y="63" width="115" height="74" rx="7"/>
+<text x="172" y="108" font-size="19" text-anchor="middle">ADD</text>
+<path class="wire" d="M230 98 H305" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<rect class="node" x="305" y="57" width="150" height="86" rx="7"/>
+<text x="380" y="92" font-size="18" text-anchor="middle">sum_reg [8:0]</text>
+<text x="380" y="119" font-size="16" text-anchor="middle">FF / clk</text>
+<text x="40" y="219" font-size="18">c</text>
+<path class="wire" d="M70 211 H305" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<rect class="node" x="305" y="172" width="150" height="85" rx="7"/>
+<text x="380" y="207" font-size="18" text-anchor="middle">c_reg [7:0]</text>
+<text x="380" y="234" font-size="16" text-anchor="middle">FF / clk</text>
+<path class="wire" d="M455 100 H540" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<path class="wire" d="M455 213 H510 V178 H540" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<rect class="node" x="540" y="93" width="110" height="112" rx="7"/>
+<text x="595" y="139" font-size="19" text-anchor="middle">MUL</text>
+<text x="595" y="168" font-size="16" text-anchor="middle">9 × 8</text>
+<path class="wire" d="M650 150 H710" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<rect class="node" x="710" y="106" width="167" height="100" rx="7"/>
+<text x="794" y="145" font-size="18" text-anchor="middle">product_reg</text>
+<text x="794" y="173" font-size="16" text-anchor="middle">FF / gclk</text>
+<path class="wire" d="M877 158 H938" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<rect class="node" x="938" y="118" width="99" height="94" rx="7"/>
+<text x="988" y="153" text-anchor="middle" font-size="19">MUX</text>
+<text x="988" y="181" text-anchor="middle" font-size="16">0 / product</text>
+<path class="wire" d="M1037 162 H1085" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<text x="1090" y="167" font-size="19">d</text>
+<!-- lower clock-gating and zero-detection controls -->
+<rect class="node" x="521" y="268" width="148" height="58" rx="7"/>
+<text x="595" y="291" text-anchor="middle" font-size="17">c_reg != 0</text>
+<text x="595" y="313" text-anchor="middle" font-size="14">Enable</text>
+<path class="wire" d="M456 211 H484 V296 H521" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<rect class="node" x="710" y="268" width="167" height="58" rx="7"/>
+<text x="794" y="291" text-anchor="middle" font-size="17">en_latched</text>
+<text x="794" y="313" text-anchor="middle" font-size="14">Low-level latch</text>
+<path class="wire" d="M669 296 H710" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<rect class="node" x="942" y="268" width="92" height="58" rx="7"/>
+<text x="988" y="303" font-size="20" text-anchor="middle">AND</text>
+<path class="wire" d="M877 296 H942" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<path class="wire" d="M1034 297 H1074 V252 H794 V206" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<text x="1078" y="239" font-size="15" text-anchor="middle">gclk</text>
+<text x="715" y="356" font-size="15">clk → latch、AND</text>
+<rect class="node" x="521" y="370" width="148" height="63" rx="7"/>
+<text x="595" y="396" text-anchor="middle" font-size="17">c_reg == 0</text>
+<text x="595" y="418" text-anchor="middle" font-size="14">Zero detection</text>
+<path class="wire" d="M484 296 V402 H521" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<rect class="node" x="710" y="371" width="167" height="63" rx="7"/>
+<text x="794" y="397" text-anchor="middle" font-size="18">zero_out</text>
+<text x="794" y="419" text-anchor="middle" font-size="15">FF / clk</text>
+<path class="wire" d="M669 402 H710" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<path class="wire" d="M877 402 H913 V229 H988 V212" marker-end="url(#arrow-gated-pipeline-teacher)"/>
+<text x="927" y="423" font-size="15">MUX select</text>
+<text x="90" y="457" font-size="16">同一筆資料：sum_reg、c_reg → product_reg；c_reg → zero_out → MUX</text>
+</svg></div><figcaption>Stage 1 持續擷取加法結果與 c；只有 Stage 2 的 product_reg 使用 Gated Clock。zero_out 以原始 clk 更新，並由輸出 MUX 選擇零或乘積。</figcaption></figure><p><b>為何要用 <code>zero_out &lt;= (c_reg == 0)</code>？</b>Non-blocking Assignment 在當次上升緣讀取前一拍的 <code>c_reg</code>；同一時刻的 Stage 2 也處理這筆前一拍的資料。因此 Zero Flag 和 Product 對齊。當 <code>c_reg=0</code>，<code>product_reg</code> 停鐘並保留舊值，但 MUX 讓輸出仍然是 0。</p><div class="table-scroll"><table><thead><tr><th>clk 上升緣</th><th>當拍輸入 (a,b,c)</th><th>Stage 1（邊緣後）</th><th>Stage 2 product_reg</th><th>zero_out</th><th>輸出 d（前一筆）</th></tr></thead><tbody><tr><td>E1</td><td>(1,2,2)</td><td>sum_reg=3，c_reg=2</td><td>尚未有效</td><td>尚未有效</td><td>尚未有效</td></tr><tr><td>E2</td><td>(9,1,0)</td><td>sum_reg=10，c_reg=0</td><td>更新為 3×2=6</td><td>0</td><td>6</td></tr><tr><td>E3</td><td>(4,1,3)</td><td>sum_reg=5，c_reg=3</td><td>停鐘，保留 6</td><td>1</td><td>0</td></tr><tr><td>E4</td><td>(7,8,0)</td><td>sum_reg=15，c_reg=0</td><td>更新為 5×3=15</td><td>0</td><td>15</td></tr><tr><td>E5</td><td>(0,0,0)</td><td>sum_reg=0，c_reg=0</td><td>停鐘，保留 15</td><td>1</td><td>0</td></tr></tbody></table></div><p><b>Latch 的用途：</b><code>clk=0</code> 時透明，更新 <code>en_latched</code>；<code>clk=1</code> 時保持 Enable，避免在 High Phase 中途產生額外的 Gated Clock 邊緣。實體電路仍須符合 Latch 的 Setup/Hold 時序條件。</p><p><b>位寬與功耗：</b>8-bit a+b 最多 510，故 <code>sum_reg</code> 用 9 bits；9×8-bit 最大乘積需要 17 bits，但題目指定輸出 16 bits，所以 <code>product_reg</code> 保留低 16 bits。停掉乘積暫存器的 Clock 不保證乘法組合邏輯完全停止切換。沒有 Reset，請從管線填滿後才判讀輸出。</p></div></details></section></div></details>
+</article>
+<article class="question" id="a-q6">
+<div class="qhead"><h3>6. (15%) Non-blocking / Blocking / Generic Shift Registers</h3></div>
+<div class="qbody">
+<div class="subq"><b>6.1</b> What is the expected synthesis result for the following code segment with non-blocking assignments?</div>
+<pre><code>always @(posedge clk) begin
+    reg1 &lt;= d;
+    reg2 &lt;= reg1;
+    reg3 &lt;= reg2;
+    out  &lt;= reg3;
+end</code></pre>
+<div class="subq"><b>6.2</b> What is the expected synthesis result for the following code segment with blocking assignments?</div>
+<pre><code>always @(posedge clk) begin
+    reg1 = d;
+    reg2 = reg1;
+    reg3 = reg2;
+    out  = reg3;
+end</code></pre>
+<div class="subq"><b>6.3</b> Write a code segment to describe generic shift registers with <span class="inline-code">n=8</span> registers where each register has <span class="inline-code">m=16</span>.</div>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-a-6-1" class="answer-unit"><h4 id="ans-a-6-1">A-6.1　Non-blocking：四級 FF 串接</h4><div aria-labelledby="ans-a-6-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-6-1-exam">考試作答</strong><span class="zone-kind">合成電路圖</span></div><div class="exam-content"><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-shift-a" role="img" viewbox="0 0 990 210" xmlns="http://www.w3.org/2000/svg"><title id="title-shift-a">Shift register 的資料流與共同時脈</title><defs><marker id="arrow-shift-a" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><text class="" font-size="17" text-anchor="middle" x="40" y="78">d</text><path class="wire" d="M65,72 H155" marker-end="url(#arrow-shift-a)"></path><rect class="node" height="85" rx="5" width="135" x="155" y="35"></rect><text class="" font-size="17" text-anchor="middle" x="222.5" y="71.5">reg1</text><text class="" font-size="17" text-anchor="middle" x="222.5" y="95.5">FF</text><path class="wire" d="M214,120 L222,110 L230,120"></path><path class="wire" d="M222,170 V120" marker-end="url(#arrow-shift-a)"></path><path class="wire" d="M290,72 H350" marker-end="url(#arrow-shift-a)"></path><rect class="node" height="85" rx="5" width="135" x="350" y="35"></rect><text class="" font-size="17" text-anchor="middle" x="417.5" y="71.5">reg2</text><text class="" font-size="17" text-anchor="middle" x="417.5" y="95.5">FF</text><path class="wire" d="M409,120 L417,110 L425,120"></path><path class="wire" d="M417,170 V120" marker-end="url(#arrow-shift-a)"></path><path class="wire" d="M485,72 H545" marker-end="url(#arrow-shift-a)"></path><rect class="node" height="85" rx="5" width="135" x="545" y="35"></rect><text class="" font-size="17" text-anchor="middle" x="612.5" y="71.5">reg3</text><text class="" font-size="17" text-anchor="middle" x="612.5" y="95.5">FF</text><path class="wire" d="M604,120 L612,110 L620,120"></path><path class="wire" d="M612,170 V120" marker-end="url(#arrow-shift-a)"></path><path class="wire" d="M680,72 H740" marker-end="url(#arrow-shift-a)"></path><rect class="node" height="85" rx="5" width="135" x="740" y="35"></rect><text class="" font-size="17" text-anchor="middle" x="807.5" y="71.5">out</text><text class="" font-size="17" text-anchor="middle" x="807.5" y="95.5">FF</text><path class="wire" d="M799,120 L807,110 L815,120"></path><path class="wire" d="M807,170 V120" marker-end="url(#arrow-shift-a)"></path><path class="wire" d="M875,72 H945" marker-end="url(#arrow-shift-a)"></path><text class="" font-size="15" text-anchor="middle" x="949" y="52">輸出</text><text class="" font-size="17" text-anchor="middle" x="55" y="176">clk</text><path class="wire" d="M85,170 H807"></path><circle class="junction" cx="222" cy="170" r="4"></circle><circle class="junction" cx="417" cy="170" r="4"></circle><circle class="junction" cx="612" cy="170" r="4"></circle><circle class="junction" cx="807" cy="170" r="4"></circle></svg></div></figure></div></div><details class="learning-note" id="ans-a-6-1-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p><b>讀圖提示：</b>各級使用同一個 clk。Non-blocking Assignment 在同一個邊緣讀取各級舊值，再一起更新。</p><p>每個 RHS（右側）都取該邊緣更新前的值。因此 <code>out</code> 也是第四級暫存器，不能漏畫。若輸入 X 在 E1 被 reg1 取樣，會在 E2 到 reg2、E3 到 reg3、E4 到 out。</p></div></details></section><section aria-labelledby="ans-a-6-2" class="answer-unit"><h4 id="ans-a-6-2">A-6.2　Blocking：此順序等價於一級 FF</h4><div aria-labelledby="ans-a-6-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-6-2-exam">考試作答</strong><span class="zone-kind">合成電路圖</span></div><div class="exam-content"><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-blocking-one" role="img" viewbox="0 0 940 170" xmlns="http://www.w3.org/2000/svg"><title id="title-blocking-one">此題 Blocking Assignment 最佳化後等價於一級 FF</title><defs><marker id="arrow-blocking-one" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><text class="" font-size="17" text-anchor="middle" x="100" y="64">d</text><path class="wire" d="M125,58 H320" marker-end="url(#arrow-blocking-one)"></path><rect class="node" height="95" rx="5" width="175" x="320" y="25"></rect><text class="" font-size="17" text-anchor="middle" x="407.5" y="78.5">一級 FF</text><path class="wire" d="M495,58 H625" marker-end="url(#arrow-blocking-one)"></path><text class="" font-size="17" text-anchor="middle" x="777" y="63">reg1 = reg2 = reg3 = out</text><text class="" font-size="17" text-anchor="middle" x="105" y="148">clk</text><path class="wire" d="M135,142 H407 V120" marker-end="url(#arrow-blocking-one)"></path><path class="wire" d="M399,120 L407,110 L415,120"></path></svg></div></figure></div></div><details class="learning-note" id="ans-a-6-2-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p><b>讀圖提示：</b>此結論限於題示的同一個 always block 與此賦值順序；仍由 posedge clk 觸發，不是純組合電路。</p><pre class="calculation"><code>同一個 posedge clk 內依序執行：
+reg1 = d;       → reg1 立即成為本拍 d
+reg2 = reg1;    → reg2 取得剛更新的 d
+reg3 = reg2;    → reg3 也取得本拍 d
+out  = reg3;    → out 也取得本拍 d</code></pre><p>這四個名稱在邊緣後具有相同值，題示片段沒有其他用途或保留限制時，重複暫存器可合併成一級。不能由此推論所有使用 <code>=</code> 的 Clocked Block 都只有一級；賦值順序與讀取舊值的位置仍會改變電路。</p></div></details></section><section aria-labelledby="ans-a-6-3" class="answer-unit"><h4 id="ans-a-6-3">A-6.3　n=8、m=16 的 Generic Shift Register（參數化移位暫存器）</h4><div aria-labelledby="ans-a-6-3-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-a-6-3-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="a63"><code>module shift_register #(parameter n = 8, m = 16)
+(
+    input          clk,
+    input  [m-1:0] d,
+    output [m-1:0] out
+);
+    reg [m-1:0] stage [0:n-1];
+    integer i;
+
+    always @(posedge clk) begin
+        stage[0] &lt;= d;
+        for (i = 1; i &lt; n; i = i + 1)
+            stage[i] &lt;= stage[i-1];
+    end
+
+    assign out = stage[n-1];
+endmodule</code></pre></div></div><details class="learning-note" id="ans-a-6-3-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><div class="note"><code>[m-1:0]</code> 是每個元素的位寬；<code>[0:n-1]</code> 表示 n 個元素。<code>stage</code> 是內部儲存陣列，不是 input，也不能命名為保留字 <code>reg</code>。最後用 <code>assign</code> 接出最後一級，不另加輸出 FF；n、m 均須至少為 1。</div></div></details></section></div></details>
+</article>
+</section>
+<section class="exam" id="set-b">
+<h2>2. 考古題 B：第 1–8 題＋參考答案</h2>
+<article class="question" id="b-q1">
+<div class="qhead"><h3>1. (10%) Unsigned and Signed</h3></div>
+<div class="qbody">
+<p>Let <span class="inline-code">a=4'b1010</span> and <span class="inline-code">b=8'b0010_0000</span>.</p>
+<div class="subq"><b>1.1 (5%)</b> What is the binary representation of the 8-bit number <span class="inline-code">c</span> where <span class="inline-code">c=a+b</span>, if <span class="inline-code">a</span>, <span class="inline-code">b</span>, <span class="inline-code">c</span> are all declared as wire type?</div>
+<div class="subq"><b>1.2 (5%)</b> What is the binary representation of the 8-bit number <span class="inline-code">c</span> where <span class="inline-code">c=a+b</span>, if <span class="inline-code">a</span>, <span class="inline-code">b</span>, <span class="inline-code">c</span> are all declared as signed type?</div>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-b-1-1" class="answer-unit"><h4 id="ans-b-1-1">B-1.1　未宣告 signed：Unsigned 加法</h4><div aria-labelledby="ans-b-1-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-1-1-exam">考試作答</strong><span class="zone-kind">寫結果</span></div><div class="exam-content"><p><b>答案：<code>c = 8'b0010_1010</code>。</b></p></div></div><details class="learning-note" id="ans-b-1-1-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><pre class="calculation"><code>a = 4'b1010 = 10
+零擴展為 8 位：0000_1010
+b =             0010_0000 = 32
+相加 c =        0010_1010 = 42</code></pre></div></details></section><section aria-labelledby="ans-b-1-2" class="answer-unit"><h4 id="ans-b-1-2">B-1.2　全部宣告 signed：Two’s Complement 加法</h4><div aria-labelledby="ans-b-1-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-1-2-exam">考試作答</strong><span class="zone-kind">寫結果</span></div><div class="exam-content"><p><b>答案：<code>c = 8'b0001_1010</code>。</b></p></div></div><details class="learning-note" id="ans-b-1-2-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><pre class="calculation"><code>a = 4'b1010 = 10 - 16 = -6
+符號擴展為 8 位：1111_1010
+b =             0010_0000 = 32
+相加 c =        0001_1010 = 26</code></pre><div class="note"><code>wire</code> 與 <code>signed</code> 不是互斥型別：可寫 <code>wire signed [7:0] b;</code>。第 1.1 題依「wire 且未加 signed」解讀；第 1.2 題依所有運算元均為 signed 解讀。Sign Extension（符號擴展）複製原本最高位，Zero Extension（零擴展）補 0。</div></div></details></section></div></details>
+</article>
+<article class="question" id="b-q2">
+<div class="qhead"><h3>2. (10%) Logical Shift and Arithmetic Shift</h3></div>
+<div class="qbody"><div class="warning"><b>題面數值語法：</b>原題的 <code>16'd-32</code> 不是合法的 based-number 寫法。以下按題意 b=−32 作答；實際程式可用 <code>b = -16'sd32;</code>。</div>
+<p>Let <span class="inline-code">a, b, c, d</span> be declared as 16-bit signed type and <span class="inline-code">a=16'd32</span>, <span class="inline-code">b=16'd-32</span>.</p>
+<div class="subq"><b>2.1 (5%)</b> What is the binary representation and the corresponding decimal value of <span class="inline-code">c = a &gt;&gt; 3</span>, and what is the decimal value of <span class="inline-code">d = b &gt;&gt; 3</span>?</div>
+<div class="subq"><b>2.2 (5%)</b> What is the binary representation and the corresponding decimal value of <span class="inline-code">c = a &gt;&gt;&gt; 3</span>, and what is the decimal value of <span class="inline-code">d = b &gt;&gt;&gt; 3</span>?</div>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-b-2-1" class="answer-unit"><h4 id="ans-b-2-1">B-2.1　Logical Right Shift：&gt;&gt; 左側補 0</h4><div aria-labelledby="ans-b-2-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-2-1-exam">考試作答</strong><span class="zone-kind">寫結果</span></div><div class="exam-content"><p class="final-result"><code>c = 16'b0000_0000_0000_0100</code>，十進位為 <b>4</b>；<code>d</code> 的十進位為 <b>8188</b>。</p></div></div><details class="learning-note" id="ans-b-2-1-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p>依題意 a=+32、b=−32，皆以 16-bit signed 解讀：</p><pre class="calculation"><code>a = 0000_0000_0010_0000
+b = 1111_1111_1110_0000</code></pre><div class="table-scroll"><table><thead><tr><th>運算</th><th>16-bit 結果</th><th>以題目 signed 變數解讀的十進位</th></tr></thead><tbody><tr><td>c = a &gt;&gt; 3</td><td><code>0000_0000_0000_0100</code></td><td>4</td></tr><tr><td>d = b &gt;&gt; 3</td><td><code>0001_1111_1111_1100</code></td><td>8188</td></tr></tbody></table></div></div></details></section><section aria-labelledby="ans-b-2-2" class="answer-unit"><h4 id="ans-b-2-2">B-2.2　Arithmetic Right Shift：signed 左運算元使用 &gt;&gt;&gt;</h4><div aria-labelledby="ans-b-2-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-2-2-exam">考試作答</strong><span class="zone-kind">寫結果</span></div><div class="exam-content"><p class="final-result"><code>c = 16'b0000_0000_0000_0100</code>，十進位為 <b>4</b>；<code>d</code> 的十進位為 <b>−4</b>。</p></div></div><details class="learning-note" id="ans-b-2-2-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><div class="table-scroll"><table><thead><tr><th>運算</th><th>16-bit 結果</th><th>十進位</th></tr></thead><tbody><tr><td>c = a &gt;&gt;&gt; 3</td><td><code>0000_0000_0000_0100</code></td><td>4</td></tr><tr><td>d = b &gt;&gt;&gt; 3</td><td><code>1111_1111_1111_1100</code></td><td>−4</td></tr></tbody></table></div><div class="note"><code>&gt;&gt;</code> 不因左運算元為 signed 就自動補符號。<code>&gt;&gt;&gt;</code> 只有在<b>左運算元的運算式為 signed</b> 時才做符號延伸；只把目的變數宣告 signed 不足以保證。這題 −32 恰好可被 8 整除，所以結果為 −4。</div></div></details></section></div></details>
+</article>
+<article class="question" id="b-q3">
+<div class="qhead"><h3>3. (10%) Pipelined Multiply-Add (MAD)</h3></div>
+<div class="qbody">
+<p>Write a complete Verilog code to describe the pipelined MAD <span class="inline-code">d=a*b+c</span> with 8-bit inputs <span class="inline-code">a</span>, <span class="inline-code">b</span>, and 16-bit input <span class="inline-code">c</span>, where the first stage performs multiplication and the second stage performs addition. Use active-low asynchronous-reset registers for the pipeline registers. Your code should look like the following:</p>
+<pre><code>module MAD(
+    input [7:0] a, b,
+    input [15:0] c,
+    input clk, reset_n,
+    output reg [15:0] d
+);
+    ...
+endmodule</code></pre>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-b-3" class="answer-unit"><h4 id="ans-b-3">B-3　兩級 MAD：先乘，再加；低有效非同步 Reset</h4><div aria-labelledby="ans-b-3-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-3-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="b3"><code>module MAD
+(
+    input  [7:0]  a, b,
+    input  [15:0] c,
+    input         clk, reset_n,
+    output reg [15:0] d
+);
+    reg [15:0] product_q;
+    reg [15:0] c_q;
+
+    always @(posedge clk or negedge reset_n) begin
+        if (!reset_n) begin
+            product_q &lt;= 16'd0;
+            c_q       &lt;= 16'd0;
+            d         &lt;= 16'd0;
+        end
+        else begin
+            // Stage 1：相同一筆輸入的乘積與 c 一起暫存。
+            product_q &lt;= a * b;
+            c_q       &lt;= c;
+            // Stage 2：使用上一拍的 product_q 與 c_q。
+            d         &lt;= product_q + c_q;
+        end
+    end
+endmodule</code></pre></div></div><details class="learning-note" id="ans-b-3-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-mad-pipeline" role="img" viewbox="0 0 1010 260" xmlns="http://www.w3.org/2000/svg"><title id="title-mad-pipeline">MAD：乘法與 c 同步暫存，再加法輸出</title><defs><marker id="arrow-mad-pipeline" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><text class="" font-size="18" text-anchor="middle" x="337" y="25">Stage 1</text><text class="" font-size="18" text-anchor="middle" x="790" y="25">Stage 2</text><text class="" font-size="16" text-anchor="middle" x="50" y="78">a, b</text><path class="wire" d="M85,72 H135" marker-end="url(#arrow-mad-pipeline)"></path><rect class="node" height="60" rx="5" width="105" x="135" y="42"></rect><text class="" font-size="17" text-anchor="middle" x="187.5" y="78.0">MUL</text><rect class="node" height="65" rx="5" width="155" x="340" y="40"></rect><text class="" font-size="17" text-anchor="middle" x="417.5" y="66.5">product_q</text><text class="" font-size="17" text-anchor="middle" x="417.5" y="90.5">16-bit FF</text><path class="wire" d="M240,72 H340" marker-end="url(#arrow-mad-pipeline)"></path><text class="" font-size="16" text-anchor="middle" x="50" y="193">c</text><path class="wire" d="M85,187 H340" marker-end="url(#arrow-mad-pipeline)"></path><rect class="node" height="65" rx="5" width="155" x="340" y="155"></rect><text class="" font-size="17" text-anchor="middle" x="417.5" y="181.5">c_q</text><text class="" font-size="17" text-anchor="middle" x="417.5" y="205.5">16-bit FF</text><rect class="node" height="80" rx="5" width="95" x="650" y="85"></rect><text class="" font-size="17" text-anchor="middle" x="697.5" y="131.0">ADD</text><path class="wire" d="M495,72 H580 V108 H650" marker-end="url(#arrow-mad-pipeline)"></path><path class="wire" d="M495,187 H580 V142 H650" marker-end="url(#arrow-mad-pipeline)"></path><rect class="node" height="70" rx="5" width="135" x="830" y="90"></rect><text class="" font-size="17" text-anchor="middle" x="897.5" y="119.0">d</text><text class="" font-size="17" text-anchor="middle" x="897.5" y="143.0">16-bit FF</text><path class="wire" d="M745,125 H830" marker-end="url(#arrow-mad-pipeline)"></path><text class="" font-size="16" text-anchor="middle" x="540" y="251">全部 FF：posedge clk；reset_n=0 時非同步清 0</text></svg></div><figcaption>乘積與加數 c 必須屬於同一筆輸入，因此 c 也要經過 Stage 1 的暫存器。</figcaption></figure><div class="table-scroll"><table><thead><tr><th>邊緣</th><th>輸入 (a,b,c)</th><th>Stage 1 更新為</th><th>Stage 2 輸出 d</th></tr></thead><tbody><tr><td>Reset 有效</td><td>任意</td><td>product_q=0，c_q=0</td><td>0</td></tr><tr><td>E1</td><td>(2,3,10)</td><td>6，10</td><td>0（填管線）</td></tr><tr><td>E2</td><td>(4,5,7)</td><td>20，7</td><td>16（E1 那筆）</td></tr><tr><td>E3</td><td>下一筆</td><td>下一筆乘積與 c</td><td>27（E2 那筆）</td></tr></tbody></table></div><p>沒有管線化 c，會把前一拍的 a×b 加到目前的 c，造成資料錯配。8×8 的乘積可用 16 bits 保存；乘積加 c 可能需要 17 bits，但原題的 d 固定 16 bits，因此保留低 16 位。</p></div></details></section></div></details>
+</article>
+<article class="question" id="b-q4">
+<div class="qhead"><h3>4. (10%) Clock-Gating / Latch + FF Circuit</h3></div>
+<div class="qbody">
+<p>Write Verilog code segment to describe the shown circuit where <span class="inline-code">LT</span> is a latch; <span class="inline-code">FF</span> is flip-flop; register <span class="inline-code">Q</span> contains 16 flip-flops (FFs); <span class="inline-code">D</span> is a 16-bit data signal; <span class="inline-code">CLK</span> is the clock signal. What is the function of the circuit?</p>
+<div class="diagram"><span class="block">EN</span><span class="arrow">→</span><span class="block">LT<br/>controlled by CLK</span><span class="arrow">→ AND with CLK →</span><span class="block">16-bit FF bank<br/>D → Q</span></div>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-b-4" class="answer-unit"><h4 id="ans-b-4">B-4　16-bit Latch-based Clock-gated Register</h4><div aria-labelledby="ans-b-4-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-4-exam">考試作答</strong><span class="zone-kind">程式＋功能說明</span></div><div class="exam-content"><pre class="verilog" data-code-id="b4"><code>module clock_gating16
+(
+    input         CLK, EN,
+    input  [15:0] D,
+    output reg [15:0] Q
+);
+    reg en_latched;
+    wire GCLK;
+
+    always @(*) begin
+        if (!CLK)
+            en_latched &lt;= EN;
+    end
+
+    assign GCLK = CLK &amp; en_latched;
+
+    always @(posedge GCLK)
+        Q &lt;= D;
+endmodule</code></pre><p><b>功能（本題要求說明）：</b>以一個低電位透明的 Latch 與 AND，共同控制 16 個 FF 的時脈。當保存的 Enable 為 1，下一個 CLK 上升緣會載入整筆 16-bit D；為 0 時沒有 GCLK 上升緣，Q 保持。此電路用於 Clock Gating（時脈閘控）以降低不必要的時脈切換。</p></div></div><details class="learning-note" id="ans-b-4-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-robust16" role="img" viewbox="0 0 970 275" xmlns="http://www.w3.org/2000/svg"><title id="title-robust16">Low-level latch 加 AND 的無毛刺時脈閘控電路</title><defs><marker id="arrow-robust16" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><rect class="node" height="95" rx="5" width="165" x="170" y="75"></rect><text class="" font-size="17" text-anchor="middle" x="252.5" y="116.5">Low-level LT</text><text class="" font-size="17" text-anchor="middle" x="252.5" y="140.5">CLK=0 透明</text><text class="" font-size="17" text-anchor="middle" x="55" y="111">EN</text><path class="wire" d="M85,105 H170" marker-end="url(#arrow-robust16)"></path><path class="node" d="M460,90 H495.0 A35.0,40.0 0 0 1 495.0,170 H460 Z"></path><text class="" font-size="20" text-anchor="middle" x="493.0" y="136.0">&amp;</text><path class="wire" d="M335,105 H400 V110 H460" marker-end="url(#arrow-robust16)"></path><text class="" font-size="14" text-anchor="middle" x="393" y="88">en_latched</text><rect class="node" height="100" rx="5" width="155" x="715" y="70"></rect><text class="" font-size="17" text-anchor="middle" x="792.5" y="126.0">16-bit FF bank</text><path class="wire" d="M530,130 H715" marker-end="url(#arrow-robust16)"></path><text class="" font-size="15" text-anchor="middle" x="620" y="114">GCLK</text><path class="wire" d="M715,122 L725,130 L715,138"></path><text class="" font-size="17" text-anchor="middle" x="792" y="25">D[15:0]</text><path class="wire" d="M792,34 L792,70" marker-end="url(#arrow-robust16)"></path><path class="wire" d="M870,105 H915" marker-end="url(#arrow-robust16)"></path><text class="" font-size="16" text-anchor="middle" x="942" y="111">Q</text><text class="" font-size="17" text-anchor="middle" x="55" y="227">CLK</text><path class="wire" d="M88,220 H415 V150 H460" marker-end="url(#arrow-robust16)"></path><circle class="junction" cx="252" cy="220" r="4"></circle><path class="wire" d="M252,220 L252,180"></path><circle class="node" cx="252" cy="175" r="5"></circle><text class="" font-size="16" text-anchor="middle" x="550" y="253">Latch 的控制端有反相泡泡：低電位有效</text></svg></div><figcaption>CLK=0 時更新 en_latched；CLK=1 時 Latch 關閉，讓 AND 的 Enable 保持穩定。這個 Latch 是刻意設計，不是誤推導。</figcaption></figure><p>此電路不是資料值為 0 的判斷器，也不是 EN=0 就清 Q。</p><div class="note">原圖 LT 控制端的反相泡泡表示 <b>CLK=0 時透明</b>。若錯寫成 CLK=1 時透明，EN 在 High Phase 的變化可能傳到 AND，失去本題要的穩定閘控效果。</div></div></details></section></div></details>
+</article>
+<article class="question" id="b-q5">
+<div class="qhead"><h3>5. (10%) Ripple Carry Adder (RCA)</h3></div>
+<div class="qbody">
+<div class="subq"><b>5.1 (5%)</b> Use pure procedural statements inside an always block to model a 32-bit ripple carry adder. Write a complete Verilog module as follows.</div>
+<pre><code>module RCA32_beh(
+    output reg Cout,
+    output reg [31:0] S,
+    input Cin,
+    input [31:0] A, B
+);
+    ...
+endmodule</code></pre>
+<div class="subq"><b>5.2 (5%)</b> Describe a 32-bit RCA using structural modeling method with module instantiation of the given pre-defined module <span class="inline-code">FA</span>. Hint: use generate loop for repeated module instantiation.</div>
+<pre><code>module FA(output co, s, input a, b, c);
+    assign {co, s} = a + b + c;
+endmodule
+
+module RCA32_str(
+    output Cout,
+    output [31:0] S,
+    input Cin,
+    input [31:0] A, B
+);
+    ...
+endmodule</code></pre>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-b-5-1" class="answer-unit"><h4 id="ans-b-5-1">B-5.1　Behavioral：always 區塊內逐位元傳遞 Carry</h4><div aria-labelledby="ans-b-5-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-5-1-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="b51"><code>module RCA32_beh
+(
+    output reg        Cout,
+    output reg [31:0] S,
+    input             Cin,
+    input      [31:0] A, B
+);
+    reg [32:0] carry;
+    integer i;
+
+    always @(*) begin
+        carry[0] = Cin;
+        for (i = 0; i &lt; 32; i = i + 1) begin
+            S[i] = A[i] ^ B[i] ^ carry[i];
+            carry[i+1] = (A[i] &amp; B[i])
+                       | (A[i] &amp; carry[i])
+                       | (B[i] &amp; carry[i]);
+        end
+        Cout = carry[32];
+    end
+endmodule</code></pre></div></div><details class="learning-note" id="ans-b-5-1-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p>每個 Full Adder 以 XOR 求 Sum，以「至少兩個輸入為 1」求 Carry。這裡必須使用 <code>=</code>，讓第 i+1 次迴圈讀到本次已算好的 carry[i+1]。所有運算均在組合 always 區塊內；迴圈描述的是 32 位元的硬體，不是花 32 個時脈逐次計算。</p></div></details></section><section aria-labelledby="ans-b-5-2" class="answer-unit"><h4 id="ans-b-5-2">B-5.2　Structural：用 generate 實例化 32 個 FA</h4><div aria-labelledby="ans-b-5-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-5-2-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="b52"><code>module RCA32_str
+(
+    output        Cout,
+    output [31:0] S,
+    input         Cin,
+    input  [31:0] A, B
+);
+    wire [32:0] carry;
+    assign carry[0] = Cin;
+    assign Cout = carry[32];
+
+    genvar i;
+    generate
+        for (i = 0; i &lt; 32; i = i + 1) begin : FA_loop
+            FA u_fa(carry[i+1], S[i], A[i], B[i], carry[i]);
+        end
+    endgenerate
+endmodule</code></pre></div></div><details class="learning-note" id="ans-b-5-2-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p class="learning-context">題目已給定 FA；作答寫 RCA32_str 即可。以下保留 FA 定義，僅供核對或自行測試。</p><pre class="verilog" data-code-id="b52-given" data-original-code-id="b52"><code>module FA(output co, s, input a, b, c);
+    assign {co, s} = a + b + c;
+endmodule</code></pre><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-b-rca" role="img" viewbox="0 0 1000 210" xmlns="http://www.w3.org/2000/svg"><title id="title-b-rca">Ripple Carry Adder：Carry 由低位元串向高位元</title><defs><marker id="arrow-b-rca" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><rect class="node" height="80" rx="5" width="140" x="140" y="60"></rect><text class="" font-size="17" text-anchor="middle" x="210.0" y="106.0">FA 0</text><rect class="node" height="80" rx="5" width="140" x="360" y="60"></rect><text class="" font-size="17" text-anchor="middle" x="430.0" y="106.0">FA 1</text><rect class="node" height="80" rx="5" width="140" x="760" y="60"></rect><text class="" font-size="17" text-anchor="middle" x="830.0" y="106.0">FA 31</text><text class="" font-size="17" text-anchor="middle" x="40" y="105">ci / Cin</text><path class="wire" d="M90,100 H140" marker-end="url(#arrow-b-rca)"></path><path class="wire" d="M280,100 H360" marker-end="url(#arrow-b-rca)"></path><text class="" font-size="15" text-anchor="middle" x="320" y="88">c[1]</text><path class="wire" d="M500,100 H580" marker-end="url(#arrow-b-rca)"></path><text class="" font-size="26" text-anchor="middle" x="635" y="107">···</text><path class="wire" d="M690,100 H760" marker-end="url(#arrow-b-rca)"></path><path class="wire" d="M900,100 H958" marker-end="url(#arrow-b-rca)"></path><text class="" font-size="15" text-anchor="middle" x="947" y="78">co / Cout</text><text class="" font-size="16" text-anchor="middle" x="210" y="28">a[0], b[0]</text><path class="wire" d="M210,36 L210,60" marker-end="url(#arrow-b-rca)"></path><path class="wire" d="M210,140 L210,174" marker-end="url(#arrow-b-rca)"></path><text class="" font-size="16" text-anchor="middle" x="210" y="196">s[0]</text><text class="" font-size="16" text-anchor="middle" x="430" y="28">a[1], b[1]</text><path class="wire" d="M430,36 L430,60" marker-end="url(#arrow-b-rca)"></path><path class="wire" d="M430,140 L430,174" marker-end="url(#arrow-b-rca)"></path><text class="" font-size="16" text-anchor="middle" x="430" y="196">s[1]</text><text class="" font-size="16" text-anchor="middle" x="830" y="28">a[31], b[31]</text><path class="wire" d="M830,36 L830,60" marker-end="url(#arrow-b-rca)"></path><path class="wire" d="M830,140 L830,174" marker-end="url(#arrow-b-rca)"></path><text class="" font-size="16" text-anchor="middle" x="830" y="196">s[31]</text></svg></div><figcaption>每個方塊是一個 1-bit Full Adder。Carry 串接，Sum 從各級直接輸出；此圖沒有 Clock，也沒有暫存器。</figcaption></figure><div class="note">Behavioral 用 <code>integer i</code> 執行程序迴圈；Structural 的 <code>generate</code> 用 <code>genvar i</code> 在 Elaboration（設計展開）階段建立實例。Carry 需要 33 個節點 carry[0]～carry[32]，但只有 32 個 Full Adder。</div></div></details></section></div></details>
+</article>
+<article class="question" id="b-q6">
+<div class="qhead"><h3>6. (15%) Shift Registers</h3></div>
+<div class="qbody">
+<div class="subq"><b>6.1 (5%)</b> Write Verilog code-segment to describe shift registers with 4 registers <span class="inline-code">reg0, reg1, reg2, reg3</span>, where each register has 16 bits. Let <span class="inline-code">d</span> be the input and <span class="inline-code">reg3</span> be the output.</div>
+<div class="subq"><b>6.2 (10%)</b> Write Verilog code segment to describe shift registers with <span class="inline-code">n</span> registers <span class="inline-code">x[0:n-1]</span> where each register has <span class="inline-code">bw</span> bits. Use parameter for <span class="inline-code">n</span> and <span class="inline-code">bw</span>. Let <span class="inline-code">d</span> be the input and <span class="inline-code">x[n-1]</span> be the output of the shift registers.</div>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-b-6-1" class="answer-unit"><h4 id="ans-b-6-1">B-6.1　四個 16-bit 暫存器，reg3 就是輸出</h4><div aria-labelledby="ans-b-6-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-6-1-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="b61"><code>module shift4
+(
+    input         clk,
+    input  [15:0] d,
+    output reg [15:0] reg3
+);
+    reg [15:0] reg0, reg1, reg2;
+
+    always @(posedge clk) begin
+        reg0 &lt;= d;
+        reg1 &lt;= reg0;
+        reg2 &lt;= reg1;
+        reg3 &lt;= reg2;
+    end
+endmodule</code></pre></div></div><details class="learning-note" id="ans-b-6-1-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-shift-b" role="img" viewbox="0 0 990 210" xmlns="http://www.w3.org/2000/svg"><title id="title-shift-b">Shift register 的資料流與共同時脈</title><defs><marker id="arrow-shift-b" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><text class="" font-size="17" text-anchor="middle" x="40" y="78">d</text><path class="wire" d="M65,72 H155" marker-end="url(#arrow-shift-b)"></path><rect class="node" height="85" rx="5" width="135" x="155" y="35"></rect><text class="" font-size="17" text-anchor="middle" x="222.5" y="71.5">reg0 [15:0]</text><text class="" font-size="17" text-anchor="middle" x="222.5" y="95.5">FF</text><path class="wire" d="M214,120 L222,110 L230,120"></path><path class="wire" d="M222,170 V120" marker-end="url(#arrow-shift-b)"></path><path class="wire" d="M290,72 H350" marker-end="url(#arrow-shift-b)"></path><rect class="node" height="85" rx="5" width="135" x="350" y="35"></rect><text class="" font-size="17" text-anchor="middle" x="417.5" y="71.5">reg1 [15:0]</text><text class="" font-size="17" text-anchor="middle" x="417.5" y="95.5">FF</text><path class="wire" d="M409,120 L417,110 L425,120"></path><path class="wire" d="M417,170 V120" marker-end="url(#arrow-shift-b)"></path><path class="wire" d="M485,72 H545" marker-end="url(#arrow-shift-b)"></path><rect class="node" height="85" rx="5" width="135" x="545" y="35"></rect><text class="" font-size="17" text-anchor="middle" x="612.5" y="71.5">reg2 [15:0]</text><text class="" font-size="17" text-anchor="middle" x="612.5" y="95.5">FF</text><path class="wire" d="M604,120 L612,110 L620,120"></path><path class="wire" d="M612,170 V120" marker-end="url(#arrow-shift-b)"></path><path class="wire" d="M680,72 H740" marker-end="url(#arrow-shift-b)"></path><rect class="node" height="85" rx="5" width="135" x="740" y="35"></rect><text class="" font-size="17" text-anchor="middle" x="807.5" y="71.5">reg3 [15:0]</text><text class="" font-size="17" text-anchor="middle" x="807.5" y="95.5">FF</text><path class="wire" d="M799,120 L807,110 L815,120"></path><path class="wire" d="M807,170 V120" marker-end="url(#arrow-shift-b)"></path><path class="wire" d="M875,72 H945" marker-end="url(#arrow-shift-b)"></path><text class="" font-size="15" text-anchor="middle" x="949" y="52">輸出</text><text class="" font-size="17" text-anchor="middle" x="55" y="176">clk</text><path class="wire" d="M85,170 H807"></path><circle class="junction" cx="222" cy="170" r="4"></circle><circle class="junction" cx="417" cy="170" r="4"></circle><circle class="junction" cx="612" cy="170" r="4"></circle><circle class="junction" cx="807" cy="170" r="4"></circle></svg></div><figcaption>各級使用同一個 clk。Non-blocking Assignment 在同一個邊緣讀取各級舊值，再一起更新。</figcaption></figure></div></details></section><section aria-labelledby="ans-b-6-2" class="answer-unit"><h4 id="ans-b-6-2">B-6.2　n 個 bw-bit 暫存器：x[0:n−1]</h4><div aria-labelledby="ans-b-6-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-6-2-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="b62"><code>module shift_generic #(parameter n = 8, bw = 16)
+(
+    input           clk,
+    input  [bw-1:0] d,
+    output [bw-1:0] out
+);
+    reg [bw-1:0] x [0:n-1];
+    integer i;
+
+    always @(posedge clk) begin
+        x[0] &lt;= d;
+        for (i = 1; i &lt; n; i = i + 1)
+            x[i] &lt;= x[i-1];
+    end
+
+    assign out = x[n-1];
+endmodule</code></pre></div></div><details class="learning-note" id="ans-b-6-2-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p>n=8、bw=16 是本解選用的預設值，題面本小題只要求參數化；有效參數須 n≥1、bw≥1。out 只是 x[n−1] 的接線名稱，沒有新 FF。若資料在 E1 進入 x[0]，在 E<sub>n</sub> 到達輸出；n=1 時迴圈不執行，仍可正常運作。</p></div></details></section></div></details>
+</article>
+<article class="question" id="b-q7">
+<div class="qhead"><h3>7. (15%) Dot Product (DP)</h3></div>
+<div class="qbody"><div class="warning"><b>題面 Module Header：</b>7.2 印成 <code>module #(parameter ...) DPn</code>，名稱位置有誤。合法順序為 <code>module DPn #(parameter ...)(...);</code>；下方原題保留，答案使用修正版。</div>
+<div class="subq"><b>7.1 (5%)</b> Write a complete Verilog code to describe dot-product of two vectors <span class="inline-code">[a0, a1, a2, a3]</span> and <span class="inline-code">[b0, b1, b2, b3]</span> where <span class="inline-code">ai</span> and <span class="inline-code">bi</span> are all 16-bit numbers. Let the output <span class="inline-code">y=a0*b0+a1*b1+a2*b2+a3*b3</span> be a 32-bit number.</div>
+<pre><code>module DP4(
+    output reg [31:0] y,
+    input [15:0] a0, a1, a2, a3,
+    b0, b1, b2, b3
+);
+    ...
+endmodule</code></pre>
+<div class="subq"><b>7.2 (10%)</b> Write a complete Verilog code for a generic dot-product of two vectors where each vector contains <span class="inline-code">n</span> elements with each element of <span class="inline-code">bw</span>-bit. Use parameter for <span class="inline-code">n</span> and <span class="inline-code">bw</span>. Note that module input/output ports cannot be array type, so use long bit-vectors as module input ports.</div>
+<pre><code>module #(parameter n=8, bw=16) DPn(
+    output reg [2*bw-1:0] y,
+    input [bw*n-1:0] long_a, long_b
+);
+    ...
+endmodule</code></pre>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-b-7-1" class="answer-unit"><h4 id="ans-b-7-1">B-7.1　四項 Dot Product（內積）：組合邏輯</h4><div aria-labelledby="ans-b-7-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-7-1-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="b71"><code>module DP4
+(
+    output reg [31:0] y,
+    input [15:0] a0, a1, a2, a3,
+    input [15:0] b0, b1, b2, b3
+);
+    always @(*) begin
+        y = a0*b0 + a1*b1 + a2*b2 + a3*b3;
+    end
+endmodule</code></pre></div></div><details class="learning-note" id="ans-b-7-1-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><p>題目沒有 Clock，因此不加入 Pipeline 或暫存器。以所給未宣告 signed 的 Port 解讀為 Unsigned。四個乘積相加可能需要 34 bits，但 y 指定 32 bits，所以答案是總和的低 32 位，不做飽和處理。</p></div></details></section><section aria-labelledby="ans-b-7-2" class="answer-unit"><h4 id="ans-b-7-2">B-7.2　Generic Dot Product：Long Bit-vector Ports</h4><div aria-labelledby="ans-b-7-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-7-2-exam">考試作答</strong><span class="zone-kind">寫程式</span></div><div class="exam-content"><pre class="verilog" data-code-id="b72"><code>module DPn #(parameter n = 8, bw = 16)
+(
+    output reg [2*bw-1:0] y,
+    input [bw*n-1:0] long_a, long_b
+);
+    integer i;
+
+    always @(*) begin
+        y = {(2*bw){1'b0}};
+        for (i = 0; i &lt; n; i = i + 1) begin
+            y = y + long_a[i*bw +: bw]
+                  * long_b[i*bw +: bw];
+        end
+    end
+endmodule</code></pre></div></div><details class="learning-note" id="ans-b-7-2-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><div class="table-scroll"><table><thead><tr><th>元素</th><th>long_a 的位置（bw=16 為例）</th><th>意義</th></tr></thead><tbody><tr><td>a[0]</td><td><code>long_a[15:0]</code></td><td>最低 bw 位</td></tr><tr><td>a[1]</td><td><code>long_a[31:16]</code></td><td>下一組 bw 位</td></tr><tr><td>a[i]</td><td><code>long_a[i*bw +: bw]</code></td><td>由 i*bw 起向上取 bw 位</td></tr><tr><td>a[n−1]</td><td><code>long_a[bw*n-1 : bw*(n-1)]</code></td><td>最高 bw 位</td></tr></tbody></table></div><p>本解採用 <code>long_a={a[n-1], ..., a[1], a[0]}</code>，long_b 相同；例如 n=4、bw=16 時是 <code>{a3,a2,a1,a0}</code>。Indexed Part-select（索引式部分選取）的起點可隨 i 變動，寬度 bw 為常數參數。</p><div class="note"><b>累加重點：</b>每次 always 開始先把 y 清 0，再用 Blocking Assignment 累加，因此是組合內積，不是保留前次結果的 Accumulator。中途每次只保留 2×bw 位，與最後將完整總和對 2<sup>2bw</sup> 取模相同。n、bw 須至少為 1；依原題保留 y 的位寬，不額外擴充。</div></div></details></section></div></details>
+</article>
+<article class="question" id="b-q8">
+<div class="qhead"><h3>8. (20%) Verilog Code Tracing</h3></div>
+<div class="qbody"><div class="warning"><b>題面程式與記號：</b>8.1 的 Function 宣告含型別筆誤；呼叫內的數字依題意視為 8-bit 二進位位元樣式。下方保留題面，答案另列合法 Function 與正確的常數寫法。</div>
+<div class="subq"><b>8.1 (10%)</b> Describe the operation of the following Verilog code function <span class="inline-code">fx</span>. What is the returned value of function call <span class="inline-code">fx(1000_0001, 1000_0010)</span>? What is the returned value of <span class="inline-code">fx(0111_1100, 0000_0100)</span>? What is the returned value of <span class="inline-code">fx(0001_0101, 0010_1010)</span>?</div>
+<pre><code>function signed [7:0] fx(input wire signed [7:0] a, b);
+    wire signed [7:0] result;
+    begin
+        result = a + b;
+        if ((a[7] == b[7]) &amp; (result[7] != a[7]))
+            fx = {a[7], {7{~a[7]}}};
+        else
+            fx = result;
+    end
+endfunction</code></pre>
+<div class="subq"><b>8.2 (10%)</b> What is the value of <span class="inline-code">y</span> if <span class="inline-code">din = 16'b0001_0100_1101_1111</span>? What is the value of <span class="inline-code">y</span> if <span class="inline-code">din = 16'b1111_1001_1101_1111</span>? What is the value of <span class="inline-code">y</span> if <span class="inline-code">din = 16'b0000_0000_0000_0000</span>? What is the function of the Verilog code?</div>
+<pre><code>`define TRUE  1'b1
+`define FALSE 1'b0
+
+module problem(input [15:0] din, output reg [4:0] y);
+    reg continue;
+    integer i;
+
+    always @(*) begin
+        continue = `TRUE;
+        for (i=15; continue &amp;&amp; (i&gt;=1); i=i-1) begin
+            y = din[i] != din[i-1] ? 5'd16-i : 5'd16;
+            continue = din[i] != din[i-1] ? `FALSE : `TRUE;
+        end
+    end
+endmodule</code></pre>
+</div>
+<details class="answer" open=""><summary>參考答案｜考試作答與學習講解</summary><div class="answer-body"><section aria-labelledby="ans-b-8-1" class="answer-unit"><h4 id="ans-b-8-1">B-8.1　8-bit Signed Saturating Adder（有號飽和加法器）</h4><div aria-labelledby="ans-b-8-1-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-8-1-exam">考試作答</strong><span class="zone-kind">功能說明＋回傳值</span></div><div class="exam-content"><p><b>功能（本題要求說明）：</b>先計算 8-bit 的 a+b。若兩個輸入同號、結果卻變成異號，就發生 Signed Overflow（有號溢位）；正溢位夾到 +127，負溢位夾到 −128。異號相加不會發生有號溢位。</p><div class="table-scroll exam-result"><table><thead><tr><th scope="col">呼叫的 8-bit 輸入</th><th scope="col">回傳 fx</th></tr></thead><tbody><tr><td><code>1000_0001, 1000_0010</code></td><td><b><code>1000_0000</code> = −128</b></td></tr><tr><td><code>0111_1100, 0000_0100</code></td><td><b><code>0111_1111</code> = 127</b></td></tr><tr><td><code>0001_0101, 0010_1010</code></td><td><b><code>0011_1111</code> = 63</b></td></tr></tbody></table></div></div></div><details class="learning-note" id="ans-b-8-1-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><div class="table-scroll"><table><thead><tr><th>呼叫的 8-bit 輸入</th><th>真正的有號和</th><th>result 的低 8 位</th><th>回傳 fx</th></tr></thead><tbody><tr><td><code>1000_0001, 1000_0010</code></td><td>−127 + (−126) = −253</td><td><code>0000_0011</code>（+3，符號翻轉）</td><td><b><code>1000_0000</code> = −128</b></td></tr><tr><td><code>0111_1100, 0000_0100</code></td><td>124 + 4 = 128</td><td><code>1000_0000</code>（−128，符號翻轉）</td><td><b><code>0111_1111</code> = 127</b></td></tr><tr><td><code>0001_0101, 0010_1010</code></td><td>21 + 42 = 63</td><td><code>0011_1111</code>（63，未溢位）</td><td><b><code>0011_1111</code> = 63</b></td></tr></tbody></table></div><p><code>{a[7], {7{~a[7]}}}</code>：若 a[7]=0，組成 <code>0_1111111</code>；若 a[7]=1，組成 <code>1_0000000</code>。下面是依相同功能整理的合法 Verilog Function，放在所屬 module 內使用：</p><p class="learning-context">以下為語法修正版，供理解或自行測試。本題要求說明功能與回傳值，不要求重寫 Function。</p><pre class="verilog" data-code-id="b81"><code>function signed [7:0] fx;
+    input signed [7:0] a, b;
+    reg signed [7:0] result;
+    begin
+        result = a + b;
+        if ((a[7] == b[7]) &amp;&amp; (result[7] != a[7]))
+            fx = {a[7], {7{~a[7]}}};
+        else
+            fx = result;
+    end
+endfunction</code></pre><div class="note">原題的 result 被程序式賦值，不能宣告成 wire；此處改用 reg，Function 的輸入也使用 Verilog 的變數型參數宣告。原題在兩個 1-bit 比較式間使用 <code>&amp;</code>，不是本題的邏輯錯誤；本解用 <code>&amp;&amp;</code> 表達條件。實際呼叫應寫例如 <code>fx(8'b1000_0001, 8'b1000_0010)</code>；不能把沒有 <code>8'b</code> 的字面數字當成 Verilog 二進位常數。</div></div></details></section><section aria-labelledby="ans-b-8-2" class="answer-unit"><h4 id="ans-b-8-2">B-8.2　計算與最高位元相同的連續前綴長度</h4><div aria-labelledby="ans-b-8-2-exam" class="exam-answer" role="region"><div class="zone-heading"><strong class="zone-title" id="ans-b-8-2-exam">考試作答</strong><span class="zone-kind">輸出值＋功能說明</span></div><div class="exam-content"><div class="table-scroll exam-result"><table><thead><tr><th scope="col">din</th><th scope="col">y</th></tr></thead><tbody><tr><td><code>0001_0100_1101_1111</code></td><td><b>5'd3 = 5'b00011</b></td></tr><tr><td><code>1111_1001_1101_1111</code></td><td><b>5'd5 = 5'b00101</b></td></tr><tr><td><code>0000_0000_0000_0000</code></td><td><b>5'd16 = 5'b10000</b></td></tr></tbody></table></div><p><b>功能（本題要求說明）：</b>從 MSB（最高有效位元）開始，數連續相同的 0 或 1，<b>包含 MSB 本身</b>。MSB=0 時是 Leading-zero Count；MSB=1 時是 Leading-one Count。</p></div></div><details class="learning-note" id="ans-b-8-2-learning"><summary><strong>學習講解</strong><span class="learning-hint">推導、補充與提醒｜不必照抄</span></summary><div class="learning-body"><div class="table-scroll"><table><thead><tr><th>din</th><th>第一個相異的相鄰位元</th><th>停止的 i</th><th>y</th></tr></thead><tbody><tr><td><code>0001_0100_1101_1111</code></td><td>din[13]=0、din[12]=1</td><td>13</td><td><b>5'd3 = 5'b00011</b></td></tr><tr><td><code>1111_1001_1101_1111</code></td><td>din[11]=1、din[10]=0</td><td>11</td><td><b>5'd5 = 5'b00101</b></td></tr><tr><td><code>0000_0000_0000_0000</code></td><td>所有相鄰位元都相同</td><td>沒有提前停止</td><td><b>5'd16 = 5'b10000</b></td></tr></tbody></table></div><figure class="technical-figure"><div class="svg-scroll"><svg aria-labelledby="title-bit-run" role="img" viewbox="0 0 1030 215" xmlns="http://www.w3.org/2000/svg"><title id="title-bit-run">從最高位元數連續相同比特，包含最高位元本身</title><defs><marker id="arrow-bit-run" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrow-fill" d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><text class="" font-size="15" text-anchor="start" x="20" y="48">例一</text><rect class="bit-on" height="38" rx="3" width="43" x="100" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="121.5" y="46">0</text><rect class="bit-on" height="38" rx="3" width="43" x="148" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="169.5" y="46">0</text><rect class="bit-on" height="38" rx="3" width="43" x="196" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="217.5" y="46">0</text><rect class="node" height="38" rx="3" width="43" x="244" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="265.5" y="46">1</text><rect class="node" height="38" rx="3" width="43" x="292" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="313.5" y="46">0</text><rect class="node" height="38" rx="3" width="43" x="340" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="361.5" y="46">1</text><rect class="node" height="38" rx="3" width="43" x="388" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="409.5" y="46">0</text><rect class="node" height="38" rx="3" width="43" x="436" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="457.5" y="46">0</text><rect class="node" height="38" rx="3" width="43" x="484" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="505.5" y="46">1</text><rect class="node" height="38" rx="3" width="43" x="532" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="553.5" y="46">1</text><rect class="node" height="38" rx="3" width="43" x="580" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="601.5" y="46">0</text><rect class="node" height="38" rx="3" width="43" x="628" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="649.5" y="46">1</text><rect class="node" height="38" rx="3" width="43" x="676" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="697.5" y="46">1</text><rect class="node" height="38" rx="3" width="43" x="724" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="745.5" y="46">1</text><rect class="node" height="38" rx="3" width="43" x="772" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="793.5" y="46">1</text><rect class="node" height="38" rx="3" width="43" x="820" y="20"></rect><text class="" font-size="20" text-anchor="middle" x="841.5" y="46">1</text><text class="" font-size="20" text-anchor="middle" x="930" y="47">y = 3</text><text class="" font-size="15" text-anchor="start" x="20" y="111">例二</text><rect class="bit-on" height="38" rx="3" width="43" x="100" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="121.5" y="109">1</text><rect class="bit-on" height="38" rx="3" width="43" x="148" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="169.5" y="109">1</text><rect class="bit-on" height="38" rx="3" width="43" x="196" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="217.5" y="109">1</text><rect class="bit-on" height="38" rx="3" width="43" x="244" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="265.5" y="109">1</text><rect class="bit-on" height="38" rx="3" width="43" x="292" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="313.5" y="109">1</text><rect class="node" height="38" rx="3" width="43" x="340" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="361.5" y="109">0</text><rect class="node" height="38" rx="3" width="43" x="388" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="409.5" y="109">0</text><rect class="node" height="38" rx="3" width="43" x="436" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="457.5" y="109">1</text><rect class="node" height="38" rx="3" width="43" x="484" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="505.5" y="109">1</text><rect class="node" height="38" rx="3" width="43" x="532" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="553.5" y="109">1</text><rect class="node" height="38" rx="3" width="43" x="580" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="601.5" y="109">0</text><rect class="node" height="38" rx="3" width="43" x="628" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="649.5" y="109">1</text><rect class="node" height="38" rx="3" width="43" x="676" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="697.5" y="109">1</text><rect class="node" height="38" rx="3" width="43" x="724" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="745.5" y="109">1</text><rect class="node" height="38" rx="3" width="43" x="772" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="793.5" y="109">1</text><rect class="node" height="38" rx="3" width="43" x="820" y="83"></rect><text class="" font-size="20" text-anchor="middle" x="841.5" y="109">1</text><text class="" font-size="20" text-anchor="middle" x="930" y="110">y = 5</text><text class="" font-size="15" text-anchor="start" x="20" y="174">例三</text><rect class="bit-on" height="38" rx="3" width="43" x="100" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="121.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="148" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="169.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="196" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="217.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="244" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="265.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="292" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="313.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="340" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="361.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="388" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="409.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="436" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="457.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="484" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="505.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="532" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="553.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="580" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="601.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="628" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="649.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="676" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="697.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="724" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="745.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="772" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="793.5" y="172">0</text><rect class="bit-on" height="38" rx="3" width="43" x="820" y="146"></rect><text class="" font-size="20" text-anchor="middle" x="841.5" y="172">0</text><text class="" font-size="20" text-anchor="middle" x="930" y="173">y = 16</text></svg></div><figcaption>著色區域是「與 MSB 相同的連續前綴」。第一個相反位元不計入；全部相同時回傳 16。</figcaption></figure><pre class="calculation"><code>第一例：i=15：0=0 → y=16，繼續
+        i=14：0=0 → y=16，繼續
+        i=13：0≠1 → y=16−13=3，停止
+
+第二例：i=15、14、13、12 都是 1=1
+        i=11：1≠0 → y=16−11=5，停止
+
+第三例：i=15 一路到 1，全部 0=0
+        每次都把 y 設為 16，最後仍為 16</code></pre><p>它不是無條件只數前導 0 的 LZC，也不是回傳第一個 1 的位元位置。全 1 也會得到 16。</p><div class="note">此題是依所給程式 Trace（追蹤），不必新增硬體。原題變數名稱 <code>continue</code> 在 Verilog-2001/2005 可用，但在 SystemVerilog 是關鍵字；使用 SystemVerilog 模式時須將所有同名變數一致改名。本題沒有一般性的「漏設 y」問題：對 16-bit 已知 0/1 輸入，迴圈至少執行一次並賦值。</div></div></details></section></div></details>
+</article>
+</section>
+<section class="exam" id="sources">
+<h2>3. 題目來源與複習方式</h2>
+<p class="small">原始試卷照片未公開。複習時請以各題的「參考答案」區塊為準。</p>
+<span id="source-1"></span><span id="source-2"></span><span id="source-3"></span><span id="source-4"></span><span id="source-5"></span><span id="source-6"></span><span id="source-7"></span><span id="source-8"></span>
+</section>
+</main>
+<footer><details class="verification" id="verification"><summary>4. 檢查範圍與來源依據</summary><p class="small">以下保留 v0.0.2 的答案檢查紀錄；本版僅重新區分考試作答與學習講解。</p>
+<p>題目整理自兩份試卷，依原有的 A、B 組題號排列。</p><div class="table-scroll"><table><thead><tr><th>檢查項目</th><th>實際範圍與結果</th></tr></thead><tbody><tr><td>算術與 MUX 參考模型</td><td>Adder／RCA 20,526 組；MUX2 全 8 組；MUX4 40,000 組，相符。</td></tr><tr><td>Pipeline／Shift Register 逐拍模型</td><td>A-5.4 100,007 拍（含零／非零交替及運算元保持）；MAD 10,000 拍；Shift Register 1,000 拍，相符。</td></tr><tr><td>內積／有號計算參考模型</td><td>DP 14,106 組（多組 n、bw、最大值及截位）；B-1、B-2 列出的數值相符。</td></tr><tr><td>B-8.1 飽和加法</td><td>完整窮舉 256×256＝65,536 組位元樣式，比對有號數學夾限結果，相符。</td></tr><tr><td>B-8.2 原題迴圈</td><td>完整窮舉 65,536 組 16-bit 輸入，比對連續相同前綴長度，相符。</td></tr><tr><td>Reset 波形</td><td>圖中兩組 Q 的變化時刻與獨立事件模型相符。</td></tr></tbody></table></div>
+<p><b>驗證界線：</b>本次使用 Python 獨立數值／逐拍模型交叉檢查答案，並檢查 HTML 結構與瀏覽器顯示；這不是對 Verilog 原碼執行 RTL 模擬。環境未能取得 Verilog 編譯器，故不宣稱已通過 Icarus／VCS 編譯、模擬、Design Compiler 合成或實體時序驗證。圖為依邏輯關係重畫的示意，不是工具產生的 Netlist 或實測波形。</p>
+<div class="references"><p><b>課內技術對照：</b>《講義_ch02_Verilog behavioral level modeling.pdf》投影片 75（飽和加法）、77（Long Bit-vector 與 Part-select）、88–94（Clock Gating）；《Clock Gating 2026.pdf》第 6–12 頁（直接 AND、Latch 版本與課內合成處理）。僅用於相關語法及概念對照，不以其他作業取代本次題目規格。</p>
+<p><b>外部語法／實作對照：</b><a href="https://steveicarus.github.io/iverilog/usage/command_line_flags.html" rel="noopener" target="_blank">Icarus Verilog 官方：語言模式</a>；<a href="https://github.com/steveicarus/iverilog/blob/master/parse.y" rel="noopener" target="_blank">Icarus 官方語法解析器原始碼</a>；<a href="https://docs.altera.com/r/docs/683082/25.1/quartus-prime-pro-edition-user-guide/use-gated-clocks" rel="noopener" target="_blank">Altera 官方：Gated Clock 的風險與專用時脈資源</a>。最後查閱：2026-10-21。這些連結僅供延伸查證；閱讀本檔不依賴連線。</p></div></details>
+<p class="small">硬體描述語言｜考古題題目與答案｜v0.0.3</p></footer>
+<script>
+function setAll(openState) {
+  document.querySelectorAll('details.answer').forEach(d => d.open = openState);
+}
+function syncLearningButton() {
+  const notes = Array.from(document.querySelectorAll('details.learning-note'));
+  const allOpen = notes.length > 0 && notes.every(d => d.open);
+  const button = document.getElementById('toggle-learning');
+  button.textContent = allOpen ? '收合全部講解' : '展開全部講解';
+  button.setAttribute('aria-pressed', String(allOpen));
+}
+function toggleLearning() {
+  const notes = Array.from(document.querySelectorAll('details.learning-note'));
+  const openState = !notes.every(d => d.open);
+  if (openState) setAll(true);
+  notes.forEach(d => d.open = openState);
+  syncLearningButton();
+}
+document.querySelectorAll('details.learning-note').forEach(d => {
+  d.addEventListener('toggle', syncLearningButton);
+});
+let printStates;
+window.addEventListener('beforeprint', () => {
+  printStates = Array.from(document.querySelectorAll('details')).map(d => [d, d.open]);
+  document.querySelectorAll('details:not(.learning-note)').forEach(d => d.open = true);
+});
+window.addEventListener('afterprint', () => {
+  if (printStates) printStates.forEach(([d, wasOpen]) => d.open = wasOpen);
+  syncLearningButton();
+});
+</script>
+</body>
+</html>

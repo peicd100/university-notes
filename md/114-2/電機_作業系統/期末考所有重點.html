@@ -1,0 +1,6612 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://peicd100.github.io/university-notes/md/114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%80%E6%9C%89%E9%87%8D%E9%BB%9E.html">
+      
+      
+        <link rel="prev" href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch9.html">
+      
+      
+        <link rel="next" href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html">
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS 訂閱" href="../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="RSS 訂閱內容已更新" href="../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../assets/generated/optimized-images/92/92bbfb3cbbbc39f4311e673ea5e14fd9bf6630386422ff4d78273ed4b8ad76f6.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+  <title>其他學期筆記 · 114-2 · 電機_作業系統 · 期末考整理 · 期末考所有重點 — PEICD100</title>
+
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+
+      
+    
+<script>!function () { "use strict"; var e; e = function (e) { "true" === localStorage.getItem("data-md-prefers-color-scheme") && document.querySelector("body").setAttribute("data-md-color-scheme", e.matches ? "dracula" : "default") }, new MutationObserver((function (t) { t.forEach((function (t) { if ("childList" === t.type && t.addedNodes.length) for (var a = 0; a < t.addedNodes.length; a++) { var r = t.addedNodes[a]; if (1 === r.nodeType && "body" === r.tagName.toLowerCase()) { d = r, o = void 0, c = void 0, l = void 0, o = "not all" !== window.matchMedia("(prefers-color-scheme)").media, c = localStorage.getItem("data-md-color-scheme"), l = localStorage.getItem("data-md-prefers-color-scheme"), c || (c = "dracula"), l || (l = "false"), "true" === l && o ? c = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dracula" : "default" : l = "false", d.setAttribute("data-md-prefers-color-scheme", l), d.setAttribute("data-md-color-scheme", c), o && window.matchMedia("(prefers-color-scheme: dark)").addListener(e); break } } var d, o, c, l })) })).observe(document.querySelector("html"), { childList: !0 }), window.toggleScheme = function () { var e = document.querySelector("body"), t = "not all" !== window.matchMedia("(prefers-color-scheme)").media, a = e.getAttribute("data-md-color-scheme"), r = e.getAttribute("data-md-prefers-color-scheme"); t && "default" === a && "true" !== r ? (r = "true", a = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dracula" : "default") : t && "true" === r ? (r = "false", a = "dracula") : "dracula" === a ? (r = "false", a = "default") : (r = "false", a = "dracula"), localStorage.setItem("data-md-prefers-color-scheme", r), e.setAttribute("data-md-prefers-color-scheme", r), e.setAttribute("data-md-color-scheme", a) } }();
+//# sourceMappingURL=material-extra-theme-2ek1P7jT.js.map</script>
+<script defer src="../../../assets/pymdownx-extras/material-extra-3rdparty-BUCF4rjN.js"></script>
+
+
+
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.58bb70d66d2c6cc913c4.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-來源狀態與整理策略" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+
+<header class="md-header" data-md-component="header">
+  <nav
+    class="md-header__inner md-grid"
+    aria-label="header.title"
+  >
+    <a
+      href="../../../index.html"
+      title="PEICD100"
+      class="md-header__button md-logo"
+      aria-label="PEICD100"
+    >
+      
+  <img src="../../../assets/generated/optimized-images/00/00fc3f1c24e8bc2c57e2cc2f094dd75cce7dbb1b477b9d484dd97e4418cbed53.webp" alt="logo"
+       width="96" height="96" decoding="async">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PEICD100
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              期末考所有重點
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
+    <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
+      <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
+    </button>
+    
+      <button type="button" class="search-return" title="返回搜尋結果" aria-label="返回搜尋結果" hidden>
+        <span aria-hidden="true">↶</span> 搜尋結果
+      </button>
+    
+    <div class="md-header__options">
+      <div class="md-header-nav__scheme md-header-nav__button md-source__icon md-icon">
+          <a
+            href="javascript:toggleScheme();"
+            title="Light mode"
+            class="light-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="Dark mode"
+            class="dark-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="System preference"
+            class="system-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07zm-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13zm-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87zM19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35zm4.33-2.7 1.15-2.77 2.2 2.54zm1.15-4.96-1.14-2.78 3.34.24zM9.63 18.93l2.77 1.15-2.53 2.19z"/></svg>
+          </a>
+           <a
+            href="javascript:toggleScheme();"
+            title="Unknown scheme"
+            class="unknown-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15.07 11.25-.9.92C13.45 12.89 13 13.5 13 15h-2v-.5c0-1.11.45-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a4 4 0 0 1 4-4 4 4 0 0 1 4 4 3.2 3.2 0 0 1-.93 2.25M13 19h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg>
+          </a>
+      </div>
+    </div>
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  首頁
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體描述語言
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  C程式設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  離散
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  實用數位系統設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  其他學期筆記
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Else
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="PEICD100" class="md-nav__button md-logo" aria-label="PEICD100" data-md-component="logo">
+      
+  <img src="../../../assets/generated/optimized-images/00/00fc3f1c24e8bc2c57e2cc2f094dd75cce7dbb1b477b9d484dd97e4418cbed53.webp" alt="logo"
+       width="96" height="96" decoding="async">
+
+    </a>
+    PEICD100
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../index.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    硬體描述語言
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C程式設計
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    離散
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    實用數位系統設計
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    其他學期筆記
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    其他學期筆記
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    114-2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    114-2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    科大_數位邏輯設計實習
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_2" id="__nav_6_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    電機_作業系統
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    電機_作業系統
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    相關資訊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="windows%20CLI%20%E6%8C%87%E4%BB%A4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    windows CLI 指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Linux%20CLI%20%E6%8C%87%E4%BB%A4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux CLI 指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vim.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%201.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%203.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%204.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%205.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="%E6%9C%9F%E4%B8%AD%E8%80%83%E8%8B%B1%E6%96%87.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考整理
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%206.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%207.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%208.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%209.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_2_14" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_2_14" id="__nav_6_1_2_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考整理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_1_2_14_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_1_2_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    期末考整理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考所有重點
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%80%E6%9C%89%E9%87%8D%E9%BB%9E.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考所有重點
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-來源狀態與整理策略" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 來源狀態與整理策略
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ch6-process-scheduling行程排班" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Ch6 Process Scheduling(行程排班)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-這章在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 這章在解決什麼問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-最核心-mental-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 最核心 mental model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-cpu-burst--io-burst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 CPU Burst / I/O Burst
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-cpu-scheduler-vs-dispatcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 CPU Scheduler vs Dispatcher
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-preemptive-vs-nonpreemptive-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Preemptive vs Nonpreemptive Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-scheduling-criteria排班評定標準" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Scheduling Criteria(排班評定標準)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-fcfsfirst-come-first-served" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 FCFS(First-Come, First-Served)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-sjfshortest-job-first-與-srtfshortest-remaining-time-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 SJF(Shortest Job First) 與 SRTF(Shortest Remaining Time First)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-priority-scheduling優先權排班" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 Priority Scheduling(優先權排班)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#210-rrround-robin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10 RR(Round Robin)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#211-preemptive-priority--rr-混合題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.11 Preemptive Priority + RR 混合題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#212-starvation飢餓" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.12 Starvation(飢餓)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#213-dynamic-priority-scheduling-考古題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.13 Dynamic Priority Scheduling 考古題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#214-multilevel-queue-vs-multilevel-feedback-queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.14 Multilevel Queue vs Multilevel Feedback Queue
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#215-thread-schedulingpcs-vs-scs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.15 Thread Scheduling：PCS vs SCS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#216-multiple-processor-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.16 Multiple-Processor Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#217-real-time-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.17 Real-Time Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#218-littles-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.18 Little’s Formula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#219-ch6-必背總表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.19 Ch6 必背總表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ch7-deadlock死結" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Ch7 Deadlock(死結)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-這章在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 這章在解決什麼問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-resource-使用三步驟" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Resource 使用三步驟
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-四個-deadlock-necessary-conditions死結必要條件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 四個 Deadlock Necessary Conditions(死結必要條件)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-mutex-範例直覺" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Mutex 範例直覺
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-resource-allocation-graph資源配置圖" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Resource-Allocation Graph(資源配置圖)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-handling-deadlocks處理死結三策略" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Handling Deadlocks(處理死結三策略)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#37-deadlock-prevention預防死結" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Deadlock Prevention(預防死結)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#38-deadlock-avoidance避免死結safe-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Deadlock Avoidance(避免死結)：Safe State
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#39-bankers-algorithm-必背資料結構" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 Banker’s Algorithm 必背資料結構
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310-safety-algorithm-流程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.10 Safety Algorithm 流程
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311-resource-request-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.11 Resource-Request Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#312-bankers-algorithm-變動題increase--decrease-available--max--process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.12 Banker’s Algorithm 變動題：Increase / Decrease Available / Max / Process
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#313-deadlock-detection死結偵測" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.13 Deadlock Detection(死結偵測)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#314-deadlock-recovery死結恢復" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.14 Deadlock Recovery(死結恢復)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#315-ch7-必背總表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.15 Ch7 必背總表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ch8-memory-management-strategies記憶體管理策略" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Ch8 Memory Management Strategies(記憶體管理策略)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#41-這章在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 這章在解決什麼問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-base-and-limit-registers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Base and Limit Registers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-address-binding位址連結" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Address Binding(位址連結)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-logical-address-vs-physical-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Logical Address vs Physical Address
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-dynamic-loading-vs-dynamic-linking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Dynamic Loading vs Dynamic Linking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-swapping置換" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Swapping(置換)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-contiguous-memory-allocation連續記憶體配置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Contiguous Memory Allocation(連續記憶體配置)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48-fragmentation斷裂" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Fragmentation(斷裂)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#49-paging分頁" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 Paging(分頁)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410-tlb-與-effective-access-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 TLB 與 Effective Access Time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#411-page-table-structure分頁表結構" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 Page Table Structure(分頁表結構)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#412-segmentation分段" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 Segmentation(分段)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#413-contiguous-vs-segmentation-vs-paging-考古題比較" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.13 Contiguous vs Segmentation vs Paging 考古題比較
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#414-intel-pentiumpaged-segmentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.14 Intel Pentium：Paged Segmentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#415-ch8-必背總表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.15 Ch8 必背總表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ch9-virtual-memory虛擬記憶體管理" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Ch9 Virtual Memory(虛擬記憶體管理)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#51-這章在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 這章在解決什麼問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-virtual-memory虛擬記憶體" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Virtual Memory(虛擬記憶體)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-demand-paging需求分頁" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Demand Paging(需求分頁)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-page-fault分頁錯誤-流程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Page Fault(分頁錯誤) 流程
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-effective-access-timeeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Effective Access Time(EAT)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-copy-on-writecow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Copy-on-Write(COW)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-page-replacement分頁替換" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Page Replacement(分頁替換)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-fifo-page-replacement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 FIFO Page Replacement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#59-optimal-page-replacement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9 Optimal Page Replacement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#510-lruleast-recently-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.10 LRU(Least Recently Used)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#511-second-chance--clock-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.11 Second-Chance / Clock Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#512-counting-algorithmslfu--mfu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.12 Counting Algorithms：LFU / MFU
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#513-frame-allocation頁框配置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.13 Frame Allocation(頁框配置)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#514-global-vs-local-replacement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.14 Global vs Local Replacement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#515-thrashing輾轉現象" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.15 Thrashing(輾轉現象)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#516-page-fault-frequencypff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.16 Page-Fault Frequency(PFF)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#517-working-set-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.17 Working Set Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#518-memory-mapped-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.18 Memory-Mapped Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#519-kernel-memory-allocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.19 Kernel Memory Allocation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#520-108-期末考古-q10page-replacement-counter-題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.20 108 期末考古 Q10：Page Replacement Counter 題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#521-ch9-必背總表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.21 Ch9 必背總表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-ch6ch9-跨章整合表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Ch6～Ch9 跨章整合表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-必背公式集中區" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 必背公式集中區
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-考古題高風險清單" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 考古題高風險清單
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-最後-30-分鐘複習順序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 最後 30 分鐘複習順序
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#91-第一輪背公式與判斷句" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 第一輪：背公式與判斷句
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-第二輪看比較表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 第二輪：看比較表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-第三輪練輸出模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 第三輪：練輸出模板
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-一頁版極限濃縮" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 一頁版極限濃縮
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    機電_數位邏輯實驗
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%95%99%E6%9D%90.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    資工_電腦輔助 VLSI 設計
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/SI%20%E5%89%8D%E7%B6%B4%E8%A1%A8.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    科技_計算機結構
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Else
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary peicd-toc-sidebar" data-md-component="sidebar" data-md-type="toc" data-peicd-toc-mode="auto" data-peicd-toc-view="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="目錄" class="md-nav md-nav--secondary"><div aria-busy="true" class="peicd-toc-head" data-peicd-toc-shell="server"><div class="peicd-toc-head__row peicd-toc-head__row--titleless"><label aria-hidden="true" class="md-nav__title peicd-toc-title" hidden=""></label><button aria-label="關閉目錄" class="peicd-toc-close" disabled="" type="button">×</button></div><div class="peicd-toc-toolbar"><div aria-label="目錄操作" class="peicd-toc-toolbar__group" role="group"><button class="peicd-toc-control" disabled="" type="button">展開</button><button class="peicd-toc-control" disabled="" type="button">收合</button></div><div aria-label="目錄模式" class="peicd-toc-toolbar__group" role="group"><button aria-pressed="true" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">自動</button><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">手動</button></div><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--danger" disabled="" type="button">Danger</button></div></div>
+
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-來源狀態與整理策略">
+<span class="md-ellipsis">
+      
+        1. 來源狀態與整理策略
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-ch6-process-scheduling行程排班">
+<span class="md-ellipsis">
+      
+        2. Ch6 Process Scheduling(行程排班)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#21-這章在解決什麼問題">
+<span class="md-ellipsis">
+      
+        2.1 這章在解決什麼問題
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#22-最核心-mental-model">
+<span class="md-ellipsis">
+      
+        2.2 最核心 mental model
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#23-cpu-burst--io-burst">
+<span class="md-ellipsis">
+      
+        2.3 CPU Burst / I/O Burst
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#24-cpu-scheduler-vs-dispatcher">
+<span class="md-ellipsis">
+      
+        2.4 CPU Scheduler vs Dispatcher
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#25-preemptive-vs-nonpreemptive-scheduling">
+<span class="md-ellipsis">
+      
+        2.5 Preemptive vs Nonpreemptive Scheduling
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#26-scheduling-criteria排班評定標準">
+<span class="md-ellipsis">
+      
+        2.6 Scheduling Criteria(排班評定標準)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#27-fcfsfirst-come-first-served">
+<span class="md-ellipsis">
+      
+        2.7 FCFS(First-Come, First-Served)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#28-sjfshortest-job-first-與-srtfshortest-remaining-time-first">
+<span class="md-ellipsis">
+      
+        2.8 SJF(Shortest Job First) 與 SRTF(Shortest Remaining Time First)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#29-priority-scheduling優先權排班">
+<span class="md-ellipsis">
+      
+        2.9 Priority Scheduling(優先權排班)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#210-rrround-robin">
+<span class="md-ellipsis">
+      
+        2.10 RR(Round Robin)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#211-preemptive-priority--rr-混合題">
+<span class="md-ellipsis">
+      
+        2.11 Preemptive Priority + RR 混合題
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#212-starvation飢餓">
+<span class="md-ellipsis">
+      
+        2.12 Starvation(飢餓)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#213-dynamic-priority-scheduling-考古題">
+<span class="md-ellipsis">
+      
+        2.13 Dynamic Priority Scheduling 考古題
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#214-multilevel-queue-vs-multilevel-feedback-queue">
+<span class="md-ellipsis">
+      
+        2.14 Multilevel Queue vs Multilevel Feedback Queue
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#215-thread-schedulingpcs-vs-scs">
+<span class="md-ellipsis">
+      
+        2.15 Thread Scheduling：PCS vs SCS
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#216-multiple-processor-scheduling">
+<span class="md-ellipsis">
+      
+        2.16 Multiple-Processor Scheduling
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#217-real-time-scheduling">
+<span class="md-ellipsis">
+      
+        2.17 Real-Time Scheduling
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#218-littles-formula">
+<span class="md-ellipsis">
+      
+        2.18 Little’s Formula
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#219-ch6-必背總表">
+<span class="md-ellipsis">
+      
+        2.19 Ch6 必背總表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-ch7-deadlock死結">
+<span class="md-ellipsis">
+      
+        3. Ch7 Deadlock(死結)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#31-這章在解決什麼問題">
+<span class="md-ellipsis">
+      
+        3.1 這章在解決什麼問題
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#32-resource-使用三步驟">
+<span class="md-ellipsis">
+      
+        3.2 Resource 使用三步驟
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#33-四個-deadlock-necessary-conditions死結必要條件">
+<span class="md-ellipsis">
+      
+        3.3 四個 Deadlock Necessary Conditions(死結必要條件)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#34-mutex-範例直覺">
+<span class="md-ellipsis">
+      
+        3.4 Mutex 範例直覺
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#35-resource-allocation-graph資源配置圖">
+<span class="md-ellipsis">
+      
+        3.5 Resource-Allocation Graph(資源配置圖)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#36-handling-deadlocks處理死結三策略">
+<span class="md-ellipsis">
+      
+        3.6 Handling Deadlocks(處理死結三策略)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#37-deadlock-prevention預防死結">
+<span class="md-ellipsis">
+      
+        3.7 Deadlock Prevention(預防死結)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#38-deadlock-avoidance避免死結safe-state">
+<span class="md-ellipsis">
+      
+        3.8 Deadlock Avoidance(避免死結)：Safe State
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#39-bankers-algorithm-必背資料結構">
+<span class="md-ellipsis">
+      
+        3.9 Banker’s Algorithm 必背資料結構
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#310-safety-algorithm-流程">
+<span class="md-ellipsis">
+      
+        3.10 Safety Algorithm 流程
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#311-resource-request-algorithm">
+<span class="md-ellipsis">
+      
+        3.11 Resource-Request Algorithm
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#312-bankers-algorithm-變動題increase--decrease-available--max--process">
+<span class="md-ellipsis">
+      
+        3.12 Banker’s Algorithm 變動題：Increase / Decrease Available / Max / Process
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#313-deadlock-detection死結偵測">
+<span class="md-ellipsis">
+      
+        3.13 Deadlock Detection(死結偵測)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#314-deadlock-recovery死結恢復">
+<span class="md-ellipsis">
+      
+        3.14 Deadlock Recovery(死結恢復)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#315-ch7-必背總表">
+<span class="md-ellipsis">
+      
+        3.15 Ch7 必背總表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-ch8-memory-management-strategies記憶體管理策略">
+<span class="md-ellipsis">
+      
+        4. Ch8 Memory Management Strategies(記憶體管理策略)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41-這章在解決什麼問題">
+<span class="md-ellipsis">
+      
+        4.1 這章在解決什麼問題
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#42-base-and-limit-registers">
+<span class="md-ellipsis">
+      
+        4.2 Base and Limit Registers
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#43-address-binding位址連結">
+<span class="md-ellipsis">
+      
+        4.3 Address Binding(位址連結)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#44-logical-address-vs-physical-address">
+<span class="md-ellipsis">
+      
+        4.4 Logical Address vs Physical Address
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#45-dynamic-loading-vs-dynamic-linking">
+<span class="md-ellipsis">
+      
+        4.5 Dynamic Loading vs Dynamic Linking
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#46-swapping置換">
+<span class="md-ellipsis">
+      
+        4.6 Swapping(置換)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#47-contiguous-memory-allocation連續記憶體配置">
+<span class="md-ellipsis">
+      
+        4.7 Contiguous Memory Allocation(連續記憶體配置)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#48-fragmentation斷裂">
+<span class="md-ellipsis">
+      
+        4.8 Fragmentation(斷裂)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#49-paging分頁">
+<span class="md-ellipsis">
+      
+        4.9 Paging(分頁)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#410-tlb-與-effective-access-time">
+<span class="md-ellipsis">
+      
+        4.10 TLB 與 Effective Access Time
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#411-page-table-structure分頁表結構">
+<span class="md-ellipsis">
+      
+        4.11 Page Table Structure(分頁表結構)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#412-segmentation分段">
+<span class="md-ellipsis">
+      
+        4.12 Segmentation(分段)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#413-contiguous-vs-segmentation-vs-paging-考古題比較">
+<span class="md-ellipsis">
+      
+        4.13 Contiguous vs Segmentation vs Paging 考古題比較
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#414-intel-pentiumpaged-segmentation">
+<span class="md-ellipsis">
+      
+        4.14 Intel Pentium：Paged Segmentation
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#415-ch8-必背總表">
+<span class="md-ellipsis">
+      
+        4.15 Ch8 必背總表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-ch9-virtual-memory虛擬記憶體管理">
+<span class="md-ellipsis">
+      
+        5. Ch9 Virtual Memory(虛擬記憶體管理)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51-這章在解決什麼問題">
+<span class="md-ellipsis">
+      
+        5.1 這章在解決什麼問題
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52-virtual-memory虛擬記憶體">
+<span class="md-ellipsis">
+      
+        5.2 Virtual Memory(虛擬記憶體)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#53-demand-paging需求分頁">
+<span class="md-ellipsis">
+      
+        5.3 Demand Paging(需求分頁)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#54-page-fault分頁錯誤-流程">
+<span class="md-ellipsis">
+      
+        5.4 Page Fault(分頁錯誤) 流程
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#55-effective-access-timeeat">
+<span class="md-ellipsis">
+      
+        5.5 Effective Access Time(EAT)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#56-copy-on-writecow">
+<span class="md-ellipsis">
+      
+        5.6 Copy-on-Write(COW)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#57-page-replacement分頁替換">
+<span class="md-ellipsis">
+      
+        5.7 Page Replacement(分頁替換)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#58-fifo-page-replacement">
+<span class="md-ellipsis">
+      
+        5.8 FIFO Page Replacement
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#59-optimal-page-replacement">
+<span class="md-ellipsis">
+      
+        5.9 Optimal Page Replacement
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#510-lruleast-recently-used">
+<span class="md-ellipsis">
+      
+        5.10 LRU(Least Recently Used)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#511-second-chance--clock-algorithm">
+<span class="md-ellipsis">
+      
+        5.11 Second-Chance / Clock Algorithm
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#512-counting-algorithmslfu--mfu">
+<span class="md-ellipsis">
+      
+        5.12 Counting Algorithms：LFU / MFU
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#513-frame-allocation頁框配置">
+<span class="md-ellipsis">
+      
+        5.13 Frame Allocation(頁框配置)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#514-global-vs-local-replacement">
+<span class="md-ellipsis">
+      
+        5.14 Global vs Local Replacement
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#515-thrashing輾轉現象">
+<span class="md-ellipsis">
+      
+        5.15 Thrashing(輾轉現象)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#516-page-fault-frequencypff">
+<span class="md-ellipsis">
+      
+        5.16 Page-Fault Frequency(PFF)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#517-working-set-model">
+<span class="md-ellipsis">
+      
+        5.17 Working Set Model
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#518-memory-mapped-files">
+<span class="md-ellipsis">
+      
+        5.18 Memory-Mapped Files
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#519-kernel-memory-allocation">
+<span class="md-ellipsis">
+      
+        5.19 Kernel Memory Allocation
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#520-108-期末考古-q10page-replacement-counter-題">
+<span class="md-ellipsis">
+      
+        5.20 108 期末考古 Q10：Page Replacement Counter 題
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#521-ch9-必背總表">
+<span class="md-ellipsis">
+      
+        5.21 Ch9 必背總表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-ch6ch9-跨章整合表">
+<span class="md-ellipsis">
+      
+        6. Ch6～Ch9 跨章整合表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-必背公式集中區">
+<span class="md-ellipsis">
+      
+        7. 必背公式集中區
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-考古題高風險清單">
+<span class="md-ellipsis">
+      
+        8. 考古題高風險清單
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9-最後-30-分鐘複習順序">
+<span class="md-ellipsis">
+      
+        9. 最後 30 分鐘複習順序
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#91-第一輪背公式與判斷句">
+<span class="md-ellipsis">
+      
+        9.1 第一輪：背公式與判斷句
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#92-第二輪看比較表">
+<span class="md-ellipsis">
+      
+        9.2 第二輪：看比較表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#93-第三輪練輸出模板">
+<span class="md-ellipsis">
+      
+        9.3 第三輪：練輸出模板
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#10-一頁版極限濃縮">
+<span class="md-ellipsis">
+      
+        10. 一頁版極限濃縮
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+<noscript><style>.md-sidebar--secondary .peicd-toc-head{display:none}.md-sidebar--secondary .peicd-toc-item--collapsed>nav{display:block!important}</style></noscript></div>
+<div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<nav class="peicd-folder-pathbar" aria-label="目前筆記位置" data-peicd-pathbar="server"><span class="peicd-folder-pathbar__prefix">114-2</span><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;首頁&quot;,&quot;href&quot;:&quot;../../../index.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;硬體描述語言&quot;,&quot;href&quot;:&quot;../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;C程式設計&quot;,&quot;href&quot;:&quot;../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散&quot;,&quot;href&quot;:&quot;../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;實用數位系統設計&quot;,&quot;href&quot;:&quot;../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;其他學期筆記&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;Else&quot;,&quot;href&quot;:&quot;../../Verilog/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-0" aria-label="切換課程：其他學期筆記"><span class="peicd-folder-pathbar__label">其他學期筆記</span><span class="peicd-folder-pathbar__caret" aria-hidden="true">▾</span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-0" hidden data-caption="切換課程"></div></div><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / 教材&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / Vivado 專案&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/Vivado%20%E5%B0%88%E6%A1%88.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / 燒錄板子&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E7%87%92%E9%8C%84%E6%9D%BF%E5%AD%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 相關資訊&quot;,&quot;href&quot;:&quot;%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / windows CLI 指令&quot;,&quot;href&quot;:&quot;windows%20CLI%20%E6%8C%87%E4%BB%A4.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Linux CLI 指令&quot;,&quot;href&quot;:&quot;Linux%20CLI%20%E6%8C%87%E4%BB%A4.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Vim&quot;,&quot;href&quot;:&quot;vim.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 1&quot;,&quot;href&quot;:&quot;ch%201.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 3&quot;,&quot;href&quot;:&quot;ch%203.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 4&quot;,&quot;href&quot;:&quot;ch%204.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 5&quot;,&quot;href&quot;:&quot;ch%205.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期中考整理 / 期中考英文&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E4%B8%AD%E8%80%83%E8%8B%B1%E6%96%87.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期中考整理 / 期中考重點&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 6&quot;,&quot;href&quot;:&quot;ch%206.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 7&quot;,&quot;href&quot;:&quot;ch%207.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 8&quot;,&quot;href&quot;:&quot;ch%208.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 9&quot;,&quot;href&quot;:&quot;ch%209.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch6&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch7&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch7.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch8&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch9&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch9.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考所有重點&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%80%E6%9C%89%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 首頁&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 創建專案&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/Quartus%20%E5%89%B5%E5%BB%BA%E5%B0%88%E6%A1%88.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 安裝 usb&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E5%AE%89%E8%A3%9D%20usb.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 跑 tb&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E8%B7%91%20tb.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 選腳位&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%81%B8%E8%85%B3%E4%BD%8D.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 上傳電路板&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E4%B8%8A%E5%82%B3%E9%9B%BB%E8%B7%AF%E6%9D%BF.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 期中考&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E6%9C%9F%E4%B8%AD%E8%80%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / moodle&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / 正負電源&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%AD%A3%E8%B2%A0%E9%9B%BB%E6%BA%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / VHDL&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/VHDL.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / Quartus 9.0&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/Quartus%209.0.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / 期中考&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / SI 前綴表&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/SI%20%E5%89%8D%E7%B6%B4%E8%A1%A8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 作業 1 配對&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E4%BD%9C%E6%A5%AD%201%20%E9%85%8D%E5%B0%8D.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 0&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%200.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%201.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%202.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期中考重點整理&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / MIPS 欄位表&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/MIPS%20%E6%AC%84%E4%BD%8D%E8%A1%A8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 3&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%203.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 4.1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.1.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 4.2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.2.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 5&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%205.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / ch 6 Lab&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%206-Lab.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch3&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch3.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch4.1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.1.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch4.2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.2.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch5&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch5.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch6 Lab&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch6-Lab.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習總整理&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92%E7%B8%BD%E6%95%B4%E7%90%86.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-1" aria-label="切換頁面：114-2 / 電機_作業系統 / 期末考整理 / 期末考所有重點"><span class="peicd-folder-pathbar__label">114-2 / 電機_作業系統 / 期末考整理 / 期末考所有重點</span><span class="peicd-folder-pathbar__caret" aria-hidden="true">▾</span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-1" hidden data-caption="切換頁面"></div></div></nav>
+
+  <h1>期末考所有重點</h1>
+
+<h4 id="1-來源狀態與整理策略">1. 來源狀態與整理策略<a class="headerlink" href="#1-來源狀態與整理策略" title="Permanent link"></a></h4>
+<p>我這份總覽是用三層資料交叉整理：第一層是你上傳的 Ch6～Ch9 講義 PDF；第二層是你提供的 PEICD100 筆記網站，網站目錄明確列出電機作業系統 Ch6、Ch7、Ch8、Ch9，以及期末考重點 ch6～ch9；第三層是 108 期末考古題，該考古題包含 scheduling criteria、CPU scheduling、priority round-robin、starvation、dynamic priority、Banker’s Algorithm、memory organization schemes、page replacement counter 題型。(<a href="https://peicd100.github.io/university-notes/" title="PEICD100">PEICD100</a>)  </p>
+<p>這份不是照講義順序逐頁教，而是「考前總覽」。重點放在你看完後能快速恢復：定義、公式、流程、比較表、考古題輸出模板、常見錯法。</p>
+<hr />
+<h4 id="2-ch6-process-scheduling行程排班">2. Ch6 Process Scheduling(行程排班)<a class="headerlink" href="#2-ch6-process-scheduling行程排班" title="Permanent link"></a></h4>
+<h4 id="21-這章在解決什麼問題">2.1 這章在解決什麼問題<a class="headerlink" href="#21-這章在解決什麼問題" title="Permanent link"></a></h4>
+<p>Ch6 的核心問題是：CPU 一次只能跑一個 process/thread，但系統裡有很多 ready process，所以 OS 必須決定「下一個誰跑、跑多久、什麼情況換人」。講義先從 single processor、multiprogramming、CPU burst / I/O burst、CPU scheduler、preemptive scheduling、dispatcher 開始，再進入 scheduling criteria、FCFS、SJF、SRTF、Priority、RR、Multilevel Queue、Multilevel Feedback Queue、thread scheduling、多處理器排班、real-time scheduling、queueing model / Little’s Formula。 (<a href="https://peicd100.github.io/university-notes/md/114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%206.html" title="Ch 6 - PEICD100">PEICD100</a>)</p>
+<hr />
+<h4 id="22-最核心-mental-model">2.2 最核心 mental model<a class="headerlink" href="#22-最核心-mental-model" title="Permanent link"></a></h4>
+<p>CPU scheduling(排班)可以用一句話記：</p>
+<p>「CPU scheduler 從 ready queue 挑人；dispatcher 真的把 CPU 交出去；不同 algorithm 只是挑人的規則不同。」</p>
+<p>流程如下：</p>
+<pre class="diagram"><code>flowchart LR
+    A[process 進入 ready queue&lt;br&gt;就緒佇列] --&gt; B[CPU scheduler&lt;br&gt;選下一個要跑的 process]
+    B --&gt; C[dispatcher&lt;br&gt;切換 context、切 user mode、跳到程式位置]
+    C --&gt; D[running&lt;br&gt;真正使用 CPU]
+    D --&gt; E{事件發生}
+    E --&gt;|CPU burst 結束或 I/O request| F[waiting]
+    E --&gt;|time quantum 到或被高優先權搶先| A
+    E --&gt;|process 結束| G[terminated]
+    F --&gt;|I/O 完成| A</code></pre>
+<hr />
+<h4 id="23-cpu-burst--io-burst">2.3 CPU Burst / I/O Burst<a class="headerlink" href="#23-cpu-burst--io-burst" title="Permanent link"></a></h4>
+<p>Process 的生命不是一直吃 CPU，而是在 CPU burst(CPU 分割) 和 I/O burst(I/O 分割) 之間交替。I/O-bound process 通常有很多短 CPU burst；CPU-bound process 通常有較長 CPU burst。這會影響 scheduling：interactive / I/O-bound 通常希望 response time 好，CPU-bound 則要避免長時間霸佔 CPU。講義也指出多元程式規劃的目的，是讓 CPU 盡量保持有 process 可跑，以提高 CPU utilization。</p>
+<p>必背：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>意思</th>
+<th>考試陷阱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU burst</td>
+<td>process 真正在 CPU 上執行的時間段</td>
+<td>不是整個 process 的執行時間</td>
+</tr>
+<tr>
+<td>I/O burst</td>
+<td>process 等 I/O 的時間段</td>
+<td>在 I/O 時通常不佔 CPU</td>
+</tr>
+<tr>
+<td>I/O-bound</td>
+<td>CPU burst 短、常等 I/O</td>
+<td>適合快點服務，避免互動卡住</td>
+</tr>
+<tr>
+<td>CPU-bound</td>
+<td>CPU burst 長</td>
+<td>若不限制，可能拖慢 response time</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="24-cpu-scheduler-vs-dispatcher">2.4 CPU Scheduler vs Dispatcher<a class="headerlink" href="#24-cpu-scheduler-vs-dispatcher" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>做什麼</th>
+<th>最短記法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU Scheduler / Short-term Scheduler</td>
+<td>從 ready queue 選下一個 process</td>
+<td>「選人」</td>
+</tr>
+<tr>
+<td>Dispatcher</td>
+<td>context switch、切 user mode、跳到程式位置</td>
+<td>「交棒」</td>
+</tr>
+<tr>
+<td>Dispatch Latency</td>
+<td>dispatcher 停掉舊 process 到啟動新 process 的時間</td>
+<td>「換人不是免費」</td>
+</tr>
+</tbody>
+</table>
+<p>考試如果問「scheduler 和 dispatcher 差在哪」：</p>
+<p>中文考試版：<br />
+Scheduler 負責決定下一個執行的 process；dispatcher 負責實際完成 CPU 控制權轉移，包括 context switch、切換到 user mode，以及跳到使用者程式正確位置。Dispatch latency 是這個交接所花的時間。</p>
+<p>英文考試版：<br />
+The CPU scheduler selects the next process from the ready queue, while the dispatcher actually transfers control of the CPU to that process by performing a context switch, switching to user mode, and jumping to the proper location in the user program.</p>
+<hr />
+<h4 id="25-preemptive-vs-nonpreemptive-scheduling">2.5 Preemptive vs Nonpreemptive Scheduling<a class="headerlink" href="#25-preemptive-vs-nonpreemptive-scheduling" title="Permanent link"></a></h4>
+<p>CPU scheduling decision 有四種時機：</p>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>狀態變化</th>
+<th>是否可能需要重新排班</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>running → waiting</td>
+<td>非搶先也會發生</td>
+</tr>
+<tr>
+<td>2</td>
+<td>running → ready</td>
+<td>可搶先核心情境</td>
+</tr>
+<tr>
+<td>3</td>
+<td>waiting → ready</td>
+<td>可能觸發可搶先重新排班</td>
+</tr>
+<tr>
+<td>4</td>
+<td>running → terminated</td>
+<td>非搶先也會發生</td>
+</tr>
+</tbody>
+</table>
+<p>講義重點：1 和 4 屬於 nonpreemptive；其他情況屬於 preemptive。不可搶先代表 CPU 一旦給 process，就等它結束或自願進入 waiting 才換；可搶先代表 OS 可以因 interrupt、time quantum、高優先權到達等理由重新決定誰跑。</p>
+<p>常見錯法：</p>
+<table>
+<thead>
+<tr>
+<th>錯法</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>waiting → ready 沒碰到 CPU，所以不是 preemptive</td>
+<td>waiting → ready 本身不是搶 CPU，但它可能觸發重新排班，進而讓 running → ready</td>
+</tr>
+<tr>
+<td>interrupt 一發生一定換人</td>
+<td>interrupt 只是給 OS 重新排班的機會，不保證一定換人</td>
+</tr>
+<tr>
+<td>preemptive 一定比較好</td>
+<td>不一定；它可能造成 race condition，也有 context switch overhead</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="26-scheduling-criteria排班評定標準">2.6 Scheduling Criteria(排班評定標準)<a class="headerlink" href="#26-scheduling-criteria排班評定標準" title="Permanent link"></a></h4>
+<p>講義列出 CPU utilization、throughput、turnaround time、waiting time、response time，並給出最佳化方向：maximize CPU utilization、maximize throughput、minimize turnaround time、minimize waiting time、minimize response time。</p>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>中文</th>
+<th>定義</th>
+<th>最佳化方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU Utilization</td>
+<td>CPU 使用率</td>
+<td>CPU 忙碌比例</td>
+<td>越高越好</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>產量</td>
+<td>單位時間完成幾個 process</td>
+<td>越高越好</td>
+</tr>
+<tr>
+<td>Turnaround Time</td>
+<td>回復時間</td>
+<td>completion time - arrival time</td>
+<td>越低越好</td>
+</tr>
+<tr>
+<td>Waiting Time</td>
+<td>等候時間</td>
+<td>在 ready queue 等 CPU 的總時間</td>
+<td>越低越好</td>
+</tr>
+<tr>
+<td>Response Time</td>
+<td>反應時間</td>
+<td>arrival/request 到第一次回應</td>
+<td>越低越好</td>
+</tr>
+</tbody>
+</table>
+<p>計算題公式：</p>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completion Time</td>
+<td>process 完成時間</td>
+</tr>
+<tr>
+<td>Turnaround Time</td>
+<td>Completion Time - Arrival Time</td>
+</tr>
+<tr>
+<td>Waiting Time</td>
+<td>Turnaround Time - Burst Time</td>
+</tr>
+<tr>
+<td>Response Time</td>
+<td>First Run Time - Arrival Time</td>
+</tr>
+<tr>
+<td>CPU Utilization</td>
+<td>Busy Time / Total Time</td>
+</tr>
+</tbody>
+</table>
+<p>考古題高頻衝突題：</p>
+<table>
+<thead>
+<tr>
+<th>衝突</th>
+<th>考試答法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU utilization vs response time</td>
+<td>為了讓 CPU 不閒置，可能讓 batch job 長時間跑，互動 process response 變差；若頻繁搶先改善 response，又增加 context switch overhead，CPU utilization 可能下降。</td>
+</tr>
+<tr>
+<td>average turnaround time vs maximum waiting time</td>
+<td>SJF 可降低平均 turnaround，但長工作可能等很久，maximum waiting time 變大；若為了限制最大等待時間而讓長工作也定期跑，平均 turnaround 可能變差。</td>
+</tr>
+<tr>
+<td>I/O utilization vs CPU utilization</td>
+<td>若偏向讓 I/O-bound process 先跑，可增加 I/O 裝置忙碌，但 CPU 可能因頻繁切換或等待而效率下降；若偏向 CPU-bound，CPU 忙但 I/O 裝置可能閒置。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="27-fcfsfirst-come-first-served">2.7 FCFS(First-Come, First-Served)<a class="headerlink" href="#27-fcfsfirst-come-first-served" title="Permanent link"></a></h4>
+<p>規則：誰先進 ready queue，誰先跑。Nonpreemptive。可用 FIFO queue 實作。</p>
+<p>優點：簡單、公平直覺。<br />
+缺點：Convoy Effect(護航效應)。如果一個長 process 先到，後面很多短 process 都被卡住，平均 waiting time 可能很差。</p>
+<p>計算題流程：</p>
+<ol>
+<li>依 arrival order 排 Gantt chart。</li>
+<li>標 completion time。</li>
+<li>算 turnaround time。</li>
+<li>算 waiting time。</li>
+</ol>
+<hr />
+<h4 id="28-sjfshortest-job-first-與-srtfshortest-remaining-time-first">2.8 SJF(Shortest Job First) 與 SRTF(Shortest Remaining Time First)<a class="headerlink" href="#28-sjfshortest-job-first-與-srtfshortest-remaining-time-first" title="Permanent link"></a></h4>
+<p>SJF 規則：CPU 空時，選下一個 CPU burst 最短的 process；若一樣長，通常用 FCFS tie-break。SRTF 是 preemptive SJF，每次有新 process 到達時，檢查誰的 remaining time 最短。講義 SRTF 例題加入不同 arrival time 與 preemption，考試重點就是能畫 Gantt chart 並計算平均 waiting time。</p>
+<table>
+<thead>
+<tr>
+<th>演算法</th>
+<th>是否搶先</th>
+<th>比較對象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SJF</td>
+<td>Nonpreemptive</td>
+<td>下一個 CPU burst 長度</td>
+</tr>
+<tr>
+<td>SRTF</td>
+<td>Preemptive</td>
+<td>剩餘 CPU burst 長度</td>
+</tr>
+</tbody>
+</table>
+<p>必背：</p>
+<table>
+<thead>
+<tr>
+<th>優點</th>
+<th>缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通常最小化 average waiting time / average turnaround time</td>
+<td>需要知道或預測 CPU burst；長工作可能 starvation</td>
+</tr>
+</tbody>
+</table>
+<p>常見錯法：</p>
+<table>
+<thead>
+<tr>
+<th>錯法</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SJF 每一秒都重新選</td>
+<td>Nonpreemptive SJF 不會搶目前正在跑的 process</td>
+</tr>
+<tr>
+<td>SRTF 看 total burst</td>
+<td>SRTF 看 remaining time</td>
+</tr>
+<tr>
+<td>arrival time 忘記考慮</td>
+<td>還沒到的 process 不能被排</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="29-priority-scheduling優先權排班">2.9 Priority Scheduling(優先權排班)<a class="headerlink" href="#29-priority-scheduling優先權排班" title="Permanent link"></a></h4>
+<p>Priority Scheduling 規則：CPU 分配給 priority 最高的 process；相同 priority 通常用 FCFS。講義版本常見設定是 smaller integer = higher priority，但考古題可能反過來說 larger priority number = higher priority，所以題目一定要先看 priority 方向。講義也指出 priority scheduling 可為 preemptive 或 nonpreemptive，問題是 starvation，解法是 aging。</p>
+<table>
+<thead>
+<tr>
+<th>考試檢查點</th>
+<th>你要做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>priority 數字方向</td>
+<td>先看題幹：small number high 還是 large number high</td>
+</tr>
+<tr>
+<td>是否 preemptive</td>
+<td>新高優先權到達是否搶 CPU</td>
+</tr>
+<tr>
+<td>tie-break</td>
+<td>同 priority 通常 FCFS 或 RR，看題幹</td>
+</tr>
+<tr>
+<td>starvation</td>
+<td>低 priority process 可能永遠跑不到</td>
+</tr>
+<tr>
+<td>aging</td>
+<td>等越久 priority 越高，防 starvation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="210-rrround-robin">2.10 RR(Round Robin)<a class="headerlink" href="#210-rrround-robin" title="Permanent link"></a></h4>
+<p>RR 是為 time-sharing system 設計的 preemptive scheduling。每個 process 最多跑一個 time quantum；時間到還沒結束，就 preempt 並放回 ready queue 尾端。講義指出 time quantum 太大會接近 FIFO；太小則 context switch overhead 太高，且 quantum 通常需遠大於 context switch time。</p>
+<table>
+<thead>
+<tr>
+<th>Time Quantum</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>太大</td>
+<td>接近 FCFS / FIFO，response time 可能差</td>
+</tr>
+<tr>
+<td>太小</td>
+<td>context switch 太頻繁，overhead 高</td>
+</tr>
+<tr>
+<td>適中</td>
+<td>response time 較好，公平輪流</td>
+</tr>
+</tbody>
+</table>
+<p>RR 計算題必背流程：</p>
+<ol>
+<li>ready queue 初始照 arrival order。</li>
+<li>每次取 queue front。</li>
+<li>跑 min(quantum, remaining time)。</li>
+<li>跑完若未完成，放 queue tail。</li>
+<li>新 process 到達時插入 queue tail。</li>
+<li>若題目有 priority，先看 priority，再在同 priority 內 RR。</li>
+</ol>
+<hr />
+<h4 id="211-preemptive-priority--rr-混合題">2.11 Preemptive Priority + RR 混合題<a class="headerlink" href="#211-preemptive-priority--rr-混合題" title="Permanent link"></a></h4>
+<p>108 期末考古題有一題是 preemptive priority + round-robin，題幹指定 higher number = higher priority、quantum = 10、idle task priority = 0，且若被更高 priority process preempt，preempted process 放到 queue 尾端。這類題要先用 priority 分層，再對同 priority 內做 RR。</p>
+<p>考試規則模板：</p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>更高 priority process 到達</td>
+<td>立刻搶先目前 process</td>
+</tr>
+<tr>
+<td>同 priority 多個 process</td>
+<td>用 RR 輪流</td>
+</tr>
+<tr>
+<td>沒有任何 process ready</td>
+<td>跑 Pidle</td>
+</tr>
+<tr>
+<td>process quantum 用完但沒完成</td>
+<td>回到該 priority queue 尾端</td>
+</tr>
+<tr>
+<td>process 完成</td>
+<td>記 completion time</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="212-starvation飢餓">2.12 Starvation(飢餓)<a class="headerlink" href="#212-starvation飢餓" title="Permanent link"></a></h4>
+<p>108 考古題問哪些 scheduling algorithm could result in starvation，選項包含 FCFS、SJF、RR、Priority。</p>
+<p>最安全答法：</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>是否可能 starvation</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FCFS</td>
+<td>通常不會</td>
+<td>先到先服務，排到就會跑</td>
+</tr>
+<tr>
+<td>RR</td>
+<td>通常不會</td>
+<td>每個 ready process 輪流拿 quantum</td>
+</tr>
+<tr>
+<td>SJF</td>
+<td>可能</td>
+<td>短工作一直來，長工作可能一直被延後</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>可能</td>
+<td>高優先權一直來，低優先權可能永遠等</td>
+</tr>
+<tr>
+<td>解法</td>
+<td>Aging</td>
+<td>等越久 priority 越高</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="213-dynamic-priority-scheduling-考古題">2.13 Dynamic Priority Scheduling 考古題<a class="headerlink" href="#213-dynamic-priority-scheduling-考古題" title="Permanent link"></a></h4>
+<p>108 考古題 dynamic priority 題：等待時 priority 以 α 變化，執行時 priority 以 β 變化，所有 process 進 ready queue 時 priority = 0，larger number = higher priority。題目問 β &gt; α &gt; 0 與 α &lt; β &lt; 0 會變成什麼 scheduling。</p>
+<p>理解法：</p>
+<table>
+<thead>
+<tr>
+<th>條件</th>
+<th>直覺</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>β &gt; α &gt; 0</td>
+<td>running 的 priority 增加比 waiting 更快，所以跑過的人越來越有優勢</td>
+<td>FCFS-like，先跑者會一直跑</td>
+</tr>
+<tr>
+<td>α &lt; β &lt; 0</td>
+<td>waiting 和 running priority 都下降，但 waiting 降得更快；剛進來 priority 最高</td>
+<td>LIFO-like，新來者優先</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：<br />
+「看誰 priority 成長比較快；如果正在跑的人越跑越強，就不容易被搶；如果新來的 priority 最高，就像後來先服務。」</p>
+<hr />
+<h4 id="214-multilevel-queue-vs-multilevel-feedback-queue">2.14 Multilevel Queue vs Multilevel Feedback Queue<a class="headerlink" href="#214-multilevel-queue-vs-multilevel-feedback-queue" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>比較</th>
+<th>Multilevel Queue</th>
+<th>Multilevel Feedback Queue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Queue 是否固定</td>
+<td>process 固定在某 queue</td>
+<td>process 可在 queue 間移動</td>
+</tr>
+<tr>
+<td>核心目的</td>
+<td>把不同類型 process 分開管</td>
+<td>用行為回饋調整優先權</td>
+</tr>
+<tr>
+<td>典型規則</td>
+<td>foreground 用 RR，background 用 FCFS</td>
+<td>CPU 用太久往低優先 queue；等太久往高優先 queue</td>
+</tr>
+<tr>
+<td>Starvation 風險</td>
+<td>低優先 queue 可能餓死</td>
+<td>aging / feedback 可緩解</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：<br />
+Multilevel Queue 是「分班但不轉班」；MLFQ 是「依表現升降班」。</p>
+<hr />
+<h4 id="215-thread-schedulingpcs-vs-scs">2.15 Thread Scheduling：PCS vs SCS<a class="headerlink" href="#215-thread-schedulingpcs-vs-scs" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>全名</th>
+<th>競爭範圍</th>
+<th>誰在排</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCS</td>
+<td>Process-contention scope</td>
+<td>同一 process 內 user threads 競爭</td>
+<td>Thread library</td>
+</tr>
+<tr>
+<td>SCS</td>
+<td>System-contention scope</td>
+<td>全系統 kernel threads 競爭 CPU</td>
+<td>OS kernel</td>
+</tr>
+</tbody>
+</table>
+<p>考試最短答法：<br />
+PCS 是同一 process 內部的 thread 彼此競爭；SCS 是所有 system-level threads 彼此競爭 CPU。</p>
+<hr />
+<h4 id="216-multiple-processor-scheduling">2.16 Multiple-Processor Scheduling<a class="headerlink" href="#216-multiple-processor-scheduling" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>必背</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AMP(Asymmetric Multiprocessing)</td>
+<td>一顆 master CPU 負責排班與系統工作，其他 CPU 執行 user code</td>
+</tr>
+<tr>
+<td>SMP(Symmetric Multiprocessing)</td>
+<td>每顆 CPU 都可 self-scheduling</td>
+</tr>
+<tr>
+<td>Common ready queue</td>
+<td>所有 CPU 共用一條 queue，簡單但可能 lock contention</td>
+</tr>
+<tr>
+<td>Per-processor queue</td>
+<td>每顆 CPU 有自己的 queue，cache affinity 好但可能 load imbalance</td>
+</tr>
+<tr>
+<td>Processor Affinity</td>
+<td>process 盡量留在原 CPU，因為 cache 還有資料</td>
+</tr>
+<tr>
+<td>Soft Affinity</td>
+<td>OS 盡量維持，但不保證</td>
+</tr>
+<tr>
+<td>Hard Affinity</td>
+<td>明確限制 process 可跑哪些 CPU</td>
+</tr>
+<tr>
+<td>Load Balancing</td>
+<td>讓各 CPU 負載接近</td>
+</tr>
+<tr>
+<td>Push Migration</td>
+<td>系統主動把工作推到較閒 CPU</td>
+</tr>
+<tr>
+<td>Pull Migration</td>
+<td>閒 CPU 主動拉工作</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="217-real-time-scheduling">2.17 Real-Time Scheduling<a class="headerlink" href="#217-real-time-scheduling" title="Permanent link"></a></h4>
+<p>講義 real-time scheduling 提到即時系統需要 priority-based preemptive scheduling；soft real-time 系統會給 real-time process 較高 scheduling priority，hard real-time 必須保證 deadline 前完成；週期性工作有 processing time t、deadline d、period p，且 0 ≤ t ≤ d ≤ p，rate = 1 / p。</p>
+<table>
+<thead>
+<tr>
+<th>演算法</th>
+<th>規則</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RMS(Rate-Monotonic Scheduling)</td>
+<td>period 越短，priority 越高；static priority</td>
+</tr>
+<tr>
+<td>EDF(Earliest Deadline First)</td>
+<td>deadline 越早，priority 越高；dynamic priority</td>
+</tr>
+<tr>
+<td>Proportional Share</td>
+<td>依比例分配 CPU time</td>
+</tr>
+</tbody>
+</table>
+<p>EDF 最短記法：<br />
+「誰 deadline 最近，誰 priority 最高。」講義 EDF 也以 deadline 先後訂定 priority。</p>
+<hr />
+<h4 id="218-littles-formula">2.18 Little’s Formula<a class="headerlink" href="#218-littles-formula" title="Permanent link"></a></h4>
+<p>講義 Ch6 5.7.2 Queueing Model 給 Little’s Formula：<br />
+n = λ × W。n 是 average queue length，W 是 average waiting time in queue，λ 是 average arrival rate into queue；在 steady state 下，離開 queue 的 process 數等於進入 queue 的 process 數。</p>
+<p>公式變形：</p>
+<table>
+<thead>
+<tr>
+<th>要求</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>average queue length</td>
+<td>n = λW</td>
+</tr>
+<tr>
+<td>average waiting time</td>
+<td>W = n / λ</td>
+</tr>
+<tr>
+<td>arrival rate</td>
+<td>λ = n / W</td>
+</tr>
+</tbody>
+</table>
+<p>單位陷阱：<br />
+λ 若是「每秒 7 個」，W 就用秒；λ 若是「每分鐘 30 個」，W 就用分鐘。</p>
+<hr />
+<h4 id="219-ch6-必背總表">2.19 Ch6 必背總表<a class="headerlink" href="#219-ch6-必背總表" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>題型</th>
+<th>必背輸出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gantt chart</td>
+<td>arrival、burst、priority、quantum、preemptive 規則</td>
+</tr>
+<tr>
+<td>Turnaround time</td>
+<td>completion - arrival</td>
+</tr>
+<tr>
+<td>Waiting time</td>
+<td>turnaround - burst</td>
+</tr>
+<tr>
+<td>Response time</td>
+<td>first run - arrival</td>
+</tr>
+<tr>
+<td>CPU utilization</td>
+<td>busy time / total elapsed time</td>
+</tr>
+<tr>
+<td>Starvation</td>
+<td>SJF / Priority 可能；RR / FCFS 通常不會</td>
+</tr>
+<tr>
+<td>Priority 題</td>
+<td>先看數字方向</td>
+</tr>
+<tr>
+<td>RR 題</td>
+<td>time quantum 到就回 ready queue 尾端</td>
+</tr>
+<tr>
+<td>Preemptive Priority + RR</td>
+<td>priority 先決定，同 priority 才 RR</td>
+</tr>
+<tr>
+<td>Criteria conflict</td>
+<td>一定要寫 trade-off，不要只背定義</td>
+</tr>
+<tr>
+<td>Little’s Law</td>
+<td>n = λW</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="3-ch7-deadlock死結">3. Ch7 Deadlock(死結)<a class="headerlink" href="#3-ch7-deadlock死結" title="Permanent link"></a></h4>
+<h4 id="31-這章在解決什麼問題">3.1 這章在解決什麼問題<a class="headerlink" href="#31-這章在解決什麼問題" title="Permanent link"></a></h4>
+<p>Ch7 的核心問題是：process 使用 resource 時，本來會依 request → use → release 的正常順序運作，但如果多個 process 互相拿著對方需要的 resource，就可能全部卡住。講義 Ch7 範圍包含系統模型、死結特性、處理死結方法、預防、避免、偵測、恢復。 (<a href="https://peicd100.github.io/university-notes/md/114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%207.html" title="Ch 7 - PEICD100">PEICD100</a>)</p>
+<hr />
+<h4 id="32-resource-使用三步驟">3.2 Resource 使用三步驟<a class="headerlink" href="#32-resource-使用三步驟" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request</td>
+<td>process 要求 resource；若不能立即給，就等待</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>process 使用 resource</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>process 釋放 resource</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：<br />
+「死結不是 resource 壞掉，而是大家照規則 request/use/release，卻形成互相等待。」</p>
+<hr />
+<h4 id="33-四個-deadlock-necessary-conditions死結必要條件">3.3 四個 Deadlock Necessary Conditions(死結必要條件)<a class="headerlink" href="#33-四個-deadlock-necessary-conditions死結必要條件" title="Permanent link"></a></h4>
+<p>死結發生必須四個條件同時成立。講義列為 mutual exclusion、hold and wait、no preemption、circular wait。</p>
+<table>
+<thead>
+<tr>
+<th>條件</th>
+<th>中文</th>
+<th>意思</th>
+<th>破壞方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutual Exclusion</td>
+<td>互斥</td>
+<td>至少有一種 resource 一次只能給一個 process</td>
+<td>對不可共享資源通常很難破壞</td>
+</tr>
+<tr>
+<td>Hold and Wait</td>
+<td>佔用與等候</td>
+<td>process 拿著某些 resource，同時等其他 resource</td>
+<td>要求 process 不能邊拿邊等</td>
+</tr>
+<tr>
+<td>No Preemption</td>
+<td>不可搶先</td>
+<td>resource 不能被 OS 強制拿走</td>
+<td>若 request 失敗，就釋放已持有 resource</td>
+</tr>
+<tr>
+<td>Circular Wait</td>
+<td>循環式等候</td>
+<td>P0 等 P1，P1 等 P2，最後 Pn 等 P0</td>
+<td>對 resource 做 total ordering，照遞增順序拿</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：<br />
+「互斥、拿著等、不能搶、繞一圈。」</p>
+<hr />
+<h4 id="34-mutex-範例直覺">3.4 Mutex 範例直覺<a class="headerlink" href="#34-mutex-範例直覺" title="Permanent link"></a></h4>
+<p>如果 thread one 先 lock A 再 lock B，而 thread two 先 lock B 再 lock A，就可能：</p>
+<pre class="diagram"><code>flowchart LR
+    T1[Thread 1&lt;br&gt;拿著 first_mutex] --&gt;|等待 second_mutex| T2[Thread 2&lt;br&gt;拿著 second_mutex]
+    T2 --&gt;|等待 first_mutex| T1</code></pre>
+<p>這就是 circular wait。考試寫時要指出：兩個 thread 都 hold 一個 mutex 並 wait for 另一個 mutex，而且 mutex 是 nonsharable，不能被強制 preempt。</p>
+<hr />
+<h4 id="35-resource-allocation-graph資源配置圖">3.5 Resource-Allocation Graph(資源配置圖)<a class="headerlink" href="#35-resource-allocation-graph資源配置圖" title="Permanent link"></a></h4>
+<p>講義定義 Resource-Allocation Graph 包含 process vertices、resource vertices、request edge、assignment edge。</p>
+<table>
+<thead>
+<tr>
+<th>圖上元素</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process vertex Pi</td>
+<td>process</td>
+</tr>
+<tr>
+<td>Resource vertex Rj</td>
+<td>resource type</td>
+</tr>
+<tr>
+<td>Rj 裡面的點</td>
+<td>resource instances</td>
+</tr>
+<tr>
+<td>Request edge Pi → Rj</td>
+<td>Pi 正在要求 Rj</td>
+</tr>
+<tr>
+<td>Assignment edge Rj → Pi</td>
+<td>Rj 的某 instance 已分配給 Pi</td>
+</tr>
+</tbody>
+</table>
+<p>Cycle 判斷：</p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>Cycle 代表什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每種 resource type 只有一個 instance</td>
+<td>有 cycle 就是 deadlock</td>
+</tr>
+<tr>
+<td>某些 resource type 有多個 instances</td>
+<td>有 cycle 不一定 deadlock，只代表有風險</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：<br />
+「單 instance：cycle = deadlock；多 instance：cycle 只是可能 deadlock。」</p>
+<hr />
+<h4 id="36-handling-deadlocks處理死結三策略">3.6 Handling Deadlocks(處理死結三策略)<a class="headerlink" href="#36-handling-deadlocks處理死結三策略" title="Permanent link"></a></h4>
+<p>講義列三種處理方法：預防/避免讓系統不進入死結；允許死結發生再偵測與恢復；忽視問題。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>核心想法</th>
+<th>成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prevention</td>
+<td>破壞四必要條件之一</td>
+<td>限制強，資源利用率可能低</td>
+</tr>
+<tr>
+<td>Avoidance</td>
+<td>每次分配前檢查是否仍 safe</td>
+<td>需要知道 max demand</td>
+</tr>
+<tr>
+<td>Detection and Recovery</td>
+<td>允許 deadlock，之後偵測並恢復</td>
+<td>偵測與恢復成本</td>
+</tr>
+<tr>
+<td>Ignore</td>
+<td>假裝不會發生</td>
+<td>現實系統常見取捨，但考試要知道不是解決</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="37-deadlock-prevention預防死結">3.7 Deadlock Prevention(預防死結)<a class="headerlink" href="#37-deadlock-prevention預防死結" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>要破壞的條件</th>
+<th>方法</th>
+<th>缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutual Exclusion</td>
+<td>讓 resource 可共享</td>
+<td>對 mutex、printer 等不可共享資源通常不可行</td>
+</tr>
+<tr>
+<td>Hold and Wait</td>
+<td>process 要資源時不可持有其他資源；或一次申請全部</td>
+<td>resource utilization 低，可能 starvation</td>
+</tr>
+<tr>
+<td>No Preemption</td>
+<td>request 失敗時釋放已持有資源</td>
+<td>對 CPU register/memory 可行，對 printer/mutex 未必合理</td>
+</tr>
+<tr>
+<td>Circular Wait</td>
+<td>resource type 編號，要求依遞增順序申請</td>
+<td>限制程式設計彈性</td>
+</tr>
+</tbody>
+</table>
+<p>考試最常問 circular wait prevention：<br />
+對所有 resource type 設定 total ordering，process 只能依遞增順序 request resources，因此不可能形成循環等待。</p>
+<hr />
+<h4 id="38-deadlock-avoidance避免死結safe-state">3.8 Deadlock Avoidance(避免死結)：Safe State<a class="headerlink" href="#38-deadlock-avoidance避免死結safe-state" title="Permanent link"></a></h4>
+<p>Safe state(安全狀態)不是「現在沒有 deadlock」而已，而是「存在至少一個 safe sequence，讓所有 process 都能依序完成」。講義定義：系統能用某種順序把 resource 分配給各 process 並仍避免 deadlock，就稱為 safe state。</p>
+<table>
+<thead>
+<tr>
+<th>狀態</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Safe</td>
+<td>有 safe sequence，保證能完成</td>
+</tr>
+<tr>
+<td>Unsafe</td>
+<td>不保證能完成，但不一定已 deadlock</td>
+</tr>
+<tr>
+<td>Deadlock</td>
+<td>已經互相等待，無法前進</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：<br />
+Safe ⊂ Not Deadlocked。<br />
+Unsafe ≠ Deadlock，但 unsafe 可能走向 deadlock。</p>
+<hr />
+<h4 id="39-bankers-algorithm-必背資料結構">3.9 Banker’s Algorithm 必背資料結構<a class="headerlink" href="#39-bankers-algorithm-必背資料結構" title="Permanent link"></a></h4>
+<p>Banker’s Algorithm 核心矩陣：</p>
+<table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Available[j]</td>
+<td>目前可用的 Rj instance 數</td>
+</tr>
+<tr>
+<td>Max[i][j]</td>
+<td>Pi 最多可能需要多少 Rj</td>
+</tr>
+<tr>
+<td>Allocation[i][j]</td>
+<td>Pi 目前已拿多少 Rj</td>
+</tr>
+<tr>
+<td>Need[i][j]</td>
+<td>Pi 還可能需要多少 Rj</td>
+</tr>
+<tr>
+<td>Need = Max - Allocation</td>
+<td>必背公式</td>
+</tr>
+</tbody>
+</table>
+<p>講義明確給 Need = Max - Allocation，並用 Work、Finish 做 safety algorithm。</p>
+<hr />
+<h4 id="310-safety-algorithm-流程">3.10 Safety Algorithm 流程<a class="headerlink" href="#310-safety-algorithm-流程" title="Permanent link"></a></h4>
+<p>Banker’s safety algorithm：</p>
+<ol>
+<li>Work = Available。</li>
+<li>Finish[i] = false for all processes。</li>
+<li>找一個 Finish[i] = false 且 Need_i ≤ Work 的 process。</li>
+<li>若找到，假設它完成：Work = Work + Allocation_i，Finish[i] = true。</li>
+<li>重複 3～4。</li>
+<li>如果所有 Finish 都 true，safe；否則 unsafe。</li>
+</ol>
+<p>視覺化：</p>
+<pre class="diagram"><code>flowchart TD
+    A[初始化&lt;br&gt;Work = Available&lt;br&gt;Finish 全 false] --&gt; B{找得到&lt;br&gt;Finish=false 且 Need &lt;= Work&lt;br&gt;的 process?}
+    B --&gt;|找得到 Pi| C[Pi 可完成&lt;br&gt;Work = Work + Allocation_i&lt;br&gt;Finish_i = true]
+    C --&gt; B
+    B --&gt;|找不到| D{所有 Finish 都 true?}
+    D --&gt;|是| E[Safe state&lt;br&gt;存在 safe sequence]
+    D --&gt;|否| F[Unsafe state&lt;br&gt;沒有可完成序列]</code></pre>
+<p>考試輸出模板：</p>
+<p>中文：<br />
+先計算 Need = Max - Allocation。令 Work = Available，依序尋找 Need ≤ Work 的 process。每找到一個 process，就將它的 Allocation 加回 Work，並把該 process 放入 safe sequence。若最後所有 process 都能完成，狀態 safe；否則 unsafe。</p>
+<p>英文：<br />
+Compute Need = Max - Allocation. Initialize Work = Available and Finish[i] = false. Repeatedly find a process whose Need is no greater than Work. If found, assume it finishes, add its Allocation back to Work, and append it to the safe sequence. If all processes can finish, the state is safe; otherwise, it is unsafe.</p>
+<hr />
+<h4 id="311-resource-request-algorithm">3.11 Resource-Request Algorithm<a class="headerlink" href="#311-resource-request-algorithm" title="Permanent link"></a></h4>
+<p>給 Pi 的 Request_i 時，三關檢查：</p>
+<table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>條件</th>
+<th>不通過代表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Request_i ≤ Need_i</td>
+<td>超過最大宣告，error</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Request_i ≤ Available</td>
+<td>目前資源不夠，Pi must wait</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Pretend allocate 後跑 safety algorithm</td>
+<td>若 safe 才真的給；unsafe 就回復舊狀態並等待</td>
+</tr>
+</tbody>
+</table>
+<p>講義 resource-request algorithm 明確寫出：如果 safe 則配置給 Pi；如果 unsafe 則 Pi must wait，並恢復舊 resource-allocation state。</p>
+<hr />
+<h4 id="312-bankers-algorithm-變動題increase--decrease-available--max--process">3.12 Banker’s Algorithm 變動題：Increase / Decrease Available / Max / Process<a class="headerlink" href="#312-bankers-algorithm-變動題increase--decrease-available--max--process" title="Permanent link"></a></h4>
+<p>108 考古題 Q8 問如果用 Banker’s Algorithm 控制 deadlock，哪些長期變化可以安全做、條件是什麼。</p>
+<table>
+<thead>
+<tr>
+<th>變動</th>
+<th>是否安全</th>
+<th>條件／理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Increase Available</td>
+<td>安全</td>
+<td>可用資源變多，不會讓原 safe state 變 unsafe</td>
+</tr>
+<tr>
+<td>Decrease Available</td>
+<td>有條件</td>
+<td>必須重新跑 safety algorithm，仍 safe 才可</td>
+</tr>
+<tr>
+<td>Increase Max for one process</td>
+<td>有條件</td>
+<td>Need 可能變大，必須重新檢查 safe</td>
+</tr>
+<tr>
+<td>Decrease Max for one process</td>
+<td>安全</td>
+<td>最大需求變小，不會增加風險</td>
+</tr>
+<tr>
+<td>Increase number of processes</td>
+<td>有條件</td>
+<td>新 process 的 Max/Allocation 會改變系統狀態，需重新檢查 safe</td>
+</tr>
+<tr>
+<td>Decrease number of processes</td>
+<td>通常安全</td>
+<td>process 結束會釋放 resource；但若是移除/kill 未正確回收，要看回收狀態</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：<br />
+「讓資源變多或需求變少通常安全；讓資源變少、需求變大、process 變多要重跑 safety。」</p>
+<hr />
+<h4 id="313-deadlock-detection死結偵測">3.13 Deadlock Detection(死結偵測)<a class="headerlink" href="#313-deadlock-detection死結偵測" title="Permanent link"></a></h4>
+<p>如果系統允許 deadlock 發生，就需要 detection algorithm 和 recovery scheme。單一 instance resource type 可以用 wait-for graph：節點是 process，Pi → Pj 表示 Pi 等 Pj；若圖中有 cycle，就存在 deadlock。講義也提到偵測 cycle 的演算法時間複雜度可為 O(n²)。</p>
+<table>
+<thead>
+<tr>
+<th>Resource instance 情況</th>
+<th>偵測方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每種 resource 只有一個 instance</td>
+<td>Wait-for graph，找 cycle</td>
+</tr>
+<tr>
+<td>每種 resource 有多個 instance</td>
+<td>類似 Banker safety 的 detection algorithm，用 Available / Allocation / Request</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="314-deadlock-recovery死結恢復">3.14 Deadlock Recovery(死結恢復)<a class="headerlink" href="#314-deadlock-recovery死結恢復" title="Permanent link"></a></h4>
+<p>常見恢復方式：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>做法</th>
+<th>考試要寫的 trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process termination</td>
+<td>終止所有 deadlocked processes，或一次終止一個直到解除</td>
+<td>快但可能損失大量工作</td>
+</tr>
+<tr>
+<td>Resource preemption</td>
+<td>從某些 process 搶回 resource</td>
+<td>要選 victim、rollback、避免 starvation</td>
+</tr>
+</tbody>
+</table>
+<p>Recovery 三個關鍵字：</p>
+<table>
+<thead>
+<tr>
+<th>關鍵字</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Victim selection</td>
+<td>選誰被殺或被搶</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>process 回到安全 checkpoint</td>
+</tr>
+<tr>
+<td>Starvation</td>
+<td>同一 process 不可一直當 victim</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="315-ch7-必背總表">3.15 Ch7 必背總表<a class="headerlink" href="#315-ch7-必背總表" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>題型</th>
+<th>必背輸出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四必要條件</td>
+<td>mutual exclusion, hold and wait, no preemption, circular wait</td>
+</tr>
+<tr>
+<td>Resource-allocation graph</td>
+<td>request edge、assignment edge、instance、cycle 判斷</td>
+</tr>
+<tr>
+<td>Prevention</td>
+<td>破壞四條件之一</td>
+</tr>
+<tr>
+<td>Avoidance</td>
+<td>要知道 Max；只允許保持 safe 的 request</td>
+</tr>
+<tr>
+<td>Safe state</td>
+<td>有 safe sequence</td>
+</tr>
+<tr>
+<td>Unsafe state</td>
+<td>不保證能完成，但不一定 deadlock</td>
+</tr>
+<tr>
+<td>Banker safety</td>
+<td>Need = Max - Allocation；Work / Finish；找 Need ≤ Work</td>
+</tr>
+<tr>
+<td>Request algorithm</td>
+<td>Request ≤ Need、Request ≤ Available、pretend allocate + safety</td>
+</tr>
+<tr>
+<td>Detection</td>
+<td>single instance 用 wait-for graph cycle</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>kill process 或 resource preemption</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="4-ch8-memory-management-strategies記憶體管理策略">4. Ch8 Memory Management Strategies(記憶體管理策略)<a class="headerlink" href="#4-ch8-memory-management-strategies記憶體管理策略" title="Permanent link"></a></h4>
+<h4 id="41-這章在解決什麼問題">4.1 這章在解決什麼問題<a class="headerlink" href="#41-這章在解決什麼問題" title="Permanent link"></a></h4>
+<p>Ch8 的核心問題是：process 要執行必須進入 memory，但 CPU 只能直接存取 main memory/register，而 memory access 比 register 慢，還需要 protection，避免 process 亂碰別人的記憶體。講義 Ch8 範圍包含背景、swapping、contiguous allocation、paging、page table structure、segmentation、Intel Pentium 範例。 (<a href="https://peicd100.github.io/university-notes/md/114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%208.html" title="Ch 8 - PEICD100">PEICD100</a>)</p>
+<hr />
+<h4 id="42-base-and-limit-registers">4.2 Base and Limit Registers<a class="headerlink" href="#42-base-and-limit-registers" title="Permanent link"></a></h4>
+<p>Base and Limit Registers 是最直覺的 memory protection：</p>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base register</td>
+<td>process 可用記憶體範圍的起始 physical address</td>
+</tr>
+<tr>
+<td>Limit register</td>
+<td>logical address space 大小／範圍</td>
+</tr>
+<tr>
+<td>檢查</td>
+<td>CPU 每次 user mode memory access 都要檢查 address 是否在 base 和 base + limit 之間</td>
+</tr>
+</tbody>
+</table>
+<p>考試寫法：<br />
+Base and limit registers define the logical address space of a process. The CPU checks every user-mode memory access to ensure it is within the allowed range; otherwise, a trap occurs.</p>
+<hr />
+<h4 id="43-address-binding位址連結">4.3 Address Binding(位址連結)<a class="headerlink" href="#43-address-binding位址連結" title="Permanent link"></a></h4>
+<p>Address Binding 是「程式裡的位址什麼時候變成真正 physical address」的問題。講義分 compile time、load time、execution time。</p>
+<table>
+<thead>
+<tr>
+<th>Binding Time</th>
+<th>誰決定</th>
+<th>是否可搬家</th>
+<th>缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compile Time Binding</td>
+<td>compiler</td>
+<td>不可搬</td>
+<td>位址變了要 recompile</td>
+</tr>
+<tr>
+<td>Load Time Binding</td>
+<td>loader / linker</td>
+<td>載入時可重定位；執行後不可搬</td>
+<td>execution time 沒用到的模組可能也先載入</td>
+</tr>
+<tr>
+<td>Execution Time Binding</td>
+<td>OS + MMU</td>
+<td>執行期間可動態改</td>
+<td>需要硬體支援，performance 較差</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：<br />
+Compile time：編譯時決定。<br />
+Load time：載入時決定。<br />
+Execution time：執行中才決定，需要 MMU。</p>
+<hr />
+<h4 id="44-logical-address-vs-physical-address">4.4 Logical Address vs Physical Address<a class="headerlink" href="#44-logical-address-vs-physical-address" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>位址</th>
+<th>誰看到</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logical Address</td>
+<td>CPU / process 產生</td>
+<td>程式以為自己在用的位址</td>
+</tr>
+<tr>
+<td>Physical Address</td>
+<td>memory unit 看到</td>
+<td>真正在 RAM 上的位址</td>
+</tr>
+<tr>
+<td>MMU</td>
+<td>中間轉換器</td>
+<td>把 logical address 轉成 physical address</td>
+</tr>
+</tbody>
+</table>
+<p>講義例子中 relocation register = 14000，logical address = 346，physical address = 14346。最短記法：<br />
+physical = relocation/base + logical。</p>
+<hr />
+<h4 id="45-dynamic-loading-vs-dynamic-linking">4.5 Dynamic Loading vs Dynamic Linking<a class="headerlink" href="#45-dynamic-loading-vs-dynamic-linking" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>誰負責</th>
+<th>何時載入</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dynamic Loading</td>
+<td>programmer 規劃，OS 提供 loader 支援</td>
+<td>副程式真的被呼叫時</td>
+<td>節省 memory，但 programmer 負擔較高</td>
+</tr>
+<tr>
+<td>Dynamic Linking / Shared Library</td>
+<td>OS loader 支援</td>
+<td>library routine 真正被呼叫時</td>
+<td>多個 process 可共享同一份 library copy</td>
+</tr>
+</tbody>
+</table>
+<p>講義指出 dynamic linking / shared library 讓同一時間多個應用可使用同一份 library copy，OS 不需要載入多個實例。</p>
+<hr />
+<h4 id="46-swapping置換">4.6 Swapping(置換)<a class="headerlink" href="#46-swapping置換" title="Permanent link"></a></h4>
+<p>Swapping 是把 process 暫時 swap out 到 backing store，之後再 swap in 回 memory 繼續執行。講義指出 swapping 由 mid-term scheduler 負責，且會牽涉 transfer time 計算。</p>
+<p>最短記法：<br />
+「memory 不夠或需要調整 multiprogramming 時，把 process 暫時搬到 disk，再搬回來。」</p>
+<hr />
+<h4 id="47-contiguous-memory-allocation連續記憶體配置">4.7 Contiguous Memory Allocation(連續記憶體配置)<a class="headerlink" href="#47-contiguous-memory-allocation連續記憶體配置" title="Permanent link"></a></h4>
+<p>OS 找一塊夠大的連續 free block 給 process。管理 free blocks 的 list 叫 Available List / Free List。</p>
+<p>配置策略：</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>規則</th>
+<th>常見結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First Fit</td>
+<td>從頭找第一個 size ≥ n 的 block</td>
+<td>快，可能留下碎洞</td>
+</tr>
+<tr>
+<td>Best Fit</td>
+<td>找 size ≥ n 且最接近 n 的 block</td>
+<td>可能留下很多很小洞</td>
+</tr>
+<tr>
+<td>Worst Fit</td>
+<td>找剩餘空間最大的 block</td>
+<td>洞大小較平均，但不保證好</td>
+</tr>
+</tbody>
+</table>
+<p>講義例題：free blocks 100KB, 500KB, 200KB, 300KB, 600KB，processes 需要 212KB, 417KB, 112KB, 426KB；First fit、Best fit、Worst fit 會給出不同配置結果。</p>
+<hr />
+<h4 id="48-fragmentation斷裂">4.8 Fragmentation(斷裂)<a class="headerlink" href="#48-fragmentation斷裂" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>中文</th>
+<th>原因</th>
+<th>哪些方法會有</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>External Fragmentation</td>
+<td>外部斷裂</td>
+<td>總 free memory 夠，但不連續，所以不能用</td>
+<td>contiguous allocation、segmentation</td>
+</tr>
+<tr>
+<td>Internal Fragmentation</td>
+<td>內部斷裂</td>
+<td>分配出去的 block/page 比 process 實際需求大，多的部分用不到</td>
+<td>paging、固定大小配置</td>
+</tr>
+</tbody>
+</table>
+<p>講義外部斷裂定義：所有可用記憶體空間總和大於某 process 需要，但因不連續而無法配置，造成 memory 閒置。講義也提到 50-percent rule：在某些 first fit 統計分析下，可能有約三分之一記憶體無法利用。</p>
+<p>解法：</p>
+<table>
+<thead>
+<tr>
+<th>問題</th>
+<th>解法</th>
+<th>條件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>External fragmentation</td>
+<td>Compaction</td>
+<td>process 必須支援 dynamic binding</td>
+</tr>
+<tr>
+<td>External fragmentation</td>
+<td>Paging</td>
+<td>用固定大小 page/frame 避免需連續空間</td>
+</tr>
+<tr>
+<td>Internal fragmentation</td>
+<td>減少 page size</td>
+<td>但 page table 會變大</td>
+</tr>
+<tr>
+<td>Page table 太大</td>
+<td>增加 page size</td>
+<td>但 internal fragmentation 變嚴重</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="49-paging分頁">4.9 Paging(分頁)<a class="headerlink" href="#49-paging分頁" title="Permanent link"></a></h4>
+<p>Paging 的核心是：logical memory 切成 pages，physical memory 切成 frames；page size = frame size。Process 不需要連續放在 physical memory。</p>
+<p>講義 paging 優點：解決 external fragmentation、支援 sharing、支援 protection、支援 dynamic loading 與 virtual memory；缺點是 internal fragmentation、logical address 轉 physical address 使有效存取時間較長、需要額外硬體與 page table。</p>
+<table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page</td>
+<td>logical memory 的固定大小區塊</td>
+</tr>
+<tr>
+<td>Frame</td>
+<td>physical memory 的固定大小區塊</td>
+</tr>
+<tr>
+<td>Page Table</td>
+<td>每個 process 一份，用 page number 找 frame number</td>
+</tr>
+<tr>
+<td>Page Number p</td>
+<td>logical address 高位</td>
+</tr>
+<tr>
+<td>Offset d</td>
+<td>page 內偏移量</td>
+</tr>
+<tr>
+<td>Physical Address</td>
+<td>frame number + offset</td>
+</tr>
+</tbody>
+</table>
+<p>講義公式：若 logical address space = 2^m，page size = 2^n bytes，則 page number 佔高位 m-n bits，offset 佔低位 n bits。</p>
+<p>最短記法：<br />
+「page number 查表，offset 原封不動。」</p>
+<hr />
+<h4 id="410-tlb-與-effective-access-time">4.10 TLB 與 Effective Access Time<a class="headerlink" href="#410-tlb-與-effective-access-time" title="Permanent link"></a></h4>
+<p>Paging 若每次都先查 page table 再存 memory，會變成兩次 memory access。TLB(Translation Lookaside Buffer) 是快速快取最近用過的 page table entries。</p>
+<p>必背：</p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>存取成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TLB hit</td>
+<td>查 TLB + 存 memory</td>
+</tr>
+<tr>
+<td>TLB miss</td>
+<td>查 TLB + 查 page table + 存 memory</td>
+</tr>
+</tbody>
+</table>
+<p>常見 EAT 公式：</p>
+<p>EAT = α × hit_time_path + (1 - α) × miss_time_path</p>
+<p>若題目簡化為 TLB lookup time = ε，memory access time = m，hit ratio = α：</p>
+<p>EAT = α(ε + m) + (1 - α)(ε + 2m)</p>
+<hr />
+<h4 id="411-page-table-structure分頁表結構">4.11 Page Table Structure(分頁表結構)<a class="headerlink" href="#411-page-table-structure分頁表結構" title="Permanent link"></a></h4>
+<p>講義 Ch8 8.6 提到 hierarchical / multilevel paging，目的在 page table size 太大且稀疏時，把 page table 再分頁，只抓需要的 page table 進 memory。</p>
+<table>
+<thead>
+<tr>
+<th>結構</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hierarchical Paging / Multilevel Paging</td>
+<td>解決 page table 太大、太稀疏</td>
+</tr>
+<tr>
+<td>Hashed Page Table</td>
+<td>適合大位址空間，用 hash 找 page entry</td>
+</tr>
+<tr>
+<td>Inverted Page Table</td>
+<td>系統只有一張表，以 physical frame 為中心，省空間但查找較複雜</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="412-segmentation分段">4.12 Segmentation(分段)<a class="headerlink" href="#412-segmentation分段" title="Permanent link"></a></h4>
+<p>Segmentation 是把 process 依使用者邏輯切成 code、global variables、heap、stack、library 等 segment。每個 segment 長度可不同，logical address = segment number + offset。講義指出 segmentation 讓 logical 配置看法與使用者一致，OS 會替每個 process 準備 segment table，STLR 記錄段大小，STBR 記錄 segment table base。</p>
+<table>
+<thead>
+<tr>
+<th>Segment table 欄位</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>該 segment 在 physical memory 的起始位置</td>
+</tr>
+<tr>
+<td>Limit</td>
+<td>該 segment 長度</td>
+</tr>
+<tr>
+<td>Offset 檢查</td>
+<td>若 offset ≥ limit，trap；否則 physical = base + offset</td>
+</tr>
+</tbody>
+</table>
+<p>Segmentation 優缺點：</p>
+<table>
+<thead>
+<tr>
+<th>優點</th>
+<th>缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>無 internal fragmentation</td>
+<td>有 external fragmentation</td>
+</tr>
+<tr>
+<td>支援 sharing / protection 較直覺</td>
+<td>memory access 較長</td>
+</tr>
+<tr>
+<td>符合使用者對程式結構的看法</td>
+<td>需要額外硬體</td>
+</tr>
+<tr>
+<td>可支援 dynamic loading / virtual memory</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>講義也明確列 segmentation 無 internal fragmentation、支援 memory sharing/protection，但有 external fragmentation。</p>
+<hr />
+<h4 id="413-contiguous-vs-segmentation-vs-paging-考古題比較">4.13 Contiguous vs Segmentation vs Paging 考古題比較<a class="headerlink" href="#413-contiguous-vs-segmentation-vs-paging-考古題比較" title="Permanent link"></a></h4>
+<p>108 期末考古題 Q9 要比較 contiguous memory allocation、pure segmentation、pure paging 在 external fragmentation、internal fragmentation、ability to share code across processes 上的差異。</p>
+<table>
+<thead>
+<tr>
+<th>比較項</th>
+<th>Contiguous Allocation</th>
+<th>Pure Segmentation</th>
+<th>Pure Paging</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>External Fragmentation</td>
+<td>有</td>
+<td>有</td>
+<td>無</td>
+</tr>
+<tr>
+<td>Internal Fragmentation</td>
+<td>不一定；若剛好給 exact size 可無，若固定 partition 則有</td>
+<td>無</td>
+<td>有，最後一頁可能沒用滿</td>
+</tr>
+<tr>
+<td>Code Sharing</td>
+<td>不易／通常不支援</td>
+<td>支援，因 segment 有語意，例如 code segment</td>
+<td>支援，不同 page table entry 可指向同一 frame</td>
+</tr>
+<tr>
+<td>Protection</td>
+<td>base/limit 粗粒度</td>
+<td>segment-level，較符合程式結構</td>
+<td>page-level，用 protection bit / valid-invalid bit</td>
+</tr>
+<tr>
+<td>考試最短句</td>
+<td>連續配置怕外部洞</td>
+<td>分段符合程式邏輯但仍需連續段</td>
+<td>分頁固定大小，解外部斷裂但有內部斷裂</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="414-intel-pentiumpaged-segmentation">4.14 Intel Pentium：Paged Segmentation<a class="headerlink" href="#414-intel-pentiumpaged-segmentation" title="Permanent link"></a></h4>
+<p>講義 8.7 Intel Pentium 是 paged segment memory management：先分段、再分頁。user program 由 segments 組成，每個 segment 又由 pages 組成；目的保有 segmentation 的使用者邏輯視角與 sharing/protection 優點，同時用 paging 避免 segmentation 的 external fragmentation。</p>
+<p>最短記法：<br />
+「Pentium：先 segment，再 page；用 segmentation 表達程式邏輯，用 paging 解決外部斷裂。」</p>
+<hr />
+<h4 id="415-ch8-必背總表">4.15 Ch8 必背總表<a class="headerlink" href="#415-ch8-必背總表" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>題型</th>
+<th>必背輸出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base/Limit</td>
+<td>每次 user-mode memory access 檢查範圍</td>
+</tr>
+<tr>
+<td>Address Binding</td>
+<td>compile / load / execution time 差異</td>
+</tr>
+<tr>
+<td>Logical vs Physical</td>
+<td>CPU 產生 logical，memory 看到 physical，MMU 轉換</td>
+</tr>
+<tr>
+<td>Dynamic Loading</td>
+<td>routine 被呼叫才載入，programmer 負擔較高</td>
+</tr>
+<tr>
+<td>Dynamic Linking</td>
+<td>library routine 被呼叫才 link/load，可共享 library</td>
+</tr>
+<tr>
+<td>Swapping</td>
+<td>swap out 到 backing store，再 swap in</td>
+</tr>
+<tr>
+<td>First/Best/Worst Fit</td>
+<td>三種 free block 選法</td>
+</tr>
+<tr>
+<td>External Fragmentation</td>
+<td>總空間夠但不連續</td>
+</tr>
+<tr>
+<td>Internal Fragmentation</td>
+<td>分配出去但用不到的空間</td>
+</tr>
+<tr>
+<td>Paging</td>
+<td>page number 查 page table，offset 不變</td>
+</tr>
+<tr>
+<td>Segmentation</td>
+<td>segment number 查 base/limit，offset 必須小於 limit</td>
+</tr>
+<tr>
+<td>Contiguous vs Segmentation vs Paging</td>
+<td>期末考古 Q9 必背表</td>
+</tr>
+<tr>
+<td>Intel Pentium</td>
+<td>先分段再分頁</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="5-ch9-virtual-memory虛擬記憶體管理">5. Ch9 Virtual Memory(虛擬記憶體管理)<a class="headerlink" href="#5-ch9-virtual-memory虛擬記憶體管理" title="Permanent link"></a></h4>
+<h4 id="51-這章在解決什麼問題">5.1 這章在解決什麼問題<a class="headerlink" href="#51-這章在解決什麼問題" title="Permanent link"></a></h4>
+<p>Ch9 的核心問題是：讓程式以為自己有一大塊連續且足夠的 memory，但 OS 實際上只把需要的 pages 放在 RAM，其餘放在 disk / backing store，需要時再搬進來。講義 Ch9 範圍包含 virtual memory、demand paging、copy-on-write、page replacement、frame allocation、thrashing、memory-mapped files、kernel memory allocation 等。 (<a href="https://peicd100.github.io/university-notes/md/114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%209.html" title="Ch 9 - PEICD100">PEICD100</a>)</p>
+<hr />
+<h4 id="52-virtual-memory虛擬記憶體">5.2 Virtual Memory(虛擬記憶體)<a class="headerlink" href="#52-virtual-memory虛擬記憶體" title="Permanent link"></a></h4>
+<p>Virtual Memory 的核心直覺：</p>
+<table>
+<thead>
+<tr>
+<th>程式以為</th>
+<th>OS 實際做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我有一大塊連續 memory</td>
+<td>logical address space 可以很大且連續</td>
+</tr>
+<tr>
+<td>我的 pages 都在 memory</td>
+<td>只有需要的 pages 在 RAM</td>
+</tr>
+<tr>
+<td>memory 不夠也能跑</td>
+<td>不常用的 pages 可放到 disk / swap file</td>
+</tr>
+<tr>
+<td>不同 process 可以共享 library</td>
+<td>shared pages 可指向相同 physical frames</td>
+</tr>
+</tbody>
+</table>
+<p>講義指出 virtual memory 可用 disk 的部分空間模擬 RAM，讓應用程式認為自己擁有連續可用的位址空間，但實際上可能被分散在 physical memory 和外部磁碟中。</p>
+<hr />
+<h4 id="53-demand-paging需求分頁">5.3 Demand Paging(需求分頁)<a class="headerlink" href="#53-demand-paging需求分頁" title="Permanent link"></a></h4>
+<p>Demand Paging：一開始不把所有 pages 載入 memory，只在真正需要時載入。講義說 demand paging 以 paging 為基礎，採 lazy swapper 技巧，只載入執行所需 pages；若發生 page fault，由 OS 處理。</p>
+<p>Valid/Invalid Bit：</p>
+<table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>valid</td>
+<td>page 在 memory 中，且可合法存取</td>
+</tr>
+<tr>
+<td>invalid</td>
+<td>page 不在 memory，或非法存取</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="54-page-fault分頁錯誤-流程">5.4 Page Fault(分頁錯誤) 流程<a class="headerlink" href="#54-page-fault分頁錯誤-流程" title="Permanent link"></a></h4>
+<p>Page fault 發生時，OS 大致流程：</p>
+<pre class="diagram"><code>flowchart TD
+    A[CPU 參考某 page] --&gt; B{page table 顯示 valid?}
+    B --&gt;|是| C[正常存取 memory]
+    B --&gt;|否| D[trap 到 OS&lt;br&gt;發生 page fault]
+    D --&gt; E{reference 是否合法?}
+    E --&gt;|不合法| F[終止 process 或產生錯誤]
+    E --&gt;|合法但不在 RAM| G[找 free frame&lt;br&gt;若沒有則選 victim page]
+    G --&gt; H{victim page dirty?}
+    H --&gt;|是| I[page out 寫回 disk]
+    H --&gt;|否| J[不用 page out]
+    I --&gt; K[page in 需要的 page]
+    J --&gt; K
+    K --&gt; L[更新 page table / valid bit]
+    L --&gt; M[restart interrupted instruction]</code></pre>
+<p>必背句：<br />
+Page fault 很貴，因為可能需要 trap、找 frame、page out、page in、更新 page table、restart instruction。</p>
+<hr />
+<h4 id="55-effective-access-timeeat">5.5 Effective Access Time(EAT)<a class="headerlink" href="#55-effective-access-timeeat" title="Permanent link"></a></h4>
+<p>講義給 Page Fault Rate p，0 ≤ p ≤ 1，且 EAT：</p>
+<p>EAT = (1 - p) × memory access</p>
+<ul>
+<li>p × (page fault overhead + swap page out + swap page in + restart overhead)</li>
+</ul>
+<p>講義例子：memory access time = 200 ns，average page-fault service time = 8 ms，因此 EAT = 200 + p × 7,999,800；若 1000 次 access 有 1 次 page fault，EAT = 8.2 microseconds，slowdown by factor of 40。</p>
+<p>考試最短記法：<br />
+「p 很小也很可怕，因為 page fault service time 是 disk I/O 等級，遠大於 memory access。」</p>
+<hr />
+<h4 id="56-copy-on-writecow">5.6 Copy-on-Write(COW)<a class="headerlink" href="#56-copy-on-writecow" title="Permanent link"></a></h4>
+<p>COW 是最佳化策略：多個 caller / process 一開始共享同一份 resource/page，直到有人要 write 時才真正 copy 一份。講義指出 COW 共享相同資源直到某呼叫者試圖修改，系統才建立專用副本。</p>
+<table>
+<thead>
+<tr>
+<th>情境</th>
+<th>fork()</th>
+<th>vfork()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address space</td>
+<td>child 初始可共享 parent pages，寫入時 copy</td>
+<td>child 可能共享 parent address space</td>
+</tr>
+<tr>
+<td>child 修改變數</td>
+<td>parent 通常看不到修改</td>
+<td>parent 可能看得到修改</td>
+</tr>
+<tr>
+<td>考試重點</td>
+<td>COW 節省 memory，write 才複製</td>
+<td>vfork 較危險，child 修改可影響 parent</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：<br />
+「COW：read 共享，write 才 copy。」</p>
+<hr />
+<h4 id="57-page-replacement分頁替換">5.7 Page Replacement(分頁替換)<a class="headerlink" href="#57-page-replacement分頁替換" title="Permanent link"></a></h4>
+<p>當 page fault 發生且沒有 free frame，就要選 victim page。講義指出 demand paging 需要解決 frame allocation algorithm 和 page-replacement algorithm，選 replacement algorithm 通常希望 lowest page-fault rate。</p>
+<p>Dirty Bit 重點：<br />
+page out 不一定必要；若 victim page 沒被修改，不必寫回 disk，可省 I/O。講義明確說 page in 必要，但 page out 視 victim page 是否被修改，用 dirty bit 判斷。</p>
+<hr />
+<h4 id="58-fifo-page-replacement">5.8 FIFO Page Replacement<a class="headerlink" href="#58-fifo-page-replacement" title="Permanent link"></a></h4>
+<p>FIFO：最早載入 memory 的 page 先當 victim。簡單但效果可能差。講義指出 FIFO 可能有 Belady Anomaly：frames 變多，page fault ratio 反而上升。</p>
+<p>必背：</p>
+<table>
+<thead>
+<tr>
+<th>優點</th>
+<th>缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>簡單、容易實作</td>
+<td>可能換掉常用 page</td>
+</tr>
+<tr>
+<td>只需維護載入順序</td>
+<td>有 Belady Anomaly</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="59-optimal-page-replacement">5.9 Optimal Page Replacement<a class="headerlink" href="#59-optimal-page-replacement" title="Permanent link"></a></h4>
+<p>Optimal：選「未來最久不會再用」的 page 當 victim。講義指出效果最佳、不會有 Belady Anomaly，但不可能實作，因為需要知道未來。</p>
+<p>考試用途：<br />
+Optimal 通常是理論下限，用來比較其他 algorithm。</p>
+<hr />
+<h4 id="510-lruleast-recently-used">5.10 LRU(Least Recently Used)<a class="headerlink" href="#510-lruleast-recently-used" title="Permanent link"></a></h4>
+<p>LRU：選「最近最久沒用」的 page 當 victim。講義指出 LRU 效果不錯、不會有 Belady Anomaly，但製作成本高，需要 counter 或 stack 等硬體支援。</p>
+<table>
+<thead>
+<tr>
+<th>演算法</th>
+<th>看哪個方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO</td>
+<td>看過去誰最早進來</td>
+</tr>
+<tr>
+<td>Optimal</td>
+<td>看未來誰最久不用</td>
+</tr>
+<tr>
+<td>LRU</td>
+<td>看過去誰最久沒用</td>
+</tr>
+</tbody>
+</table>
+<p>最短記法：<br />
+FIFO 看進場時間；LRU 看最近使用時間；Optimal 看未來。</p>
+<hr />
+<h4 id="511-second-chance--clock-algorithm">5.11 Second-Chance / Clock Algorithm<a class="headerlink" href="#511-second-chance--clock-algorithm" title="Permanent link"></a></h4>
+<p>Second-Chance 是 FIFO 的改良，用 reference bit 給 page 第二次機會：</p>
+<table>
+<thead>
+<tr>
+<th>Reference bit</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>可換掉</td>
+</tr>
+<tr>
+<td>1</td>
+<td>清成 0，放到隊尾或 clock hand 繼續找</td>
+</tr>
+</tbody>
+</table>
+<p>Clock Algorithm 用 circular queue 實作 second chance。<br />
+最短記法：「R=1 代表最近用過，先饒它一次。」</p>
+<hr />
+<h4 id="512-counting-algorithmslfu--mfu">5.12 Counting Algorithms：LFU / MFU<a class="headerlink" href="#512-counting-algorithmslfu--mfu" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Victim</th>
+<th>直覺</th>
+<th>問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LFU</td>
+<td>使用次數最少</td>
+<td>少用的 page 比較不重要</td>
+<td>新 page 剛進來 count 小，容易被換</td>
+</tr>
+<tr>
+<td>MFU</td>
+<td>使用次數最多</td>
+<td>count 小可能代表剛進來，未來還會用</td>
+<td>不一定準</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="513-frame-allocation頁框配置">5.13 Frame Allocation(頁框配置)<a class="headerlink" href="#513-frame-allocation頁框配置" title="Permanent link"></a></h4>
+<p>講義提到要執行 demand paging，除了 replacement algorithm，還要決定每個 process 分幾個 frames。講義列 equal allocation、proportional allocation、priority allocation；proportional allocation 依 process size 分配，公式近似 ai = (si / S) × m。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>規則</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equal Allocation</td>
+<td>m 個 frames、n 個 processes，每個約 m/n</td>
+</tr>
+<tr>
+<td>Proportional Allocation</td>
+<td>process 越大，分越多 frames</td>
+</tr>
+<tr>
+<td>Priority Allocation</td>
+<td>priority 越高，分越多 frames</td>
+</tr>
+</tbody>
+</table>
+<p>Proportional Allocation 公式：</p>
+<table>
+<thead>
+<tr>
+<th>符號</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>si</td>
+<td>process Pi 的 virtual memory size</td>
+</tr>
+<tr>
+<td>S</td>
+<td>所有 si 總和</td>
+</tr>
+<tr>
+<td>m</td>
+<td>總 frames</td>
+</tr>
+<tr>
+<td>ai</td>
+<td>Pi 分到的 frames</td>
+</tr>
+<tr>
+<td>ai = si / S × m</td>
+<td>proportional allocation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="514-global-vs-local-replacement">5.14 Global vs Local Replacement<a class="headerlink" href="#514-global-vs-local-replacement" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Victim 來源</th>
+<th>優點</th>
+<th>缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global Replacement</td>
+<td>所有 process 的 pages 都可被選</td>
+<td>彈性高，frame 可動態流動</td>
+<td>process 互相影響，可能造成 thrashing</td>
+</tr>
+<tr>
+<td>Local Replacement</td>
+<td>只從 faulting process 自己的 pages 選</td>
+<td>隔離性好</td>
+<td>frames 不能彈性借用，可能效率差</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="515-thrashing輾轉現象">5.15 Thrashing(輾轉現象)<a class="headerlink" href="#515-thrashing輾轉現象" title="Permanent link"></a></h4>
+<p>Thrashing 是 Ch9 超高頻概念。講義說，如果 process 分配到的 frames 不足，就常 page fault；若用 global replacement，process 可能互相搶 frames，最後所有 process 都忙著 swap in/out，CPU idle。CPU idle 時 OS 可能誤以為應增加 multiprogramming degree，讓更多 process 進入系統，thrashing 更嚴重。</p>
+<p>Thrashing 因果鏈：</p>
+<pre class="diagram"><code>flowchart TD
+    A[frame 不足] --&gt; B[page fault rate 上升]
+    B --&gt; C[頻繁 page replacement]
+    C --&gt; D[大量 swap in / swap out]
+    D --&gt; E[CPU 等 I/O&lt;br&gt;CPU utilization 下降]
+    E --&gt; F[OS 以為 CPU 太閒&lt;br&gt;增加 multiprogramming degree]
+    F --&gt; G[更多 process 搶 frames]
+    G --&gt; B</code></pre>
+<p>考試最短答法：<br />
+Thrashing occurs when processes do not have enough frames, causing frequent page faults and excessive paging I/O. As a result, the CPU becomes idle while the system is busy swapping pages. Increasing the degree of multiprogramming can make thrashing worse because more processes compete for the same frames.</p>
+<hr />
+<h4 id="516-page-fault-frequencypff">5.16 Page-Fault Frequency(PFF)<a class="headerlink" href="#516-page-fault-frequencypff" title="Permanent link"></a></h4>
+<p>PFF 是用 page fault rate 控制 frames：</p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>OS 動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>page fault rate &gt; upper bound</td>
+<td>給 process 更多 frames</td>
+</tr>
+<tr>
+<td>page fault rate &lt; lower bound</td>
+<td>從 process 拿走多餘 frames</td>
+</tr>
+<tr>
+<td>在上下界之間</td>
+<td>維持</td>
+</tr>
+</tbody>
+</table>
+<p>講義也指出可以利用 page fault ratio 控制防止 thrashing。</p>
+<hr />
+<h4 id="517-working-set-model">5.17 Working Set Model<a class="headerlink" href="#517-working-set-model" title="Permanent link"></a></h4>
+<p>Working Set Model 用 locality 解釋 process 近期需要哪些 pages。講義定義 working set 是最近 Δ time units / window 中 process reference 過的 pages；working set size(WSS) 是其中 page/frame 個數。若要 replace page，應優先找不在 working set 內的 pages。</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temporal Locality</td>
+<td>最近用過的 page 可能很快再用，例如 loop、subroutine、counter、stack</td>
+</tr>
+<tr>
+<td>Spatial Locality</td>
+<td>附近 page 可能也會被用，例如 array、sequential code、global data</td>
+</tr>
+<tr>
+<td>Δ / window size</td>
+<td>觀察最近多久或幾次 reference</td>
+</tr>
+<tr>
+<td>Working Set</td>
+<td>最近 window 內用過的不同 pages</td>
+</tr>
+<tr>
+<td>WSS</td>
+<td>working set size</td>
+</tr>
+</tbody>
+</table>
+<p>考試流程題：<br />
+給 reference string 和 window Δ，working set 就是「最近 Δ 個 references 中出現過的不同 pages」。</p>
+<hr />
+<h4 id="518-memory-mapped-files">5.18 Memory-Mapped Files<a class="headerlink" href="#518-memory-mapped-files" title="Permanent link"></a></h4>
+<p>Memory-mapped file 把 file I/O 映射成 memory access。Process 可以用 memory load/store 方式讀寫 file；OS 透過 paging 把 file 的部分內容載入 memory。</p>
+<p>必背：</p>
+<table>
+<thead>
+<tr>
+<th>優點</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I/O 介面簡化</td>
+<td>讀寫 file 像讀寫 memory</td>
+</tr>
+<tr>
+<td>可共享</td>
+<td>多個 process map 同一 file，可能共享 pages</td>
+</tr>
+<tr>
+<td>Lazy loading</td>
+<td>真的 access 到某部分才 page in</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="519-kernel-memory-allocation">5.19 Kernel Memory Allocation<a class="headerlink" href="#519-kernel-memory-allocation" title="Permanent link"></a></h4>
+<p>常見 kernel memory allocation 包含 Buddy System 與 Slab Allocation：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>核心</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buddy System</td>
+<td>以 2 的次方大小切割與合併 memory blocks</td>
+</tr>
+<tr>
+<td>Slab Allocation</td>
+<td>預先為常用 kernel objects 建立 cache，減少配置/初始化成本</td>
+</tr>
+</tbody>
+</table>
+<p>必背差異：<br />
+Buddy system 解決不同大小 block 的切割與合併；slab allocation 適合頻繁配置固定型別 kernel objects。</p>
+<hr />
+<h4 id="520-108-期末考古-q10page-replacement-counter-題">5.20 108 期末考古 Q10：Page Replacement Counter 題<a class="headerlink" href="#520-108-期末考古-q10page-replacement-counter-題" title="Permanent link"></a></h4>
+<p>108 考古題 Q10 要你定義一個 page-replacement algorithm：每個 page frame 有 counter，代表有多少 pages associated with that frame；replacement 時找 counter 最小的 frame，並回答 initial value、何時增加、何時減少、如何選 victim，以及給 reference string 算 page faults，還要算 optimal 最少 page faults。</p>
+<p>這題不是標準 FIFO/LRU 題，而是「根據題意設計 algorithm」。考試答法要完整回答四點：</p>
+<table>
+<thead>
+<tr>
+<th>小題</th>
+<th>必答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>initial value</td>
+<td>counters 初始設 0</td>
+</tr>
+<tr>
+<td>when increased</td>
+<td>page 被放入某 frame / associated with frame 時增加</td>
+</tr>
+<tr>
+<td>when decreased</td>
+<td>page 不再 associated / 被移除時減少</td>
+</tr>
+<tr>
+<td>victim selection</td>
+<td>選 counter 最小的 frame；tie 用固定規則如 FIFO / lowest frame number</td>
+</tr>
+<tr>
+<td>page fault count</td>
+<td>要逐步 trace reference string</td>
+</tr>
+<tr>
+<td>optimal</td>
+<td>用未來最久不用原則算理論最小 faults</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="521-ch9-必背總表">5.21 Ch9 必背總表<a class="headerlink" href="#521-ch9-必背總表" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>題型</th>
+<th>必背輸出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virtual memory</td>
+<td>程式以為有大且連續的 address space；實際 pages 可分散在 RAM/disk</td>
+</tr>
+<tr>
+<td>Demand paging</td>
+<td>lazy loading，只載入需要 pages</td>
+</tr>
+<tr>
+<td>Page fault</td>
+<td>trap → validate → find frame/victim → page out if dirty → page in → update table → restart</td>
+</tr>
+<tr>
+<td>EAT</td>
+<td>(1-p) × memory access + p × page fault service</td>
+</tr>
+<tr>
+<td>COW</td>
+<td>read 共享，write 才 copy</td>
+</tr>
+<tr>
+<td>FIFO</td>
+<td>最早進來先換；可能 Belady anomaly</td>
+</tr>
+<tr>
+<td>Optimal</td>
+<td>換未來最久不用；最佳但不能實作</td>
+</tr>
+<tr>
+<td>LRU</td>
+<td>換最近最久沒用；成本高</td>
+</tr>
+<tr>
+<td>Second Chance</td>
+<td>R=1 先給第二次機會</td>
+</tr>
+<tr>
+<td>Frame allocation</td>
+<td>equal / proportional / priority</td>
+</tr>
+<tr>
+<td>Global vs Local</td>
+<td>global 彈性高但 process 互相影響；local 隔離高</td>
+</tr>
+<tr>
+<td>Thrashing</td>
+<td>frames 不足 → page faults 多 → swap I/O 多 → CPU idle → more multiprogramming → 更糟</td>
+</tr>
+<tr>
+<td>Working set</td>
+<td>最近 Δ window 中用過的不同 pages</td>
+</tr>
+<tr>
+<td>PFF</td>
+<td>fault rate 高給 frames，低收回 frames</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="6-ch6ch9-跨章整合表">6. Ch6～Ch9 跨章整合表<a class="headerlink" href="#6-ch6ch9-跨章整合表" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>大主題</th>
+<th>Ch6</th>
+<th>Ch7</th>
+<th>Ch8</th>
+<th>Ch9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心資源</td>
+<td>CPU</td>
+<td>Resource / lock / device</td>
+<td>Physical memory</td>
+<td>Frames / pages / disk backing store</td>
+</tr>
+<tr>
+<td>核心問題</td>
+<td>CPU 下一個給誰</td>
+<td>大家互等怎麼辦</td>
+<td>process memory 怎麼保護與配置</td>
+<td>RAM 不夠怎麼假裝夠</td>
+</tr>
+<tr>
+<td>主要資料結構</td>
+<td>ready queue、Gantt chart</td>
+<td>RAG、wait-for graph、Allocation/Max/Need</td>
+<td>page table、segment table、free list</td>
+<td>page table、frame table、working set</td>
+</tr>
+<tr>
+<td>高頻公式</td>
+<td>turnaround、waiting、response、Little’s Law</td>
+<td>Need = Max - Allocation</td>
+<td>page number / offset</td>
+<td>EAT、proportional allocation、WSS</td>
+</tr>
+<tr>
+<td>主要 trade-off</td>
+<td>utilization vs response / fairness</td>
+<td>prevention 限制 vs utilization</td>
+<td>fragmentation vs overhead</td>
+<td>page fault rate vs memory usage</td>
+</tr>
+<tr>
+<td>考古題型</td>
+<td>Gantt chart、criteria conflict、starvation</td>
+<td>Banker safety、Banker 變動題</td>
+<td>memory scheme comparison</td>
+<td>page replacement trace / algorithm design</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="7-必背公式集中區">7. 必背公式集中區<a class="headerlink" href="#7-必背公式集中區" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>章節</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ch6</td>
+<td>Turnaround Time = Completion Time - Arrival Time</td>
+</tr>
+<tr>
+<td>Ch6</td>
+<td>Waiting Time = Turnaround Time - Burst Time</td>
+</tr>
+<tr>
+<td>Ch6</td>
+<td>Response Time = First Run Time - Arrival Time</td>
+</tr>
+<tr>
+<td>Ch6</td>
+<td>CPU Utilization = CPU Busy Time / Total Time</td>
+</tr>
+<tr>
+<td>Ch6</td>
+<td>Little’s Law: n = λW</td>
+</tr>
+<tr>
+<td>Ch7</td>
+<td>Need = Max - Allocation</td>
+</tr>
+<tr>
+<td>Ch7</td>
+<td>Banker safety: Work starts as Available; finish process if Need ≤ Work; Work += Allocation</td>
+</tr>
+<tr>
+<td>Ch8</td>
+<td>physical address = base + logical address</td>
+</tr>
+<tr>
+<td>Ch8</td>
+<td>logical address = page number p + offset d</td>
+</tr>
+<tr>
+<td>Ch8</td>
+<td>if page size = 2^n, offset has n bits</td>
+</tr>
+<tr>
+<td>Ch8</td>
+<td>if logical address space = 2^m, page number has m - n bits</td>
+</tr>
+<tr>
+<td>Ch9</td>
+<td>EAT = (1-p) × memory access + p × page fault service</td>
+</tr>
+<tr>
+<td>Ch9</td>
+<td>proportional allocation: ai = si / S × m</td>
+</tr>
+<tr>
+<td>Ch9</td>
+<td>WSS = number of distinct pages in recent Δ window</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="8-考古題高風險清單">8. 考古題高風險清單<a class="headerlink" href="#8-考古題高風險清單" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>考古題</th>
+<th>對應章節</th>
+<th>你要會什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1 Scheduling Criteria Conflict</td>
+<td>Ch6</td>
+<td>用 trade-off 文字說明，不只是背定義</td>
+</tr>
+<tr>
+<td>Q2 FCFS/SJF/Priority/RR Gantt</td>
+<td>Ch6</td>
+<td>畫 Gantt chart，算 turnaround/waiting</td>
+</tr>
+<tr>
+<td>Q3 Preemptive Priority + RR</td>
+<td>Ch6</td>
+<td>priority 先決定，同 priority 才 RR；算 CPU utilization</td>
+</tr>
+<tr>
+<td>Q4 Starvation</td>
+<td>Ch6</td>
+<td>SJF / Priority 可能 starvation</td>
+</tr>
+<tr>
+<td>Q5 Dynamic Priority</td>
+<td>Ch6</td>
+<td>看 α、β 對 waiting/running priority 的影響</td>
+</tr>
+<tr>
+<td>Q7 Banker Safety</td>
+<td>Ch7</td>
+<td>算 Need，找 safe sequence 或證明 unsafe</td>
+</tr>
+<tr>
+<td>Q8 Banker Changes</td>
+<td>Ch7</td>
+<td>Increase Available / Decrease Max 通常安全；Decrease Available / Increase Max / Add process 要重新檢查</td>
+</tr>
+<tr>
+<td>Q9 Memory Scheme Comparison</td>
+<td>Ch8</td>
+<td>contiguous / segmentation / paging 比 external/internal fragmentation 與 sharing</td>
+</tr>
+<tr>
+<td>Q10 Page Replacement Counter</td>
+<td>Ch9</td>
+<td>自訂 replacement algorithm + trace page faults + optimal faults</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="9-最後-30-分鐘複習順序">9. 最後 30 分鐘複習順序<a class="headerlink" href="#9-最後-30-分鐘複習順序" title="Permanent link"></a></h4>
+<h4 id="91-第一輪背公式與判斷句">9.1 第一輪：背公式與判斷句<a class="headerlink" href="#91-第一輪背公式與判斷句" title="Permanent link"></a></h4>
+<p>先背這 12 句：</p>
+<ol>
+<li>Scheduler 選人，dispatcher 交棒。</li>
+<li>Turnaround = completion - arrival。</li>
+<li>Waiting = turnaround - burst。</li>
+<li>Response = first run - arrival。</li>
+<li>SJF/SRTF 可能餓死長工作。</li>
+<li>Priority 可能餓死低 priority，aging 可解。</li>
+<li>Deadlock 四條件：互斥、佔用等候、不可搶先、循環等候。</li>
+<li>Safe state 是有 safe sequence；unsafe 不等於 deadlock。</li>
+<li>Banker：Need = Max - Allocation。</li>
+<li>Paging 無 external fragmentation，但有 internal fragmentation。</li>
+<li>Segmentation 無 internal fragmentation，但有 external fragmentation。</li>
+<li>Thrashing 是 frame 不足造成大量 page fault 與 swap I/O，CPU 反而 idle。</li>
+</ol>
+<hr />
+<h4 id="92-第二輪看比較表">9.2 第二輪：看比較表<a class="headerlink" href="#92-第二輪看比較表" title="Permanent link"></a></h4>
+<p>最該背的三張表：</p>
+<table>
+<thead>
+<tr>
+<th>表</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scheduling algorithms 比較</td>
+<td>2.7～2.12</td>
+</tr>
+<tr>
+<td>Deadlock prevention / avoidance / detection 比較</td>
+<td>3.6～3.14</td>
+</tr>
+<tr>
+<td>Contiguous / Segmentation / Paging 比較</td>
+<td>4.13</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="93-第三輪練輸出模板">9.3 第三輪：練輸出模板<a class="headerlink" href="#93-第三輪練輸出模板" title="Permanent link"></a></h4>
+<p>你考前至少要能不用看講義寫出這些模板：</p>
+<ol>
+<li>Scheduling criteria conflict：每題都寫「為了 A，可能犧牲 B」加具體例子。</li>
+<li>Gantt chart：先畫時間線，再算 completion / turnaround / waiting。</li>
+<li>Banker：Need、Work、Finish、safe sequence。</li>
+<li>Memory scheme comparison：external / internal / sharing 三欄。</li>
+<li>Page replacement：每次 reference 判斷 hit/fault，fault 才選 victim。</li>
+</ol>
+<hr />
+<h4 id="10-一頁版極限濃縮">10. 一頁版極限濃縮<a class="headerlink" href="#10-一頁版極限濃縮" title="Permanent link"></a></h4>
+<p>Ch6：<br />
+CPU scheduling 是 ready queue 選人問題。Scheduler 選 process，dispatcher 交出 CPU。Preemptive 是 OS 可重新排班並可能搶 CPU；nonpreemptive 是 process 自己讓出 CPU 才換。Criteria：CPU utilization / throughput 越高越好；turnaround / waiting / response 越低越好。FCFS 簡單但 convoy effect；SJF 平均等待低但可能 starvation；SRTF 是 preemptive SJF；Priority 看題幹 priority 方向，可能 starvation，aging 可解；RR 用 quantum 輪流跑，quantum 太大像 FCFS，太小 overhead 高。Multilevel Queue 固定分隊；MLFQ 可升降隊。Little’s Law：n = λW。</p>
+<p>Ch7：<br />
+Deadlock 要四條件同時成立：mutual exclusion、hold and wait、no preemption、circular wait。RAG 中 Pi → Rj 是 request，Rj → Pi 是 assignment；單 instance 有 cycle 就 deadlock，多 instance 有 cycle 不一定 deadlock。處理死結：prevention、avoidance、detection/recovery、ignore。Prevention 是破壞四條件之一。Avoidance 用 safe state；safe state 是存在 safe sequence。Banker：Need = Max - Allocation；Work = Available；找 Need ≤ Work 的 process，完成後 Work += Allocation。Request 要先檢查 Request ≤ Need、Request ≤ Available，再假裝分配並跑 safety。</p>
+<p>Ch8：<br />
+Memory management 要讓 process 能進 memory、CPU 能存取、又不能亂碰別人。Base/limit 做保護。Address binding 有 compile/load/execution time。Logical address 是 CPU 產生，physical address 是 memory 看到，MMU 轉換。Dynamic loading 是 routine 被呼叫才載入；dynamic linking/shared library 是 library routine 被呼叫才 link/load，可共享。Contiguous allocation 用 first/best/worst fit，但有 external fragmentation。Paging 把 logical memory 切 pages、physical memory 切 frames；page number 查 page table，offset 不變；無 external fragmentation，有 internal fragmentation。Segmentation 符合程式邏輯，無 internal fragmentation，但有 external fragmentation。Pentium 是先 segmentation 再 paging。</p>
+<p>Ch9：<br />
+Virtual memory 讓 process 以為有大且連續 address space；實際 pages 可在 RAM 或 disk。Demand paging 是需要時才載入 page。Page fault 流程：trap、檢查是否合法、找 frame/victim、dirty 才 page out、page in、更新 page table、restart。EAT = (1-p)×memory access + p×page fault service。COW 是 read 共享、write 才 copy。FIFO 換最早進來，可能 Belady anomaly；Optimal 換未來最久不用，最佳但不能實作；LRU 換最近最久沒用，效果好但成本高；Second chance 用 reference bit。Frame allocation 有 equal/proportional/priority。Global replacement 彈性高但 process 互相影響；local replacement 隔離高。Thrashing 是 frames 不足造成 page fault 爆量、swap I/O 爆量、CPU idle，OS 若增加 multiprogramming 會更糟。Working set 是最近 Δ window 用過的不同 pages；PFF 高給 frames，低收回 frames。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button
+  type="button"
+  class="peicd-scroll-top md-icon"
+  data-peicd-scroll-top
+  aria-label="Back to top"
+  title="回到頂部"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+</button>
+        
+      </main>
+      
+  
+        
+
+<footer class="md-footer">
+  
+    <nav
+      class="md-footer__inner md-grid"
+      aria-label="footer.title"
+    >
+      
+        <a
+          href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch9.html"
+          class="md-footer__link md-footer__link--prev"
+          rel="prev"
+        >
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              期末考重點 ch9
+            </div>
+          </div>
+        </a>
+      
+      
+        <a
+          href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html"
+          class="md-footer__link md-footer__link--next"
+          rel="next"
+        >
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              首頁
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+        with emoji by
+        <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">
+          Twemoji
+        </a>
+      </div>
+      
+<div class="md-social">
+  
+</div>
+    </div>
+  </div>
+</footer>
+      
+  <nav class="peicd-section-jump" data-peicd-section-jump aria-label="章節快速跳轉" hidden>
+  <button type="button" data-peicd-section-direction="up" aria-label="上一個 H2" title="上一個二級標題" disabled>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  </button>
+  <button type="button" data-peicd-section-direction="down" aria-label="下一個 H2" title="下一個二級標題" disabled>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></svg>
+  </button>
+</nav>
+<button
+  type="button"
+  class="peicd-scroll-bottom md-icon is-hidden"
+  data-peicd-scroll-bottom
+  aria-label="Back to bottom"
+  hidden
+>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></svg>
+  <span class="peicd-scroll-bottom__label">Back to bottom</span>
+</button>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.prune", "navigation.indexes", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tabs", "navigation.top", "announce.dismiss", "content.tabs.link", "search.share", "content.lazy", "content.code.copy", "content.code.annotations", "content.action.edit", "content.action.view", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+  <script src="../../../assets/pymdownx-extras/search-lazy-guard.js?v=20261118-logic-1"></script>
+  <script id="__peicd_eager_routes" type="application/json">[]</script>
+  <script>/* Must run before Material reads __config. Content stays in the initial HTML. */
+(function () {
+  "use strict";
+  const config = document.getElementById("__config");
+  let eagerBoot = false, lazyActive = false;
+  const eagerRoutes = new Set();
+  try {
+    JSON.parse(document.getElementById("__peicd_eager_routes")?.textContent || "[]")
+      .forEach(url => eagerRoutes.add(new URL(url, document.baseURI).pathname));
+  } catch (_) { /* A missing optional manifest must not block the page. */ }
+  // Material 9.7.1 warns that lazy annotations cannot resolve initial anchors.
+  // Keep those pages, and direct code/annotation deep links, on its eager path.
+  const anchoredCode = /^#(?:__code|__codelineno|annotation)/.test(location.hash);
+  if (config) {
+    try {
+      const data = JSON.parse(config.textContent), features = data.features || [];
+      lazyActive = features.includes("content.lazy");
+      const nativeSelection = features.includes("content.code.select") || features.includes("content.code.annotate");
+      if (anchoredCode || nativeSelection || document.querySelector(".highlight.annotate, .codehilite.annotate, .highlight.select, .codehilite.select, .md-annotation")) {
+        eagerBoot = features.includes("content.lazy");
+        data.features = features.filter(name => name !== "content.lazy");
+        config.textContent = JSON.stringify(data);
+      }
+    } catch (_) { /* Material retains responsibility for configuration errors. */ }
+  }
+
+  let navigation = null, alignmentFrame = 0, lastRoot = null, lastPath = null, restoredURL = null;
+  const hitKey = "peicd-pending-hit";
+  try {
+    const pending = JSON.parse(sessionStorage.getItem(hitKey));
+    if (pending?.href === location.href) window.__PEICD_SEARCH_TARGET__ = pending;
+    sessionStorage.removeItem(hitKey);
+  } catch (_) { /* Storage may be disabled. */ }
+  const pathKey = () => location.pathname + location.search;
+  function cancelNavigation() {
+    navigation?.observer?.disconnect();
+    navigation = null; restoredURL = null;
+    if (alignmentFrame) cancelAnimationFrame(alignmentFrame);
+    alignmentFrame = 0;
+  }
+  function alignNavigation() {
+    if (alignmentFrame) cancelAnimationFrame(alignmentFrame);
+    alignmentFrame = 0;
+    const current = navigation;
+    if (!current?.root?.isConnected || !current.target?.isConnected) return;
+    const offset = (document.querySelector(".md-header")?.offsetHeight || 56) + 12;
+    const delta = (current.target.getClientRects()[0]?.top ?? current.target.getBoundingClientRect().top) - offset;
+    // No polling, animation or scroll lock: only react to real layout changes.
+    if (Math.abs(delta) > 1.5) window.scrollTo({ top: Math.max(0, scrollY + delta), behavior: "instant" });
+  }
+  function requestAlignment() {
+    if (navigation?.root?.isConnected && !alignmentFrame) alignmentFrame = requestAnimationFrame(alignNavigation);
+  }
+  function bindNavigation(root) {
+    if (!navigation || navigation.path !== pathKey()) return false;
+    if (navigation.replaceRoot && root === navigation.sourceRoot) return false;
+    const target = navigation.hash ? revealHash(navigation.hash) : root;
+    if (!target || !root?.contains(target)) { cancelNavigation(); return false; }
+    navigation.observer?.disconnect();
+    const landing = window.__PEICD_SEARCH_TARGET__;
+    if (landing?.path === location.pathname && landing.hash === navigation.hash) {
+      navigation.hit = highlightLanding(root, target, landing);
+      window.__PEICD_SEARCH_TARGET__ = null;
+      try { sessionStorage.removeItem(hitKey); } catch (_) {}
+    }
+    navigation.root = root; navigation.target = navigation.hit?.isConnected ? navigation.hit : target;
+    navigation.sourceRoot = null; navigation.replaceRoot = false; // Release the detached previous article.
+    if ("ResizeObserver" in window) {
+      // ResizeObserver is already batched before paint. Correct here rather than
+      // one frame later; scrolling does not resize the observed article.
+      navigation.observer = new ResizeObserver(alignNavigation);
+      navigation.observer.observe(root);
+    }
+    requestAlignment();
+    return true;
+  }
+  function beginNavigation(url) {
+    cancelNavigation();
+    if (!url.hash && window.__PEICD_SEARCH_TARGET__?.href !== url.href) return false;
+    const root = document.querySelector(".md-content__inner");
+    navigation = { path: url.pathname + url.search, hash: url.hash, sourceRoot: root,
+      replaceRoot: url.pathname !== location.pathname, root: null, target: null };
+    if (!navigation.replaceRoot) return bindNavigation(root);
+    return true;
+  }
+  window.__PEICD_PAGE_UX__ = {
+    navigateToHash(hash) {
+      if (restoredURL === location.href) return false;
+      const url = new URL(location.href); url.hash = hash;
+      const bound = navigation?.path === pathKey() && navigation.hash === url.hash
+        ? bindNavigation(document.querySelector(".md-content__inner")) : beginNavigation(url);
+      return bound;
+    },
+    isAnchoring: () => Boolean(navigation || restoredURL === location.href),
+    isRestoring: () => restoredURL === location.href
+  };
+  function userScrollIntent(event) {
+    if (event.target?.closest?.(".md-sidebar,.md-search,[role='dialog']")) return;
+    cancelNavigation();
+  }
+  function openSearch() {
+    const toggle = document.getElementById("__search");
+    const input = document.querySelector('[data-md-component="search-query"]');
+    if (!toggle || !input) return;
+    if (!toggle.checked) toggle.click();
+    input.focus({ preventScroll: true });
+  }
+  // Skip the visually hidden header on the homepage without breaking explicit
+  // focus from shortcuts, shared queries or a search-history restoration.
+  const savedTabs = new Map();
+  function searchTabs() {
+    if (document.querySelector("[data-library-search]") && !document.getElementById("__search")?.checked) {
+      for (const node of document.querySelectorAll(".md-search :is(input,a[href],button,select,[tabindex],.md-search__scrollwrap)")) {
+        if (!savedTabs.has(node)) savedTabs.set(node, node.getAttribute("tabindex"));
+        node.tabIndex = -1;
+      }
+    } else {
+      for (const [node,value] of savedTabs) {
+        if (value === null) node.removeAttribute("tabindex");
+        else node.setAttribute("tabindex", value);
+      }
+      savedTabs.clear();
+    }
+  }
+  document.addEventListener("change", event => { if (event.target.id === "__search") searchTabs(); });
+  document.addEventListener("click", event => {
+    if (event.target.closest?.("[data-library-search]")) openSearch();
+    const focus = event.target.closest?.(".reading-focus");
+    if (focus) {
+      const active = document.documentElement.classList.toggle("reading-focused");
+      focus.setAttribute("aria-pressed", String(active));
+    }
+  });
+  window.addEventListener("wheel", userScrollIntent, { capture: true, passive: true });
+  window.addEventListener("touchmove", userScrollIntent, { capture: true, passive: true });
+  window.addEventListener("pointerdown", userScrollIntent, { capture: true, passive: true });
+  window.addEventListener("keydown", event => {
+    if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) return;
+    if (event.target?.closest?.("input,textarea,select,[contenteditable='true']")) return;
+    userScrollIntent(event);
+  }, true);
+  window.addEventListener("popstate", () => {
+    cancelNavigation();
+    if (typeof history.state?.y === "number") {
+      restoredURL = location.href;
+      // Math-local history can be ahead of Material's deduplicated location$.
+      if (lastRoot?.isConnected && lastPath === pathKey()) window.scrollTo({ top: history.state.y, behavior: "instant" });
+    }
+  }, true);
+  for (const name of ["resize", "peicd:math-rendered", "peicd:mermaid-updated"]) window.addEventListener(name, requestAlignment);
+  document.addEventListener("load", event => { if (event.target?.tagName === "IMG") requestAlignment(); }, true);
+  document.fonts?.addEventListener("loadingdone", requestAlignment);
+
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.target || link.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(link.href, location.href); } catch (_) { return; }
+    if (url.origin !== location.origin) return;
+    if (link.classList.contains("peicd-danger-link")) { cancelNavigation(); return; }
+    if (link.closest('[data-md-component="search-result"]')) {
+      window.dispatchEvent(new CustomEvent("peicd:search-select", { detail: url.href }));
+      // Run before document-capture Math anchors can stop Material's close listener.
+      const hit = link.querySelector("mark");
+      window.__PEICD_SEARCH_TARGET__ = { href: url.href, path: url.pathname, hash: url.hash,
+        needle: hit?.textContent || "", bodyHit: Boolean(hit?.closest(".md-search-result__teaser")) };
+      try { sessionStorage.setItem(hitKey, JSON.stringify(window.__PEICD_SEARCH_TARGET__)); } catch (_) {}
+      const toggle = document.getElementById("__search");
+      if (toggle?.checked) { toggle.checked = false; toggle.dispatchEvent(new Event("change", { bubbles: true })); }
+      if (document.activeElement?.closest?.('[data-md-component="search"]')) document.activeElement.blur();
+    }
+    beginNavigation(url);
+    const codeHash = /^#(?:__code|__codelineno|annotation)/.test(url.hash);
+    if (codeHash && url.pathname === location.pathname && lazyActive && !eagerBoot) {
+      // Numeric code ids are assigned at mount time. Reload conservatively for
+      // a legacy deep link instead of sending it to a different lazy block.
+      event.preventDefault(); event.stopPropagation();
+      history.replaceState(history.state, "", url.href); location.reload(); return;
+    }
+    if (codeHash || eagerRoutes.has(url.pathname) || (eagerBoot && url.pathname !== location.pathname)) {
+      link.target = "_self"; // Material 9.7.1 respects explicit targets; normal pages stay instant.
+    }
+  }, true);
+
+  function revealHash(hash = location.hash) {
+    let target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch (_) { return; }
+    if (target) revealElement(target);
+    return target;
+  }
+  function revealElement(target) {
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === "DETAILS" && !parent.open) parent.open = true;
+      if (parent.classList.contains("tabbed-block")) {
+        const set = parent.closest(".tabbed-set"), blocks = set?.querySelector(".tabbed-content");
+        const index = blocks ? Array.from(blocks.children).indexOf(parent) : -1;
+        const input = index >= 0 ? set.querySelectorAll(":scope > input")[index] : null;
+        if (input && !input.checked) { input.checked = true; input.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+    }
+  }
+  function highlightLanding(root, heading, landing) {
+    // Take the term from the clicked result. OR alternatives and excluded words
+    // that did not produce this snippet must not determine the landing.
+    const normalize = value => value.normalize("NFKC").toLowerCase().replace(/[\u200b\ufeff]/g, "").replace(/\s+/gu, " ");
+    const needle = normalize(landing.needle ?? landing.query ?? "").trim();
+    root.querySelectorAll("mark.peicd-search-hit").forEach(mark => mark.replaceWith(...mark.childNodes));
+    if (!needle) return null;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    walker.currentNode = heading;
+    const level = /^H[1-6]$/.test(heading.tagName) ? Number(heading.tagName[1]) : 0;
+    let block = null, nodes = [];
+    function markBlock() {
+      if (!nodes.length || !normalize(nodes.map(node => node.data).join("")).includes(needle)) return null;
+      // Map normalized characters back to the original UTF-16 offsets. This
+      // preserves emphasis, links, full-width glyphs and split inline phrases.
+      let text = "";
+      const positions = [];
+      for (const node of nodes) {
+        let start = 0;
+        for (const char of node.data) {
+          const value = normalize(char);
+          const end = start + char.length;
+          if (value && !(value === " " && text.endsWith(" "))) {
+            text += value;
+            for (let i = 0; i < value.length; i++) positions.push({ node, start, end });
+          }
+          start = end;
+        }
+      }
+      const at = text.indexOf(needle);
+      if (at < 0) return null;
+      const spans = new Map();
+      for (const pos of positions.slice(at, at + needle.length)) {
+        const span = spans.get(pos.node);
+        if (span) span.end = pos.end; else spans.set(pos.node, { start: pos.start, end: pos.end });
+      }
+      let first;
+      for (const [node, span] of spans) {
+        const math = node.parentElement.closest(".arithmatex, mjx-container");
+        if (math) { first ||= math.closest(".arithmatex") || math; continue; }
+        const range = document.createRange();
+        range.setStart(node, span.start); range.setEnd(node, span.end);
+        const mark = document.createElement("mark"); mark.className = "peicd-search-hit";
+        range.surroundContents(mark); first ||= mark;
+      }
+      if (first) revealElement(first);
+      return first;
+    }
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      const title = parent.closest("h1,h2,h3,h4,h5,h6");
+      if (level && title && title !== heading && Number(title.tagName[1]) <= level) break;
+      if ((landing.bodyHit && title === heading) || parent.closest("script,style,button,.headerlink,.peicd-folder-pathbar,.md-code__nav")) continue;
+      const nextBlock = parent.closest("p,li,td,th,dt,dd,pre,h1,h2,h3,h4,h5,h6,summary") || parent;
+      if (nextBlock !== block) {
+        const hit = markBlock();
+        if (hit) return hit;
+        nodes = []; block = nextBlock;
+      }
+      nodes.push(node);
+    }
+    return markBlock();
+  }
+  function onPage() {
+    searchTabs();
+    const root = document.querySelector(".md-content__inner");
+    document.querySelector(".reading-focus")?.setAttribute("aria-pressed",
+      String(document.documentElement.classList.contains("reading-focused")));
+    if (navigation) bindNavigation(root);
+    else if (root !== lastRoot && (location.hash || window.__PEICD_SEARCH_TARGET__) && restoredURL !== location.href) beginNavigation(new URL(location.href));
+    lastRoot = root; lastPath = pathKey();
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    onPage();
+    window.document$?.subscribe(onPage);
+  }, { once: true });
+  window.addEventListener("hashchange", () => {
+    if (lazyActive && !eagerBoot && /^#(?:__code|__codelineno|annotation)/.test(location.hash)) {
+      location.reload(); return;
+    }
+    if (restoredURL === location.href) return;
+    window.__PEICD_PAGE_UX__.navigateToHash(location.hash);
+  });
+})();</script>
+  
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261227"></script>
+      
+    
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261227"></script>
+
+  </body>
+</html>

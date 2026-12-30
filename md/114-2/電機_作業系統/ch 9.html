@@ -1,0 +1,6663 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://peicd100.github.io/university-notes/md/114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%209.html">
+      
+      
+        <link rel="prev" href="ch%208.html">
+      
+      
+        <link rel="next" href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html">
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS 訂閱" href="../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="RSS 訂閱內容已更新" href="../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../assets/generated/optimized-images/92/92bbfb3cbbbc39f4311e673ea5e14fd9bf6630386422ff4d78273ed4b8ad76f6.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+  <title>其他學期筆記 · 114-2 · 電機_作業系統 · Ch 9 — PEICD100</title>
+
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+
+      
+    
+<script>!function () { "use strict"; var e; e = function (e) { "true" === localStorage.getItem("data-md-prefers-color-scheme") && document.querySelector("body").setAttribute("data-md-color-scheme", e.matches ? "dracula" : "default") }, new MutationObserver((function (t) { t.forEach((function (t) { if ("childList" === t.type && t.addedNodes.length) for (var a = 0; a < t.addedNodes.length; a++) { var r = t.addedNodes[a]; if (1 === r.nodeType && "body" === r.tagName.toLowerCase()) { d = r, o = void 0, c = void 0, l = void 0, o = "not all" !== window.matchMedia("(prefers-color-scheme)").media, c = localStorage.getItem("data-md-color-scheme"), l = localStorage.getItem("data-md-prefers-color-scheme"), c || (c = "dracula"), l || (l = "false"), "true" === l && o ? c = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dracula" : "default" : l = "false", d.setAttribute("data-md-prefers-color-scheme", l), d.setAttribute("data-md-color-scheme", c), o && window.matchMedia("(prefers-color-scheme: dark)").addListener(e); break } } var d, o, c, l })) })).observe(document.querySelector("html"), { childList: !0 }), window.toggleScheme = function () { var e = document.querySelector("body"), t = "not all" !== window.matchMedia("(prefers-color-scheme)").media, a = e.getAttribute("data-md-color-scheme"), r = e.getAttribute("data-md-prefers-color-scheme"); t && "default" === a && "true" !== r ? (r = "true", a = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dracula" : "default") : t && "true" === r ? (r = "false", a = "dracula") : "dracula" === a ? (r = "false", a = "default") : (r = "false", a = "dracula"), localStorage.setItem("data-md-prefers-color-scheme", r), e.setAttribute("data-md-prefers-color-scheme", r), e.setAttribute("data-md-color-scheme", a) } }();
+//# sourceMappingURL=material-extra-theme-2ek1P7jT.js.map</script>
+<script defer src="../../../assets/pymdownx-extras/material-extra-3rdparty-BUCF4rjN.js"></script>
+
+
+
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.58bb70d66d2c6cc913c4.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#virtual-memory虛擬記憶體--為什麼程式可以以為自己有很大的連續記憶體" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+
+<header class="md-header" data-md-component="header">
+  <nav
+    class="md-header__inner md-grid"
+    aria-label="header.title"
+  >
+    <a
+      href="../../../index.html"
+      title="PEICD100"
+      class="md-header__button md-logo"
+      aria-label="PEICD100"
+    >
+      
+  <img src="../../../assets/generated/optimized-images/00/00fc3f1c24e8bc2c57e2cc2f094dd75cce7dbb1b477b9d484dd97e4418cbed53.webp" alt="logo"
+       width="96" height="96" decoding="async">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PEICD100
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ch 9
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
+    </button>
+    <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
+      <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
+    </button>
+    
+      <button type="button" class="search-return" title="返回搜尋結果" aria-label="返回搜尋結果" hidden>
+        <span aria-hidden="true">↶</span> 搜尋結果
+      </button>
+    
+    <div class="md-header__options">
+      <div class="md-header-nav__scheme md-header-nav__button md-source__icon md-icon">
+          <a
+            href="javascript:toggleScheme();"
+            title="Light mode"
+            class="light-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="Dark mode"
+            class="dark-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="System preference"
+            class="system-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07zm-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13zm-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87zM19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35zm4.33-2.7 1.15-2.77 2.2 2.54zm1.15-4.96-1.14-2.78 3.34.24zM9.63 18.93l2.77 1.15-2.53 2.19z"/></svg>
+          </a>
+           <a
+            href="javascript:toggleScheme();"
+            title="Unknown scheme"
+            class="unknown-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15.07 11.25-.9.92C13.45 12.89 13 13.5 13 15h-2v-.5c0-1.11.45-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a4 4 0 0 1 4-4 4 4 0 0 1 4 4 3.2 3.2 0 0 1-.93 2.25M13 19h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg>
+          </a>
+      </div>
+    </div>
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  首頁
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體描述語言
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  C程式設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  離散
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  實用數位系統設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  其他學期筆記
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Else
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="PEICD100" class="md-nav__button md-logo" aria-label="PEICD100" data-md-component="logo">
+      
+  <img src="../../../assets/generated/optimized-images/00/00fc3f1c24e8bc2c57e2cc2f094dd75cce7dbb1b477b9d484dd97e4418cbed53.webp" alt="logo"
+       width="96" height="96" decoding="async">
+
+    </a>
+    PEICD100
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../index.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    硬體描述語言
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C程式設計
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    離散
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    實用數位系統設計
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    其他學期筆記
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    其他學期筆記
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    114-2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    114-2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    科大_數位邏輯設計實習
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_2" id="__nav_6_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    電機_作業系統
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    電機_作業系統
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    相關資訊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="windows%20CLI%20%E6%8C%87%E4%BB%A4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    windows CLI 指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Linux%20CLI%20%E6%8C%87%E4%BB%A4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux CLI 指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vim.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%201.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%203.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%204.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%205.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="%E6%9C%9F%E4%B8%AD%E8%80%83%E8%8B%B1%E6%96%87.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考整理
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%206.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%207.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch%208.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 9
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="ch%209.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#virtual-memory虛擬記憶體--為什麼程式可以以為自己有很大的連續記憶體" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐Virtual Memory(虛擬記憶體) — 為什麼程式可以「以為」自己有很大的連續記憶體？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐Virtual Memory(虛擬記憶體) — 為什麼程式可以「以為」自己有很大的連續記憶體？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-這個概念在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 這個概念在解決什麼問題？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-程式看到的世界-vs-os-管理的世界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 程式看到的世界 vs. OS 管理的世界
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-為什麼這樣做有用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 為什麼這樣做有用？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-shared-pages共享分頁為什麼同一份函式庫不用每個行程都複製一份" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Shared Pages(共享分頁)：為什麼同一份函式庫不用每個行程都複製一份？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-這一輪最短記法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 這一輪最短記法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demand-paging需求分頁--為什麼程式不用一開始全部載入-ram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐Demand Paging(需求分頁) — 為什麼程式不用一開始全部載入 RAM？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐Demand Paging(需求分頁) — 為什麼程式不用一開始全部載入 RAM？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-demand-paging需求分頁-在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Demand Paging(需求分頁) 在解決什麼問題？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-validinvalid-bit有效無效位元os-怎麼知道-page-在不在-ram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Valid/Invalid Bit(有效／無效位元)：OS 怎麼知道 page 在不在 RAM？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-page-fault分頁錯誤-發生時os-做什麼" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Page Fault(分頁錯誤) 發生時，OS 做什麼？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-demand-paging-的關鍵代價page-fault-很貴" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Demand Paging 的關鍵代價：Page Fault 很貴
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-這一輪最短記法_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 這一輪最短記法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#公式要怎麼記" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        公式要怎麼記？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="公式要怎麼記？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-你只要記一個核心句" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 你只要記一個核心句
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-三個符號這樣背" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 三個符號這樣背
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-最重要的觀念一次存取只分成兩條路" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 最重要的觀念：一次存取只分成兩條路
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-講義展開式怎麼看" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 講義展開式怎麼看
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-為什麼-p-那邊不用再寫-memory-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 為什麼 p 那邊不用再寫 memory access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-最短背法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 最短背法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#錯題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        錯題
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#copy-on-writecow寫入時複製--為什麼-fork-後不用立刻複製整個記憶體" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐Copy on Write(COW，寫入時複製) — 為什麼 fork 後不用立刻複製整個記憶體？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐Copy on Write(COW，寫入時複製) — 為什麼 fork 後不用立刻複製整個記憶體？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-cow-在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. COW 在解決什麼問題？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-cow-的流程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. COW 的流程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-cow-的三個優點" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. COW 的三個優點
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-fork-和-vfork-的差異要怎麼看" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. fork() 和 vfork() 的差異要怎麼看？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-cow-的缺點" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. COW 的缺點
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-最短記法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 最短記法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#page-replacement分頁替換--沒有-free-frame-時os-要犧牲誰" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐Page Replacement(分頁替換) — 沒有 free frame 時，OS 要犧牲誰？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐Page Replacement(分頁替換) — 沒有 free frame 時，OS 要犧牲誰？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-這個概念在解決什麼問題_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 這個概念在解決什麼問題？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-page-replacement-的基本流程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Page Replacement 的基本流程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-dirty-bit髒位元-是什麼" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Dirty Bit(髒位元) 是什麼？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-為什麼-page-replacement-algorithm分頁替換演算法-很重要" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 為什麼 Page Replacement Algorithm(分頁替換演算法) 很重要？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-最短記法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 最短記法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 最短記法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#所以這邊指的-page-in-page-out-指的是把-frame-n-裡面的對應到的page-換成其他的" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        所以這邊指的 page in 、page out 指的是把 frame n 裡面的(對應到的)page 換成其他的？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#所以-victim-page-指的是在-frame-裡面的-page-對不對" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        所以 victim page 指的是在 frame 裡面的 page 對不對？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lost-page-是啥" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lost page 是啥
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fifo-page-replacement先進先出分頁替換--沒有-free-frame-時最早進來的-page-先犧牲" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐FIFO Page Replacement(先進先出分頁替換) — 沒有 free frame 時，最早進來的 page 先犧牲？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐FIFO Page Replacement(先進先出分頁替換) — 沒有 free frame 時，最早進來的 page 先犧牲？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-fifo-在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. FIFO 在解決什麼問題？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-fifo-怎麼-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. FIFO 怎麼 trace？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-belady-anomaly貝拉迪異常-是什麼" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Belady Anomaly(貝拉迪異常) 是什麼？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-fifo-最短記法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. FIFO 最短記法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. FIFO 最短記法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#referenced-page-是啥" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        referenced page 是啥
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimal-page-replacement最佳分頁替換--如果-os-看得到未來應該犧牲哪個-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐Optimal Page Replacement(最佳分頁替換) — 如果 OS 看得到未來，應該犧牲哪個 page？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐Optimal Page Replacement(最佳分頁替換) — 如果 OS 看得到未來，應該犧牲哪個 page？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-optimal-在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Optimal 在解決什麼問題？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-optimal-的核心規則" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Optimal 的核心規則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-非題目型示範" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 非題目型示範
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-為什麼-optimal-不可能實作" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 為什麼 Optimal 不可能實作？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-optimal-vs-fifo-vs-下一個-lru" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Optimal vs FIFO vs 下一個 LRU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-最短記法_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 最短記法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lru-page-replacement最近最少使用--如果看不到未來就用過去近似未來" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐LRU Page Replacement(最近最少使用) — 如果看不到未來，就用過去近似未來？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐LRU Page Replacement(最近最少使用) — 如果看不到未來，就用過去近似未來？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-lru-在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. LRU 在解決什麼問題？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-lru-和-fifooptimal-的差別" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. LRU 和 FIFO、Optimal 的差別
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-非題目型示範_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 非題目型示範
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-lru-的兩種-implementation實作方式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. LRU 的兩種 implementation(實作方式)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-lru-的成本問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. LRU 的成本問題
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-最短記法_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 最短記法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#為何-lru-more-expensive-to-implement-than-fifo--fifo-不是也需要硬體來記錄-order-嗎" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        為何 LRU more expensive to implement than FIFO ？ FIFO 不是也需要硬體來記錄 order 嗎？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="為何 LRU more expensive to implement than FIFO ？ FIFO 不是也需要硬體來記錄 order 嗎？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-直接答案" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 直接答案
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-用-hit-來看差別最清楚" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 用 hit 來看差別最清楚
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-為什麼-lru-需要更多硬體或資料結構" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 為什麼 LRU 需要更多硬體或資料結構？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-為什麼-fifo-相對便宜" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 為什麼 FIFO 相對便宜？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-生活化例子" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 生活化例子
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-最短記法_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 最短記法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#錯題_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        錯題
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lru-approximationlru-近似換頁法--lru-太貴時怎麼用-bit-便宜模仿" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐LRU-approximation(LRU 近似換頁法) — LRU 太貴時，怎麼用 bit 便宜模仿？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐LRU-approximation(LRU 近似換頁法) — LRU 太貴時，怎麼用 bit 便宜模仿？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-為什麼需要-lru-approximation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 為什麼需要 LRU-approximation？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-additional-reference-bits額外參考位元法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Additional Reference Bits(額外參考位元法)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-second-chance-algorithm第二次機會替換法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Second Chance Algorithm(第二次機會替換法)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-second-chance-非題目型示範" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Second Chance 非題目型示範
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-enhanced-second-chance加強第二次機會替換法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Enhanced Second Chance(加強第二次機會替換法)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Enhanced Second Chance(加強第二次機會替換法)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6-三個方法的關係" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 三個方法的關係
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-最短記法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 最短記法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#95-allocation-of-frames--os-要怎麼把有限的-page-frames-分給多個-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐9.5 Allocation of Frames — OS 要怎麼把有限的 page frames 分給多個 processes？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐9.5 Allocation of Frames — OS 要怎麼把有限的 page frames 分給多個 processes？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-這個知識點在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 這個知識點在解決什麼問題？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-frame-數量越多page-fault-ratio-通常越低但不是無限給" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. frame 數量越多，page fault ratio 通常越低，但不是無限給
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-fixed-allocation固定配置先決定每個-process-拿多少" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fixed Allocation(固定配置)：先決定每個 process 拿多少
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-equal-allocation同等分配大家平均分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Equal Allocation(同等分配)：大家平均分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-proportional-allocation比例配置大的-process-拿比較多" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Proportional Allocation(比例配置)：大的 process 拿比較多
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-priority-allocation優先權配置重要-process-拿比較多" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Priority Allocation(優先權配置)：重要 process 拿比較多
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-這節和-96-thrashing-的關係" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 這節和 9.6 Thrashing 的關係
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-最短記法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 最短記法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thrashing輾轉現象--為什麼-frames-太少會讓整台系統越跑越慢" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐Thrashing(輾轉現象) — 為什麼 frames 太少會讓整台系統越跑越慢？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⭐Thrashing(輾轉現象) — 為什麼 frames 太少會讓整台系統越跑越慢？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-thrashing輾轉現象在解決什麼問題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Thrashing(輾轉現象)在解決什麼問題？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-thrashing-的核心因果鏈" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Thrashing 的核心因果鏈
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-解法一降低-multiprogramming-degree多工程度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 解法一：降低 Multiprogramming Degree(多工程度)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-解法二用-page-fault-ratio分頁錯誤率控制-frame-分配" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 解法二：用 Page Fault Ratio(分頁錯誤率)控制 frame 分配
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-解法三working-set-model工作集合模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 解法三：Working Set Model(工作集合模型)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-working-set-window工作集合視窗" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Working Set Window(工作集合視窗)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-page-fault-frequency-pff分頁錯誤頻率" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Page-Fault Frequency, PFF(分頁錯誤頻率)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-最短記法_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 最短記法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#global-replacement-policy-是啥" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        global replacement policy 是啥
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="global replacement policy 是啥">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-直接答案_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 直接答案
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-跟-local-replacement-policy區域替換策略的差別" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 跟 Local Replacement Policy(區域替換策略)的差別
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#我看不懂-working-set-model工作集合模型-是啥" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        我看不懂 Working Set Model(工作集合模型) 是啥
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="我看不懂 Working Set Model(工作集合模型) 是啥">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-一句話版本" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 一句話版本
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-生活化理解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 生活化理解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-δ-到底是什麼" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Δ 到底是什麼？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-它到底拿來幹嘛" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 它到底拿來幹嘛？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-跟-page-replacement分頁替換的關係" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 跟 Page Replacement(分頁替換)的關係
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-最容易混淆的地方" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 最容易混淆的地方
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-最短記法_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 最短記法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pfr-和-pff-有差嗎" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PFR 和 PFF 有差嗎
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thrashing-到底指的是啥是一個現象嗎" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        thrashing 到底指的是啥？是一個現象嗎？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#為何他叫做-thrashing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        為何他叫做 thrashing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考整理
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    機電_數位邏輯實驗
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%95%99%E6%9D%90.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    資工_電腦輔助 VLSI 設計
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/SI%20%E5%89%8D%E7%B6%B4%E8%A1%A8.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    科技_計算機結構
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Else
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary peicd-toc-sidebar" data-md-component="sidebar" data-md-type="toc" data-peicd-toc-mode="auto" data-peicd-toc-view="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="目錄" class="md-nav md-nav--secondary"><div aria-busy="true" class="peicd-toc-head" data-peicd-toc-shell="server"><div class="peicd-toc-head__row peicd-toc-head__row--titleless"><label aria-hidden="true" class="md-nav__title peicd-toc-title" hidden=""></label><button aria-label="關閉目錄" class="peicd-toc-close" disabled="" type="button">×</button></div><div class="peicd-toc-toolbar"><div aria-label="目錄操作" class="peicd-toc-toolbar__group" role="group"><button class="peicd-toc-control" disabled="" type="button">展開</button><button class="peicd-toc-control" disabled="" type="button">收合</button></div><div aria-label="目錄模式" class="peicd-toc-toolbar__group" role="group"><button aria-pressed="true" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">自動</button><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">手動</button></div><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--danger" disabled="" type="button">Danger</button></div></div>
+
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#virtual-memory虛擬記憶體--為什麼程式可以以為自己有很大的連續記憶體">
+<span class="md-ellipsis">
+      
+        ⭐Virtual Memory(虛擬記憶體) — 為什麼程式可以「以為」自己有很大的連續記憶體？
+      
+    </span>
+</a>
+<nav aria-label="⭐Virtual Memory(虛擬記憶體) — 為什麼程式可以「以為」自己有很大的連續記憶體？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-這個概念在解決什麼問題">
+<span class="md-ellipsis">
+      
+        1. 這個概念在解決什麼問題？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-程式看到的世界-vs-os-管理的世界">
+<span class="md-ellipsis">
+      
+        2. 程式看到的世界 vs. OS 管理的世界
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-為什麼這樣做有用">
+<span class="md-ellipsis">
+      
+        3. 為什麼這樣做有用？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-shared-pages共享分頁為什麼同一份函式庫不用每個行程都複製一份">
+<span class="md-ellipsis">
+      
+        4. Shared Pages(共享分頁)：為什麼同一份函式庫不用每個行程都複製一份？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-這一輪最短記法">
+<span class="md-ellipsis">
+      
+        5. 這一輪最短記法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#demand-paging需求分頁--為什麼程式不用一開始全部載入-ram">
+<span class="md-ellipsis">
+      
+        ⭐Demand Paging(需求分頁) — 為什麼程式不用一開始全部載入 RAM？
+      
+    </span>
+</a>
+<nav aria-label="⭐Demand Paging(需求分頁) — 為什麼程式不用一開始全部載入 RAM？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-demand-paging需求分頁-在解決什麼問題">
+<span class="md-ellipsis">
+      
+        1. Demand Paging(需求分頁) 在解決什麼問題？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-validinvalid-bit有效無效位元os-怎麼知道-page-在不在-ram">
+<span class="md-ellipsis">
+      
+        2. Valid/Invalid Bit(有效／無效位元)：OS 怎麼知道 page 在不在 RAM？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-page-fault分頁錯誤-發生時os-做什麼">
+<span class="md-ellipsis">
+      
+        3. Page Fault(分頁錯誤) 發生時，OS 做什麼？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-demand-paging-的關鍵代價page-fault-很貴">
+<span class="md-ellipsis">
+      
+        4. Demand Paging 的關鍵代價：Page Fault 很貴
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-這一輪最短記法_1">
+<span class="md-ellipsis">
+      
+        5. 這一輪最短記法
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#公式要怎麼記">
+<span class="md-ellipsis">
+      
+        公式要怎麼記？
+      
+    </span>
+</a>
+<nav aria-label="公式要怎麼記？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-你只要記一個核心句">
+<span class="md-ellipsis">
+      
+        1. 你只要記一個核心句
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-三個符號這樣背">
+<span class="md-ellipsis">
+      
+        2. 三個符號這樣背
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-最重要的觀念一次存取只分成兩條路">
+<span class="md-ellipsis">
+      
+        3. 最重要的觀念：一次存取只分成兩條路
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-講義展開式怎麼看">
+<span class="md-ellipsis">
+      
+        4. 講義展開式怎麼看
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-為什麼-p-那邊不用再寫-memory-access">
+<span class="md-ellipsis">
+      
+        5. 為什麼 p 那邊不用再寫 memory access
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-最短背法">
+<span class="md-ellipsis">
+      
+        6. 最短背法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#錯題">
+<span class="md-ellipsis">
+      
+        錯題
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#copy-on-writecow寫入時複製--為什麼-fork-後不用立刻複製整個記憶體">
+<span class="md-ellipsis">
+      
+        ⭐Copy on Write(COW，寫入時複製) — 為什麼 fork 後不用立刻複製整個記憶體？
+      
+    </span>
+</a>
+<nav aria-label="⭐Copy on Write(COW，寫入時複製) — 為什麼 fork 後不用立刻複製整個記憶體？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-cow-在解決什麼問題">
+<span class="md-ellipsis">
+      
+        1. COW 在解決什麼問題？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-cow-的流程">
+<span class="md-ellipsis">
+      
+        2. COW 的流程
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-cow-的三個優點">
+<span class="md-ellipsis">
+      
+        3. COW 的三個優點
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-fork-和-vfork-的差異要怎麼看">
+<span class="md-ellipsis">
+      
+        4. fork() 和 vfork() 的差異要怎麼看？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-cow-的缺點">
+<span class="md-ellipsis">
+      
+        5. COW 的缺點
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-最短記法">
+<span class="md-ellipsis">
+      
+        6. 最短記法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#page-replacement分頁替換--沒有-free-frame-時os-要犧牲誰">
+<span class="md-ellipsis">
+      
+        ⭐Page Replacement(分頁替換) — 沒有 free frame 時，OS 要犧牲誰？
+      
+    </span>
+</a>
+<nav aria-label="⭐Page Replacement(分頁替換) — 沒有 free frame 時，OS 要犧牲誰？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-這個概念在解決什麼問題_1">
+<span class="md-ellipsis">
+      
+        1. 這個概念在解決什麼問題？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-page-replacement-的基本流程">
+<span class="md-ellipsis">
+      
+        2. Page Replacement 的基本流程
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-dirty-bit髒位元-是什麼">
+<span class="md-ellipsis">
+      
+        3. Dirty Bit(髒位元) 是什麼？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-為什麼-page-replacement-algorithm分頁替換演算法-很重要">
+<span class="md-ellipsis">
+      
+        4. 為什麼 Page Replacement Algorithm(分頁替換演算法) 很重要？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#5-最短記法">
+<span class="md-ellipsis">
+      
+        5. 最短記法
+      
+    </span>
+</a>
+<nav aria-label="5. 最短記法" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#所以這邊指的-page-in-page-out-指的是把-frame-n-裡面的對應到的page-換成其他的">
+<span class="md-ellipsis">
+      
+        所以這邊指的 page in 、page out 指的是把 frame n 裡面的(對應到的)page 換成其他的？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#所以-victim-page-指的是在-frame-裡面的-page-對不對">
+<span class="md-ellipsis">
+      
+        所以 victim page 指的是在 frame 裡面的 page 對不對？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#lost-page-是啥">
+<span class="md-ellipsis">
+      
+        lost page 是啥
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#fifo-page-replacement先進先出分頁替換--沒有-free-frame-時最早進來的-page-先犧牲">
+<span class="md-ellipsis">
+      
+        ⭐FIFO Page Replacement(先進先出分頁替換) — 沒有 free frame 時，最早進來的 page 先犧牲？
+      
+    </span>
+</a>
+<nav aria-label="⭐FIFO Page Replacement(先進先出分頁替換) — 沒有 free frame 時，最早進來的 page 先犧牲？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-fifo-在解決什麼問題">
+<span class="md-ellipsis">
+      
+        1. FIFO 在解決什麼問題？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-fifo-怎麼-trace">
+<span class="md-ellipsis">
+      
+        2. FIFO 怎麼 trace？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-belady-anomaly貝拉迪異常-是什麼">
+<span class="md-ellipsis">
+      
+        3. Belady Anomaly(貝拉迪異常) 是什麼？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#4-fifo-最短記法">
+<span class="md-ellipsis">
+      
+        4. FIFO 最短記法
+      
+    </span>
+</a>
+<nav aria-label="4. FIFO 最短記法" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#referenced-page-是啥">
+<span class="md-ellipsis">
+      
+        referenced page 是啥
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#optimal-page-replacement最佳分頁替換--如果-os-看得到未來應該犧牲哪個-page">
+<span class="md-ellipsis">
+      
+        ⭐Optimal Page Replacement(最佳分頁替換) — 如果 OS 看得到未來，應該犧牲哪個 page？
+      
+    </span>
+</a>
+<nav aria-label="⭐Optimal Page Replacement(最佳分頁替換) — 如果 OS 看得到未來，應該犧牲哪個 page？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-optimal-在解決什麼問題">
+<span class="md-ellipsis">
+      
+        1. Optimal 在解決什麼問題？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-optimal-的核心規則">
+<span class="md-ellipsis">
+      
+        2. Optimal 的核心規則
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-非題目型示範">
+<span class="md-ellipsis">
+      
+        3. 非題目型示範
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-為什麼-optimal-不可能實作">
+<span class="md-ellipsis">
+      
+        4. 為什麼 Optimal 不可能實作？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-optimal-vs-fifo-vs-下一個-lru">
+<span class="md-ellipsis">
+      
+        5. Optimal vs FIFO vs 下一個 LRU
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-最短記法_1">
+<span class="md-ellipsis">
+      
+        6. 最短記法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#lru-page-replacement最近最少使用--如果看不到未來就用過去近似未來">
+<span class="md-ellipsis">
+      
+        ⭐LRU Page Replacement(最近最少使用) — 如果看不到未來，就用過去近似未來？
+      
+    </span>
+</a>
+<nav aria-label="⭐LRU Page Replacement(最近最少使用) — 如果看不到未來，就用過去近似未來？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-lru-在解決什麼問題">
+<span class="md-ellipsis">
+      
+        1. LRU 在解決什麼問題？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-lru-和-fifooptimal-的差別">
+<span class="md-ellipsis">
+      
+        2. LRU 和 FIFO、Optimal 的差別
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-非題目型示範_1">
+<span class="md-ellipsis">
+      
+        3. 非題目型示範
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-lru-的兩種-implementation實作方式">
+<span class="md-ellipsis">
+      
+        4. LRU 的兩種 implementation(實作方式)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-lru-的成本問題">
+<span class="md-ellipsis">
+      
+        5. LRU 的成本問題
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-最短記法_2">
+<span class="md-ellipsis">
+      
+        6. 最短記法
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#為何-lru-more-expensive-to-implement-than-fifo--fifo-不是也需要硬體來記錄-order-嗎">
+<span class="md-ellipsis">
+      
+        為何 LRU more expensive to implement than FIFO ？ FIFO 不是也需要硬體來記錄 order 嗎？
+      
+    </span>
+</a>
+<nav aria-label="為何 LRU more expensive to implement than FIFO ？ FIFO 不是也需要硬體來記錄 order 嗎？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-直接答案">
+<span class="md-ellipsis">
+      
+        1. 直接答案
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-用-hit-來看差別最清楚">
+<span class="md-ellipsis">
+      
+        2. 用 hit 來看差別最清楚
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-為什麼-lru-需要更多硬體或資料結構">
+<span class="md-ellipsis">
+      
+        3. 為什麼 LRU 需要更多硬體或資料結構？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-為什麼-fifo-相對便宜">
+<span class="md-ellipsis">
+      
+        4. 為什麼 FIFO 相對便宜？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-生活化例子">
+<span class="md-ellipsis">
+      
+        5. 生活化例子
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-最短記法_3">
+<span class="md-ellipsis">
+      
+        6. 最短記法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#錯題_1">
+<span class="md-ellipsis">
+      
+        錯題
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#lru-approximationlru-近似換頁法--lru-太貴時怎麼用-bit-便宜模仿">
+<span class="md-ellipsis">
+      
+        ⭐LRU-approximation(LRU 近似換頁法) — LRU 太貴時，怎麼用 bit 便宜模仿？
+      
+    </span>
+</a>
+<nav aria-label="⭐LRU-approximation(LRU 近似換頁法) — LRU 太貴時，怎麼用 bit 便宜模仿？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-為什麼需要-lru-approximation">
+<span class="md-ellipsis">
+      
+        1. 為什麼需要 LRU-approximation？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-additional-reference-bits額外參考位元法">
+<span class="md-ellipsis">
+      
+        2. Additional Reference Bits(額外參考位元法)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-second-chance-algorithm第二次機會替換法">
+<span class="md-ellipsis">
+      
+        3. Second Chance Algorithm(第二次機會替換法)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-second-chance-非題目型示範">
+<span class="md-ellipsis">
+      
+        4. Second Chance 非題目型示範
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#5-enhanced-second-chance加強第二次機會替換法">
+<span class="md-ellipsis">
+      
+        5. Enhanced Second Chance(加強第二次機會替換法)
+      
+    </span>
+</a>
+<nav aria-label="5. Enhanced Second Chance(加強第二次機會替換法)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-三個方法的關係">
+<span class="md-ellipsis">
+      
+        6. 三個方法的關係
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-最短記法">
+<span class="md-ellipsis">
+      
+        7. 最短記法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#95-allocation-of-frames--os-要怎麼把有限的-page-frames-分給多個-processes">
+<span class="md-ellipsis">
+      
+        ⭐9.5 Allocation of Frames — OS 要怎麼把有限的 page frames 分給多個 processes？
+      
+    </span>
+</a>
+<nav aria-label="⭐9.5 Allocation of Frames — OS 要怎麼把有限的 page frames 分給多個 processes？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-這個知識點在解決什麼問題">
+<span class="md-ellipsis">
+      
+        1. 這個知識點在解決什麼問題？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-frame-數量越多page-fault-ratio-通常越低但不是無限給">
+<span class="md-ellipsis">
+      
+        2. frame 數量越多，page fault ratio 通常越低，但不是無限給
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-fixed-allocation固定配置先決定每個-process-拿多少">
+<span class="md-ellipsis">
+      
+        3. Fixed Allocation(固定配置)：先決定每個 process 拿多少
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-equal-allocation同等分配大家平均分">
+<span class="md-ellipsis">
+      
+        4. Equal Allocation(同等分配)：大家平均分
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-proportional-allocation比例配置大的-process-拿比較多">
+<span class="md-ellipsis">
+      
+        5. Proportional Allocation(比例配置)：大的 process 拿比較多
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-priority-allocation優先權配置重要-process-拿比較多">
+<span class="md-ellipsis">
+      
+        6. Priority Allocation(優先權配置)：重要 process 拿比較多
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-這節和-96-thrashing-的關係">
+<span class="md-ellipsis">
+      
+        7. 這節和 9.6 Thrashing 的關係
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-最短記法">
+<span class="md-ellipsis">
+      
+        8. 最短記法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#thrashing輾轉現象--為什麼-frames-太少會讓整台系統越跑越慢">
+<span class="md-ellipsis">
+      
+        ⭐Thrashing(輾轉現象) — 為什麼 frames 太少會讓整台系統越跑越慢？
+      
+    </span>
+</a>
+<nav aria-label="⭐Thrashing(輾轉現象) — 為什麼 frames 太少會讓整台系統越跑越慢？" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-thrashing輾轉現象在解決什麼問題">
+<span class="md-ellipsis">
+      
+        1. Thrashing(輾轉現象)在解決什麼問題？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-thrashing-的核心因果鏈">
+<span class="md-ellipsis">
+      
+        2. Thrashing 的核心因果鏈
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-解法一降低-multiprogramming-degree多工程度">
+<span class="md-ellipsis">
+      
+        3. 解法一：降低 Multiprogramming Degree(多工程度)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-解法二用-page-fault-ratio分頁錯誤率控制-frame-分配">
+<span class="md-ellipsis">
+      
+        4. 解法二：用 Page Fault Ratio(分頁錯誤率)控制 frame 分配
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-解法三working-set-model工作集合模型">
+<span class="md-ellipsis">
+      
+        5. 解法三：Working Set Model(工作集合模型)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-working-set-window工作集合視窗">
+<span class="md-ellipsis">
+      
+        6. Working Set Window(工作集合視窗)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-page-fault-frequency-pff分頁錯誤頻率">
+<span class="md-ellipsis">
+      
+        7. Page-Fault Frequency, PFF(分頁錯誤頻率)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-最短記法_1">
+<span class="md-ellipsis">
+      
+        8. 最短記法
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#global-replacement-policy-是啥">
+<span class="md-ellipsis">
+      
+        global replacement policy 是啥
+      
+    </span>
+</a>
+<nav aria-label="global replacement policy 是啥" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-直接答案_1">
+<span class="md-ellipsis">
+      
+        1. 直接答案
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-跟-local-replacement-policy區域替換策略的差別">
+<span class="md-ellipsis">
+      
+        2. 跟 Local Replacement Policy(區域替換策略)的差別
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
+<a class="md-nav__link" href="#我看不懂-working-set-model工作集合模型-是啥">
+<span class="md-ellipsis">
+      
+        我看不懂 Working Set Model(工作集合模型) 是啥
+      
+    </span>
+</a>
+<nav aria-label="我看不懂 Working Set Model(工作集合模型) 是啥" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-一句話版本">
+<span class="md-ellipsis">
+      
+        1. 一句話版本
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-生活化理解">
+<span class="md-ellipsis">
+      
+        2. 生活化理解
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-δ-到底是什麼">
+<span class="md-ellipsis">
+      
+        3. Δ 到底是什麼？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-它到底拿來幹嘛">
+<span class="md-ellipsis">
+      
+        4. 它到底拿來幹嘛？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-跟-page-replacement分頁替換的關係">
+<span class="md-ellipsis">
+      
+        5. 跟 Page Replacement(分頁替換)的關係
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-最容易混淆的地方">
+<span class="md-ellipsis">
+      
+        6. 最容易混淆的地方
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-最短記法_1">
+<span class="md-ellipsis">
+      
+        7. 最短記法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pfr-和-pff-有差嗎">
+<span class="md-ellipsis">
+      
+        PFR 和 PFF 有差嗎
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#thrashing-到底指的是啥是一個現象嗎">
+<span class="md-ellipsis">
+      
+        thrashing 到底指的是啥？是一個現象嗎？
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#為何他叫做-thrashing">
+<span class="md-ellipsis">
+      
+        為何他叫做 thrashing
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+<noscript><style>.md-sidebar--secondary .peicd-toc-head{display:none}.md-sidebar--secondary .peicd-toc-item--collapsed>nav{display:block!important}</style></noscript></div>
+<div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<nav class="peicd-folder-pathbar" aria-label="目前筆記位置" data-peicd-pathbar="server"><span class="peicd-folder-pathbar__prefix">114-2</span><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;首頁&quot;,&quot;href&quot;:&quot;../../../index.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;硬體描述語言&quot;,&quot;href&quot;:&quot;../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;C程式設計&quot;,&quot;href&quot;:&quot;../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散&quot;,&quot;href&quot;:&quot;../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;實用數位系統設計&quot;,&quot;href&quot;:&quot;../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;其他學期筆記&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;Else&quot;,&quot;href&quot;:&quot;../../Verilog/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-0" aria-label="切換課程：其他學期筆記"><span class="peicd-folder-pathbar__label">其他學期筆記</span><span class="peicd-folder-pathbar__caret" aria-hidden="true">▾</span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-0" hidden data-caption="切換課程"></div></div><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / 教材&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / Vivado 專案&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/Vivado%20%E5%B0%88%E6%A1%88.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / 燒錄板子&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E7%87%92%E9%8C%84%E6%9D%BF%E5%AD%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 相關資訊&quot;,&quot;href&quot;:&quot;%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / windows CLI 指令&quot;,&quot;href&quot;:&quot;windows%20CLI%20%E6%8C%87%E4%BB%A4.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Linux CLI 指令&quot;,&quot;href&quot;:&quot;Linux%20CLI%20%E6%8C%87%E4%BB%A4.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Vim&quot;,&quot;href&quot;:&quot;vim.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 1&quot;,&quot;href&quot;:&quot;ch%201.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 3&quot;,&quot;href&quot;:&quot;ch%203.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 4&quot;,&quot;href&quot;:&quot;ch%204.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 5&quot;,&quot;href&quot;:&quot;ch%205.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期中考整理 / 期中考英文&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E4%B8%AD%E8%80%83%E8%8B%B1%E6%96%87.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期中考整理 / 期中考重點&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 6&quot;,&quot;href&quot;:&quot;ch%206.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 7&quot;,&quot;href&quot;:&quot;ch%207.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 8&quot;,&quot;href&quot;:&quot;ch%208.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 9&quot;,&quot;href&quot;:&quot;ch%209.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch6&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch7&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch7.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch8&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch9&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch9.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考所有重點&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%80%E6%9C%89%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 首頁&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 創建專案&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/Quartus%20%E5%89%B5%E5%BB%BA%E5%B0%88%E6%A1%88.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 安裝 usb&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E5%AE%89%E8%A3%9D%20usb.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 跑 tb&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E8%B7%91%20tb.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 選腳位&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%81%B8%E8%85%B3%E4%BD%8D.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 上傳電路板&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E4%B8%8A%E5%82%B3%E9%9B%BB%E8%B7%AF%E6%9D%BF.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 期中考&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E6%9C%9F%E4%B8%AD%E8%80%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / moodle&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / 正負電源&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%AD%A3%E8%B2%A0%E9%9B%BB%E6%BA%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / VHDL&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/VHDL.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / Quartus 9.0&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/Quartus%209.0.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / 期中考&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / SI 前綴表&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/SI%20%E5%89%8D%E7%B6%B4%E8%A1%A8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 作業 1 配對&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E4%BD%9C%E6%A5%AD%201%20%E9%85%8D%E5%B0%8D.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 0&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%200.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%201.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%202.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期中考重點整理&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / MIPS 欄位表&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/MIPS%20%E6%AC%84%E4%BD%8D%E8%A1%A8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 3&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%203.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 4.1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.1.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 4.2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.2.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 5&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%205.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / ch 6 Lab&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%206-Lab.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch3&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch3.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch4.1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.1.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch4.2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.2.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch5&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch5.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch6 Lab&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch6-Lab.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習總整理&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92%E7%B8%BD%E6%95%B4%E7%90%86.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-1" aria-label="切換頁面：114-2 / 電機_作業系統 / Ch 9"><span class="peicd-folder-pathbar__label">114-2 / 電機_作業系統 / Ch 9</span><span class="peicd-folder-pathbar__caret" aria-hidden="true">▾</span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-1" hidden data-caption="切換頁面"></div></div></nav>
+
+  <h1>Ch 9</h1>
+
+<h2 id="virtual-memory虛擬記憶體--為什麼程式可以以為自己有很大的連續記憶體">⭐Virtual Memory(虛擬記憶體) — 為什麼程式可以「以為」自己有很大的連續記憶體？<a class="headerlink" href="#virtual-memory虛擬記憶體--為什麼程式可以以為自己有很大的連續記憶體" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 3 ~ PDF viewer page 6</p></details>
+<h3 id="1-這個概念在解決什麼問題">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題" title="Permanent link"></a></h3>
+<p>先抓核心問題：<strong>RAM(實體記憶體) 不夠大、不夠連續，但程式又希望看到一塊很大、很乾淨、很連續的記憶體空間。</strong></p>
+<p>生活化例子：你在圖書館寫報告，桌面很小，但你有一個置物櫃。你正在看的書放桌上，不常看的書先放櫃子。你感覺自己「擁有很多書可以用」，但實際上桌面上同時只能放一部分。</p>
+<p>在 OS(作業系統) 裡：</p>
+<ul>
+<li>桌面就是 RAM(實體記憶體)。</li>
+<li>置物櫃就是 disk(磁碟) 上的 swap file/page file(交換檔／置換檔)。</li>
+<li>程式看到的「超大連續空間」就是 virtual address space(虛擬位址空間)。</li>
+<li>真正放資料的位置可能在 RAM 的不同 frame(頁框)，也可能暫時在 disk 上。</li>
+</ul>
+<p>講義對 Virtual Memory(虛擬記憶體) 的定位是：它把磁碟部分空間模擬成 RAM，使得應用程式能在 RAM 不足或多程式同時執行時仍可運作；程式看到的是連續可用的位址空間，但實際資料可能分散在實體記憶體碎片與磁碟上。</p>
+<hr />
+<h3 id="2-程式看到的世界-vs-os-管理的世界">2. 程式看到的世界 vs. OS 管理的世界<a class="headerlink" href="#2-程式看到的世界-vs-os-管理的世界" title="Permanent link"></a></h3>
+<p>程式通常不想知道資料到底在 RAM 哪一格，或是不是被暫時放到 disk。程式只想說：「我要存取我的某個位址。」</p>
+<p>但 OS 背後做的事情是：</p>
+<pre class="diagram"><code>flowchart LR
+    A["程式看到 virtual address space(虛擬位址空間)&lt;br&gt;像是一整塊連續記憶體"] --&gt; B["OS 與 MMU(記憶體管理單元)&lt;br&gt;做位址轉換與管理"]
+    B --&gt; C["RAM 中的 frame(頁框)&lt;br&gt;目前常用資料"]
+    B --&gt; D["disk 上的 swap file/page file(交換檔／置換檔)&lt;br&gt;暫時不在 RAM 的資料"]
+    C --&gt; E["程式繼續執行"]
+    D --&gt; F["需要時再搬回 RAM&lt;br&gt;後續 9.2 會正式講 Demand Paging(需求分頁)"]</code></pre>
+<p>PDF viewer page 4 的圖示就是在畫這件事：左邊是 virtual memory(虛擬記憶體) 的 pages，中間是 physical memory(實體記憶體) 與 memory map，右邊是 disk，旁邊還有 process address space(行程位址空間) 的 stack/heap/data/code。這張圖的重點不是要你背圖，而是要看懂「程式位址空間」和「實際資料位置」被 OS 分開管理。</p>
+<hr />
+<h3 id="3-為什麼這樣做有用">3. 為什麼這樣做有用？<a class="headerlink" href="#3-為什麼這樣做有用" title="Permanent link"></a></h3>
+<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
+<p class="admonition-title">Danger</p>
+<p>Virtual Memory(虛擬記憶體) 的好處，可以大概記一下：</p>
+<p>第一，<strong>程式可用空間變大</strong>。程式大小不再完全受限於實體 RAM 的大小。不是說 RAM 真的變大，而是 OS 可以把暫時不用的部分放到 disk。</p>
+<p>第二，<strong>更多程式可以同時運行</strong>。如果每個程式都必須完整塞進 RAM，多開幾個大型程式就會卡住；Virtual Memory(虛擬記憶體) 讓 OS 可以只保留目前需要的部分在 RAM。</p>
+<p>第三，<strong>載入或置換時的 I/O 次數可以減少</strong>。這句話先用直覺記：不要一次把整個程式都搬進 RAM，只在需要時搬必要部分，通常比較省搬運成本。細節會在 9.2 Demand Paging(需求分頁) 才正式展開。</p>
+<p>第四，可以 Shared Pages(共享分頁)。</p>
+<p>跨來源補充／一般系統經驗，非目前講義主線：Linux 社群文件常會討論 swap 與 <code>vm.swappiness</code> 這類調整，這對應到實務上「哪些頁面留在 RAM、哪些頁面可以被換出」的行為；社群使用者也常把 RAM 和 swap 都吃滿時的桌面卡死經驗描述成接近 thrashing(輾轉現象) 的現象。這些只幫你建立直覺，考試仍以講義主線為準。(<a href="https://web.stanford.edu/~ouster/cgi-bin/cs140-winter12/lecture.php?topic=thrashing&amp;utm_source=chatgpt.com" title="Thrashing and Working Sets - Stanford University">Arch Wiki</a>)</p>
+</div>
+<hr />
+<h3 id="4-shared-pages共享分頁為什麼同一份函式庫不用每個行程都複製一份">4. Shared Pages(共享分頁)：為什麼同一份函式庫不用每個行程都複製一份？<a class="headerlink" href="#4-shared-pages共享分頁為什麼同一份函式庫不用每個行程都複製一份" title="Permanent link"></a></h3>
+<p>PDF viewer page 6 補了一個很重要的點：Virtual Memory(虛擬記憶體) 也允許不同 process(行程) 透過 shared pages(共享分頁) 共用函式庫。</p>
+<p>生活化例子：很多人都在看同一本參考書，如果每個人都影印一整本，很浪費。比較好的做法是：大家共用同一本，只要不改它，就不需要複製。</p>
+<p>在 OS 中，共享函式庫常常是 read-only code(唯讀程式碼)。多個 process 可以在自己的 virtual address space(虛擬位址空間) 中「看起來各自有一份 library」，但 page table(分頁表) 可以把它們指到同一批 physical frames(實體頁框)。</p>
+<p>重點是：</p>
+<ul>
+<li>每個 process 仍覺得自己有獨立的位址空間。</li>
+<li>實際 RAM 不必重複存同一份唯讀 library code。</li>
+<li>這是 Virtual Memory(虛擬記憶體) 的典型好處之一。</li>
+</ul>
+<hr />
+<h3 id="5-這一輪最短記法">5. 這一輪最短記法<a class="headerlink" href="#5-這一輪最短記法" title="Permanent link"></a></h3>
+<p>Virtual Memory(虛擬記憶體) 的一句話版本：</p>
+<p><strong>讓 process(行程) 看到一個大的、連續的、自己的 virtual address space(虛擬位址空間)，但 OS 可以把實際資料分散放在 RAM frames(實體頁框) 與 disk swap(交換空間)，並支援 shared pages(共享分頁) 來節省記憶體。</strong></p>
+<p>常見錯法：</p>
+<table>
+<thead>
+<tr>
+<th>錯誤說法</th>
+<th>為什麼錯</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virtual memory 讓 RAM 真的變大</td>
+<td>RAM 沒變大，是 OS 用 disk 輔助，讓程式看到更大的抽象空間</td>
+</tr>
+<tr>
+<td>程式看到連續，代表 RAM 中也一定連續</td>
+<td>不一定；連續的是 virtual address space(虛擬位址空間)，實際 physical memory(實體記憶體) 可以分散</td>
+</tr>
+<tr>
+<td>shared library 一定每個 process 複製一份</td>
+<td>不一定；read-only library code 可以用 shared pages(共享分頁) 共用</td>
+</tr>
+<tr>
+<td>swap 越多效能一定越好</td>
+<td>不一定；swap 是救急與彈性，不是 RAM 的等速替代品</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demand-paging需求分頁--為什麼程式不用一開始全部載入-ram">⭐Demand Paging(需求分頁) — 為什麼程式不用一開始全部載入 RAM？<a class="headerlink" href="#demand-paging需求分頁--為什麼程式不用一開始全部載入-ram" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 7 ~ PDF viewer page 11</p></details>
+<h3 id="1-demand-paging需求分頁-在解決什麼問題">1. Demand Paging(需求分頁) 在解決什麼問題？<a class="headerlink" href="#1-demand-paging需求分頁-在解決什麼問題" title="Permanent link"></a></h3>
+<p>9.1 說 virtual memory(虛擬記憶體) 可以讓程式看到很大的 address space(位址空間)。9.2 開始問更實際的問題：</p>
+<p><strong>程式那麼大，OS 要不要一開始就把所有 pages(頁) 全部搬進 RAM？</strong></p>
+<p>Demand Paging(需求分頁) 的答案是：<strong>不要。只載入目前真的需要的 pages。</strong></p>
+<p>講義定義是：Demand Paging(需求分頁) 以 paging(分頁) 為基礎，使用 lazy swapper(延遲置換者／懶載入策略)，程式執行之初不把所有 pages 載入 memory，只載入執行所需的 pages；如果發生 page fault(分頁錯誤)，再由 OS 處理。</p>
+<p>生活化例子：搬家時你不會把所有箱子都打開放滿整間房，只會先打開今天要用的牙刷、衣服、電腦。其他箱子先放倉庫，需要時再拿。Demand Paging 就是這種「需要才搬」的策略。</p>
+<hr />
+<h3 id="2-validinvalid-bit有效無效位元os-怎麼知道-page-在不在-ram">2. Valid/Invalid Bit(有效／無效位元)：OS 怎麼知道 page 在不在 RAM？<a class="headerlink" href="#2-validinvalid-bit有效無效位元os-怎麼知道-page-在不在-ram" title="Permanent link"></a></h3>
+<p>要做 Demand Paging，page table(分頁表) 需要多一個 Valid/Invalid Bit(有效／無效位元)，用來表示 page 是否在 memory 中。講義 page 8 明確寫到：分頁表上多加 Valid/Invalid Bit，用來指示 page 是否在 memory 中。</p>
+<p>簡化理解：</p>
+<table>
+<thead>
+<tr>
+<th>Bit 狀態</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valid</td>
+<td>這個 page 目前在 physical memory(實體記憶體) 中，可以直接存取</td>
+</tr>
+<tr>
+<td>Invalid</td>
+<td>這個 page 目前不在 memory，若 process 存取它，就會觸發 page fault</td>
+</tr>
+</tbody>
+</table>
+<p>更精準地說，Invalid 有時也可能代表 illegal address(非法位址)，所以 OS 在 page fault handler(分頁錯誤處理程序) 裡還要檢查「這個位址到底是合法但不在 RAM，還是真的非法」。</p>
+<hr />
+<h3 id="3-page-fault分頁錯誤-發生時os-做什麼">3. Page Fault(分頁錯誤) 發生時，OS 做什麼？<a class="headerlink" href="#3-page-fault分頁錯誤-發生時os-做什麼" title="Permanent link"></a></h3>
+<p>Page fault 不是程式壞掉，而是「process 要用的 page 現在不在 RAM」。OS 會暫停目前指令，去把需要的 page 搬進來。</p>
+<pre class="diagram"><code>flowchart TD
+    A["CPU 參考某個 virtual page(虛擬頁)"] --&gt; B["查 page table(分頁表)"]
+    B --&gt; C{"Valid/Invalid Bit&lt;br&gt;是否 valid？"}
+    C --&gt;|是| D["直接用 physical frame(實體頁框)&lt;br&gt;繼續執行"]
+    C --&gt;|否| E["產生 page fault(分頁錯誤)&lt;br&gt;trap 到 OS"]
+    E --&gt; F{"OS 檢查位址是否合法"}
+    F --&gt;|非法| G["終止或回報錯誤"]
+    F --&gt;|合法但不在 RAM| H["找 free frame(空頁框)"]
+    H --&gt; I["從 disk 讀入需要的 page"]
+    I --&gt; J["更新 page table&lt;br&gt;把 bit 設為 valid"]
+    J --&gt; K["restart instruction(重新執行指令)"]</code></pre>
+<p>講義 page 9 的圖就是這個流程：reference(參用) 觸發 invalid 狀態後，trap(陷阱) 到作業系統，找到空框、載入需要的頁面、重新設定分頁表，最後重新啟始指令。</p>
+<hr />
+<h3 id="4-demand-paging-的關鍵代價page-fault-很貴">4. Demand Paging 的關鍵代價：Page Fault 很貴<a class="headerlink" href="#4-demand-paging-的關鍵代價page-fault-很貴" title="Permanent link"></a></h3>
+<p>Demand Paging 可以節省一開始載入的成本，但代價是：如果 page fault 太常發生，效能會非常差。</p>
+<p>講義 page 10 定義 Page Fault Rate(分頁錯誤率)：</p>
+<ul>
+<li><code>p = 0</code>：沒有 page fault。</li>
+<li><code>p = 1</code>：每次 memory reference(記憶體參考) 都 fault。</li>
+</ul>
+<p>Effective Access Time(EAT，有效存取時間)：</p>
+<p><code>EAT = (1 - p) × memory access + p × (page fault overhead + swap page out + swap page in + restart overhead)</code></p>
+<p>這個公式的核心直覺是：</p>
+<ul>
+<li>大部分時候，如果 page 在 RAM，速度接近一般 memory access。</li>
+<li>只要發生 page fault，就會牽涉 trap、disk I/O、page in/out、restart instruction，成本遠大於 RAM 存取。</li>
+</ul>
+<p>講義例子：memory access time 是 200 ns，平均 page-fault service time 是 8 ms，若每 1000 次存取有 1 次 page fault，EAT 會變成 8.2 microseconds，約慢 40 倍。</p>
+<p>跨來源補充／社群經驗，非目前講義主線：Linux 使用者社群常討論 swap、zram、zswap、swappiness，核心經驗都是一樣的：swap 可以增加彈性，但它不是和 RAM 一樣快的替代品；例如 Arch Wiki 把 swappiness 視為記憶體壓力下 kernel 在回收 file cache 與移動 pages 到 swap 之間的傾向設定，社群也常提醒 disk-based swap 或壓縮 swap 都有額外成本。(<a href="https://web.stanford.edu/~ouster/cgi-bin/cs140-winter12/lecture.php?topic=thrashing&amp;utm_source=chatgpt.com" title="Thrashing and Working Sets - Stanford University">Arch Wiki</a>)</p>
+<hr />
+<h3 id="5-這一輪最短記法_1">5. 這一輪最短記法<a class="headerlink" href="#5-這一輪最短記法_1" title="Permanent link"></a></h3>
+<p>Demand Paging(需求分頁) 的一句話版本：</p>
+<p><strong>程式開始時不把所有 pages 載入 RAM；page table 用 Valid/Invalid Bit 記錄 page 是否在 memory，若 process 存取不在 memory 的合法 page，就產生 page fault，由 OS 把 page 從 disk 載入 RAM，再重新執行指令。</strong></p>
+<p>常見錯法：</p>
+<table>
+<thead>
+<tr>
+<th>錯誤說法</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page fault 代表程式一定錯了</td>
+<td>不一定；可能只是合法 page 還沒載入 RAM</td>
+</tr>
+<tr>
+<td>Demand paging 完全提升效能</td>
+<td>不一定；如果 page fault rate 太高，效能會大幅下降</td>
+</tr>
+<tr>
+<td>Invalid bit 一律代表非法位址</td>
+<td>不一定；也可能是合法 page 目前不在 memory</td>
+</tr>
+<tr>
+<td>Swap 可以當成 RAM 一樣用</td>
+<td>不對；swap 主要提供彈性，速度通常遠慢於 RAM</td>
+</tr>
+</tbody>
+</table>
+<h3 id="公式要怎麼記">公式要怎麼記？<a class="headerlink" href="#公式要怎麼記" title="Permanent link"></a></h3>
+<h4 id="1-你只要記一個核心句">1. 你只要記一個核心句<a class="headerlink" href="#1-你只要記一個核心句" title="Permanent link"></a></h4>
+<p><strong>EAT(有效存取時間) = 一次 memory reference(記憶體參考) 的平均成本。</strong></p>
+<p>所以它本質上是「加權平均」：</p>
+<p>EAT=(1-p)m+pS</p>
+<p>其中講義的 <code>p</code> 是 Page Fault Rate(分頁錯誤率)，<code>p = 0</code> 代表沒有 page fault，<code>p = 1</code> 代表每次 reference 都 fault；講義也用 <code>memory access time = 200 ns</code>、<code>average page-fault service time = 8 ms</code> 示範代入。</p>
+<hr />
+<h4 id="2-三個符號這樣背">2. 三個符號這樣背<a class="headerlink" href="#2-三個符號這樣背" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>符號</th>
+<th>你要記的意思</th>
+<th>白話</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p</code></td>
+<td>page fault rate(分頁錯誤率)</td>
+<td>這次存取踩到「page 不在 RAM」的機率</td>
+</tr>
+<tr>
+<td><code>m</code></td>
+<td>memory access time(記憶體存取時間)</td>
+<td>page 已經在 RAM，正常讀一次 RAM 的時間</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>page fault service time(分頁錯誤服務時間)</td>
+<td>page 不在 RAM 時，OS 處理整包 fault 的時間</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="3-最重要的觀念一次存取只分成兩條路">3. 最重要的觀念：一次存取只分成兩條路<a class="headerlink" href="#3-最重要的觀念一次存取只分成兩條路" title="Permanent link"></a></h4>
+<pre class="diagram"><code>flowchart TD
+    A["一次 memory reference(記憶體參考)"] --&gt; B{"page 在 RAM 嗎？"}
+    B --&gt;|在 RAM&lt;br&gt;機率 1-p| C["normal path(正常路徑)&lt;br&gt;成本 = m"]
+    B --&gt;|不在 RAM&lt;br&gt;機率 p| D["fault path(分頁錯誤路徑)&lt;br&gt;成本 = S"]
+    C --&gt; E["EAT = 兩條路徑的加權平均"]
+    D --&gt; E</code></pre>
+<p>所以不是「page fault 後又回去算 <code>(1-p)</code>」。</p>
+<p>是：</p>
+<p><strong>一開始就沒 fault → 算 <code>(1-p)m</code>。<br />
+一開始有 fault → 算 <code>pS</code>。</strong></p>
+<hr />
+<h4 id="4-講義展開式怎麼看">4. 講義展開式怎麼看<a class="headerlink" href="#4-講義展開式怎麼看" title="Permanent link"></a></h4>
+<p>講義把 <code>S</code> 展開成：</p>
+<p><code>page fault overhead + swap page out + swap page in + restart overhead</code></p>
+<p>所以講義版本就是：</p>
+<p><code>EAT = (1-p)m + p(page fault overhead + swap out + swap in + restart overhead)</code></p>
+<p>你不用把每個字死背成唯一版本。考試最穩是記：</p>
+<p><strong><code>S</code> 就是 page fault 那條路的整包平均成本。</strong></p>
+<hr />
+<h4 id="5-為什麼-p-那邊不用再寫-memory-access">5. 為什麼 <code>p</code> 那邊不用再寫 <code>memory access</code><a class="headerlink" href="#5-為什麼-p-那邊不用再寫-memory-access" title="Permanent link"></a></h4>
+<p>考試記這句：</p>
+<p><strong>因為講義的 <code>S</code> 已經把 fault path 當成整包平均成本；最後重新執行後的 RAM access 要嘛被包含在 <code>S</code> 裡，要嘛相對 disk I/O 太小而忽略。</strong></p>
+<p>如果題目特別說 <code>S</code> 不包含最後那次 RAM access，才寫更精確版：</p>
+<p><code>EAT = (1-p)m + p(S+m)</code></p>
+<p>一般照講義寫：</p>
+<p><code>EAT = (1-p)m + pS</code></p>
+<hr />
+<h4 id="6-最短背法">6. 最短背法<a class="headerlink" href="#6-最短背法" title="Permanent link"></a></h4>
+<p>你可以直接背這四行：</p>
+<p><strong>EAT 是平均一次記憶體存取要花多久。<br />
+沒 page fault：機率 <code>1-p</code>，成本 <code>m</code>。<br />
+有 page fault：機率 <code>p</code>，成本 <code>S</code>。<br />
+所以 <code>EAT = (1-p)m + pS</code>。</strong></p>
+<h3 id="錯題">錯題<a class="headerlink" href="#錯題" title="Permanent link"></a></h3>
+<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
+<p class="admonition-title">Danger</p>
+<p><mark>Q:</mark><br />
+A process references virtual page 5. The page table says that page 5 is a legal page of the process, but its valid/invalid bit is invalid because the page is currently on disk, not in RAM. Describe the main steps the operating system takes to handle this page fault.</p>
+<p><mark>Me:</mark><br />
+OS 收到 page fault 之後，會執行 page swap，把某些 process 換下來換成需要的，然後再讓CPU重新使用記憶體。</p>
+<p><mark>ANS:</mark><br />
+OS 收到 page fault 之後，會執行 page swap，<mark>找 free frame(空頁框)，若沒有 free frame，才選 victim page(犧牲頁) 做 page replacement(分頁替換)</mark>，然後再讓CPU重新使用記憶體。</p>
+</div>
+<h2 id="copy-on-writecow寫入時複製--為什麼-fork-後不用立刻複製整個記憶體">⭐Copy on Write(COW，寫入時複製) — 為什麼 fork 後不用立刻複製整個記憶體？<a class="headerlink" href="#copy-on-writecow寫入時複製--為什麼-fork-後不用立刻複製整個記憶體" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 12 ~ PDF viewer page 19</p></details>
+<h3 id="1-cow-在解決什麼問題">1. COW 在解決什麼問題？<a class="headerlink" href="#1-cow-在解決什麼問題" title="Permanent link"></a></h3>
+<p>核心問題是：</p>
+<p><strong>如果兩個 process 暫時看到一樣的資料，我們真的要馬上複製一整份嗎？</strong></p>
+<p>Copy on Write(COW，寫入時複製) 的答案是：<strong>先不要複製。大家先共用同一份；等到有人要修改時，再替修改者複製一份。</strong></p>
+<p>講義定義是：如果多個 caller(呼叫者) 同時要求相同資源，例如 memory(記憶體) 或 disk data(磁碟資料)，它們會先共同取得指向相同資源的指標；直到某個 caller 試圖修改內容時，系統才真正複製一份專用副本給它，其他 caller 仍看到原本資源。</p>
+<p>生活化例子：Google 文件複製一份作業範本。大家一開始都看同一份範本，不需要每個人立刻複製。等某個人開始改內容時，系統才幫他產生自己的版本。</p>
+<hr />
+<h3 id="2-cow-的流程">2. COW 的流程<a class="headerlink" href="#2-cow-的流程" title="Permanent link"></a></h3>
+<pre class="diagram"><code>flowchart TD
+    A["parent process(父行程)&lt;br&gt;有一些 memory pages(記憶體頁)"] --&gt; B["fork() 建立 child process(子行程)"]
+    B --&gt; C["parent 與 child 一開始共享&lt;br&gt;相同 physical pages(實體頁)"]
+    C --&gt; D{"child 或 parent&lt;br&gt;是否要寫入某 page？"}
+    D --&gt;|否| E["繼續共享&lt;br&gt;不用複製"]
+    D --&gt;|是| F["觸發 COW page fault&lt;br&gt;OS 介入"]
+    F --&gt; G["OS 複製該 page&lt;br&gt;給寫入者自己的副本"]
+    G --&gt; H["寫入者修改副本&lt;br&gt;另一方仍使用原本 page"]</code></pre>
+<p>這裡的 page fault 要小心：它不完全等於前面 Demand Paging 裡「page 不在 RAM」的 page fault。COW 常常是因為該 page 被標成 read-only/protected，當 process 嘗試寫入時觸發 fault，OS 再判斷這是 COW，要複製一份。</p>
+<hr />
+<h3 id="3-cow-的三個優點">3. COW 的三個優點<a class="headerlink" href="#3-cow-的三個優點" title="Permanent link"></a></h3>
+<p>講義列出三個好處：</p>
+<table>
+<thead>
+<tr>
+<th>優點</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory Efficiency(記憶體效率)</td>
+<td>修改前先共享同一份資源，可以降低 memory overhead</td>
+</tr>
+<tr>
+<td>Performance Improvement(效能改善)</td>
+<td>延後 copy 到真的 write 時才做；如果很多頁根本沒被修改，就省掉複製成本</td>
+</tr>
+<tr>
+<td>Simplified Management(管理簡化)</td>
+<td>避免複製那些可能永遠不會被修改的資源</td>
+</tr>
+</tbody>
+</table>
+<p>這就是為什麼 COW 很適合搭配 <code>fork()</code>：很多程式 <code>fork()</code> 後很快就 <code>exec()</code> 載入新程式，如果一開始就複製 parent 的整個 address space，會非常浪費。講義 page 14 也用 UNIX-like OS 的 <code>fork()</code> 說明：child 一開始共享 parent memory pages，只有修改時才 copy。</p>
+<hr />
+<h3 id="4-fork-和-vfork-的差異要怎麼看">4. fork() 和 vfork() 的差異要怎麼看？<a class="headerlink" href="#4-fork-和-vfork-的差異要怎麼看" title="Permanent link"></a></h3>
+<p>講義 page 16 ~ 19 給了一段 <code>glob=6</code>、<code>var=88</code> 的程式，並比較 <code>fork()</code> 與 <code>vfork()</code> 的輸出。重點如下：</p>
+<table>
+<thead>
+<tr>
+<th>比較</th>
+<th>fork()</th>
+<th>vfork()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address Space(位址空間)</td>
+<td>child 有自己的 address space；概念上是 parent 的 copy，實務上可用 COW 延後複製</td>
+<td>child 暫時共享 parent address space，直到 <code>exec()</code> 或 <code>_exit()</code></td>
+</tr>
+<tr>
+<td>child 修改變數後 parent 是否看到改變</td>
+<td>不會。講義輸出 parent 仍是 <code>glob=6, var=88</code></td>
+<td>會。講義輸出 parent 變成 <code>glob=7, var=89</code></td>
+</tr>
+<tr>
+<td>效能</td>
+<td>較慢，因為需要建立分離的 address space；但 COW 可降低實際複製成本</td>
+<td>較快，因為避免複製 address space</td>
+</tr>
+<tr>
+<td>行為</td>
+<td>parent 與 child 可並行</td>
+<td>parent 會被 block，直到 child 呼叫 <code>exec()</code> 或 <code>_exit()</code></td>
+</tr>
+</tbody>
+</table>
+<p>最容易考錯的是：<strong>fork() 不是讓 child 直接改 parent 的變數。</strong><br />
+即使一開始物理頁可能因 COW 被共享，只要 child 要寫入，OS 就會幫 child 複製一份，所以 parent 的 <code>glob</code>、<code>var</code> 不會被 child 改掉。</p>
+<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
+<p class="admonition-title">Danger</p>
+<p><mark>Q:</mark><br />
+喔我懂了，所以 cow 是 fork 的，我以為這邊強調 vfork 是在說 vfork 會 cow。所以 fork 一開始共用，要改時 cow，然後 vfork 是一直共用？</p>
+<p><mark>ANS:</mark><br />
+對，<strong>COW(Copy on Write，寫入時複製) 是在講一般 <code>fork()</code> 的最佳化實作</strong>。</p>
+<p>但 <code>vfork()</code> 不是「一直共用」，更精準是：</p>
+<p><strong><code>vfork()</code>：child 暫時共用 parent 的 address space(位址空間)，直到 child 呼叫 <code>exec()</code> 或 <code>_exit()</code>；期間 parent 會被 block/suspended(暫停)。</strong></p>
+<p>所以最準確記法是：</p>
+<table>
+<thead>
+<tr>
+<th>呼叫</th>
+<th>剛建立 child 時</th>
+<th>child 要寫入時</th>
+<th>parent 會不會看到 child 改變</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fork()</code></td>
+<td>parent/child 是 separate memory spaces(分離記憶體空間)；Linux 實作上可先共用 physical pages</td>
+<td>觸發 COW，複製 page 給寫入者</td>
+<td>不會</td>
+</tr>
+<tr>
+<td><code>vfork()</code></td>
+<td>child 暫時共用 parent address space，parent 暫停</td>
+<td>不應該改；若改了，可能直接影響 parent</td>
+<td>會，像講義 <code>glob=7 var=89</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr />
+<h3 id="5-cow-的缺點">5. COW 的缺點<a class="headerlink" href="#5-cow-的缺點" title="Permanent link"></a></h3>
+<p>COW 不是永遠免費。講義 page 15 提到兩個 drawbacks(缺點)：</p>
+<table>
+<thead>
+<tr>
+<th>缺點</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copy Overhead(複製成本)</td>
+<td>如果修改很頻繁，最後還是要一直 copy，COW 的好處會下降 (<mark>但還是比整頁複製好</mark>)</td>
+</tr>
+<tr>
+<td>Complexity(複雜度)</td>
+<td>OS 要處理 reference counting(參考計數)、page faults、保護位元等，實作更複雜</td>
+</tr>
+</tbody>
+</table>
+<p>所以 COW 的核心 trade-off 是：</p>
+<p><strong>如果大多數資料只是讀、不改，COW 很省。<br />
+如果大量資料都會被改，COW 只是把複製成本延後，最後仍然要付。</strong></p>
+<hr />
+<h3 id="6-最短記法">6. 最短記法<a class="headerlink" href="#6-最短記法" title="Permanent link"></a></h3>
+<p>Copy on Write(COW) 一句話：</p>
+<p><strong>先共享，不先複製；等有人 write(寫入) 時，才 copy(複製) 一份給寫入者。</strong></p>
+<p>考試版：</p>
+<p><strong>Copy-on-write allows processes to initially share the same physical pages. When one process attempts to modify a shared page, the operating system copies that page and gives the modifying process its own private copy.</strong></p>
+<p>常見錯法：</p>
+<table>
+<thead>
+<tr>
+<th>錯誤說法</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fork() 一定馬上複製整個 parent memory</td>
+<td>不一定；現代系統常用 COW 延後到 write 才複製</td>
+</tr>
+<tr>
+<td>child 用 fork() 改變變數，parent 也會變</td>
+<td>錯；fork() 下 parent 和 child 有分離的 address space</td>
+</tr>
+<tr>
+<td>COW page fault 一定是 page 不在 RAM</td>
+<td>不一定；可能是 write-protection fault，用來觸發 copy</td>
+</tr>
+<tr>
+<td>COW 永遠提升效能</td>
+<td>不一定；如果大量頁面都被修改，copy overhead 仍然很大</td>
+</tr>
+</tbody>
+</table>
+<h2 id="page-replacement分頁替換--沒有-free-frame-時os-要犧牲誰">⭐Page Replacement(分頁替換) — 沒有 free frame 時，OS 要犧牲誰？<a class="headerlink" href="#page-replacement分頁替換--沒有-free-frame-時os-要犧牲誰" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 20 ~ PDF viewer page 22</p></details>
+<h3 id="1-這個概念在解決什麼問題_1">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_1" title="Permanent link"></a></h3>
+<p>前面 Demand Paging(需求分頁) 說：page 不在 RAM 時會 page fault，OS 要把需要的 page 放進 memory。</p>
+<p>但現在遇到新問題：</p>
+<p><strong>如果 RAM 裡沒有 free frame(空頁框)，那新的 page 要放哪裡？</strong></p>
+<p>Page Replacement(分頁替換) 就是在處理這件事：</p>
+<p><strong>選一個目前在 RAM 裡的 victim page(犧牲頁) 換出去，空出 frame，再把現在需要的 lost page 放進來。</strong></p>
+<p>講義 page 20 的定義就是：當 page fault 發生而 memory 沒有可用 page/frame 時，OS 必須執行 page replacement；OS 要選擇一個 victim page，將它 swap out/page out 到 disk，空出 frame，再將 lost page swap in/page in 到這個 frame。</p>
+<hr />
+<h3 id="2-page-replacement-的基本流程">2. Page Replacement 的基本流程<a class="headerlink" href="#2-page-replacement-的基本流程" title="Permanent link"></a></h3>
+<pre class="diagram"><code>flowchart TD
+    A["process 存取某個 page"] --&gt; B{"page 在 RAM 嗎？"}
+    B --&gt;|在| C["直接使用&lt;br&gt;沒有 page fault"]
+    B --&gt;|不在| D["發生 page fault"]
+
+    D --&gt; E{"有 free frame(空頁框) 嗎？"}
+
+    E --&gt;|有| F["直接 page in&lt;br&gt;把 lost page 載入 free frame&lt;br&gt;不算 Page Replacement"]
+
+    E --&gt;|沒有| G
+
+    subgraph R["Page Replacement(分頁替換) 範圍，沒有 free frame 才會進入"]
+        G["選 victim page(犧牲頁)"]
+        G --&gt; H{"victim page 被修改過嗎？&lt;br&gt;dirty bit = 1？"}
+        H --&gt;|是| I["page out 到 disk&lt;br&gt;因為 disk 版本已過期"]
+        H --&gt;|否| J["不用 page out&lt;br&gt;disk 上已有乾淨副本"]
+        I --&gt; K["page in lost page&lt;br&gt;把需要的 page 放入空出的 frame"]
+        J --&gt; K
+    end
+
+    F --&gt; L["更新 page table&lt;br&gt;重新執行指令"]
+    K --&gt; L</code></pre>
+<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
+<p class="admonition-title">Danger</p>
+<p>只要有把某個 page 覆蓋、替換，就是 replacement，即使 Dirty = 0，他也被覆蓋(換)掉了</p>
+</div>
+<p>最核心判斷是這句：</p>
+<p><strong>Page in 通常必要；page out 不一定必要。</strong></p>
+<p>因為 page in 是把你現在需要的 lost page 放進 RAM，沒有它指令不能繼續。但 page out 只有在 victim page 被修改過時才需要。講義 page 21 也明確說：page out 和 page in 都是 disk I/O，很慢；page in 是必要的，但 page out 不一定必要，要看 victim page 是否曾被修改，利用 dirty bit 來判斷，藉此節省不必要的 I/O。</p>
+<hr />
+<h3 id="3-dirty-bit髒位元-是什麼">3. Dirty Bit(髒位元) 是什麼？<a class="headerlink" href="#3-dirty-bit髒位元-是什麼" title="Permanent link"></a></h3>
+<p>Dirty Bit(髒位元) 用來回答：</p>
+<p><strong>RAM 裡這個 page 跟 disk 上的版本是不是一樣？</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dirty Bit</th>
+<th>意思</th>
+<th>替換時需不需要 page out？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>page 沒被修改過，disk 上副本仍然正確</td>
+<td>不需要 page out，直接丟掉 RAM 這份即可</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>page 被修改過，disk 上副本已經舊了</td>
+<td>需要 page out，把新內容寫回 disk</td>
+</tr>
+</tbody>
+</table>
+<p>生活化例子：你從雲端下載一份文件到本機。</p>
+<p>如果你只是打開看，沒有修改，那關掉本機副本也沒關係，雲端上還是同一份。這像 dirty bit = 0。</p>
+<p>如果你改了內容但還沒上傳，這時本機版本比較新，不能直接丟掉，要先存回雲端。這像 dirty bit = 1。</p>
+<hr />
+<h3 id="4-為什麼-page-replacement-algorithm分頁替換演算法-很重要">4. 為什麼 Page Replacement Algorithm(分頁替換演算法) 很重要？<a class="headerlink" href="#4-為什麼-page-replacement-algorithm分頁替換演算法-很重要" title="Permanent link"></a></h3>
+<p>page 22 開始說：Demand Paging 要解決兩個主要問題：</p>
+<p>第一，Frame Allocation Algorithm(頁框配置演算法)：每個 process 要分幾個 frames？<br />
+第二，Page-Replacement Algorithm(分頁替換演算法)：沒有 free frame 時，要換掉哪個 page？</p>
+<p>選 replacement algorithm 的目標通常是：<strong>讓 page fault ratio(分頁錯誤率) 越低越好。</strong></p>
+<p>接下來講義會照順序進入：</p>
+<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
+<p class="admonition-title">Danger</p>
+<table>
+<thead>
+<tr>
+<th>下一批主線項</th>
+<th>核心問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO</td>
+<td>最早進 RAM 的 page 先犧牲，會不會有問題？</td>
+</tr>
+<tr>
+<td>Optimal</td>
+<td>如果能看未來，最佳 victim page 是誰？</td>
+</tr>
+<tr>
+<td>LRU</td>
+<td>用「最近最少使用」近似未來行為</td>
+</tr>
+<tr>
+<td>LRU-approximation / Second Chance</td>
+<td>LRU 太貴時，怎麼用 reference bit 近似？</td>
+</tr>
+<tr>
+<td>Enhanced Second Chance</td>
+<td>怎麼同時考慮 reference bit 與 dirty bit，減少 I/O？</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>但本輪先不要急著算 FIFO/LRU，因為我們要先確定你真的會分辨：<strong>page fault、有無 free frame、是否需要 page out、dirty bit 的角色。</strong></p>
+<hr />
+<h3 id="5-最短記法">5. 最短記法<a class="headerlink" href="#5-最短記法" title="Permanent link"></a></h3>
+<p>Page Replacement 一句話：</p>
+<p><strong>Page fault 發生且沒有 free frame 時，OS 選一個 victim page；若 victim page 是 dirty，就先 page out，然後把需要的 lost page page in。</strong></p>
+<p>常見錯法：</p>
+<table>
+<thead>
+<tr>
+<th>錯誤說法</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>page fault 一定要 page replacement</td>
+<td>不一定；有 free frame 就不用 replacement</td>
+</tr>
+<tr>
+<td>page replacement 一定要 page out</td>
+<td>不一定；victim page 若沒被修改，通常不用 page out</td>
+</tr>
+<tr>
+<td>page in 和 page out 都一樣可省</td>
+<td>page in 必要；page out 要看 dirty bit</td>
+</tr>
+<tr>
+<td>frame 越多 page fault 一定越少</td>
+<td>對多數演算法直覺上常見，但 FIFO 可能有 Belady Anomaly，後面會講</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger" id="peicd-danger-block-6" data-review="danger">
+<p class="admonition-title">Danger</p>
+<h4 id="所以這邊指的-page-in-page-out-指的是把-frame-n-裡面的對應到的page-換成其他的">所以這邊指的 page in 、page out 指的是把 frame n 裡面的(對應到的)page 換成其他的？<a class="headerlink" href="#所以這邊指的-page-in-page-out-指的是把-frame-n-裡面的對應到的page-換成其他的" title="Permanent link"></a></h4>
+<p>對，<strong>在 Page Replacement(分頁替換) 的情境下，最後效果可以理解成：把某個 frame n 裡原本放的 page 換成另一個 needed page。</strong></p>
+<p>但術語要更精準一點：</p>
+<p><strong>page in / page out 指的是 page 資料在 disk(磁碟) 和 RAM frame(實體頁框) 之間搬移，不是 frame 本身被搬移。</strong></p>
+<h4 id="所以-victim-page-指的是在-frame-裡面的-page-對不對">所以 victim page 指的是在 frame 裡面的 page 對不對？<a class="headerlink" href="#所以-victim-page-指的是在-frame-裡面的-page-對不對" title="Permanent link"></a></h4>
+<p>對，<strong>victim page(犧牲頁) 指的是「目前已經在某個 frame(頁框) 裡面的 page(頁)」</strong>。</p>
+<p>更精準地說：</p>
+<p><strong>victim page = OS 在 page replacement(分頁替換) 時，從 RAM 的某個 frame 中選出來、準備移除的 resident page(駐留頁)。</strong></p>
+<h4 id="lost-page-是啥">lost page 是啥<a class="headerlink" href="#lost-page-是啥" title="Permanent link"></a></h4>
+<p><code>lost page</code> 在這份講義的語境裡，就是：</p>
+<p><strong>造成 page fault(分頁錯誤) 的那個「目前不在 RAM，但 process 現在需要的 page」。</strong></p>
+<p>比較常見、比較標準的說法會是：</p>
+<ul>
+<li>
+<p>needed page(需要的頁)</p>
+</li>
+<li>
+<p>missing page(缺失頁)</p>
+</li>
+<li>
+<p>faulting page(造成 fault 的頁)</p>
+</li>
+<li>
+<p>page to be brought in(要被載入的頁)</p>
+</li>
+</ul>
+<p>講義 page 20 用 <code>lost page swap in(page in) 到此 frame</code>，意思就是：OS 先把 victim page(犧牲頁) 移出去空出 frame，再把「剛剛缺的那個 page」載入這個 frame。</p>
+</div>
+<h2 id="fifo-page-replacement先進先出分頁替換--沒有-free-frame-時最早進來的-page-先犧牲">⭐FIFO Page Replacement(先進先出分頁替換) — 沒有 free frame 時，最早進來的 page 先犧牲？<a class="headerlink" href="#fifo-page-replacement先進先出分頁替換--沒有-free-frame-時最早進來的-page-先犧牲" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 23 ~ PDF viewer page 26</p></details>
+<h3 id="1-fifo-在解決什麼問題">1. FIFO 在解決什麼問題？<a class="headerlink" href="#1-fifo-在解決什麼問題" title="Permanent link"></a></h3>
+<p>前一輪我們解決的是：</p>
+<p><strong>沒有 free frame 時，需要選一個 victim page。</strong></p>
+<p>FIFO(First-In-First-Out，先進先出) 給的規則很簡單：</p>
+<p><strong>最早被載入 RAM 的 page，最早被選成 victim page。</strong></p>
+<p>講義 page 23 也是這樣定義：最先載入的 page 優先視為 victim page；它簡單、易於實作，但效果不一定好。</p>
+<p>生活化例子：排隊買便當。誰最早進隊伍，誰最先被處理。FIFO 的 frame queue(頁框佇列) 也是這樣：最早進 RAM 的 page 排在最前面，下一次需要 replacement 時就先被踢出去。</p>
+<hr />
+<h3 id="2-fifo-怎麼-trace">2. FIFO 怎麼 trace？<a class="headerlink" href="#2-fifo-怎麼-trace" title="Permanent link"></a></h3>
+<p>FIFO trace 時，你要追兩件事：</p>
+<table>
+<thead>
+<tr>
+<th>要追的東西</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frames 目前放哪些 pages</td>
+<td>判斷 hit 還是 page fault</td>
+</tr>
+<tr>
+<td>FIFO order / queue</td>
+<td>判斷 page fault 且沒 free frame 時，要踢誰</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger" id="peicd-danger-block-7" data-review="danger">
+<p class="admonition-title">Danger</p>
+<p>核心規則：</p>
+<ol>
+<li>如果 referenced page 已經在 frames 裡：hit，不增加 page fault，也不改變 FIFO 順序。</li>
+<li>如果 referenced page 不在 frames 裡，而且還有 free frame：page fault，把 page 放進空 frame，排到 FIFO queue 尾端。</li>
+<li>如果 referenced page 不在 frames 裡，而且沒有 free frame：page fault，踢掉 FIFO queue 最前端，也就是最早進來的 page，再把新 page 放到 queue 尾端。</li>
+</ol>
+</div>
+<p>小示範：2 個 frames，reference string 是 <code>1, 2, 1, 3</code></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">參考 page</th>
+<th>結果</th>
+<th>frames</th>
+<th>FIFO 順序</th>
+<th style="text-align: right;">page faults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>fault，有 free frame</td>
+<td>[1, -]</td>
+<td>1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>fault，有 free frame</td>
+<td>[1, 2]</td>
+<td>1 → 2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>hit</td>
+<td>[1, 2]</td>
+<td>1 → 2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>fault，沒 free frame，踢最早的 1</td>
+<td><mark>[3, 2]</mark></td>
+<td><mark>2 → 3</mark></td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p><mark>注意 3 的 frames 和 FIFO 順序不一樣，FIFO 是 queue。</mark></p>
+<p>注意第 3 步：<code>1</code> 被 hit，不代表它變年輕。<br />
+FIFO 不管最近有沒有用過，只管誰最早載入。</p>
+<hr />
+<h3 id="3-belady-anomaly貝拉迪異常-是什麼">3. Belady Anomaly(貝拉迪異常) 是什麼？<a class="headerlink" href="#3-belady-anomaly貝拉迪異常-是什麼" title="Permanent link"></a></h3>
+<p>直覺上，我們會以為：</p>
+<p><strong>frame 越多，page fault 應該越少。</strong></p>
+<p>但 FIFO 有一個反直覺現象：<strong>frame 變多，page fault 反而可能增加。</strong> 這叫 Belady Anomaly(貝拉迪異常)。講義 page 24 用序列 <code>1,2,3,4,1,2,5,1,2,3,4,5</code> 說明這件事；page 25 顯示 FIFO with 3 Frames 有 9 次 page faults，page 26 顯示 FIFO with 4 Frames 反而有 10 次 page faults。</p>
+<p>這不是因為 frame 多本身不好，而是 FIFO 的 victim 選擇規則太笨：它只看「誰最早進來」，不管那個 page 最近是不是常被用。</p>
+<p>所以考試看到 FIFO，要記：</p>
+<p><strong>FIFO 簡單，但可能有 Belady Anomaly。</strong></p>
+<hr />
+<h3 id="4-fifo-最短記法">4. FIFO 最短記法<a class="headerlink" href="#4-fifo-最短記法" title="Permanent link"></a></h3>
+<p>FIFO 一句話：</p>
+<p><strong>沒 free frame 時，踢掉最早載入 RAM 的 page。</strong></p>
+<p>常見錯法：</p>
+<table>
+<thead>
+<tr>
+<th>錯誤說法</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO hit 之後要把 page 移到最新</td>
+<td>錯，那是 LRU 類型的想法；FIFO hit 不改順序</td>
+</tr>
+<tr>
+<td>FIFO 一定 frame 越多 fault 越少</td>
+<td>錯，FIFO 可能有 Belady Anomaly</td>
+</tr>
+<tr>
+<td>FIFO 會看最近有沒有被使用</td>
+<td>錯，FIFO 只看進入 RAM 的時間</td>
+</tr>
+<tr>
+<td>FIFO 效果最差</td>
+<td>不一定；講義說效果差，但 page replacement 沒有固定「最差」，因為無法預知未來</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger" id="peicd-danger-block-8" data-review="danger">
+<p class="admonition-title">Danger</p>
+<h4 id="referenced-page-是啥">referenced page 是啥<a class="headerlink" href="#referenced-page-是啥" title="Permanent link"></a></h4>
+<p><code>referenced page</code> 就是：</p>
+<p><strong>process(行程) 這一次正在存取／要求使用的 page(頁)。</strong></p>
+</div>
+<h2 id="optimal-page-replacement最佳分頁替換--如果-os-看得到未來應該犧牲哪個-page">⭐Optimal Page Replacement(最佳分頁替換) — 如果 OS 看得到未來，應該犧牲哪個 page？<a class="headerlink" href="#optimal-page-replacement最佳分頁替換--如果-os-看得到未來應該犧牲哪個-page" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 27</p></details>
+<h3 id="1-optimal-在解決什麼問題">1. Optimal 在解決什麼問題？<a class="headerlink" href="#1-optimal-在解決什麼問題" title="Permanent link"></a></h3>
+<p>前面 FIFO 的規則是：</p>
+<p><strong>誰最早進 RAM，誰先被踢。</strong></p>
+<p>但 FIFO 的問題是：它完全不管這個 page 等一下會不會馬上再用。所以 FIFO 可能把很快會用到的 page 換掉，造成更多 page fault。</p>
+<p>Optimal Page Replacement(最佳分頁替換) 問的是：</p>
+<p><strong>如果我們知道未來的 reference string(參考字串)，那現在要踢掉哪個 page 才最不容易造成未來 page fault？</strong></p>
+<p>答案是：</p>
+<p><strong>踢掉「未來最久都不會再被使用」的 page。</strong></p>
+<p>講義寫法是：以將來長期不會使用的 page 視為 victim page；效果最佳、不會有 Belady Anomaly，但不可能辦到，因為它需要看未來。</p>
+<p>外部作業系統教材也使用同樣定義，稱它為 OPT 或 MIN：replace the page that will not be used for the longest period of time，也就是替換未來最久不用的 page；它主要作為比較其他演算法的 benchmark(基準)。(<a href="https://web.stanford.edu/~ouster/cgi-bin/cs140-winter12/lecture.php?topic=thrashing&amp;utm_source=chatgpt.com" title="Thrashing and Working Sets - Stanford University">cs.uic.edu</a>)</p>
+<hr />
+<h3 id="2-optimal-的核心規則">2. Optimal 的核心規則<a class="headerlink" href="#2-optimal-的核心規則" title="Permanent link"></a></h3>
+<p>當發生 page fault 且沒有 free frame 時，Optimal 會看目前在 RAM 裡的每個 page：</p>
+<table>
+<thead>
+<tr>
+<th>目前在 RAM 的 page</th>
+<th>往未來看</th>
+<th>判斷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>很快會再用到</td>
+<td>不適合踢</td>
+<td>踢掉會很快又 fault</td>
+</tr>
+<tr>
+<td>很久以後才會用到</td>
+<td>適合踢</td>
+<td>可以撐比較久</td>
+</tr>
+<tr>
+<td>未來完全不再用</td>
+<td>最適合踢</td>
+<td>踢掉後不會再造成這個 page 的 fault</td>
+</tr>
+</tbody>
+</table>
+<p>所以一句話：</p>
+<p><strong>Optimal 不是看「誰最早進來」，也不是看「誰最近最少用」，而是看「誰未來最晚再用」。</strong></p>
+<hr />
+<h3 id="3-非題目型示範">3. 非題目型示範<a class="headerlink" href="#3-非題目型示範" title="Permanent link"></a></h3>
+<p>假設有 3 個 frames，目前 RAM 裡是：</p>
+<table>
+<thead>
+<tr>
+<th>Frame</th>
+<th style="text-align: right;">Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>F2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>F3</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>接下來 process 要存取 page <code>4</code>，但 RAM 沒有 page <code>4</code>，所以 page fault，而且沒有 free frame，必須 replacement。</p>
+<p>未來 reference string 剩下：</p>
+<p><code>2, 3, 2, 1, 5</code></p>
+<p>現在 RAM 裡的候選 victim 是 <code>1, 2, 3</code>。我們往未來看：</p>
+<table>
+<thead>
+<tr>
+<th>候選 victim</th>
+<th style="text-align: right;">未來下一次出現位置</th>
+<th>解讀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>page 1</td>
+<td style="text-align: right;">第 4 個才再出現</td>
+<td>最晚才用</td>
+</tr>
+<tr>
+<td>page 2</td>
+<td style="text-align: right;">第 1 個就再出現</td>
+<td>很快要用</td>
+</tr>
+<tr>
+<td>page 3</td>
+<td style="text-align: right;">第 2 個就再出現</td>
+<td>很快要用</td>
+</tr>
+</tbody>
+</table>
+<p>所以 Optimal 會踢掉 page <code>1</code>，把 page <code>4</code> 放進來。</p>
+<p>結果：</p>
+<table>
+<thead>
+<tr>
+<th>操作前 frames</th>
+<th style="text-align: right;">referenced page</th>
+<th style="text-align: right;">victim</th>
+<th>操作後 frames</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[1, 2, 3]</code></td>
+<td style="text-align: right;"><code>4</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td><code>[4, 2, 3]</code></td>
+</tr>
+</tbody>
+</table>
+<p>這就是 Optimal 的完整思路：<strong>每次 fault 時，看未來，踢掉最晚才會用到的 page。</strong></p>
+<hr />
+<h3 id="4-為什麼-optimal-不可能實作">4. 為什麼 Optimal 不可能實作？<a class="headerlink" href="#4-為什麼-optimal-不可能實作" title="Permanent link"></a></h3>
+<p>因為真正的 OS 在程式執行時，通常不知道未來完整的 memory reference string。</p>
+<p>OS 可以知道：</p>
+<ul>
+<li>過去哪些 page 最近被用過。</li>
+<li>現在 page table 裡有哪些 page。</li>
+<li>reference bit、dirty bit 等硬體狀態。</li>
+</ul>
+<p>但 OS 不可能可靠知道：</p>
+<p><strong>這個 process 接下來一定會照哪個 page 順序存取。</strong></p>
+<p>所以 Optimal 很像「考試標準答案」或「理想上帝視角」：</p>
+<ul>
+<li>實務上不能真的拿來當一般演算法。</li>
+<li>但可以拿來當 benchmark，判斷 FIFO、LRU、Second Chance 等演算法離最佳結果差多少。</li>
+</ul>
+<hr />
+<h3 id="5-optimal-vs-fifo-vs-下一個-lru">5. Optimal vs FIFO vs 下一個 LRU<a class="headerlink" href="#5-optimal-vs-fifo-vs-下一個-lru" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>演算法</th>
+<th>看什麼</th>
+<th>victim page 是誰</th>
+<th>問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO</td>
+<td>過去：誰最早進 RAM</td>
+<td>最早載入的 page</td>
+<td>可能踢掉馬上會用的 page</td>
+</tr>
+<tr>
+<td>Optimal</td>
+<td>未來：誰最晚再用</td>
+<td>未來最久不用的 page</td>
+<td>實作上看不到未來</td>
+</tr>
+<tr>
+<td>LRU</td>
+<td>過去：誰最久沒被用</td>
+<td>最近最久沒用的 page</td>
+<td>需要硬體或資料結構支援</td>
+</tr>
+</tbody>
+</table>
+<p>這也是為什麼下一個主線會講 LRU(Least Recently-Used，最近最少使用)：<br />
+<strong>LRU 嘗試用「過去很久沒用」去近似「未來可能也不會很快用」。</strong></p>
+<hr />
+<h3 id="6-最短記法_1">6. 最短記法<a class="headerlink" href="#6-最短記法_1" title="Permanent link"></a></h3>
+<p>Optimal Page Replacement 一句話：</p>
+<p><strong>沒有 free frame 時，踢掉未來最久不會再被 reference(參考／存取) 的 page。</strong></p>
+<p>常見錯法：</p>
+<table>
+<thead>
+<tr>
+<th>錯誤說法</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optimal 是實務上最好用的演算法</td>
+<td>錯，它效果最佳，但通常無法實作，因為要知道未來</td>
+</tr>
+<tr>
+<td>Optimal 會踢掉最早進 RAM 的 page</td>
+<td>錯，那是 FIFO</td>
+</tr>
+<tr>
+<td>Optimal 會踢掉最近最少使用的 page</td>
+<td>錯，那是 LRU</td>
+</tr>
+<tr>
+<td>Optimal 可能有 Belady Anomaly</td>
+<td>講義說不會有 Belady Anomaly</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lru-page-replacement最近最少使用--如果看不到未來就用過去近似未來">⭐LRU Page Replacement(最近最少使用) — 如果看不到未來，就用過去近似未來？<a class="headerlink" href="#lru-page-replacement最近最少使用--如果看不到未來就用過去近似未來" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 28 ~ PDF viewer page 29</p></details>
+<h3 id="1-lru-在解決什麼問題">1. LRU 在解決什麼問題？<a class="headerlink" href="#1-lru-在解決什麼問題" title="Permanent link"></a></h3>
+<p>Optimal(最佳分頁替換) 很強，因為它會看未來：</p>
+<p><strong>未來最久不用誰，就踢誰。</strong></p>
+<p>可是 OS 看不到未來，所以需要一個可實作的近似方法。LRU(Least Recently-Used，最近最少使用) 的想法是：</p>
+<p><strong>如果一個 page 很久沒有被用過，那它接下來可能也比較不急著用。</strong></p>
+<p>所以 LRU 的 victim page 是：</p>
+<p><strong>最近最久沒有被 reference(參考／存取) 的 page。</strong></p>
+<p>講義寫法是：LRU 以最近不常使用的 page 視為 victim page，效果不錯、不會有 Belady Anomaly，但製作成本高，需要硬體支援，例如 counter 或 stack。</p>
+<hr />
+<h3 id="2-lru-和-fifooptimal-的差別">2. LRU 和 FIFO、Optimal 的差別<a class="headerlink" href="#2-lru-和-fifooptimal-的差別" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>演算法</th>
+<th>看哪裡</th>
+<th>victim page 是誰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO</td>
+<td>載入 RAM 的時間</td>
+<td>最早載入 RAM 的 page</td>
+</tr>
+<tr>
+<td>Optimal</td>
+<td>未來使用時間</td>
+<td>未來最久才會用或不再用的 page</td>
+</tr>
+<tr>
+<td>LRU</td>
+<td>過去使用時間</td>
+<td>最近最久沒被用過的 page</td>
+</tr>
+</tbody>
+</table>
+<p>最容易混淆的是 FIFO 和 LRU：</p>
+<p><strong>FIFO 看「誰最早進來」。</strong><br />
+<strong>LRU 看「誰最久沒被用」。</strong></p>
+<p>如果 page 很早進來，但剛剛才被用過：</p>
+<ul>
+<li>FIFO 可能會踢它。</li>
+<li>LRU 不會踢它，因為它最近才用過。</li>
+</ul>
+<hr />
+<h3 id="3-非題目型示範_1">3. 非題目型示範<a class="headerlink" href="#3-非題目型示範_1" title="Permanent link"></a></h3>
+<p>假設有 3 個 frames，目前在 RAM 裡：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Page</th>
+<th style="text-align: right;">最近一次被使用的時間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">time 3</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">time 8</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">time 5</td>
+</tr>
+</tbody>
+</table>
+<p>現在 reference page <code>4</code>，但 page <code>4</code> 不在 RAM，且沒有 free frame，所以要 replacement。</p>
+<p>LRU 會看：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">候選 page</th>
+<th style="text-align: right;">最近一次使用時間</th>
+<th>判斷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">time 3</td>
+<td>最久沒用</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">time 8</td>
+<td>最近才用</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">time 5</td>
+<td>中間</td>
+</tr>
+</tbody>
+</table>
+<p>所以 LRU 會換掉 page <code>1</code>。</p>
+<p>重點是：LRU 不需要看未來，只看過去。</p>
+<hr />
+<h3 id="4-lru-的兩種-implementation實作方式">4. LRU 的兩種 implementation(實作方式)<a class="headerlink" href="#4-lru-的兩種-implementation實作方式" title="Permanent link"></a></h3>
+<p>講義列出兩種：Counter implementation(計數器實作) 與 Stack implementation(堆疊實作)。</p>
+<table>
+<thead>
+<tr>
+<th>實作方式</th>
+<th>Page referenced 時</th>
+<th>Replacement 時</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Counter implementation</td>
+<td>把目前 timestamp(時間戳記) 複製到該 page 的 counter</td>
+<td>移除 counter 最舊的 page</td>
+</tr>
+<tr>
+<td>Stack implementation</td>
+<td>被 reference 的 page 移到 stack top(堆疊頂端)</td>
+<td>移除 stack bottom(堆疊底端) 的 page</td>
+</tr>
+</tbody>
+</table>
+<p>生活化記法：</p>
+<p>Counter 像每張圖書館借書卡都蓋「最後借閱日期」。要丟書時，丟最後借閱日期最久以前的那本。</p>
+<p>Stack 像常用 App 排序。每次你打開某個 App，就把它移到最上面；最下面的 App 就是最久沒用的。</p>
+<hr />
+<h3 id="5-lru-的成本問題">5. LRU 的成本問題<a class="headerlink" href="#5-lru-的成本問題" title="Permanent link"></a></h3>
+<p>LRU 效果通常比 FIFO 合理，因為它會根據使用情況調整；但它的問題是：</p>
+<p><strong>精確 LRU 很貴。</strong></p>
+<p>因為每次 page 被 reference，你都要更新 counter 或 stack。講義也說 LRU 製作成本高，需要大量硬體支援。</p>
+<p>所以後面才會出現 LRU-approximation(LRU 近似法)：</p>
+<p><strong>不做完整精確 LRU，而是用 reference bit 等硬體資訊，便宜地近似 LRU。</strong></p>
+<hr />
+<h3 id="6-最短記法_2">6. 最短記法<a class="headerlink" href="#6-最短記法_2" title="Permanent link"></a></h3>
+<p>LRU 一句話：</p>
+<p><strong>沒有 free frame 時，踢掉最近最久沒被使用的 page。</strong></p>
+<p>常見錯法：</p>
+<table>
+<thead>
+<tr>
+<th>錯誤說法</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LRU 踢最早進 RAM 的 page</td>
+<td>錯，那是 FIFO</td>
+</tr>
+<tr>
+<td>LRU 踢未來最久不用的 page</td>
+<td>錯，那是 Optimal</td>
+</tr>
+<tr>
+<td>LRU hit 不改狀態</td>
+<td>錯，LRU hit 會更新「最近使用」狀態</td>
+</tr>
+<tr>
+<td>LRU 很容易精確實作</td>
+<td>錯，精確 LRU 成本高，需要 counter、stack 或硬體支援</td>
+</tr>
+</tbody>
+</table>
+<h3 id="為何-lru-more-expensive-to-implement-than-fifo--fifo-不是也需要硬體來記錄-order-嗎">為何 LRU more expensive to implement than FIFO ？ FIFO 不是也需要硬體來記錄 order 嗎？<a class="headerlink" href="#為何-lru-more-expensive-to-implement-than-fifo--fifo-不是也需要硬體來記錄-order-嗎" title="Permanent link"></a></h3>
+<h4 id="1-直接答案">1. 直接答案<a class="headerlink" href="#1-直接答案" title="Permanent link"></a></h4>
+<p>你說得對：<strong>FIFO 也要記錄 order(順序)</strong>。但 FIFO 只需要記錄「page 載入 RAM 的先後順序」，而且通常只在 <strong>page fault 並載入新 page</strong> 時更新 queue(佇列)。</p>
+<p>LRU 比 FIFO 貴，是因為 LRU 要記錄「每一次 page 被使用的最近時間」。也就是：</p>
+<p><strong>FIFO 只在 page 被載入時記一次。<br />
+LRU 幾乎每次 memory reference(記憶體參考) 都要更新狀態。</strong></p>
+<p>講義也這樣分：FIFO 是「最先載入的 page 優先視為 victim page」，簡單、易於實作；LRU 則需要 counter 或 stack，且製作成本高、需要大量硬體支援。 </p>
+<hr />
+<h4 id="2-用-hit-來看差別最清楚">2. 用 hit 來看差別最清楚<a class="headerlink" href="#2-用-hit-來看差別最清楚" title="Permanent link"></a></h4>
+<p>假設 frames 裡已經有 <code>[1, 2, 3]</code>。</p>
+<p>現在 reference page <code>2</code>，這是 hit。</p>
+<table>
+<thead>
+<tr>
+<th>演算法</th>
+<th style="text-align: right;">hit 時要不要更新順序？</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO</td>
+<td style="text-align: right;">不用</td>
+<td>FIFO 只管 page 什麼時候進 RAM；page <code>2</code> 被再用一次，不改變它進 RAM 的時間</td>
+</tr>
+<tr>
+<td>LRU</td>
+<td style="text-align: right;">要</td>
+<td>LRU 要知道 page <code>2</code> 現在變成「最近剛用過」，所以必須更新 counter 或移到 stack top</td>
+</tr>
+</tbody>
+</table>
+<p>這就是成本差異。</p>
+<p>FIFO 的 queue 只在 page fault 載入新 page 時變動；LRU 的 metadata(中繼資料) 每次 hit 也要變動。</p>
+<hr />
+<h4 id="3-為什麼-lru-需要更多硬體或資料結構">3. 為什麼 LRU 需要更多硬體或資料結構？<a class="headerlink" href="#3-為什麼-lru-需要更多硬體或資料結構" title="Permanent link"></a></h4>
+<p>講義列兩種 LRU implementation(實作)：</p>
+<table>
+<thead>
+<tr>
+<th>實作</th>
+<th>每次 page referenced 時要做什麼</th>
+<th>replacement 時要做什麼</th>
+<th>貴在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Counter implementation</td>
+<td>把目前 timestamp 複製到該 page 的 counter</td>
+<td>找 counter 最舊的 page，可能需要 linear search</td>
+<td>每次 reference 都要寫 counter；替換時還要找最小值</td>
+</tr>
+<tr>
+<td>Stack implementation</td>
+<td>把被 reference 的 page 移到 stack top</td>
+<td>移除 stack bottom</td>
+<td>每次 reference 都要移動資料結構</td>
+</tr>
+</tbody>
+</table>
+<p>外部教材也用同樣說法：LRU 的 counter 方法會在每次 memory access 增加 counter，並把目前值存到該 page 的 page-table entry；stack 方法則是在 page 被 access 時，把它從 stack 中取出放到 top，bottom 就是 LRU page。(<a href="https://web.stanford.edu/~ouster/cgi-bin/cs140-winter12/lecture.php?topic=thrashing&amp;utm_source=chatgpt.com" title="Thrashing and Working Sets - Stanford University">伊利諾伊大學芝加哥分校計算機科學系</a>)</p>
+<hr />
+<h4 id="4-為什麼-fifo-相對便宜">4. 為什麼 FIFO 相對便宜？<a class="headerlink" href="#4-為什麼-fifo-相對便宜" title="Permanent link"></a></h4>
+<p>FIFO 只需要維護一個「載入順序」queue：</p>
+<ol>
+<li>page fault，載入新 page → 放到 queue 尾端。</li>
+<li>需要 replacement → 從 queue 前端拿 victim。</li>
+<li>hit → 什麼都不用改。</li>
+</ol>
+<p>所以 FIFO 的維護頻率低很多。外部教材也把 FIFO 描述成新 pages 載入後加到 queue tail，queue head 是下一個 victim；並明確說 FIFO simple and easy。(<a href="https://web.stanford.edu/~ouster/cgi-bin/cs140-winter12/lecture.php?topic=thrashing&amp;utm_source=chatgpt.com" title="Thrashing and Working Sets - Stanford University">伊利諾伊大學芝加哥分校計算機科學系</a>)</p>
+<hr />
+<h4 id="5-生活化例子">5. 生活化例子<a class="headerlink" href="#5-生活化例子" title="Permanent link"></a></h4>
+<p>FIFO 像「誰最早進教室」：</p>
+<p>你只要在每個人進教室時記一下順序。<br />
+之後他在教室裡講話、喝水、舉手，都不影響順序。</p>
+<p>LRU 像「誰最久沒講話」：</p>
+<p>每次有人講話，你都要更新「他剛剛講過」的紀錄。<br />
+所以不是只在進教室時記一次，而是每次互動都要更新。</p>
+<p>這就是為什麼 LRU 比 FIFO 貴。</p>
+<hr />
+<h4 id="6-最短記法_3">6. 最短記法<a class="headerlink" href="#6-最短記法_3" title="Permanent link"></a></h4>
+<p><strong>FIFO 要記 order，但只記「進 RAM 的順序」。</strong></p>
+<p><strong>LRU 要記 recency，而且每次 reference 都要更新。</strong></p>
+<p>所以考試可以寫：</p>
+<p><strong>LRU is more expensive than FIFO because FIFO only needs to maintain the order in which pages enter memory, while LRU must update recency information on every memory reference, using counters, timestamps, or a stack/list.</strong></p>
+<h3 id="錯題_1">錯題<a class="headerlink" href="#錯題_1" title="Permanent link"></a></h3>
+<div class="admonition danger" id="peicd-danger-block-9" data-review="danger">
+<p class="admonition-title">Danger</p>
+<p><mark>Q:</mark><br />
+In LRU page replacement, suppose the current frames are <code>[1, 2, 3]</code>. Page <code>1</code> was last used at time 4, page <code>2</code> at time 9, and page <code>3</code> at time 6. The next referenced page is <code>4</code>, and there is no free frame. Which page should be replaced, and why?</p>
+<p><mark>Me:</mark><br />
+2，因為他最早之前用的。</p>
+<p><mark>Ans:</mark><br />
+1，因為他最早之前用的。</p>
+<p><mark>注意：</mark><br />
+time 是使用的時間點，不是多久前，所以越小是越久之前。</p>
+</div>
+<h2 id="lru-approximationlru-近似換頁法--lru-太貴時怎麼用-bit-便宜模仿">⭐LRU-approximation(LRU 近似換頁法) — LRU 太貴時，怎麼用 bit 便宜模仿？<a class="headerlink" href="#lru-approximationlru-近似換頁法--lru-太貴時怎麼用-bit-便宜模仿" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 33 ~ PDF viewer page 37</p></details>
+<h3 id="1-為什麼需要-lru-approximation">1. 為什麼需要 LRU-approximation？<a class="headerlink" href="#1-為什麼需要-lru-approximation" title="Permanent link"></a></h3>
+<p>前面我們說精確 LRU 很貴，因為每次 page referenced(頁面被參考／存取) 都要更新 counter、timestamp 或 stack/list。</p>
+<p>所以 9.4.5 的核心問題是：</p>
+<p><strong>如果精確記錄「誰最近最少使用」太貴，有沒有比較便宜的近似方法？</strong></p>
+<p>答案是用硬體提供的 Reference Bit(參考位元) 和 Modification Bit / Dirty Bit(修改位元／髒位元) 做近似。</p>
+<p>Reference Bit 的直覺是：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Reference Bit</th>
+<th>白話意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>1</code></td>
+<td>最近有被使用過</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>0</code></td>
+<td>最近沒有被使用過</td>
+</tr>
+</tbody>
+</table>
+<p>所以它不是精確時間戳，但可以提供一點「最近有沒有用」的線索。這也是 Second Chance / Clock 類演算法的核心；外部 OS 教材也把 Second Chance 描述為 FIFO 加上 reference bit：reference bit = 1 代表最近被使用，reference bit = 0 代表最近沒使用。(<a href="https://web.stanford.edu/~ouster/cgi-bin/cs140-winter12/lecture.php?topic=thrashing&amp;utm_source=chatgpt.com" title="Thrashing and Working Sets - Stanford University">GeeksforGeeks</a>)</p>
+<hr />
+<h3 id="2-additional-reference-bits額外參考位元法">2. Additional Reference Bits(額外參考位元法)<a class="headerlink" href="#2-additional-reference-bits額外參考位元法" title="Permanent link"></a></h3>
+<p>Additional Reference Bits 的想法是：<br />
+<strong>不要只留 1 個 reference bit，而是定期把 reference bit 的歷史記錄進一個 8-bit register(8 位元暫存器)。</strong></p>
+<p>講義規則是：</p>
+<ol>
+<li>每個 page 保存一個 8-bit byte。</li>
+<li>每隔一段時間，例如 100 ms，timer interrupt(計時器中斷) 讓 OS 執行更新。</li>
+<li>OS 把該 page 目前的 reference bit 放到 8-bit register 的最高位。</li>
+<li>原本 register 右移一位，最低位被丟掉。</li>
+<li>register 數值越大，代表越近期、越常被使用。</li>
+</ol>
+<p>講義例子：</p>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>解讀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00000000</code></td>
+<td>前 8 個時間區段都沒被使用</td>
+</tr>
+<tr>
+<td><code>11111111</code></td>
+<td>每個時間區段至少被使用一次</td>
+</tr>
+<tr>
+<td><code>11000100</code></td>
+<td>比 <code>01110111</code> 更常／更近期被使用，因為高位較大</td>
+</tr>
+</tbody>
+</table>
+<p>這裡要注意：它不是精確 LRU，但比單一 reference bit 有更多歷史資訊。</p>
+<hr />
+<h3 id="3-second-chance-algorithm第二次機會替換法">3. Second Chance Algorithm(第二次機會替換法)<a class="headerlink" href="#3-second-chance-algorithm第二次機會替換法" title="Permanent link"></a></h3>
+<p>Second Chance 是：</p>
+<p><strong>FIFO + Reference Bit。</strong></p>
+<p>它仍然有 circular queue(環狀佇列)，像 FIFO 一樣依序檢查 page；但它不會直接踢掉 queue 前端，而是先看 reference bit：</p>
+<table>
+<thead>
+<tr>
+<th>檢查到的 page</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reference bit = <code>0</code></td>
+<td>最近沒用，直接選為 victim page</td>
+</tr>
+<tr>
+<td>reference bit = <code>1</code></td>
+<td>給 second chance，把 bit 清成 <code>0</code>，跳過它，繼續看下一個</td>
+</tr>
+</tbody>
+</table>
+<p>講義 page 34 寫得很明確：需要 replacement 時，演算法沿著 circular queue 順時針檢查；若 page 的 reference bit 是 0，代表最近沒用，就選它；若 reference bit 是 1，就清成 0，然後移到下一個 page；持續到找到 reference bit = 0 的 page 為止。</p>
+<p>外部教材也用同樣規則描述 Clock / Second Chance：若 R = 1，清為 0 並讓指標前進；重複直到找到 R = 0 的 page。(<a href="https://stackoverflow.com/questions/39884407/working-set-size-if-thrashing-occurs?utm_source=chatgpt.com" title="Working Set Size- if thrashing occurs - Stack Overflow">TutorialsPoint</a>)</p>
+<hr />
+<h3 id="4-second-chance-非題目型示範">4. Second Chance 非題目型示範<a class="headerlink" href="#4-second-chance-非題目型示範" title="Permanent link"></a></h3>
+<p>假設現在有 4 個 frames，clock hand(時鐘指標) 指向 page <code>1</code>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Queue 順序</th>
+<th style="text-align: right;">Page</th>
+<th style="text-align: right;">Reference Bit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">hand →</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>現在發生 page fault，沒有 free frame，要找 victim。</p>
+<p>流程：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">檢查</th>
+<th style="text-align: right;">Reference Bit</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">page 1</td>
+<td style="text-align: right;">1</td>
+<td>給 second chance，清成 0，hand 移到 page 2</td>
+</tr>
+<tr>
+<td style="text-align: right;">page 2</td>
+<td style="text-align: right;">1</td>
+<td>給 second chance，清成 0，hand 移到 page 3</td>
+</tr>
+<tr>
+<td style="text-align: right;">page 3</td>
+<td style="text-align: right;">0</td>
+<td>選 page 3 當 victim</td>
+</tr>
+</tbody>
+</table>
+<p>結果：page <code>3</code> 被替換。page <code>1</code>、page <code>2</code> 因為最近有用過，所以先逃過一次。</p>
+<p>Second Chance 的核心不是「永遠不踢 bit = 1 的 page」，而是：</p>
+<p><strong>bit = 1 只保護它一輪；清成 0 之後，如果下一輪還沒有再被使用，之後還是可能被踢。</strong></p>
+<hr />
+<h3 id="5-enhanced-second-chance加強第二次機會替換法">5. Enhanced Second Chance(加強第二次機會替換法)<a class="headerlink" href="#5-enhanced-second-chance加強第二次機會替換法" title="Permanent link"></a></h3>
+<p>Enhanced Second Chance 的目的不是只減少 page faults，而是更明確地：<strong>減少 I/O。</strong></p>
+<p>它同時看兩個 bit：</p>
+<ul>
+<li>Reference Bit(R)：最近有沒有用過？</li>
+<li>Modification Bit / Dirty Bit(M)：有沒有被修改過？如果替換時 M = 1，通常要 page out 寫回 disk。</li>
+</ul>
+<div class="admonition danger" id="peicd-danger-block-10" data-review="danger">
+<p class="admonition-title">Danger</p>
+<p>講義 page 37 給出 class 排序，越上面越容易成為 victim page：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Class</th>
+<th><code>(R, M)</code></th>
+<th>意思</th>
+<th>適合當 victim 的程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td><code>(0, 0)</code></td>
+<td>最近沒用，也沒被修改</td>
+<td>最適合，替換成本最低</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>(0, 1)</code></td>
+<td>最近沒用，但被修改過</td>
+<td>可以替換，但要 page out，I/O 較貴</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>(1, 0)</code></td>
+<td>最近用過，沒被修改</td>
+<td>不太想替換，可能很快再用</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>(1, 1)</code></td>
+<td>最近用過，也被修改過</td>
+<td>最不想替換，可能再用且替換要寫回 disk</td>
+</tr>
+</tbody>
+</table>
+<p>所以 Enhanced Second Chance 的最短判斷是：</p>
+<p><strong>先找最近沒用的，再優先找乾淨的。</strong></p>
+</div>
+<hr />
+<div class="admonition danger" id="peicd-danger-block-11" data-review="danger">
+<p class="admonition-title">Danger</p>
+<h4 id="6-三個方法的關係">6. 三個方法的關係<a class="headerlink" href="#6-三個方法的關係" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>用到什麼資訊</th>
+<th>核心目標</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Additional Reference Bits</td>
+<td>reference bit 的時間歷史</td>
+<td>更接近 LRU 的「最近使用程度」</td>
+</tr>
+<tr>
+<td>Second Chance</td>
+<td>FIFO queue + reference bit</td>
+<td>避免 FIFO 直接踢掉最近用過的 page</td>
+</tr>
+<tr>
+<td>Enhanced Second Chance</td>
+<td>reference bit + dirty bit</td>
+<td>不只考慮最近使用，也考慮 page out I/O 成本</td>
+</tr>
+</tbody>
+</table>
+<p>講義 page 36 也說 Second Chance 的好處是改善 FIFO，因為它會考慮 page 是否最近被使用，而且實作相對簡單、在複雜度與效能之間取得平衡。</p>
+</div>
+<hr />
+<h3 id="7-最短記法">7. 最短記法<a class="headerlink" href="#7-最短記法" title="Permanent link"></a></h3>
+<p>LRU-approximation 一句話：</p>
+<p><strong>用少量 bit 便宜地近似「最近有沒有使用」，不要真的每次都維護完整 LRU。</strong></p>
+<p>Second Chance 一句話：</p>
+<p><strong>遇到 reference bit = 1 的 page，清成 0 並跳過；遇到 0 才替換。</strong></p>
+<p>Enhanced Second Chance 一句話：</p>
+<p><strong>照 <code>(R, M)</code> 選 victim：<code>(0,0)</code> 最好，<code>(1,1)</code> 最差。</strong></p>
+<p>常見錯法：</p>
+<table>
+<thead>
+<tr>
+<th>錯誤說法</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reference bit = 1 代表永遠不能換</td>
+<td>錯，只是給一次 second chance，之後清成 0</td>
+</tr>
+<tr>
+<td>dirty bit 決定最近有沒有使用</td>
+<td>錯，dirty bit 決定是否被修改、替換時是否要 page out</td>
+</tr>
+<tr>
+<td>Second Chance 完全等於 LRU</td>
+<td>錯，它只是 LRU approximation</td>
+</tr>
+<tr>
+<td>Enhanced Second Chance 只看 reference bit</td>
+<td>錯，它同時看 reference bit 與 modification/dirty bit</td>
+</tr>
+<tr>
+<td><code>(0,1)</code> 比 <code>(1,0)</code> 更差</td>
+<td>依講義 class 排序，<code>(0,1)</code> 比 <code>(1,0)</code> 更容易被選，因為它最近沒用；但它比 <code>(0,0)</code> 貴，因為 dirty 要寫回</td>
+</tr>
+</tbody>
+</table>
+<h2 id="95-allocation-of-frames--os-要怎麼把有限的-page-frames-分給多個-processes">⭐9.5 Allocation of Frames — OS 要怎麼把有限的 page frames 分給多個 processes？<a class="headerlink" href="#95-allocation-of-frames--os-要怎麼把有限的-page-frames-分給多個-processes" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 38 ~ PDF viewer page 40</p></details>
+<h3 id="1-這個知識點在解決什麼問題">1. 這個知識點在解決什麼問題？<a class="headerlink" href="#1-這個知識點在解決什麼問題" title="Permanent link"></a></h3>
+<p>前面 9.4 我們一直在問：</p>
+<p>「某個 process 已經拿到固定數量 frames 時，page fault 發生後要踢誰？」</p>
+<p>這是 page replacement(分頁替換) 的問題。</p>
+<p>但 9.5 換成另一個更上層的問題：</p>
+<p>「系統裡有很多 processes，同時都想用 RAM。OS 要先決定每個 process 分到幾個 page frames。」</p>
+<p>也就是：</p>
+<table>
+<thead>
+<tr>
+<th>問題</th>
+<th>屬於哪一節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>page fault 後要換掉哪個 page？</td>
+<td>9.4 Page Replacement</td>
+</tr>
+<tr>
+<td>每個 process 一開始或動態上應該分到幾個 frames？</td>
+<td>9.5 Allocation of Frames</td>
+</tr>
+</tbody>
+</table>
+<p>生活化例子：<br />
+9.4 像是你已經分到一個 4 格書架，現在新書來了，要決定丟掉哪一本。<br />
+9.5 像是圖書館總共有 100 格書架，要先決定每個人分幾格。</p>
+<hr />
+<h3 id="2-frame-數量越多page-fault-ratio-通常越低但不是無限給">2. frame 數量越多，page fault ratio 通常越低，但不是無限給<a class="headerlink" href="#2-frame-數量越多page-fault-ratio-通常越低但不是無限給" title="Permanent link"></a></h3>
+<p>講義說一般來說，process 分配到的 frame 越多，page fault ratio(分頁錯誤率) 越低。原因很直覺：你給一個 process 的 RAM 格子越多，它能留在 RAM 裡的 pages 越多，下次再用到同一頁時就比較不會 page fault。</p>
+<p>但不能無限給，因為有兩個限制：</p>
+<table>
+<thead>
+<tr>
+<th>限制</th>
+<th>由什麼決定</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maximum number of frames(最大頁框數)</td>
+<td>physical memory size(實體記憶體大小)</td>
+<td>RAM 總共就那麼大</td>
+</tr>
+<tr>
+<td>minimum number of frames(最少頁框數)</td>
+<td>instruction architecture(機器指令結構)</td>
+<td>至少要能讓一條 instruction 順利執行完</td>
+</tr>
+</tbody>
+</table>
+<p>最少 frame 數最容易考概念題。它不是隨便訂的，而是因為：</p>
+<p>如果一條 instruction 執行到一半就 page fault，這條 instruction 通常要 restart(重新執行)。所以 OS 至少要給 process 足夠的 frames，讓一條 instruction 需要的 memory accesses 能完成。</p>
+<p>講義例子是 IF - ID - EX - MEM - WB pipeline，其中 IF 一定要存取 memory，MEM、WB 也可能需要 memory access，所以最少 frame 數可以是 3。</p>
+<hr />
+<h3 id="3-fixed-allocation固定配置先決定每個-process-拿多少">3. Fixed Allocation(固定配置)：先決定每個 process 拿多少<a class="headerlink" href="#3-fixed-allocation固定配置先決定每個-process-拿多少" title="Permanent link"></a></h3>
+<p>Fixed Allocation(固定配置) 的核心是：</p>
+<p>每個 process 分到一個預先決定好的 frame 數量，之後不管它實際需要多少，數量不變。</p>
+<p>這種方法簡單，但缺點是可能不公平或浪費：</p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小 process 分太多 frames</td>
+<td>浪費 frames</td>
+</tr>
+<tr>
+<td>大 process 分太少 frames</td>
+<td>page fault ratio 很高</td>
+</tr>
+<tr>
+<td>process 行為變了</td>
+<td>固定數量不會跟著變</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="4-equal-allocation同等分配大家平均分">4. Equal Allocation(同等分配)：大家平均分<a class="headerlink" href="#4-equal-allocation同等分配大家平均分" title="Permanent link"></a></h3>
+<p>Equal Allocation(同等分配) 是 fixed allocation 的最簡單版本：</p>
+<p>如果有 <code>m</code> 個 frames，要分給 <code>n</code> 個 processes，每個 process 約拿 <code>m/n</code> 個 frames。</p>
+<p>講義例子：<br />
+如果有 93 個 frames 和 5 個 processes，每個 process 可以分到 18 個 frames，剩下 3 個 frames 當 free-frame buffer pool(空白頁框緩衝庫存)。</p>
+<p>這個方法的核心優點是：簡單。<br />
+核心缺點是：沒看 process 大小。</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>process</th>
+<th style="text-align: right;">實際需要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td style="text-align: right;">10 pages</td>
+</tr>
+<tr>
+<td>P2</td>
+<td style="text-align: right;">200 pages</td>
+</tr>
+</tbody>
+</table>
+<p>如果兩者都分 18 frames，P1 可能夠用甚至浪費，P2 可能一直 page fault。</p>
+<hr />
+<h3 id="5-proportional-allocation比例配置大的-process-拿比較多">5. Proportional Allocation(比例配置)：大的 process 拿比較多<a class="headerlink" href="#5-proportional-allocation比例配置大的-process-拿比較多" title="Permanent link"></a></h3>
+<p>Proportional Allocation(比例配置) 的核心是：</p>
+<p>process 越大，分到越多 frames。</p>
+<p>講義公式是：</p>
+<p><code>ai ≈ (si / S) × m</code></p>
+<p>意思如下：</p>
+<table>
+<thead>
+<tr>
+<th>符號</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>si</code></td>
+<td>process <code>Pi</code> 的 size(大小)</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>所有 processes 的 size 總和，也就是 <code>Σ si</code></td>
+</tr>
+<tr>
+<td><code>m</code></td>
+<td>可分配的 frames 總數</td>
+</tr>
+<tr>
+<td><code>ai</code></td>
+<td>process <code>Pi</code> 應分到的 frames 數</td>
+</tr>
+</tbody>
+</table>
+<p>這個公式的直覺是：</p>
+<p>「你佔總需求的幾成，就拿總 frames 的幾成。」</p>
+<p>例如總共有 100 frames：</p>
+<table>
+<thead>
+<tr>
+<th>process</th>
+<th style="text-align: right;">size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>P2</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>P3</td>
+<td style="text-align: right;">60</td>
+</tr>
+</tbody>
+</table>
+<p>總 size <code>S = 100</code>，所以：</p>
+<table>
+<thead>
+<tr>
+<th>process</th>
+<th>算法</th>
+<th style="text-align: right;">分到 frames</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td><code>(10/100) × 100</code></td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>P2</td>
+<td><code>(30/100) × 100</code></td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>P3</td>
+<td><code>(60/100) × 100</code></td>
+<td style="text-align: right;">60</td>
+</tr>
+</tbody>
+</table>
+<p>外部課程筆記也用相同說法：equal allocation 是每個 process 得到 <code>m/n</code> frames，proportional allocation 則依 process size 的比例分配 frames；這和本講義內容一致。(<a href="https://web.stanford.edu/~ouster/cgi-bin/cs140-winter12/lecture.php?topic=thrashing&amp;utm_source=chatgpt.com" title="Thrashing and Working Sets - Stanford University">伊利諾伊大學芝加哥分校計算機科學系</a>)</p>
+<hr />
+<h3 id="6-priority-allocation優先權配置重要-process-拿比較多">6. Priority Allocation(優先權配置)：重要 process 拿比較多<a class="headerlink" href="#6-priority-allocation優先權配置重要-process-拿比較多" title="Permanent link"></a></h3>
+<p>Priority Allocation(優先權配置) 是：</p>
+<p>高 priority(優先權) 的 process 分到更多 frames。</p>
+<p>它的想法不是「大的人拿多」，而是「重要的人拿多」。</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>process</th>
+<th style="text-align: right;">size</th>
+<th style="text-align: right;">priority</th>
+<th>可能配置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td style="text-align: right;">大</td>
+<td style="text-align: right;">低</td>
+<td>不一定最多</td>
+</tr>
+<tr>
+<td>P2</td>
+<td style="text-align: right;">中</td>
+<td style="text-align: right;">高</td>
+<td>可能分更多</td>
+</tr>
+<tr>
+<td>P3</td>
+<td style="text-align: right;">小</td>
+<td style="text-align: right;">最高</td>
+<td>可能被保障足夠 frames</td>
+</tr>
+</tbody>
+</table>
+<p>這常用在系統希望某些工作更穩定、更快完成的情境，例如互動式 process 或高優先權服務。</p>
+<hr />
+<h3 id="7-這節和-96-thrashing-的關係">7. 這節和 9.6 Thrashing 的關係<a class="headerlink" href="#7-這節和-96-thrashing-的關係" title="Permanent link"></a></h3>
+<p>9.5 的 frame allocation 會直接影響 9.6 的 Thrashing(輾轉現象)。</p>
+<p>核心因果鏈是：</p>
+<pre class="diagram"><code>flowchart TD
+    A["OS 分配給 process 的 frames 太少"] --&gt; B["process 常常找不到需要的 page"]
+    B --&gt; C["page fault ratio(分頁錯誤率) 上升"]
+    C --&gt; D["頻繁 page replacement(分頁替換)"]
+    D --&gt; E["大量 swap in / swap out"]
+    E --&gt; F["CPU 等 I/O，實際工作變少"]
+    F --&gt; G["可能形成 Thrashing(輾轉現象)"]</code></pre>
+<p>所以 9.5 不是單純背名詞，而是在鋪 9.6：</p>
+<p>如果每個 process 都拿太少 frames，大家都一直 page fault，系統就會忙著搬 pages，而不是執行真正的程式。</p>
+<hr />
+<h3 id="8-最短記法">8. 最短記法<a class="headerlink" href="#8-最短記法" title="Permanent link"></a></h3>
+<p>9.5 可以這樣背：</p>
+<table>
+<thead>
+<tr>
+<th>名詞</th>
+<th>最短記法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allocation of Frames</td>
+<td>OS 決定每個 process 拿幾個 frames</td>
+</tr>
+<tr>
+<td>Minimum frames</td>
+<td>至少要讓一條 instruction 能完成</td>
+</tr>
+<tr>
+<td>Maximum frames</td>
+<td>受 physical RAM 限制</td>
+</tr>
+<tr>
+<td>Equal allocation</td>
+<td>平均分，<code>m/n</code></td>
+</tr>
+<tr>
+<td>Proportional allocation</td>
+<td>按 size 比例分，<code>ai ≈ (si/S)×m</code></td>
+</tr>
+<tr>
+<td>Priority allocation</td>
+<td>按 priority 分，高優先權拿更多</td>
+</tr>
+</tbody>
+</table>
+<h2 id="thrashing輾轉現象--為什麼-frames-太少會讓整台系統越跑越慢">⭐Thrashing(輾轉現象) — 為什麼 frames 太少會讓整台系統越跑越慢？<a class="headerlink" href="#thrashing輾轉現象--為什麼-frames-太少會讓整台系統越跑越慢" title="Permanent link"></a></h2>
+<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 41 ~ PDF viewer page 46</p></details>
+<h3 id="1-thrashing輾轉現象在解決什麼問題">1. Thrashing(輾轉現象)在解決什麼問題？<a class="headerlink" href="#1-thrashing輾轉現象在解決什麼問題" title="Permanent link"></a></h3>
+<p><code>Thrashing(輾轉現象)</code> 要解釋的是：</p>
+<p>為什麼明明系統有很多 process 在跑，但 CPU 反而常常 idle(閒置)，整體效能變很差？</p>
+<p>直覺例子：<br />
+想像你寫作業時，桌上只能放 1 張紙，但你每 10 秒就需要換另一張講義。你大部分時間不是在寫作業，而是在「收紙、找紙、拿紙、放紙」。這就像 OS 一直做 swap in/out，而不是讓 CPU 執行真正的程式。</p>
+<p>講義的說法是：如果 process 被分配到的 frame 不足，就會經常 page fault，接著必須做 page replacement。若採 global replacement policy，還可能把其他 process 的 page 換出去，造成其他 process 也 page fault，最後所有 process 都忙著處理 page fault 與 swap in/out。</p>
+<hr />
+<h3 id="2-thrashing-的核心因果鏈">2. Thrashing 的核心因果鏈<a class="headerlink" href="#2-thrashing-的核心因果鏈" title="Permanent link"></a></h3>
+<pre class="diagram"><code>flowchart TD
+    A["process 分配到的 frames 太少"] --&gt; B["working set(工作集合)&lt;br&gt;放不進 RAM"]
+    B --&gt; C["page fault rate(分頁錯誤率)&lt;br&gt;快速上升"]
+    C --&gt; D["OS 頻繁執行 page replacement(分頁替換)"]
+    D --&gt; E["大量 swap in / swap out"]
+    E --&gt; F["CPU 等待 I/O&lt;br&gt;真正執行程式的時間變少"]
+    F --&gt; G["CPU utilization(CPU 使用率)下降"]
+    G --&gt; H["OS 以為 process 太少&lt;br&gt;可能增加 multiprogramming degree"]
+    H --&gt; I["更多 process 搶同一批 frames"]
+    I --&gt; A</code></pre>
+<p>最重要的是這條惡性循環：</p>
+<p>frames 太少 → page fault 變多 → swap 變多 → CPU 變閒 → OS 可能引入更多 process → frames 更不夠 → page fault 更多。</p>
+<p>所以 thrashing 不是單一 process 慢而已，而是整個系統被 page fault 拖垮。</p>
+<hr />
+<h3 id="3-解法一降低-multiprogramming-degree多工程度">3. 解法一：降低 Multiprogramming Degree(多工程度)<a class="headerlink" href="#3-解法一降低-multiprogramming-degree多工程度" title="Permanent link"></a></h3>
+<p><code>Multiprogramming degree(多工程度)</code> 就是同時放進 memory 裡競爭 CPU 與 frames 的 process 數量。</p>
+<p>如果太多 process 同時在 memory 裡，每個 process 分到的 frames 就太少。這時候一個直接解法是：</p>
+<p>減少同時活躍的 process 數量，讓剩下的 process 每個人拿到比較多 frames。</p>
+<p>生活化講法：<br />
+桌子太小時，不是叫 10 個人一起擠著寫作業，而是先讓 3 個人寫完，再換下一批。這樣每個人桌面空間夠，反而整體更快。</p>
+<hr />
+<h3 id="4-解法二用-page-fault-ratio分頁錯誤率控制-frame-分配">4. 解法二：用 Page Fault Ratio(分頁錯誤率)控制 frame 分配<a class="headerlink" href="#4-解法二用-page-fault-ratio分頁錯誤率控制-frame-分配" title="Permanent link"></a></h3>
+<p>講義提到可以設定 page fault ratio 的上限與下限。核心規則如下：</p>
+<table>
+<thead>
+<tr>
+<th>狀況</th>
+<th>OS 判斷</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>page fault ratio 太高</td>
+<td>process 的 frames 不夠</td>
+<td>多分配 frames 給它</td>
+</tr>
+<tr>
+<td>page fault ratio 太低</td>
+<td>process 的 frames 可能太多</td>
+<td>拿走多餘 frames 給其他 process</td>
+</tr>
+<tr>
+<td>page fault ratio 在合理範圍</td>
+<td>frame 分配大致 OK</td>
+<td>維持目前配置</td>
+</tr>
+</tbody>
+</table>
+<p>這個方法的直覺是：<br />
+不要硬背每個 process 該拿幾個 frames，而是觀察「它會不會一直 page fault」。page fault 太多就表示它桌面太小，要加桌面空間；page fault 太少可能代表桌面空間太奢侈，可以挪一點給別人。</p>
+<hr />
+<h3 id="5-解法三working-set-model工作集合模型">5. 解法三：Working Set Model(工作集合模型)<a class="headerlink" href="#5-解法三working-set-model工作集合模型" title="Permanent link"></a></h3>
+<p><code>Working set(工作集合)</code> 是一個 process 在最近一段時間內實際用到的 pages 集合。講義說 working set model 會預估各 process 在不同執行時期所需的 frame 數目，並提供足夠 frames 來防止 thrashing。這個想法建立在 locality(區域性)上：process 通常會重複使用最近用過的附近資料。</p>
+<p>講義有兩種 locality：</p>
+<table>
+<thead>
+<tr>
+<th>類型</th>
+<th>中文意思</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temporal locality(時間區域性)</td>
+<td>現在用過的東西，短時間內可能再用</td>
+<td>loop、subroutine、counter、stack</td>
+</tr>
+<tr>
+<td>Spatial locality(空間區域性)</td>
+<td>現在用的位置附近，短時間內可能也會用</td>
+<td>array、sequential code、global data</td>
+</tr>
+</tbody>
+</table>
+<p>所以 working set model 的精神是：</p>
+<p>不要問「process 總共有多少 pages」，而是問「它最近真正活躍使用的 pages 有哪些」。</p>
+<p>如果 OS 能讓 process 的 working set 大部分留在 RAM，就能大幅減少 page fault。</p>
+<hr />
+<h3 id="6-working-set-window工作集合視窗">6. Working Set Window(工作集合視窗)<a class="headerlink" href="#6-working-set-window工作集合視窗" title="Permanent link"></a></h3>
+<p>講義設定一個 <code>working set window size Δ</code>，意思是只看最近 Δ 次記憶體存取，或最近 Δ 個時間單位內被 reference(參考)過的 pages。</p>
+<p>例如 reference string：</p>
+<p><code>1, 2, 3, 4, 1, 2, 5</code></p>
+<p>若 <code>Δ = 4</code>，在第 7 次 reference 到 page 5 時，我們看最近 4 次 reference：</p>
+<p><code>4, 1, 2, 5</code></p>
+<p>所以 working set 是：</p>
+<p><code>{1, 2, 4, 5}</code></p>
+<p>注意：working set 是集合，所以重複出現只算一次。</p>
+<hr />
+<h3 id="7-page-fault-frequency-pff分頁錯誤頻率">7. Page-Fault Frequency, PFF(分頁錯誤頻率)<a class="headerlink" href="#7-page-fault-frequency-pff分頁錯誤頻率" title="Permanent link"></a></h3>
+<p><code>PFF(Page-Fault Frequency，分頁錯誤頻率)</code> 是比 working set 更直接的控制法。它不一定先估 working set，而是直接看 page fault rate 是否太高或太低。</p>
+<p>核心規則：</p>
+<table>
+<thead>
+<tr>
+<th>PFF 狀況</th>
+<th>意義</th>
+<th>OS 動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PFF 太高</td>
+<td>process 缺 frames</td>
+<td>給更多 frames</td>
+</tr>
+<tr>
+<td>PFF 太低</td>
+<td>process frames 太多</td>
+<td>回收一些 frames</td>
+</tr>
+<tr>
+<td>PFF 合理</td>
+<td>分配穩定</td>
+<td>不動或小調整</td>
+</tr>
+</tbody>
+</table>
+<p>考試上你可以把 <code>PFF</code> 記成「用 page fault rate 當溫度計」。<br />
+太高代表發燒，frames 不夠；太低代表資源可能過剩。</p>
+<hr />
+<h3 id="8-最短記法_1">8. 最短記法<a class="headerlink" href="#8-最短記法_1" title="Permanent link"></a></h3>
+<p>Thrashing 的最短記法：</p>
+<p>frames 太少 → page fault 太多 → swap 太多 → CPU idle → OS 可能加更多 process → 更嚴重。</p>
+<p>解法最短記法：</p>
+<p>降低 multiprogramming degree，或用 page fault ratio / PFF / working set model 讓每個 process 拿到足夠 frames。</p>
+<h3 id="global-replacement-policy-是啥">global replacement policy 是啥<a class="headerlink" href="#global-replacement-policy-是啥" title="Permanent link"></a></h3>
+<h4 id="1-直接答案_1">1. 直接答案<a class="headerlink" href="#1-直接答案_1" title="Permanent link"></a></h4>
+<p><code>Global replacement policy(全域替換策略)</code> 的意思是：</p>
+<p>當某個 process 發生 <code>page fault(分頁錯誤)</code>，而且沒有 <code>free frame(空頁框)</code> 時，OS 選 <code>victim page(犧牲頁)</code> 的範圍不是只限於這個 process 自己的 pages，而是可以從「所有 process 的 pages」裡面挑一個換出去。講義寫到：global allocation 會在所有 processes 的所有 pages 中選 page 來 replace，所以 page fault 發生時，任何 process 的 page 都可能被替換。</p>
+<p>chapter 9_20240527</p>
+<hr />
+<h4 id="2-跟-local-replacement-policy區域替換策略的差別">2. 跟 Local Replacement Policy(區域替換策略)的差別<a class="headerlink" href="#2-跟-local-replacement-policy區域替換策略的差別" title="Permanent link"></a></h4>
+<p>假設目前有：</p>
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>frames 裡的 pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>A, B, C</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>X, Y, Z</td>
+</tr>
+</tbody>
+</table>
+<p>現在 P1 要用 page D，但 D 不在 RAM，發生 <code>page fault</code>。</p>
+<p><code>Local replacement policy(區域替換策略)</code>：<br />
+P1 只能從自己的 A, B, C 裡面選一個踢掉。</p>
+<p><code>Global replacement policy(全域替換策略)</code>：<br />
+P1 可以從 A, B, C, X, Y, Z 裡面選一個踢掉，所以可能踢掉 P2 的 page，例如 X。</p>
+<h3 id="我看不懂-working-set-model工作集合模型-是啥">我看不懂 Working Set Model(工作集合模型) 是啥<a class="headerlink" href="#我看不懂-working-set-model工作集合模型-是啥" title="Permanent link"></a></h3>
+<p>第 4 次對話</p>
+<h4 id="1-一句話版本">1. 一句話版本<a class="headerlink" href="#1-一句話版本" title="Permanent link"></a></h4>
+<p><code>Working Set Model(工作集合模型)</code> 是 OS 用來估計：</p>
+<p>「某個 process 最近正在用哪幾個 pages，所以至少應該給它幾個 frames，才不會一直 page fault。」</p>
+<p>講義的定義是：在最近 <code>Δ</code> 個 time units / memory references 內，被 process 參考過的 pages 集合，叫 <code>working set(工作集合)</code>；這個集合的 page 數量叫 <code>WSS(working set size，工作集合大小)</code>。講義也說它用來預估各 process 在不同執行時期需要多少 frames，避免 <code>thrashing(輾轉現象)</code>。</p>
+<hr />
+<h4 id="2-生活化理解">2. 生活化理解<a class="headerlink" href="#2-生活化理解" title="Permanent link"></a></h4>
+<p>想像你在讀書桌上寫作業。</p>
+<p>你書包裡可能有 20 本書，但你現在真正會用的可能只有：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>記憶體類比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>書包裡所有書</td>
+<td>process 的所有 pages</td>
+</tr>
+<tr>
+<td>桌面大小</td>
+<td>physical frames</td>
+</tr>
+<tr>
+<td>最近正在用的幾本書</td>
+<td>working set</td>
+</tr>
+<tr>
+<td>桌面放不下就一直翻書包</td>
+<td>page fault / thrashing</td>
+</tr>
+</tbody>
+</table>
+<p><code>Working Set Model</code> 的想法就是：</p>
+<p>不要把 process 所有 pages 都放進 RAM，因為太浪費；<br />
+但也不能給太少 frames，否則它會一直 page fault。<br />
+所以 OS 觀察「最近一段時間真的用過哪些 pages」，把這些 pages 當成目前應該保留在 RAM 的核心集合。</p>
+<hr />
+<h4 id="3-δ-到底是什麼">3. Δ 到底是什麼？<a class="headerlink" href="#3-δ-到底是什麼" title="Permanent link"></a></h4>
+<p><code>Δ(working set window，工作集合視窗)</code> 就是「往前看多久」。</p>
+<p>例如 page reference string 是：</p>
+<p><code>1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5</code></p>
+<p>假設 <code>Δ = 4</code>，意思是每個時間點都只看「最近 4 次 page reference」。</p>
+<table>
+<thead>
+<tr>
+<th>時間點</th>
+<th>最近 4 次 reference</th>
+<th>Working set</th>
+<th>WSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t4</td>
+<td>1, 2, 3, 4</td>
+<td>{1,2,3,4}</td>
+<td>4</td>
+</tr>
+<tr>
+<td>t5</td>
+<td>2, 3, 4, 1</td>
+<td>{1,2,3,4}</td>
+<td>4</td>
+</tr>
+<tr>
+<td>t7</td>
+<td>4, 1, 2, 5</td>
+<td>{1,2,4,5}</td>
+<td>4</td>
+</tr>
+<tr>
+<td>t12</td>
+<td>2, 3, 4, 5</td>
+<td>{2,3,4,5}</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>注意：working set 是「集合」，所以重複出現不重複算。<br />
+例如最近 4 次是 <code>1, 2, 1, 2</code>，working set 是 <code>{1,2}</code>，不是 4 個 pages。</p>
+<p>講義範例也用 <code>Δ = 4</code> 來看 <code>1,2,3,4,1,2,5,...</code> 這串 reference，並在 t7 得到 <code>{1,2,4,5}</code>、t12 得到 <code>{2,3,4,5}</code>。</p>
+<hr />
+<h4 id="4-它到底拿來幹嘛">4. 它到底拿來幹嘛？<a class="headerlink" href="#4-它到底拿來幹嘛" title="Permanent link"></a></h4>
+<p>它主要拿來解決這個問題：</p>
+<p>「每個 process 到底要給幾個 frames 才夠？」</p>
+<p>如果某 process 的 <code>WSS = 5</code>，代表它最近活躍使用 5 個不同 pages。<br />
+那 OS 最好至少給它 5 個 frames。<br />
+如果只給 2 個 frames，它就會一直把剛踢掉的 page 又叫回來，造成大量 page fault。</p>
+<p>更正式一點：</p>
+<p><code>WSS_i</code> = process i 目前 working set 裡有幾個 pages。<br />
+<code>D = Σ WSS_i</code> = 所有 process 目前總共需要的 frames。</p>
+<p>如果 <code>D &lt;= total frames</code>：<br />
+系統大致撐得住，可以讓這些 processes 繼續跑。</p>
+<p>如果 <code>D &gt; total frames</code>：<br />
+代表目前 RAM 放不下所有 process 的 working set，thrashing 風險很高。這時 OS 應該降低 <code>multiprogramming degree(多道程式程度)</code>，例如暫停或 swap out 某些 process。Stanford OS 課程也用同樣觀念描述：若所有 runnable threads/processes 的 working sets 總和超過 memory size，就應該暫時停止執行一部分，避免 thrashing。(<a href="https://web.stanford.edu/~ouster/cgi-bin/cs140-winter12/lecture.php?topic=thrashing&amp;utm_source=chatgpt.com" title="Thrashing and Working Sets - Stanford University">Stanford University</a>)</p>
+<hr />
+<h4 id="5-跟-page-replacement分頁替換的關係">5. 跟 Page Replacement(分頁替換)的關係<a class="headerlink" href="#5-跟-page-replacement分頁替換的關係" title="Permanent link"></a></h4>
+<p>Working Set Model 不是單純在問「下一個 victim page 是誰」。</p>
+<p>它比較像是在問：</p>
+<p>「哪些 pages 是這個 process 最近真正需要的？哪些 pages 可以被犧牲？」</p>
+<p>所以它的替換直覺是：</p>
+<p>在 working set 裡面的 pages：最近正在用，盡量不要踢。<br />
+不在 working set 裡面的 pages：最近沒用到，比較適合當 victim page。</p>
+<p>講義也寫到：當需要 replacement 時，OS 會找不在 working set 裡的 pages，因為 working set 外的 pages 比較不可能很快再被需要。</p>
+<hr />
+<h4 id="6-最容易混淆的地方">6. 最容易混淆的地方<a class="headerlink" href="#6-最容易混淆的地方" title="Permanent link"></a></h4>
+<p><code>working set</code> 不是 process 的所有 pages。<br />
+它只代表「最近這段時間活躍用到的 pages」。</p>
+<p><code>working set</code> 也不完全等於 RAM 裡目前真的有的 pages。<br />
+它是 OS 希望保留在 RAM 裡的目標集合；如果 RAM 不夠，working set 裡的 page 也可能不在 RAM，然後就會 page fault。</p>
+<p><code>WSS</code> 不是固定值。<br />
+process 跑到不同階段，working set 會變。例如一開始跑初始化 code，可能用 pages <code>{1,2,3}</code>；後來進入大型迴圈，可能變成 <code>{7,8,9,10}</code>。</p>
+<p>社群討論裡常見錯法是把每個時間點的 working set size 全部加總，然後拿去判斷 thrashing；這樣通常不是 working set model 的核心用法。我們通常是在某個時間點看每個 process 當下的 WSS，再把各 process 的 WSS 加總。(<a href="https://stackoverflow.com/questions/39884407/working-set-size-if-thrashing-occurs?utm_source=chatgpt.com" title="Working Set Size- if thrashing occurs - Stack Overflow">Stack Overflow</a>)</p>
+<hr />
+<h4 id="7-最短記法_1">7. 最短記法<a class="headerlink" href="#7-最短記法_1" title="Permanent link"></a></h4>
+<p><code>Working Set Model</code>：</p>
+<p>「看 process 最近 Δ 時間內用過哪些 pages，這些 pages 就是它現在真正需要的 working set；WSS 就是它現在大概要多少 frames。若所有 process 的 WSS 總和超過 RAM frames，就容易 thrashing。」</p>
+<p>考試版：</p>
+<p>Working set model estimates the set of pages actively used by a process during the most recent Δ time units. The size of this set, WSS, is used to decide how many frames the process should receive. If the total demand of all working sets exceeds available frames, the system may suffer thrashing and should reduce the degree of multiprogramming.</p>
+<h3 id="pfr-和-pff-有差嗎">PFR 和 PFF 有差嗎<a class="headerlink" href="#pfr-和-pff-有差嗎" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>中文</th>
+<th>重點</th>
+<th>你要怎麼記</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PFR</code></td>
+<td>Page Fault Rate / Ratio(分頁錯誤率／比率)</td>
+<td>數值本身，例如 <code>p = page faults / memory references</code></td>
+<td>拿來算 EAT</td>
+</tr>
+<tr>
+<td><code>PFF</code></td>
+<td>Page-Fault Frequency(分頁錯誤頻率)</td>
+<td>一種控制方法，看 fault 太高或太低來調整 frames</td>
+<td>拿來防止 thrashing</td>
+</tr>
+</tbody>
+</table>
+<p>總而言之 PFR 就像是速度、時間一樣，只是一個數值， PFF 是一個控制方法，看 fault 太高或太低來調整 frames。</p>
+<h3 id="thrashing-到底指的是啥是一個現象嗎">thrashing 到底指的是啥？是一個現象嗎？<a class="headerlink" href="#thrashing-到底指的是啥是一個現象嗎" title="Permanent link"></a></h3>
+<p>對，<code>thrashing(輾轉現象)</code> 是一種「系統效能崩壞的現象」，不是一個演算法。</p>
+<p>它指的是：系統花太多時間在處理 <code>page fault(分頁錯誤)</code>、<code>page replacement(分頁替換)</code>、<code>swap in/out(換入／換出)</code>，反而幾乎沒有時間真正執行 process 的程式碼。</p>
+<p>講義的說法是：如果 process 分配到的 <code>frame(頁框)</code> 不足，就會經常發生 page fault；如果採用 <code>global replacement policy(全域替換策略)</code>，不同 process 之間還會互相搶 frame，最後所有 process 都忙於處理 page fault 與 swap in/out，造成 CPU idle。</p>
+<h3 id="為何他叫做-thrashing">為何他叫做 thrashing<a class="headerlink" href="#為何他叫做-thrashing" title="Permanent link"></a></h3>
+<p>因為 <code>thrash</code> 這個字本來就有「劇烈亂動、反覆拍打、亂甩」的感覺。</p>
+<p>所以 <code>thrashing(輾轉現象)</code> 這個名稱是在形容：系統不是穩定地往前執行，而是在 RAM 和 disk 之間一直把 pages 換進換出，像在原地劇烈亂甩、反覆折騰，卻沒有真正完成多少工作。</p>
+<p>講義也正是這個意思：當 process 分到的 <code>frame(頁框)</code> 不足，就會頻繁 <code>page fault(分頁錯誤)</code>；若搭配 <code>global replacement policy(全域替換策略)</code>，process 之間還會互相搶 frame，最後大家都忙於 <code>swap in/out(換入／換出)</code>，造成 CPU idle。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button
+  type="button"
+  class="peicd-scroll-top md-icon"
+  data-peicd-scroll-top
+  aria-label="Back to top"
+  title="回到頂部"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+</button>
+        
+      </main>
+      
+  
+        
+
+<footer class="md-footer">
+  
+    <nav
+      class="md-footer__inner md-grid"
+      aria-label="footer.title"
+    >
+      
+        <a
+          href="ch%208.html"
+          class="md-footer__link md-footer__link--prev"
+          rel="prev"
+        >
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              Ch 8
+            </div>
+          </div>
+        </a>
+      
+      
+        <a
+          href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html"
+          class="md-footer__link md-footer__link--next"
+          rel="next"
+        >
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              期末考重點 ch6
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+        with emoji by
+        <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">
+          Twemoji
+        </a>
+      </div>
+      
+<div class="md-social">
+  
+</div>
+    </div>
+  </div>
+</footer>
+      
+  <nav class="peicd-section-jump" data-peicd-section-jump aria-label="章節快速跳轉" hidden>
+  <button type="button" data-peicd-section-direction="up" aria-label="上一個 H2" title="上一個二級標題" disabled>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  </button>
+  <button type="button" data-peicd-section-direction="down" aria-label="下一個 H2" title="下一個二級標題" disabled>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></svg>
+  </button>
+</nav>
+<button
+  type="button"
+  class="peicd-scroll-bottom md-icon is-hidden"
+  data-peicd-scroll-bottom
+  aria-label="Back to bottom"
+  hidden
+>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></svg>
+  <span class="peicd-scroll-bottom__label">Back to bottom</span>
+</button>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.prune", "navigation.indexes", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tabs", "navigation.top", "announce.dismiss", "content.tabs.link", "search.share", "content.lazy", "content.code.copy", "content.code.annotations", "content.action.edit", "content.action.view", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+  <script src="../../../assets/pymdownx-extras/search-lazy-guard.js?v=20261118-logic-1"></script>
+  <script id="__peicd_eager_routes" type="application/json">[]</script>
+  <script>/* Must run before Material reads __config. Content stays in the initial HTML. */
+(function () {
+  "use strict";
+  const config = document.getElementById("__config");
+  let eagerBoot = false, lazyActive = false;
+  const eagerRoutes = new Set();
+  try {
+    JSON.parse(document.getElementById("__peicd_eager_routes")?.textContent || "[]")
+      .forEach(url => eagerRoutes.add(new URL(url, document.baseURI).pathname));
+  } catch (_) { /* A missing optional manifest must not block the page. */ }
+  // Material 9.7.1 warns that lazy annotations cannot resolve initial anchors.
+  // Keep those pages, and direct code/annotation deep links, on its eager path.
+  const anchoredCode = /^#(?:__code|__codelineno|annotation)/.test(location.hash);
+  if (config) {
+    try {
+      const data = JSON.parse(config.textContent), features = data.features || [];
+      lazyActive = features.includes("content.lazy");
+      const nativeSelection = features.includes("content.code.select") || features.includes("content.code.annotate");
+      if (anchoredCode || nativeSelection || document.querySelector(".highlight.annotate, .codehilite.annotate, .highlight.select, .codehilite.select, .md-annotation")) {
+        eagerBoot = features.includes("content.lazy");
+        data.features = features.filter(name => name !== "content.lazy");
+        config.textContent = JSON.stringify(data);
+      }
+    } catch (_) { /* Material retains responsibility for configuration errors. */ }
+  }
+
+  let navigation = null, alignmentFrame = 0, lastRoot = null, lastPath = null, restoredURL = null;
+  const hitKey = "peicd-pending-hit";
+  try {
+    const pending = JSON.parse(sessionStorage.getItem(hitKey));
+    if (pending?.href === location.href) window.__PEICD_SEARCH_TARGET__ = pending;
+    sessionStorage.removeItem(hitKey);
+  } catch (_) { /* Storage may be disabled. */ }
+  const pathKey = () => location.pathname + location.search;
+  function cancelNavigation() {
+    navigation?.observer?.disconnect();
+    navigation = null; restoredURL = null;
+    if (alignmentFrame) cancelAnimationFrame(alignmentFrame);
+    alignmentFrame = 0;
+  }
+  function alignNavigation() {
+    if (alignmentFrame) cancelAnimationFrame(alignmentFrame);
+    alignmentFrame = 0;
+    const current = navigation;
+    if (!current?.root?.isConnected || !current.target?.isConnected) return;
+    const offset = (document.querySelector(".md-header")?.offsetHeight || 56) + 12;
+    const delta = (current.target.getClientRects()[0]?.top ?? current.target.getBoundingClientRect().top) - offset;
+    // No polling, animation or scroll lock: only react to real layout changes.
+    if (Math.abs(delta) > 1.5) window.scrollTo({ top: Math.max(0, scrollY + delta), behavior: "instant" });
+  }
+  function requestAlignment() {
+    if (navigation?.root?.isConnected && !alignmentFrame) alignmentFrame = requestAnimationFrame(alignNavigation);
+  }
+  function bindNavigation(root) {
+    if (!navigation || navigation.path !== pathKey()) return false;
+    if (navigation.replaceRoot && root === navigation.sourceRoot) return false;
+    const target = navigation.hash ? revealHash(navigation.hash) : root;
+    if (!target || !root?.contains(target)) { cancelNavigation(); return false; }
+    navigation.observer?.disconnect();
+    const landing = window.__PEICD_SEARCH_TARGET__;
+    if (landing?.path === location.pathname && landing.hash === navigation.hash) {
+      navigation.hit = highlightLanding(root, target, landing);
+      window.__PEICD_SEARCH_TARGET__ = null;
+      try { sessionStorage.removeItem(hitKey); } catch (_) {}
+    }
+    navigation.root = root; navigation.target = navigation.hit?.isConnected ? navigation.hit : target;
+    navigation.sourceRoot = null; navigation.replaceRoot = false; // Release the detached previous article.
+    if ("ResizeObserver" in window) {
+      // ResizeObserver is already batched before paint. Correct here rather than
+      // one frame later; scrolling does not resize the observed article.
+      navigation.observer = new ResizeObserver(alignNavigation);
+      navigation.observer.observe(root);
+    }
+    requestAlignment();
+    return true;
+  }
+  function beginNavigation(url) {
+    cancelNavigation();
+    if (!url.hash && window.__PEICD_SEARCH_TARGET__?.href !== url.href) return false;
+    const root = document.querySelector(".md-content__inner");
+    navigation = { path: url.pathname + url.search, hash: url.hash, sourceRoot: root,
+      replaceRoot: url.pathname !== location.pathname, root: null, target: null };
+    if (!navigation.replaceRoot) return bindNavigation(root);
+    return true;
+  }
+  window.__PEICD_PAGE_UX__ = {
+    navigateToHash(hash) {
+      if (restoredURL === location.href) return false;
+      const url = new URL(location.href); url.hash = hash;
+      const bound = navigation?.path === pathKey() && navigation.hash === url.hash
+        ? bindNavigation(document.querySelector(".md-content__inner")) : beginNavigation(url);
+      return bound;
+    },
+    isAnchoring: () => Boolean(navigation || restoredURL === location.href),
+    isRestoring: () => restoredURL === location.href
+  };
+  function userScrollIntent(event) {
+    if (event.target?.closest?.(".md-sidebar,.md-search,[role='dialog']")) return;
+    cancelNavigation();
+  }
+  function openSearch() {
+    const toggle = document.getElementById("__search");
+    const input = document.querySelector('[data-md-component="search-query"]');
+    if (!toggle || !input) return;
+    if (!toggle.checked) toggle.click();
+    input.focus({ preventScroll: true });
+  }
+  // Skip the visually hidden header on the homepage without breaking explicit
+  // focus from shortcuts, shared queries or a search-history restoration.
+  const savedTabs = new Map();
+  function searchTabs() {
+    if (document.querySelector("[data-library-search]") && !document.getElementById("__search")?.checked) {
+      for (const node of document.querySelectorAll(".md-search :is(input,a[href],button,select,[tabindex],.md-search__scrollwrap)")) {
+        if (!savedTabs.has(node)) savedTabs.set(node, node.getAttribute("tabindex"));
+        node.tabIndex = -1;
+      }
+    } else {
+      for (const [node,value] of savedTabs) {
+        if (value === null) node.removeAttribute("tabindex");
+        else node.setAttribute("tabindex", value);
+      }
+      savedTabs.clear();
+    }
+  }
+  document.addEventListener("change", event => { if (event.target.id === "__search") searchTabs(); });
+  document.addEventListener("click", event => {
+    if (event.target.closest?.("[data-library-search]")) openSearch();
+    const focus = event.target.closest?.(".reading-focus");
+    if (focus) {
+      const active = document.documentElement.classList.toggle("reading-focused");
+      focus.setAttribute("aria-pressed", String(active));
+    }
+  });
+  window.addEventListener("wheel", userScrollIntent, { capture: true, passive: true });
+  window.addEventListener("touchmove", userScrollIntent, { capture: true, passive: true });
+  window.addEventListener("pointerdown", userScrollIntent, { capture: true, passive: true });
+  window.addEventListener("keydown", event => {
+    if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) return;
+    if (event.target?.closest?.("input,textarea,select,[contenteditable='true']")) return;
+    userScrollIntent(event);
+  }, true);
+  window.addEventListener("popstate", () => {
+    cancelNavigation();
+    if (typeof history.state?.y === "number") {
+      restoredURL = location.href;
+      // Math-local history can be ahead of Material's deduplicated location$.
+      if (lastRoot?.isConnected && lastPath === pathKey()) window.scrollTo({ top: history.state.y, behavior: "instant" });
+    }
+  }, true);
+  for (const name of ["resize", "peicd:math-rendered", "peicd:mermaid-updated"]) window.addEventListener(name, requestAlignment);
+  document.addEventListener("load", event => { if (event.target?.tagName === "IMG") requestAlignment(); }, true);
+  document.fonts?.addEventListener("loadingdone", requestAlignment);
+
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.target || link.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(link.href, location.href); } catch (_) { return; }
+    if (url.origin !== location.origin) return;
+    if (link.classList.contains("peicd-danger-link")) { cancelNavigation(); return; }
+    if (link.closest('[data-md-component="search-result"]')) {
+      window.dispatchEvent(new CustomEvent("peicd:search-select", { detail: url.href }));
+      // Run before document-capture Math anchors can stop Material's close listener.
+      const hit = link.querySelector("mark");
+      window.__PEICD_SEARCH_TARGET__ = { href: url.href, path: url.pathname, hash: url.hash,
+        needle: hit?.textContent || "", bodyHit: Boolean(hit?.closest(".md-search-result__teaser")) };
+      try { sessionStorage.setItem(hitKey, JSON.stringify(window.__PEICD_SEARCH_TARGET__)); } catch (_) {}
+      const toggle = document.getElementById("__search");
+      if (toggle?.checked) { toggle.checked = false; toggle.dispatchEvent(new Event("change", { bubbles: true })); }
+      if (document.activeElement?.closest?.('[data-md-component="search"]')) document.activeElement.blur();
+    }
+    beginNavigation(url);
+    const codeHash = /^#(?:__code|__codelineno|annotation)/.test(url.hash);
+    if (codeHash && url.pathname === location.pathname && lazyActive && !eagerBoot) {
+      // Numeric code ids are assigned at mount time. Reload conservatively for
+      // a legacy deep link instead of sending it to a different lazy block.
+      event.preventDefault(); event.stopPropagation();
+      history.replaceState(history.state, "", url.href); location.reload(); return;
+    }
+    if (codeHash || eagerRoutes.has(url.pathname) || (eagerBoot && url.pathname !== location.pathname)) {
+      link.target = "_self"; // Material 9.7.1 respects explicit targets; normal pages stay instant.
+    }
+  }, true);
+
+  function revealHash(hash = location.hash) {
+    let target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch (_) { return; }
+    if (target) revealElement(target);
+    return target;
+  }
+  function revealElement(target) {
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === "DETAILS" && !parent.open) parent.open = true;
+      if (parent.classList.contains("tabbed-block")) {
+        const set = parent.closest(".tabbed-set"), blocks = set?.querySelector(".tabbed-content");
+        const index = blocks ? Array.from(blocks.children).indexOf(parent) : -1;
+        const input = index >= 0 ? set.querySelectorAll(":scope > input")[index] : null;
+        if (input && !input.checked) { input.checked = true; input.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+    }
+  }
+  function highlightLanding(root, heading, landing) {
+    // Take the term from the clicked result. OR alternatives and excluded words
+    // that did not produce this snippet must not determine the landing.
+    const normalize = value => value.normalize("NFKC").toLowerCase().replace(/[\u200b\ufeff]/g, "").replace(/\s+/gu, " ");
+    const needle = normalize(landing.needle ?? landing.query ?? "").trim();
+    root.querySelectorAll("mark.peicd-search-hit").forEach(mark => mark.replaceWith(...mark.childNodes));
+    if (!needle) return null;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    walker.currentNode = heading;
+    const level = /^H[1-6]$/.test(heading.tagName) ? Number(heading.tagName[1]) : 0;
+    let block = null, nodes = [];
+    function markBlock() {
+      if (!nodes.length || !normalize(nodes.map(node => node.data).join("")).includes(needle)) return null;
+      // Map normalized characters back to the original UTF-16 offsets. This
+      // preserves emphasis, links, full-width glyphs and split inline phrases.
+      let text = "";
+      const positions = [];
+      for (const node of nodes) {
+        let start = 0;
+        for (const char of node.data) {
+          const value = normalize(char);
+          const end = start + char.length;
+          if (value && !(value === " " && text.endsWith(" "))) {
+            text += value;
+            for (let i = 0; i < value.length; i++) positions.push({ node, start, end });
+          }
+          start = end;
+        }
+      }
+      const at = text.indexOf(needle);
+      if (at < 0) return null;
+      const spans = new Map();
+      for (const pos of positions.slice(at, at + needle.length)) {
+        const span = spans.get(pos.node);
+        if (span) span.end = pos.end; else spans.set(pos.node, { start: pos.start, end: pos.end });
+      }
+      let first;
+      for (const [node, span] of spans) {
+        const math = node.parentElement.closest(".arithmatex, mjx-container");
+        if (math) { first ||= math.closest(".arithmatex") || math; continue; }
+        const range = document.createRange();
+        range.setStart(node, span.start); range.setEnd(node, span.end);
+        const mark = document.createElement("mark"); mark.className = "peicd-search-hit";
+        range.surroundContents(mark); first ||= mark;
+      }
+      if (first) revealElement(first);
+      return first;
+    }
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      const title = parent.closest("h1,h2,h3,h4,h5,h6");
+      if (level && title && title !== heading && Number(title.tagName[1]) <= level) break;
+      if ((landing.bodyHit && title === heading) || parent.closest("script,style,button,.headerlink,.peicd-folder-pathbar,.md-code__nav")) continue;
+      const nextBlock = parent.closest("p,li,td,th,dt,dd,pre,h1,h2,h3,h4,h5,h6,summary") || parent;
+      if (nextBlock !== block) {
+        const hit = markBlock();
+        if (hit) return hit;
+        nodes = []; block = nextBlock;
+      }
+      nodes.push(node);
+    }
+    return markBlock();
+  }
+  function onPage() {
+    searchTabs();
+    const root = document.querySelector(".md-content__inner");
+    document.querySelector(".reading-focus")?.setAttribute("aria-pressed",
+      String(document.documentElement.classList.contains("reading-focused")));
+    if (navigation) bindNavigation(root);
+    else if (root !== lastRoot && (location.hash || window.__PEICD_SEARCH_TARGET__) && restoredURL !== location.href) beginNavigation(new URL(location.href));
+    lastRoot = root; lastPath = pathKey();
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    onPage();
+    window.document$?.subscribe(onPage);
+  }, { once: true });
+  window.addEventListener("hashchange", () => {
+    if (lazyActive && !eagerBoot && /^#(?:__code|__codelineno|annotation)/.test(location.hash)) {
+      location.reload(); return;
+    }
+    if (restoredURL === location.href) return;
+    window.__PEICD_PAGE_UX__.navigateToHash(location.hash);
+  });
+})();</script>
+  
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261227"></script>
+      
+    
+  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261227"></script>
+
+  </body>
+</html>
