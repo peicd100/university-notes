@@ -6,7 +6,7 @@
   const loaded = new Map();
   const ASSETS = {
     folderPath: "folder-path-bar.js?v=20261115-ux-1",
-    searchUI: "search-ux.js?v=20261227",
+    searchUI: "search-ux.js?v=20261230",
     imageZoom: "image-zoom.js?v=20261115-ux-1",
     legacyImageWidth: "legacy-image-width.js?v=20260614-2",
     markdownEmbed: "markdown-embed.js?v=20260516-1",

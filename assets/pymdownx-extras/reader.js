@@ -227,7 +227,20 @@
   function overflow(nodes) {
     nodes.map(measureOverflow).filter(Boolean).forEach(showOverflow);
   }
-  const tables = new ResizeObserver(entries => overflow(entries.map(e=>e.target)));
+  // Adding a scroll hint changes its parent's size. Let the observer finish
+  // delivering this layout before measuring and updating the affected blocks.
+  const resized = new Set();
+  let resizeFrame = 0;
+  const tables = new ResizeObserver(entries => {
+    for (const {target} of entries) resized.add(target);
+    if (resizeFrame) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      const nodes = [...resized].filter(node => node.isConnected);
+      resized.clear();
+      overflow(nodes);
+    });
+  });
   const nearby = new IntersectionObserver(entries => {
     for (const e of entries) {
       if (e.isIntersecting) tables.observe(e.target);
@@ -362,6 +375,7 @@
   }
   async function switcher(query = "") {
     const box = panel("切換筆記");
+    box.classList.add("reader-switcher");
     const input = element("input");
     input.type = "search";
     input.value = typeof query === "string" ? query : "";
@@ -377,7 +391,14 @@
     function filter() {
       const words = norm(input.value.trim()).split(/\s+/);
       const hits = rows.filter(r => words.every(w => norm(r.label).includes(w)));
-      list.replaceChildren(...hits.map(r => link(r.label, r.href)));
+      list.replaceChildren(...hits.map(r => {
+        const entry = link(r.title, r.href);
+        if (r.path.length) {
+          entry.setAttribute("aria-label", r.label);
+          entry.append(element("small", r.path.join(" / ")));
+        }
+        return entry;
+      }));
       if (!hits.length) list.textContent = "沒有符合的筆記";
       list.scrollTop = 0;
     }
@@ -396,6 +417,7 @@
   }
   function tools() {
     const box = panel("閱讀工具");
+    box.classList.add("reader-settings");
     const group = element("div", null, "reader-actions");
     group.append(button("切換筆記　Ctrl K", switcher), button("收藏與紀錄", historyPanel), button("複習筆記", review));
     if (record) {
@@ -455,7 +477,7 @@
   // markup inert. Copy text and links into the panel, never insert another page's HTML.
   async function review(requested = "") {
     const box = panel("複習筆記", true);
-    const controls = element("div", null, "reader-actions");
+    const controls = element("div", null, "reader-actions review-controls");
     const scope = element("select"), kind = element("select");
     scope.setAttribute("aria-label", "複習範圍");
     kind.setAttribute("aria-label", "複習類型");
@@ -463,9 +485,14 @@
     const types = {danger:"重點", formula:"公式", example:"範例", question:"問題", warning:"注意事項", tip:"技巧", note:"補充", stars:"收藏章節"};
     const results = element("div", "載入目錄中…", "reader-results");
     const info = element("small");
+    info.setAttribute("role","status");
     const run = button("開始複習", start);
     run.disabled = true;
-    controls.append(scope, kind, run);
+    const courseLabel = element("label", "複習範圍");
+    const typeLabel = element("label", "複習類型");
+    courseLabel.append(scope);
+    typeLabel.append(kind);
+    controls.append(courseLabel, typeLabel, run);
     box.append(controls, info, results);
     let rows;
     try { rows = (await pages()).filter(r => r.review); }
@@ -757,6 +784,9 @@
     article = root;
     setSources();
     tables.disconnect();
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = 0;
+    resized.clear();
     nearby.disconnect();
     for (const node of all("[data-review=formula]", root)) {
       node.classList.add("reader-wide-math");

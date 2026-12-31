@@ -143,6 +143,14 @@
       for (const link of links) {
         if (link.nextElementSibling?.matches(".search-math-preview")) continue;
         const raw = link.querySelector("p:not(.peicd-search-path)")?.textContent || "";
+        // Keep both destinations and the exact marked text for keyboard jumps.
+        // Only suppress a repeated heading visually when the link has a snippet.
+        const section = link.querySelector("h2");
+        if (section && raw.trim()) {
+          const title = link.closest(".md-search-result__item")?.querySelector("h1");
+          const heading = node => node?.textContent.normalize("NFKC").replace(/\s+/g, " ").trim();
+          section.classList.toggle("search-repeat", heading(section) === heading(title));
+        }
         const snippets = [...raw.matchAll(/\\\[([\s\S]{1,500}?)\\\]/g)].map(m=>m[0]);
         if (!snippets.length) continue;
         const preview = button("預覽公式", () => {
