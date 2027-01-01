@@ -23,7 +23,7 @@
         <link rel="alternate" type="application/rss+xml" title="RSS 訂閱" href="../../../feed_rss_created.xml">
         <link rel="alternate" type="application/rss+xml" title="RSS 訂閱內容已更新" href="../../../feed_rss_updated.xml">
       
-      <link rel="icon" href="../../../assets/generated/optimized-images/92/92bbfb3cbbbc39f4311e673ea5e14fd9bf6630386422ff4d78273ed4b8ad76f6.png">
+      <link rel="icon" href="../../../assets/ink/mark.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
@@ -43,8 +43,37 @@
 
       
     
-<script>!function () { "use strict"; var e; e = function (e) { "true" === localStorage.getItem("data-md-prefers-color-scheme") && document.querySelector("body").setAttribute("data-md-color-scheme", e.matches ? "dracula" : "default") }, new MutationObserver((function (t) { t.forEach((function (t) { if ("childList" === t.type && t.addedNodes.length) for (var a = 0; a < t.addedNodes.length; a++) { var r = t.addedNodes[a]; if (1 === r.nodeType && "body" === r.tagName.toLowerCase()) { d = r, o = void 0, c = void 0, l = void 0, o = "not all" !== window.matchMedia("(prefers-color-scheme)").media, c = localStorage.getItem("data-md-color-scheme"), l = localStorage.getItem("data-md-prefers-color-scheme"), c || (c = "dracula"), l || (l = "false"), "true" === l && o ? c = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dracula" : "default" : l = "false", d.setAttribute("data-md-prefers-color-scheme", l), d.setAttribute("data-md-color-scheme", c), o && window.matchMedia("(prefers-color-scheme: dark)").addListener(e); break } } var d, o, c, l })) })).observe(document.querySelector("html"), { childList: !0 }), window.toggleScheme = function () { var e = document.querySelector("body"), t = "not all" !== window.matchMedia("(prefers-color-scheme)").media, a = e.getAttribute("data-md-color-scheme"), r = e.getAttribute("data-md-prefers-color-scheme"); t && "default" === a && "true" !== r ? (r = "true", a = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dracula" : "default") : t && "true" === r ? (r = "false", a = "dracula") : "dracula" === a ? (r = "false", a = "default") : (r = "false", a = "dracula"), localStorage.setItem("data-md-prefers-color-scheme", r), e.setAttribute("data-md-prefers-color-scheme", r), e.setAttribute("data-md-color-scheme", a) } }();
-//# sourceMappingURL=material-extra-theme-2ek1P7jT.js.map</script>
+<script>// Inlined in <head>. Apply the saved scheme before the first paint.
+(() => {
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  const key = "data-md-color-scheme";
+  const follow = "data-md-prefers-color-scheme";
+  let choice;
+  try {
+    if (localStorage.getItem(follow) !== "true") choice = localStorage.getItem(key);
+  } catch { /* Follow system colours if storage is unavailable. */ }
+  function apply() {
+    const dark = choice ? choice !== "default" : media.matches;
+    document.body.setAttribute(key, dark ? "dracula" : "default");
+    document.body.setAttribute(follow, String(!choice));
+  }
+  const observer = new MutationObserver(() => {
+    if (!document.body) return;
+    observer.disconnect();
+    apply();
+  });
+  observer.observe(document.documentElement, {childList: true});
+  media.addEventListener("change", () => { if (!choice) apply(); });
+  document.addEventListener("click", e => {
+    if (!e.target.closest?.(".scheme-toggle")) return;
+    choice = document.body.getAttribute(key) === "default" ? "dracula" : "default";
+    apply();
+    try {
+      localStorage.setItem(key, choice);
+      localStorage.setItem(follow, "false");
+    } catch { /* Keep the choice for this document. */ }
+  });
+})();</script>
 <script defer src="../../../assets/pymdownx-extras/material-extra-3rdparty-BUCF4rjN.js"></script>
 
 
@@ -55,7 +84,9 @@
     
       <link rel="stylesheet" href="../../../assets/fonts/noto-sans-tc/noto.css?v=20261231">
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.6c62cf4d96ba937d3ae9.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c305ed4e9fb546fd2e4e.css">
+    
+      <link rel="stylesheet" href="../../../assets/ink/ink.css?v=20270101-2">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -63,6 +94,32 @@
 
     
     
+  
+  <script>
+    // Reserve the pinned column before first paint, including deep links.
+    try {
+      const root = document.documentElement;
+      const pref = "notes:" + __md_scope.pathname + ":";
+      const left = localStorage.getItem(pref + "left") ??
+        (__md_scope.pathname.endsWith("/university-notes/") && localStorage.getItem("university-notes:sidebar-pinned"));
+      root.classList.toggle("courses-pinned", left === "true");
+      root.classList.toggle("toc-hidden", localStorage.getItem(pref + "right") === "false");
+      for (const side of ["left","right"]) {
+        const width = Number(localStorage.getItem(pref + side + "-width"));
+        if (width >= 220 && width <= 500) root.style.setProperty("--requested-" + side, width + "px");
+      }
+    } catch { /* Optional preference. */ }
+    // Material reads synchronized tabs during parsing. Some privacy modes
+    // throw even when accessing the storage object, before a method runs.
+    try { void window.localStorage; } catch {
+      const get = window.__md_get, set = window.__md_set;
+      window.__md_get = (key, storage, scope) => storage ? get(key, storage, scope) : null;
+      window.__md_set = (key, value, storage, scope) => {
+        if (storage) set(key, value, storage, scope);
+      };
+    }
+  </script>
+
   </head>
   
   
@@ -105,18 +162,17 @@
       aria-label="PEICD100"
     >
       
-  <img src="../../../assets/generated/optimized-images/00/00fc3f1c24e8bc2c57e2cc2f094dd75cce7dbb1b477b9d484dd97e4418cbed53.webp" alt="logo"
-       width="96" height="96" decoding="async">
+  <img src="../../../assets/ink/mark.png" alt="" width="34" height="34">
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer">
+    <button class="md-header__button md-icon course-toggle" type="button" aria-label="課程導覽" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
-    </label>
+    </button>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            PEICD100
+            <a class="ink-name" href="../../../index.html"><span>PEICD100</span></a>
           </span>
         </div>
         
@@ -130,52 +186,16 @@
         </div>
       </div>
     </div>
-    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
-    </button>
-    <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
-      <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
-    </button>
     
       <button type="button" class="search-return" title="返回搜尋結果" aria-label="返回搜尋結果" hidden>
-        <span aria-hidden="true">↶</span> 搜尋結果
+        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span> 搜尋結果
       </button>
     
     <div class="md-header__options">
-      <div class="md-header-nav__scheme md-header-nav__button md-source__icon md-icon">
-          <a
-            href="javascript:toggleScheme();"
-            title="Light mode"
-            class="light-mode"
-          >
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-          </a>
-          <a
-            href="javascript:toggleScheme();"
-            title="Dark mode"
-            class="dark-mode"
-          >
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-          </a>
-          <a
-            href="javascript:toggleScheme();"
-            title="System preference"
-            class="system-mode"
-          >
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07zm-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13zm-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87zM19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35zm4.33-2.7 1.15-2.77 2.2 2.54zm1.15-4.96-1.14-2.78 3.34.24zM9.63 18.93l2.77 1.15-2.53 2.19z"/></svg>
-          </a>
-           <a
-            href="javascript:toggleScheme();"
-            title="Unknown scheme"
-            class="unknown-mode"
-          >
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15.07 11.25-.9.92C13.45 12.89 13 13.5 13 15h-2v-.5c0-1.11.45-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a4 4 0 0 1 4-4 4 4 0 0 1 4 4 3.2 3.2 0 0 1-.93 2.25M13 19h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg>
-          </a>
-      </div>
+      <button type="button" class="md-header__button md-icon scheme-toggle" aria-label="切換深淺色" title="切換深淺色">
+        <span class="scheme-sun"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg></span>
+        <span class="scheme-moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg></span>
+      </button>
     </div>
     
       <label class="md-header__button md-icon" for="__search">
@@ -219,6 +239,9 @@
   </div>
 </div>
     
+    <button type="button" class="toc-toggle md-header__button md-icon" aria-label="本頁目錄" aria-expanded="true" hidden>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </button>
     
   </nav>
 </header>
@@ -227,205 +250,6 @@
       
       
         
-          
-            
-<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../index.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  首頁
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  硬體描述語言
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  C程式設計
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  離散
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  實用數位系統設計
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      
-  
-  
-  
-    
-  
-  
-    
-    
-      
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  其他學期筆記
-
-        </a>
-      </li>
-    
-  
-
-    
-  
-
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Else
-
-        </a>
-      </li>
-    
-  
-
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
           
         
       
@@ -440,15 +264,12 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="PEICD100" class="md-nav__button md-logo" aria-label="PEICD100" data-md-component="logo">
       
-  <img src="../../../assets/generated/optimized-images/00/00fc3f1c24e8bc2c57e2cc2f094dd75cce7dbb1b477b9d484dd97e4418cbed53.webp" alt="logo"
-       width="96" height="96" decoding="async">
+  <img src="../../../assets/ink/mark.png" alt="" width="34" height="34">
 
     </a>
     PEICD100
@@ -464,37 +285,18 @@
   
     
     
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
         
           
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    <a href="../../../index.html" class="md-nav__link">
-      
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -508,12 +310,340 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    首頁
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    課程筆記
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PEICD100
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    封存
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    封存
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/archive/2024.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2024
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/archive/2023.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2023
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/archive/2022.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分類
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    分類
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/category/mkdocs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mkdocs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/category/%E6%B8%AC%E8%A9%A6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    測試
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -527,51 +657,18 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
-  
-  
-  
-    <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -585,12 +682,358 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    硬體描述語言
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch00
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/L02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/L03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L03
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E4%BD%9C%E6%A5%AD%E4%BA%8C.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業二
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E8%80%83%E5%8F%A4%E9%A1%8C_%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E8%80%83%E5%8F%A4%E9%A1%8C_%E9%A1%8C%E7%9B%AE%E8%88%87%E7%AD%94%E6%A1%88_v0.0.4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    考古題複習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E6%9C%9F%E4%B8%AD%E8%80%83%E8%87%AA%E7%B7%A8%E8%A3%9C%E5%BC%B7%E9%A1%8C_%E9%A1%8C%E7%9B%AE%E8%88%87%E7%AD%94%E6%A1%88.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    硬體描述語言｜期中考自編補強題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E6%9C%9F%E4%B8%AD%E8%80%83%E7%B8%BD%E8%A4%87%E7%BF%92%E4%BD%9C%E7%AD%94%E5%8D%B7.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考總複習作答卷（PDF）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E6%9C%9F%E4%B8%AD%E8%80%83%E7%B8%BD%E8%A4%87%E7%BF%92%E4%BD%9C%E7%AD%94%E5%8D%B7_%E5%AF%AB%E5%AE%8C%E7%9A%84.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考總複習手寫筆記（PDF）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E6%9C%9F%E4%B8%AD%E8%80%83%E8%A4%87%E7%BF%92.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考複習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E6%9C%9F%E6%9C%AB%E8%80%83%E9%A0%90%E6%B8%AC%E9%A1%8C%E8%88%87%E8%A7%A3%E7%AD%94_v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考預測題與解答
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E6%9C%9F%E6%9C%AB%E8%80%83%E7%B8%BD%E8%A4%87%E7%BF%92%E4%BD%9C%E7%AD%94%E5%8D%B7.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考總複習作答卷
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -604,33 +1047,18 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
-  
-  
-  
-    <a href="../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -644,12 +1072,106 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C程式設計
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/PEICD_CPP_%E6%9C%9F%E4%B8%AD%E7%B7%B4%E7%BF%92%E9%A1%8C%E5%96%AE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中練習題單
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/PEICD_C%2B%2B_%E6%9C%9F%E4%B8%AD%E8%A4%87%E7%BF%92%E9%A1%8C%E6%9C%AC.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 解題程式 24 題（PDF）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -663,67 +1185,18 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
-  
-  
-  
-    <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -737,12 +1210,582 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    離散
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    打星星
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/L01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/L02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/L03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L03
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/L04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L04
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%80%E6%9C%89%E9%8C%AF%E9%A1%8C.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    所有錯題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E9%9B%A2%E6%95%A3%E6%95%B8%E5%AD%B8%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%8F%E8%80%83_%E5%AE%8C%E6%95%B4%E7%B7%B4%E7%BF%92%E5%8D%B7_v0.0.1.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一次小考解題筆記（PDF）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%8F%E8%80%83%E8%A4%87%E7%BF%92.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    離散數學小考考前總覽
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E9%9B%A2%E6%95%A3%E5%B0%8F%E8%80%83_%E5%BF%85%E8%83%8C%E8%88%87%E6%98%93%E5%BF%98%E9%87%8D%E9%BB%9E.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    離散數學小考：必背與易忘重點
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E9%9B%A2%E6%95%A3%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%8F%E8%80%83_%E5%BF%AB%E9%80%9F%E8%A4%87%E7%BF%92.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    離散數學第一次小考：快速複習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/L05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L05
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/L06.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L06
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第五、六堂課｜期中考前總覽
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/L07.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L07
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E7%AC%AC%E4%BA%8C%E6%AC%A1%E5%B0%8F%E8%80%83%E8%A4%87%E7%BF%92.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第二次小考｜第七堂課考前總覽
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/L08.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L08
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/L09.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L09
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/L10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E8%A6%81%E5%85%AC%E5%BC%8F.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重要公式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E9%9B%A2%E6%95%A3/%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%93%E6%98%9F%E6%98%9F.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考打星星
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -756,29 +1799,18 @@
   
     
     
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
-  
-  
-  
-    <a href="../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -792,12 +1824,50 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    實用數位系統設計
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考前總覽
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -813,29 +1883,17 @@
   
     
     
-      
-        
-      
     
     
     
-      
-        
-        
-      
-      
-    
-    
-      
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -874,25 +1932,8 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
-    
-      
-      
-    
-    
-      
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
@@ -938,33 +1979,18 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_1" >
         
-  
-  
-  
-    <a href="../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_6_1_1" id="__nav_6_1_1_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -978,12 +2004,106 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    科大_數位邏輯設計實習
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    教材
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/Vivado%20%E5%B0%88%E6%A1%88.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vivado 專案
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E7%87%92%E9%8C%84%E6%9D%BF%E5%AD%90.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    燒錄板子
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -1000,43 +2120,8 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
-    
-      
-      
-    
-    
-      
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
@@ -1306,31 +2391,18 @@
   
     
     
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_2_9" >
         
-  
-  
-  
-    <a href="%E6%9C%9F%E4%B8%AD%E8%80%83%E8%8B%B1%E6%96%87.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_6_1_2_9" id="__nav_6_1_2_9_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -1344,12 +2416,78 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_1_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    期中考整理
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E4%B8%AD%E8%80%83%E8%8B%B1%E6%96%87.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考英文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考重點
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -4176,37 +5314,18 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_2_14" >
         
-  
-  
-  
-    <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_6_1_2_14" id="__nav_6_1_2_14_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -4220,12 +5339,162 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_1_2_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_2_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    期末考整理
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%80%E6%9C%89%E9%87%8D%E9%BB%9E.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考所有重點
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -4248,41 +5517,18 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_3" >
         
-  
-  
-  
-    <a href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_6_1_3" id="__nav_6_1_3_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -4296,12 +5542,218 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    機電_數位邏輯實驗
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/Quartus%20%E5%89%B5%E5%BB%BA%E5%B0%88%E6%A1%88.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    創建專案
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E5%AE%89%E8%A3%9D%20usb.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝 usb
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E8%B7%91%20tb.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    跑 tb
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%81%B8%E8%85%B3%E4%BD%8D.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    選腳位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E4%B8%8A%E5%82%B3%E9%9B%BB%E8%B7%AF%E6%9D%BF.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    上傳電路板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E6%9C%9F%E4%B8%AD%E8%80%83.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -4316,37 +5768,18 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_4" >
         
-  
-  
-  
-    <a href="../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%95%99%E6%9D%90.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_6_1_4" id="__nav_6_1_4_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -4360,12 +5793,162 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    資工_電腦輔助 VLSI 設計
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%95%99%E6%9D%90.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    moodle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%AD%A3%E8%B2%A0%E9%9B%BB%E6%BA%90.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    正負電源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/VHDL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VHDL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/Quartus%209.0.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quartus 9.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -4380,53 +5963,18 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_5" >
         
-  
-  
-  
-    <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/SI%20%E5%89%8D%E7%B6%B4%E8%A1%A8.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_6_1_5" id="__nav_6_1_5_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -4440,76 +5988,35 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-              
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_5">
+            <span class="md-nav__icon md-icon"></span>
             
-          </ul>
-        </nav>
-      
-    </li>
+  
+    科技_計算機結構
   
 
-              
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
+              
+                
   
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/SI%20%E5%89%8D%E7%B6%B4%E8%A1%A8.html" class="md-nav__link">
         
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    
-  
-  
-  
-    <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
-      
   
   
   <span class="md-ellipsis">
     
   
-    Else
+    SI 前綴表
   
 
     
@@ -4517,14 +6024,2372 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+      </a>
+    </li>
   
 
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E4%BD%9C%E6%A5%AD%201%20%E9%85%8D%E5%B0%8D.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業 1 配對
   
 
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%200.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%201.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%202.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考重點整理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/MIPS%20%E6%AC%84%E4%BD%8D%E8%A1%A8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MIPS 欄位表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%203.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%205.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%206-Lab.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch 6 Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_5_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_5_13" id="__nav_6_1_5_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考整理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_1_5_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_5_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    期末考整理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch4.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch4.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch6-Lab.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch6 Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92%E7%B8%BD%E6%95%B4%E7%90%86.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習總整理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    其他主題
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    其他主題
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verilog
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Verilog
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%AD%B8%E7%BF%92%E8%B3%87%E6%BA%90%E6%95%B4%E7%90%86.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    學習資源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1_3" id="__nav_7_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基礎語法
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基礎語法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E6%A8%A1%E7%B5%84%E8%88%87%E5%BB%BA%E6%A8%A1%E6%96%B9%E5%BC%8F.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模組與建模方式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%B8%B8%E8%A6%8B%E8%B3%87%E6%96%99%E5%9E%8B%E5%88%A5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常見資料型別
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E6%95%B8%E5%80%BC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    數值與 Literal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%81%8B%E7%AE%97%E5%AD%90.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運算子
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%81%8B%E7%AE%97%E5%AD%90%E5%84%AA%E5%85%88%E5%BA%A6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運算子優先度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/vector.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Generate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%9B%9B%E5%89%87%E9%81%8B%E7%AE%97.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    四則運算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1_4" id="__nav_7_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    程序式寫法 / Testbench
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    程序式寫法 / Testbench
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/always%E3%80%81initial%20%E8%88%87%E4%BA%8B%E4%BB%B6%E6%8E%A7%E5%88%B6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    always、initial 與事件控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/blocking%20%E8%88%87%20non-blocking.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    blocking 與 non-blocking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%81%B8%E6%93%87%E7%B5%90%E6%A7%8B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    選擇結構
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E8%BF%B4%E5%9C%88%E8%88%87%E7%A8%8B%E5%BA%8F%E6%8E%A7%E5%88%B6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迴圈與程序控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Testbench%20%E5%AF%AB%20clk.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testbench 寫 clk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Testbench%20%E7%94%A8%E6%95%B8%E5%AD%B8%E5%BC%8F%E9%A9%97%E8%AD%89.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testbench 用數學式驗證
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Fork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fork
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1_5" id="__nav_7_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模擬與常見電路
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模擬與常見電路
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/system%20tasks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模擬控制與 System Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/priority%20encoder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Priority Encoder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/full%20adder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full adder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1_6" id="__nav_7_1_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    進階觀念/技巧
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_1_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    進階觀念/技巧
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%98%B2%E6%AD%A2%E8%AE%8A%E6%88%90%20latch.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    防止變成 latch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E4%B8%8D%E6%9C%83%E8%A2%AB%E5%88%AA%E9%99%A4%E7%9A%84%E8%AE%8A%E6%95%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    不會被刪除的變數
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%A0%86%E5%BA%8F%E7%9B%B8%E5%90%8C%E7%9A%84%E9%80%A3%E7%BA%8C%E9%81%8B%E7%AE%97.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    順序相同的連續運算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%A4%9A%E5%B7%A5%E5%99%A8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多工器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/adder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/half_adder%20%26%20full_adder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Half adder & full adder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%9B%9B%E5%89%87%E9%81%8B%E7%AE%97%E8%88%87%E9%82%8F%E8%BC%AF%E9%81%8B%E7%AE%97%E7%9A%84%E4%BD%8D%E5%AF%AC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    四則運算與邏輯運算的位寬
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/overflow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/instance%20array%28%E5%AF%A6%E4%BE%8B%E9%99%A3%E5%88%97%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instance array(實例陣列)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%90%8C%E6%AD%A5%E9%87%8D%E7%BD%AE%E3%80%81%E9%9D%9E%E5%90%8C%E6%AD%A5%E9%87%8D%E7%BD%AE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    同步重置、非同步重置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/dff.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%9B%99%E9%82%8A%E7%B7%A3%E8%A7%B8%E7%99%BC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    雙邊緣觸發
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/1000Hz%20to%201Hz%20counter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1000Hz to 1Hz counter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E6%8C%89%E9%88%95%E5%8E%BB%E5%BD%88%E8%B7%B3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    按鈕去彈跳
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Finite%20State%20Machine%28%E6%9C%89%E9%99%90%E7%8B%80%E6%85%8B%E6%A9%9F%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finite State Machine(有限狀態機)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1_7" id="__nav_7_1_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HDLBits
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HDLBits
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Conway%60s%20Game%20of%20Life%2016_16.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conway`s Game of Life
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    600
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    600
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch4 Travel 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch5 Dining out 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch6 Entertainment 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch7 Housing 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch8 Purchasing 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch9 Personnel 人事篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch10 Offices 辦公室篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch11 Health 健康篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch12 General Business 一般商務篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch13 Manufacturing 製造業篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/14.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch14 Corporate Development 企業發展篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/15.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch15 Technical areas 技術層面篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/16.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch16 Financing 財務金融篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -4541,7 +8406,7 @@
               <div class="md-sidebar md-sidebar--secondary peicd-toc-sidebar" data-md-component="sidebar" data-md-type="toc" data-peicd-toc-mode="auto" data-peicd-toc-view="toc">
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
-<nav aria-label="目錄" class="md-nav md-nav--secondary"><div aria-busy="true" class="peicd-toc-head" data-peicd-toc-shell="server"><div class="peicd-toc-head__row peicd-toc-head__row--titleless"><label aria-hidden="true" class="md-nav__title peicd-toc-title" hidden=""></label><input aria-hidden="true" class="toc-find" disabled="" placeholder="篩選本頁目錄" type="search"/><button aria-label="關閉目錄" class="peicd-toc-close" disabled="" type="button">×</button></div><div class="peicd-toc-toolbar"><div aria-label="目錄操作" class="peicd-toc-toolbar__group" role="group"><button class="peicd-toc-control" disabled="" type="button">展開</button><button class="peicd-toc-control" disabled="" type="button">收合</button></div><div aria-label="目錄模式" class="peicd-toc-toolbar__group" role="group"><button aria-pressed="true" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">自動</button><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">手動</button></div><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--danger" disabled="" type="button">Danger</button></div></div>
+<nav aria-label="目錄" class="md-nav md-nav--secondary"><div aria-busy="true" class="peicd-toc-head" data-peicd-toc-shell="server"><div class="peicd-toc-head__row peicd-toc-head__row--titleless"><label aria-hidden="true" class="md-nav__title peicd-toc-title" hidden=""></label><button aria-label="關閉目錄" class="peicd-toc-close" disabled="" type="button">×</button></div><div class="peicd-toc-toolbar"><div aria-label="目錄操作" class="peicd-toc-toolbar__group" role="group"><button class="peicd-toc-control" disabled="" type="button">展開</button><button class="peicd-toc-control" disabled="" type="button">收合</button></div><div aria-label="目錄模式" class="peicd-toc-toolbar__group" role="group"><button aria-pressed="true" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">自動</button><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">手動</button></div><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--danger" disabled="" type="button">Danger</button></div></div>
 
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
@@ -6700,13 +10565,13 @@
 
 
 
-<nav class="peicd-folder-pathbar" aria-label="目前筆記位置" data-peicd-pathbar="server"><span class="peicd-folder-pathbar__prefix">114-2</span><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;首頁&quot;,&quot;href&quot;:&quot;../../../index.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;硬體描述語言&quot;,&quot;href&quot;:&quot;../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;C程式設計&quot;,&quot;href&quot;:&quot;../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散&quot;,&quot;href&quot;:&quot;../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;實用數位系統設計&quot;,&quot;href&quot;:&quot;../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;其他學期筆記&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;Else&quot;,&quot;href&quot;:&quot;../../Verilog/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-0" aria-label="切換課程：電機_作業系統" title="其他學期筆記"><span class="peicd-folder-pathbar__label">電機_作業系統</span><span class="peicd-folder-pathbar__caret" aria-hidden="true"></span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-0" hidden data-caption="切換課程"></div></div><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / 教材&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / Vivado 專案&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/Vivado%20%E5%B0%88%E6%A1%88.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / 燒錄板子&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E7%87%92%E9%8C%84%E6%9D%BF%E5%AD%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 相關資訊&quot;,&quot;href&quot;:&quot;%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / windows CLI 指令&quot;,&quot;href&quot;:&quot;windows%20CLI%20%E6%8C%87%E4%BB%A4.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Linux CLI 指令&quot;,&quot;href&quot;:&quot;Linux%20CLI%20%E6%8C%87%E4%BB%A4.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Vim&quot;,&quot;href&quot;:&quot;vim.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 1&quot;,&quot;href&quot;:&quot;ch%201.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 3&quot;,&quot;href&quot;:&quot;ch%203.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 4&quot;,&quot;href&quot;:&quot;ch%204.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 5&quot;,&quot;href&quot;:&quot;ch%205.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期中考整理 / 期中考英文&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E4%B8%AD%E8%80%83%E8%8B%B1%E6%96%87.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期中考整理 / 期中考重點&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 6&quot;,&quot;href&quot;:&quot;ch%206.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 7&quot;,&quot;href&quot;:&quot;ch%207.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 8&quot;,&quot;href&quot;:&quot;ch%208.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 9&quot;,&quot;href&quot;:&quot;ch%209.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch6&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch7&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch7.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch8&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch9&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch9.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考所有重點&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%80%E6%9C%89%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 首頁&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 創建專案&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/Quartus%20%E5%89%B5%E5%BB%BA%E5%B0%88%E6%A1%88.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 安裝 usb&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E5%AE%89%E8%A3%9D%20usb.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 跑 tb&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E8%B7%91%20tb.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 選腳位&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%81%B8%E8%85%B3%E4%BD%8D.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 上傳電路板&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E4%B8%8A%E5%82%B3%E9%9B%BB%E8%B7%AF%E6%9D%BF.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 期中考&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E6%9C%9F%E4%B8%AD%E8%80%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / moodle&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / 正負電源&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%AD%A3%E8%B2%A0%E9%9B%BB%E6%BA%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / VHDL&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/VHDL.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / Quartus 9.0&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/Quartus%209.0.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / 期中考&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / SI 前綴表&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/SI%20%E5%89%8D%E7%B6%B4%E8%A1%A8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 作業 1 配對&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E4%BD%9C%E6%A5%AD%201%20%E9%85%8D%E5%B0%8D.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 0&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%200.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%201.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%202.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期中考重點整理&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / MIPS 欄位表&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/MIPS%20%E6%AC%84%E4%BD%8D%E8%A1%A8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 3&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%203.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 4.1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.1.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 4.2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.2.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 5&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%205.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / ch 6 Lab&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%206-Lab.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch3&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch3.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch4.1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.1.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch4.2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.2.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch5&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch5.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch6 Lab&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch6-Lab.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習總整理&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92%E7%B8%BD%E6%95%B4%E7%90%86.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-1" aria-label="切換頁面：Ch 8" title="114-2 / 電機_作業系統 / Ch 8"><span class="peicd-folder-pathbar__label">Ch 8</span><span class="peicd-folder-pathbar__caret" aria-hidden="true"></span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-1" hidden data-caption="切換頁面"></div></div></nav>
+<nav class="peicd-folder-pathbar" aria-label="目前筆記位置" data-peicd-pathbar="server"><span class="peicd-folder-pathbar__prefix">114-2</span><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;首頁&quot;,&quot;href&quot;:&quot;../../../index.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;硬體描述語言&quot;,&quot;href&quot;:&quot;../../115-1/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;C程式設計&quot;,&quot;href&quot;:&quot;../../115-1/C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散&quot;,&quot;href&quot;:&quot;../../115-1/%E9%9B%A2%E6%95%A3/%E6%89%93%E6%98%9F%E6%98%9F.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;實用數位系統設計&quot;,&quot;href&quot;:&quot;../../115-1/%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;其他學期筆記&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;其他主題&quot;,&quot;href&quot;:&quot;../../Verilog/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-0" aria-label="切換課程：電機_作業系統" title="其他學期筆記"><span class="peicd-folder-pathbar__label">電機_作業系統</span><span class="peicd-folder-pathbar__caret" aria-hidden="true"></span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-0" hidden data-caption="切換課程"></div></div><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / 教材&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / Vivado 專案&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/Vivado%20%E5%B0%88%E6%A1%88.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科大_數位邏輯設計實習 / 燒錄板子&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E7%87%92%E9%8C%84%E6%9D%BF%E5%AD%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 相關資訊&quot;,&quot;href&quot;:&quot;%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / windows CLI 指令&quot;,&quot;href&quot;:&quot;windows%20CLI%20%E6%8C%87%E4%BB%A4.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Linux CLI 指令&quot;,&quot;href&quot;:&quot;Linux%20CLI%20%E6%8C%87%E4%BB%A4.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Vim&quot;,&quot;href&quot;:&quot;vim.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 1&quot;,&quot;href&quot;:&quot;ch%201.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 3&quot;,&quot;href&quot;:&quot;ch%203.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 4&quot;,&quot;href&quot;:&quot;ch%204.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 5&quot;,&quot;href&quot;:&quot;ch%205.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期中考整理 / 期中考英文&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E4%B8%AD%E8%80%83%E8%8B%B1%E6%96%87.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期中考整理 / 期中考重點&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 6&quot;,&quot;href&quot;:&quot;ch%206.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 7&quot;,&quot;href&quot;:&quot;ch%207.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 8&quot;,&quot;href&quot;:&quot;ch%208.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / Ch 9&quot;,&quot;href&quot;:&quot;ch%209.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch6&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch7&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch7.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch8&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考重點 ch9&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch9.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 電機_作業系統 / 期末考整理 / 期末考所有重點&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%80%E6%9C%89%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 首頁&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 創建專案&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/Quartus%20%E5%89%B5%E5%BB%BA%E5%B0%88%E6%A1%88.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 安裝 usb&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E5%AE%89%E8%A3%9D%20usb.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 跑 tb&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E8%B7%91%20tb.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 選腳位&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%81%B8%E8%85%B3%E4%BD%8D.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 上傳電路板&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E4%B8%8A%E5%82%B3%E9%9B%BB%E8%B7%AF%E6%9D%BF.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 機電_數位邏輯實驗 / 期中考&quot;,&quot;href&quot;:&quot;../%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E6%9C%9F%E4%B8%AD%E8%80%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / moodle&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / 正負電源&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%AD%A3%E8%B2%A0%E9%9B%BB%E6%BA%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / VHDL&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/VHDL.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / Quartus 9.0&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/Quartus%209.0.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 資工_電腦輔助 VLSI 設計 / 期中考&quot;,&quot;href&quot;:&quot;../%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / SI 前綴表&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/SI%20%E5%89%8D%E7%B6%B4%E8%A1%A8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 作業 1 配對&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E4%BD%9C%E6%A5%AD%201%20%E9%85%8D%E5%B0%8D.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 0&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%200.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%201.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%202.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期中考重點整理&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / MIPS 欄位表&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/MIPS%20%E6%AC%84%E4%BD%8D%E8%A1%A8.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 3&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%203.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 4.1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.1.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 4.2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.2.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / Ch 5&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%205.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / ch 6 Lab&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%206-Lab.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch3&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch3.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch4.1&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.1.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch4.2&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.2.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch5&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch5.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習 ch6 Lab&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch6-Lab.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;114-2 / 科技_計算機結構 / 期末考整理 / 期末考複習總整理&quot;,&quot;href&quot;:&quot;../%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92%E7%B8%BD%E6%95%B4%E7%90%86.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-1" aria-label="切換頁面：Ch 8" title="114-2 / 電機_作業系統 / Ch 8"><span class="peicd-folder-pathbar__label">Ch 8</span><span class="peicd-folder-pathbar__caret" aria-hidden="true"></span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-1" hidden data-caption="切換頁面"></div></div></nav>
 
-  <h1 class="reader-chapter">Ch 8</h1>
-<h2 id="memory-management-background--base-and-limit-registers--作業系統為什麼要管記憶體">⭐Memory Management Background + Base and Limit Registers — 作業系統為什麼要管記憶體？<a class="headerlink" href="#memory-management-background--base-and-limit-registers--作業系統為什麼要管記憶體" title="Permanent link"></a></h2>
+  <h1>Ch 8</h1>
+
 <details class="reader-material"><summary>教材說明</summary><p>本頁保留整理筆記。部分原題、講義或課堂圖片請對照原教材閱讀。</p></details>
-
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 3 ~ PDF viewer page 4</p></details>
+<h2 id="memory-management-background--base-and-limit-registers--作業系統為什麼要管記憶體">⭐Memory Management Background + Base and Limit Registers — 作業系統為什麼要管記憶體？<a class="headerlink" href="#memory-management-background--base-and-limit-registers--作業系統為什麼要管記憶體" title="Permanent link"></a></h2>
+<p>講義位置：PDF viewer page 3 ~ PDF viewer page 4</p>
 <h3 id="1-這個知識點在解決什麼問題">1. 這個知識點在解決什麼問題？<a class="headerlink" href="#1-這個知識點在解決什麼問題" title="Permanent link"></a></h3>
 <p>一個程式要執行，不能只待在 disk(磁碟) 裡；它必須被 brought into memory(載入記憶體)，放進某個 process(行程) 的記憶體空間中，CPU 才能執行它。講義也明確說，CPU 能直接存取的主要是 registers(暫存器) 和 main memory(主記憶體)，disk 不是 CPU 可直接拿來執行指令的地方。</p>
 <p>生活化例子：<br/>
@@ -6760,7 +10625,7 @@ Limit Register(界限暫存器) 可以想成「這個 process 合法使用的範
 <li>若合法：<code>PA = base + LA</code></li>
 <li>若不合法：trap to OS</li>
 </ol>
-<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-1">
 <p class="admonition-title">Danger</p>
 <h4 id="physical-address-是啥">physical address 是啥<a class="headerlink" href="#physical-address-是啥" title="Permanent link"></a></h4>
 <p><code>Physical address(實體位址)</code> 是：</p>
@@ -6805,7 +10670,7 @@ Base/Limit 的主要目的，是防止越界與互相破壞；但之後的 pagin
 </ul>
 <p>社群問答裡也常用同一種說法：CPU 產生的 address 稱為 logical address，memory unit 看到的 address 稱為 physical address；若是 execution-time binding，兩者會不同，並透過 MMU 做轉換。<a href="https://stackoverflow.com/questions/3697729/difference-between-logical-addresses-and-physical-addresses?utm_source=chatgpt.com">Stack Overflow</a></p>
 <h3 id="錯題">錯題<a class="headerlink" href="#錯題" title="Permanent link"></a></h3>
-<div class="admonition danger" id="peicd-danger-block-2" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-2">
 <p class="admonition-title">Danger</p>
 <h4 id="1">1<a class="headerlink" href="#1" title="Permanent link"></a></h4>
 <h5 id="q">Q:<a class="headerlink" href="#q" title="Permanent link"></a></h5>
@@ -6887,11 +10752,11 @@ d. 15000</p>
 <p>外部課程講義也用同樣定義：logical address 是 CPU 產生，也叫 virtual address；physical address 是 memory module 看到的位址。<a href="https://ocw.nthu.edu.tw/ocw/upload/141/news/%E5%91%A8%E5%BF%97%E9%81%A0%E6%95%99%E6%8E%88%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1_chap%EF%BC%908%EF%BC%BFOperating%20System%20Chap8%20Memory%20Management%EF%BC%BF.pdf?utm_source=chatgpt.com">ocw.nthu.edu.tw</a> 社群討論裡常見的混淆也正是「程式看到的位址」和「RAM 實際位置」混在一起。</p>
 </div>
 <h2 id="address-binding--程式的位址到底什麼時候變成真正的記憶體位置">⭐Address Binding — 程式的位址到底什麼時候變成真正的記憶體位置？<a class="headerlink" href="#address-binding--程式的位址到底什麼時候變成真正的記憶體位置" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 5 ~ PDF viewer page 7</p></details>
+<p>講義位置：PDF viewer page 5 ~ PDF viewer page 7</p>
 <h3 id="1-這個概念在解決什麼問題">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題" title="Permanent link"></a></h3>
 <p>程式寫出來時，裡面會有很多 address(位址)：例如某個變數在哪裡、某段 code 從哪裡開始執行。</p>
 <p>但問題是：</p>
-<div class="admonition danger" id="peicd-danger-block-3" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-3">
 <p class="admonition-title">Danger</p>
 <p><strong>程式還沒真的執行前，我們不一定知道它會被放到 <mark>main memory(主記憶體)</mark> 的哪個位置。</strong></p>
 </div>
@@ -6909,7 +10774,7 @@ d. 15000</p>
 <hr/>
 <h3 id="22-load-time-binding載入時間連結">2.2 Load Time Binding(載入時間連結)<a class="headerlink" href="#22-load-time-binding載入時間連結" title="Permanent link"></a></h3>
 <p>在 load time(載入時間)，由 linking loader / linkage editor 決定程式載入 memory 的起始位置。</p>
-<div class="admonition note" id="peicd-note-block-1" data-review="note">
+<div class="admonition note" id="peicd-note-block-1">
 <p class="admonition-title">Note</p>
 <p>Load Time Binding(載入時間連結) 的 load time(載入時間) 是指：</p>
 <p>程式從 disk 上的 executable file(可執行檔) 被 loader(載入器) 載入到 main memory(主記憶體)，準備成為可執行 process 的那個階段。</p>
@@ -6961,7 +10826,7 @@ CPU 產生 logical address = 346</p>
 <h3 id="load-time載入時決定執行期間不能改載入是指什麼時候">"Load time：載入時決定，執行期間不能改。"載入是指什麼時候<a class="headerlink" href="#load-time載入時決定執行期間不能改載入是指什麼時候" title="Permanent link"></a></h3>
 <p>程式已經編譯好之後，準備被放進 main memory(主記憶體)、建立成 process(行程)、即將開始執行的那段時間。</p>
 <h2 id="dynamic-loading--dynamic-linking--程式一定要一開始全部載入嗎">⭐Dynamic Loading / Dynamic Linking — 程式一定要一開始全部載入嗎？<a class="headerlink" href="#dynamic-loading--dynamic-linking--程式一定要一開始全部載入嗎" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 8 ~ PDF viewer page 11</p></details>
+<p>講義位置：PDF viewer page 8 ~ PDF viewer page 11</p>
 <h3 id="1-這個概念在解決什麼問題_1">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_1" title="Permanent link"></a></h3>
 <p>前面 <code>Load-time binding(載入時間連結)</code> 比較像是在問：</p>
 <p><strong>整個程式這次從記憶體哪裡開始執行？</strong></p>
@@ -7124,7 +10989,7 @@ CPU 產生 logical address = 346</p>
 <p><strong>Linking 不是等於載入 main memory。</strong><br/>
 它的核心是「接引用」。</p>
 <hr/>
-<div class="admonition danger" id="peicd-danger-block-4" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-4">
 <p class="admonition-title">Danger</p>
 <h4 id="23-mapping映射">2.3 Mapping(映射)<a class="headerlink" href="#23-mapping映射" title="Permanent link"></a></h4>
 <p><code>Mapping</code> 解決的是：</p>
@@ -7518,7 +11383,7 @@ memory unit 用 physical address 存取 RAM。</p>
 它是：</p>
 <p><strong>被 map 到每個 process 的 address space；底層 physical memory 裡的 code pages 可以只有一份，由 OS/MMU 讓多個 process 共用。</strong></p>
 <h2 id="swapping--記憶體不夠時os-能不能先把-process-暫時搬出去">⭐Swapping — 記憶體不夠時，OS 能不能先把 process 暫時搬出去？<a class="headerlink" href="#swapping--記憶體不夠時os-能不能先把-process-暫時搬出去" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 12 ~ PDF viewer page 13</p></details>
+<p>講義位置：PDF viewer page 12 ~ PDF viewer page 13</p>
 <h3 id="1-這個概念在解決什麼問題_2">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_2" title="Permanent link"></a></h3>
 <p>前面我們一直說：</p>
 <p><strong>program / process 必須在 main memory 裡，CPU 才能執行它。</strong></p>
@@ -7566,7 +11431,7 @@ memory unit 用 physical address 存取 RAM。</p>
 <code>swapped in</code>：回到 RAM。<br/>
 <code>mid-term scheduler</code>：負責決定 swap out / swap in。</p>
 <h2 id="contiguous-memory-allocation--os-怎麼把一整塊連續-ram-配給-process">⭐Contiguous Memory Allocation — OS 怎麼把一整塊連續 RAM 配給 process？<a class="headerlink" href="#contiguous-memory-allocation--os-怎麼把一整塊連續-ram-配給-process" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 14 ~ PDF viewer page 20</p></details>
+<p>講義位置：PDF viewer page 14 ~ PDF viewer page 20</p>
 <h3 id="1-這個概念在解決什麼問題_3">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_3" title="Permanent link"></a></h3>
 <p><code>Contiguous Memory Allocation(連續記憶體配置)</code> 在問：</p>
 <p><strong>如果一個 process 需要 N KB memory，OS 要怎麼從 RAM 裡找一整塊連續空間給它？</strong></p>
@@ -7665,7 +11530,7 @@ memory unit 用 physical address 存取 RAM。</p>
 <p>直覺是：<br/>
 「不要把小洞切得更破碎，從最大洞切，剩下來的洞比較可能還能用。」</p>
 <p>講義 page 15 說 Worst fit 是找所有 free block 中 <code>size - n</code> 最大者，長期結果每個洞大小差不多。</p>
-<div class="admonition note" id="peicd-note-block-2" data-review="note">
+<div class="admonition note" id="peicd-note-block-2">
 <p class="admonition-title">Note</p>
 <p>之所以說 <code>size - n</code> 是為了保留 「放的下」 的意思。</p>
 </div>
@@ -7702,7 +11567,7 @@ memory unit 用 physical address 存取 RAM。</p>
 <p><strong>同樣的 free blocks 和 process requests，不同策略會造成不同剩餘空洞，最後可能影響後面的 process 能不能被配置。</strong> </p>
 <hr/>
 <h3 id="8-external-fragmentation外部碎裂">8. External Fragmentation(外部碎裂)<a class="headerlink" href="#8-external-fragmentation外部碎裂" title="Permanent link"></a></h3>
-<div class="admonition note" id="peicd-note-block-3" data-review="note">
+<div class="admonition note" id="peicd-note-block-3">
 <p class="admonition-title">Note</p>
 <p>這裡指的 Fragmentation 可以解釋成 memory waste(記憶體浪費)。</p>
 </div>
@@ -7757,7 +11622,7 @@ memory unit 用 physical address 存取 RAM。</p>
 <li>剩下 0.4 KB 卡在這塊配置裡，別人不能用</li>
 </ul>
 <p>這就叫 internal fragmentation。</p>
-<div class="admonition danger" id="peicd-danger-block-5" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-5">
 <p class="admonition-title">Danger</p>
 <p>為何 OS 配給 process 的 memory 大於 process 真正需要的 memory？</p>
 <hr/>
@@ -7795,7 +11660,7 @@ memory unit 用 physical address 存取 RAM。</p>
 <p><strong>External = 洞在外面，不連續。</strong><br/>
 <strong>Internal = 浪費在裡面，配太大。</strong></p>
 <h2 id="segmentation--為什麼不要把-process-只看成一整塊連續記憶體">⭐Segmentation — 為什麼不要把 process 只看成一整塊連續記憶體？<a class="headerlink" href="#segmentation--為什麼不要把-process-只看成一整塊連續記憶體" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 21 ~ PDF viewer page 25</p></details>
+<p>講義位置：PDF viewer page 21 ~ PDF viewer page 25</p>
 <h3 id="1-這個概念在解決什麼問題_4">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_4" title="Permanent link"></a></h3>
 <p>前面 <code>Contiguous Memory Allocation(連續記憶體配置)</code> 把一個 process 看成「一整塊」：</p>
 <p>一個 process 需要多少 memory，OS 就找一整段連續 free block 給它。</p>
@@ -7825,7 +11690,7 @@ memory unit 用 physical address 存取 RAM。</p>
 <h3 id="3-segment-table分段表在做什麼">3. Segment Table(分段表)在做什麼？<a class="headerlink" href="#3-segment-table分段表在做什麼" title="Permanent link"></a></h3>
 <p>一個 logical address 在 segmentation 裡通常可以想成：</p>
 <p><code>&lt;segment number, offset&gt;</code></p>
-<div class="admonition note" id="peicd-note-block-4" data-review="note">
+<div class="admonition note" id="peicd-note-block-4">
 <p class="admonition-title">Note</p>
 <p>offset：偏移量</p>
 <p>offset：位移、偏移量；抵銷、補償<br/>
@@ -8016,7 +11881,7 @@ Segmentation 的 segment size 可以依照實際邏輯段大小配置，所以�
 <p>對，你這句方向是正確的。</p>
 <p><code>Segmentation(分段)</code> 在講義模型中「無 internal fragmentation」，就是因為它<strong>不是把一個固定大小 block / page 硬塞給 process 或 segment</strong>，而是讓每個 segment 依照自己的 <code>limit(界限／長度)</code> 需要多大，就配置多大的連續空間。講義先定義 <code>Internal Fragmentation</code> 是「OS 配給 process 的 memory 空間大於 process 真正所需」，多出來的空間用不到也不能給別人用；接著在 segmentation 優點直接列出「無 internal fragmentation」。</p>
 <h3 id="錯題_1">錯題<a class="headerlink" href="#錯題_1" title="Permanent link"></a></h3>
-<div class="admonition danger" id="peicd-danger-block-6" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-6">
 <p class="admonition-title">Danger</p>
 <h4 id="q_2">Q:<a class="headerlink" href="#q_2" title="Permanent link"></a></h4>
 <p>Explain why segmentation can support memory sharing and protection more naturally than treating the whole process as one contiguous block.<br/>
@@ -8030,7 +11895,7 @@ sharing 是多個 process 可以指到同一個 code/library segment；protectio
 Segmentation 比較容易支援 sharing/protection，因為每個 segment 有明確語義，例如 code、stack、heap、library。OS 可以針對整個 segment 設定規則，例如 code segment 可以 read/execute 但不能 write，library segment 可以讓多個 process 共享，而 stack/heap 通常是 private。</p>
 </div>
 <h2 id="paging--為什麼不用要求-process-或-segment-一整段連續放在-main-memory">⭐Paging — 為什麼不用要求 process 或 segment 一整段連續放在 main memory？<a class="headerlink" href="#paging--為什麼不用要求-process-或-segment-一整段連續放在-main-memory" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 26 ~ PDF viewer page 33</p></details>
+<p>講義位置：PDF viewer page 26 ~ PDF viewer page 33</p>
 <h3 id="1-paging-在解決什麼問題">1. Paging 在解決什麼問題？<a class="headerlink" href="#1-paging-在解決什麼問題" title="Permanent link"></a></h3>
 <p>前面 <code>Contiguous Memory Allocation(連續記憶體配置)</code> 的麻煩是：process 要找一大塊連續空間。</p>
 <p><code>Segmentation(分段)</code> 已經放寬一點：整個 process 不必連續，但每個 segment 本身仍要連續。</p>
@@ -8383,7 +12248,7 @@ Segmentation 比較容易支援 sharing/protection，因為每個 segment 有明
 <p>缺點：</p>
 <p><strong>有 internal fragmentation，因為 page/frame 固定大小，最後一頁可能用不滿。</strong></p>
 <h2 id="paging-address-bits--位址需要幾個-bits-怎麼算">⭐Paging Address Bits — 位址需要幾個 bits 怎麼算？<a class="headerlink" href="#paging-address-bits--位址需要幾個-bits-怎麼算" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 34 ~ PDF viewer page 35</p></details>
+<p>講義位置：PDF viewer page 34 ~ PDF viewer page 35</p>
 <h3 id="1-這題在問什麼">1. 這題在問什麼？<a class="headerlink" href="#1-這題在問什麼" title="Permanent link"></a></h3>
 <p>PDF viewer page 34 的題目是：</p>
 <p>一個 logical address space 有 <code>256 pages</code>，每個 page 是 <code>4 KB</code>，對應到 physical memory 的 <code>64 frames</code>。問：</p>
@@ -8431,7 +12296,7 @@ Segmentation 比較容易支援 sharing/protection，因為每個 segment 有明
 <p><code>physical address bits = 6 + 12 = 18 bits</code></p>
 <hr/>
 <h3 id="4-最短記法">4. 最短記法<a class="headerlink" href="#4-最短記法" title="Permanent link"></a></h3>
-<div class="admonition danger" id="peicd-danger-block-7" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-7">
 <p class="admonition-title">Danger</p>
 <p><code>page number bits</code> 看有幾個 pages。<br/>
 <code>frame number bits</code> 看有幾個 frames。<br/>
@@ -8496,7 +12361,7 @@ page size 和 frame size 相同，所以 offset bits 一樣是 <code>13 bits</co
 <p><mark>ANS:</mark><br/>
 這句話錯在把 page size 的影響對象搞錯。<code>page size</code> 決定的是一個 page 裡面有多少 byte，因此會影響 <code>offset bits</code>。<code>page number bits</code> 是由 logical address space 裡總共有幾個 pages 決定，不是由每個 page 多大決定。</p>
 <h2 id="page-number--offset--十進位位址怎麼拆成-page-number-和-offset">⭐Page Number / Offset — 十進位位址怎麼拆成 page number 和 offset？<a class="headerlink" href="#page-number--offset--十進位位址怎麼拆成-page-number-和-offset" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 35</p></details>
+<p>講義位置：PDF viewer page 35</p>
 <h3 id="1-這個概念在解決什麼問題_5">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_5" title="Permanent link"></a></h3>
 <p>PDF viewer page 35 給你的是一堆十進位位址，例如：</p>
 <p><code>3085</code></p>
@@ -8536,7 +12401,7 @@ page size 和 frame size 相同，所以 offset bits 一樣是 <code>13 bits</co
 <p><code>page number = address // 1024</code></p>
 <p><code>offset = address % 1024</code></p>
 <p>這和一般 OS paging 教材一致：page number 可由 address 除以 page size 取整數部分，offset 是 address 對 page size 取餘數。(<a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf?utm_source=chatgpt.com" title="Paging: Introduction">www2.cs.uregina.ca</a>)</p>
-<div class="admonition danger" id="peicd-danger-block-8" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-8">
 <p class="admonition-title">Danger</p>
 <p>例如：1-KB page，十進位 address <code>3085</code> 是多少 <code>&lt;page number, offset&gt;</code>？</p>
 <p><code>1 KB = 1 × 2^10 bytes = 2^10 bytes = 1024 bytes</code></p>
@@ -8640,7 +12505,7 @@ page size 和 frame size 相同，所以 offset bits 一樣是 <code>13 bits</co
 <p>看到十進位 address 題，先做整數除法：</p>
 <p><code>address ÷ page size = page number ... offset</code></p>
 <h2 id="free-frames--os-怎麼知道-page-可以放到哪些-physical-memory-位置">⭐Free Frames — OS 怎麼知道 page 可以放到哪些 physical memory 位置？<a class="headerlink" href="#free-frames--os-怎麼知道-page-可以放到哪些-physical-memory-位置" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 36</p></details>
+<p>講義位置：PDF viewer page 36</p>
 <h3 id="1-這個概念在解決什麼問題_6">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_6" title="Permanent link"></a></h3>
 <p>前面我們已經知道：</p>
 <p><code>page(頁面)</code> 是 process logical memory 裡的固定大小區塊。<br/>
@@ -8809,7 +12674,7 @@ process 需要 n 個 pages → OS 找 n 個 free frames。<br/>
 <p>最重要：</p>
 <p><strong>page 可以放到任意 free frame，不需要連續。這就是 paging 能避免 external fragmentation 的關鍵。</strong></p>
 <h2 id="tlb--為什麼-paging-還需要一個快取來幫忙查-page-table">⭐TLB — 為什麼 paging 還需要一個快取來幫忙查 page table？<a class="headerlink" href="#tlb--為什麼-paging-還需要一個快取來幫忙查-page-table" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 37</p></details>
+<p>講義位置：PDF viewer page 37</p>
 <h3 id="1-這個概念在解決什麼問題_7">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_7" title="Permanent link"></a></h3>
 <p>前面我們說 paging 的位址轉換是：</p>
 <p><code>page number p → 查 page table → frame number f</code></p>
@@ -8961,7 +12826,7 @@ process 需要 n 個 pages → OS 找 n 個 free frames。<br/>
 <p><code>page number p → frame number f</code></p>
 <p>不是存 page 裡面的 instruction/data(指令／資料)。</p>
 <h2 id="paging-protection--os-怎麼阻止-process-存取不合法的-page">⭐Paging Protection — OS 怎麼阻止 process 存取不合法的 page？<a class="headerlink" href="#paging-protection--os-怎麼阻止-process-存取不合法的-page" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 38</p></details>
+<p>講義位置：PDF viewer page 38</p>
 <h3 id="1-這個概念在解決什麼問題_8">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_8" title="Permanent link"></a></h3>
 <p>Paging 不只要做位址轉換，還要做 <code>Protection(保護)</code>。</p>
 <p>問題是：</p>
@@ -9242,7 +13107,7 @@ process 需要 n 個 pages → OS 找 n 個 free frames。<br/>
 </table>
 <p>不過要注意：不同教材或不同脈絡會把 <code>valid/invalid</code> 解釋成「是否在 process 的 logical address space 內」或「是否已在 main memory 內」。在我們目前 PDF viewer page 38 的 protection 脈絡，重點先抓：<strong>valid = 允許存取；invalid = 不允許存取，會 trap 給 OS</strong>。外部作業系統教材也常寫成每個 page table entry 都附一個 valid-invalid bit，<code>1</code> 表示 in-memory，<code>0</code> 表示 not-in-memory；而保護脈絡則常說 valid 代表該 page 屬於 process 的 logical address space，invalid 代表不屬於。</p>
 <h2 id="sharing-of-code-in-paging--多個-process-怎麼共用同一份-code">⭐Sharing of Code in Paging — 多個 process 怎麼共用同一份 code？<a class="headerlink" href="#sharing-of-code-in-paging--多個-process-怎麼共用同一份-code" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 39</p></details>
+<p>講義位置：PDF viewer page 39</p>
 <h3 id="1-這個概念在解決什麼問題_9">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_9" title="Permanent link"></a></h3>
 <p>如果三個 process 都需要用同一份程式碼或同一份 library，例如同一份 editor code 或 shared library，最浪費的做法是：</p>
 <p>每個 process 都各自把一份 code 載入 physical memory。</p>
@@ -9341,7 +13206,7 @@ process 需要 n 個 pages → OS 找 n 個 free frames。<br/>
 <p>代表 P1 和 P2 共用同一份 physical code。</p>
 <p>但 data 通常不共享，因為每個 process 要保有自己的變數與狀態。</p>
 <h3 id="錯題_2">錯題：<a class="headerlink" href="#錯題_2" title="Permanent link"></a></h3>
-<div class="admonition danger" id="peicd-danger-block-9" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-9">
 <p class="admonition-title">Danger</p>
 <p><mark>Q:</mark><br/>
 Compare <code>contiguous memory allocation</code>, <code>pure segmentation</code>, and <code>pure paging</code> with respect to the following three issues:<br/>
@@ -9381,7 +13246,7 @@ c. <code>Ability to share code across processes</code></p>
 </table>
 </div>
 <h3 id="contiguous-memory-allocation-沒有-contiguous-table-對不對">contiguous memory allocation 沒有 contiguous table 對不對<a class="headerlink" href="#contiguous-memory-allocation-沒有-contiguous-table-對不對" title="Permanent link"></a></h3>
-<div class="admonition danger" id="peicd-danger-block-10" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-10">
 <p class="admonition-title">Danger</p>
 <p>對，講義裡沒有 <code>contiguous table</code></p>
 <p>你的理解是對的：<strong><code>Contiguous Memory Allocation(連續記憶體配置)</code> 沒有一個叫 <code>contiguous table</code> 的表。</strong></p>
@@ -9415,7 +13280,7 @@ c. <code>Ability to share code across processes</code></p>
 <p>講義在 <code>8.3 Contiguous Memory Allocation</code> 說的是：OS 依 process 大小找一塊夠大的連續可用記憶體，並用 <code>Linked List</code> 管理 <code>Free Blocks</code>，稱為 <code>Available list</code>；同頁也說用 <code>relocation register</code> 與 <code>limit register</code> 做位址保護與轉換。</p>
 </div>
 <h3 id="所以-segmentation-和-paging-都可以共享就是把多個-segmentationpage-對應到相同的-block-對不對">所以 Segmentation 和 Paging 都可以共享，就是把多個 segmentation/page 對應到相同的 block 對不對<a class="headerlink" href="#所以-segmentation-和-paging-都可以共享就是把多個-segmentationpage-對應到相同的-block-對不對" title="Permanent link"></a></h3>
-<div class="admonition danger" id="peicd-danger-block-11" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-11">
 <p class="admonition-title">Danger</p>
 <p>1.對，核心理解正確，但用詞要修正</p>
 <p>你可以這樣想：</p>
@@ -9545,7 +13410,7 @@ c. <code>Ability to share code across processes</code></p>
 <p><strong>共享不是共享編號，而是共享最後指到的實體位置。</strong></p>
 </div>
 <h2 id="hierarchical-paging--page-table-太大時為什麼要把-page-table-再分頁">⭐Hierarchical Paging — page table 太大時，為什麼要把 page table 再分頁？<a class="headerlink" href="#hierarchical-paging--page-table-太大時為什麼要把-page-table-再分頁" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 40～41</p></details>
+<p>講義位置：PDF viewer page 40～41</p>
 <h3 id="1-這個概念在解決什麼問題_10">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_10" title="Permanent link"></a></h3>
 <p>前面我們一直說：</p>
 <p><code>page number p → 查 page table → 得到 frame number f</code></p>
@@ -9692,7 +13557,7 @@ c. <code>Ability to share code across processes</code></p>
 <p>所以如果 process 只用到少數區域，就不用把所有第二層 page tables 都建立或載入。這就是講義說的「只抓所需的 page table 進 memory」。</p>
 <hr/>
 <h3 id="7-流程圖">7. 流程圖<a class="headerlink" href="#7-流程圖" title="Permanent link"></a></h3>
-<div class="admonition danger" id="peicd-danger-block-12" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-12">
 <p class="admonition-title">Danger</p>
 <p>P1 在 P1 tabe 上面查到的是 P2 table 的位置，不是 P2 的 index，P2 的 index 在 <code>&lt;p1, p2, d&gt;</code> 已經提供了。 因為每個 P1 的 P2 都不同，位置不一樣，所以 P1 table 查到的是 P2 table 的位置。</p>
 <pre class="diagram"><code>flowchart TD
@@ -9717,7 +13582,7 @@ c. <code>Ability to share code across processes</code></p>
 <p>最重要：</p>
 <p><strong>multilevel paging 不改變 paging 的本質；它只是把「查 page table」這件事拆成多層，避免一次建立或載入太大的 page table。</strong></p>
 <h3 id="所以意思是第一層一定會建立然後第二層是需要時才建立嗎">所以意思是第一層一定會建立，然後第二層是需要時才建立嗎<a class="headerlink" href="#所以意思是第一層一定會建立然後第二層是需要時才建立嗎" title="Permanent link"></a></h3>
-<div class="admonition danger" id="peicd-danger-block-13" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-13">
 <p class="admonition-title">Danger</p>
 <p>對，可以這樣理解，但要加一個「概念模型 vs 實作細節」的修正</p>
 <p>你的理解方向正確：</p>
@@ -9730,7 +13595,7 @@ c. <code>Ability to share code across processes</code></p>
 <p>講義說 <code>Hierarchical paging / Multilevel paging</code> 的目的就是解決 <code>page table size</code> 太大、太稀疏，方法是把 page table 再分頁，<strong>只抓所需的 page table 進 memory</strong>。所以如果你把所有第二層都先做好，就剛好違背它省空間的核心。</p>
 <p>OSTEP 也說 multi-level table 的空間優點來自：page-table space 只依照實際使用的 address space 配置，因此適合 sparse address spaces。</p>
 <h2 id="hash-page-table--page-number-太多時怎麼用-hash-快速找-frame">⭐Hash Page Table — page number 太多時，怎麼用 hash 快速找 frame？<a class="headerlink" href="#hash-page-table--page-number-太多時怎麼用-hash-快速找-frame" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 42～43</p></details>
+<p>講義位置：PDF viewer page 42～43</p>
 <h3 id="1-這個概念在解決什麼問題_11">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_11" title="Permanent link"></a></h3>
 <p>前面 <code>multilevel paging(多層分頁)</code> 解決的是：</p>
 <p><strong>page table 太大、太稀疏，所以把 page table 拆成多層。</strong></p>
@@ -10063,7 +13928,7 @@ c. <code>Ability to share code across processes</code></p>
 <p>最後如果要轉成數字 physical address：</p>
 <p><code>9 × page size + 120</code></p>
 <h3 id="所以我可以想成-hash-只是將全部有用到的-page-number-分成-n-組然後對於這-n-組裡面用-link-list-去查找--最後就會得到-frame-number-嗎">所以我可以想成 hash 只是將全部有用到的 page number 分成 n 組，然後對於這 n 組裡面用 link list 去查找 <code>&lt;page number,frame number&gt;</code> ，最後就會得到 frame number 嗎？<a class="headerlink" href="#所以我可以想成-hash-只是將全部有用到的-page-number-分成-n-組然後對於這-n-組裡面用-link-list-去查找--最後就會得到-frame-number-嗎" title="Permanent link"></a></h3>
-<div class="admonition danger" id="peicd-danger-block-14" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-14">
 <p class="admonition-title">Danger</p>
 <p>大致上沒錯。</p>
 <p>Hash page table 可以想成：用 hash(p) 把有 mapping 的 virtual page numbers 分到不同 buckets；每個 bucket 裡用 linked list 儲存多個 <code>&lt;virtual page number, frame number&gt;</code> mapping。查詢時，先算 hash(p) 找到 bucket，再沿著 linked list 比對 virtual page number，找到後取出 frame number，最後和 offset 組成 <code>&lt;frame number, offset&gt;</code>。</p>
@@ -10118,7 +13983,7 @@ c. <code>Ability to share code across processes</code></p>
 <p>但重點不是「16 進位」，而是：</p>
 <p><strong>它告訴系統：下一個 node 在哪裡。</strong></p>
 <h2 id="inverted-page-table--為什麼-page-table-可以改成一個-frame-一格">⭐Inverted Page Table — 為什麼 page table 可以改成「一個 frame 一格」？<a class="headerlink" href="#inverted-page-table--為什麼-page-table-可以改成一個-frame-一格" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 44～45</p></details>
+<p>講義位置：PDF viewer page 44～45</p>
 <h3 id="1-這個概念在解決什麼問題_12">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_12" title="Permanent link"></a></h3>
 <p>前面一般 paging 的想法是：</p>
 <p><strong>每個 process 各自有一張 page table。</strong></p>
@@ -10463,7 +14328,7 @@ c. <code>Ability to share code across processes</code></p>
 <p><strong>缺頁發生當下，這個 page 還沒有 frame number。</strong></p>
 <p><code>frame number(頁框編號)</code> 是 OS 找到可用 frame 或替換出 victim page 之後，才填回 page table 的。</p>
 <h4 id="錯題_3">錯題<a class="headerlink" href="#錯題_3" title="Permanent link"></a></h4>
-<div class="admonition danger" id="peicd-danger-block-15" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-15">
 <p class="admonition-title">Danger</p>
 </div>
 <p><mark>Q:</mark><br/>
@@ -10488,7 +14353,7 @@ Conventional single-level page table：</p>
 <p>所以 physical frames 數量是：</p>
 <p><code>2^29 / 2^12 = 2^17 frames</code></p>
 <h2 id="64-bit-multi-level-page-table--64-bit-位址太大時x86-64-怎麼分層查-page-table">⭐64-bit Multi-Level Page Table — 64-bit 位址太大時，x86-64 怎麼分層查 page table？<a class="headerlink" href="#64-bit-multi-level-page-table--64-bit-位址太大時x86-64-怎麼分層查-page-table" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>講義位置：PDF viewer page 48～49</p></details>
+<p>講義位置：PDF viewer page 48～49</p>
 <h3 id="1-這個概念在解決什麼問題_13">1. 這個概念在解決什麼問題？<a class="headerlink" href="#1-這個概念在解決什麼問題_13" title="Permanent link"></a></h3>
 <p>前面我們學過 two-level paging，是因為：</p>
 <p><strong>virtual address space(虛擬位址空間) 很大，single-level page table 會太大、太稀疏。</strong></p>
@@ -10571,7 +14436,7 @@ Conventional single-level page table：</p>
 <li>用 <code>P1 index</code> 查 <code>P1 table</code>，找到真正的 <code>physical frame / 4K memory page</code>。</li>
 <li>用 <code>offset</code> 找到該 4KB page 裡的 byte。</li>
 </ol>
-<div class="admonition danger" id="peicd-danger-block-16" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-16">
 <p class="admonition-title">Danger</p>
 <p>用 <code>P4 index</code> 查 <code>P4 table</code>， 找到的是 <code>P3 table</code> 的 <mark>位置</mark>  而不是 index，因為每個 P4 都有不同的 P3。P3 的 index 是已經存在於那 64 bit 的 P3 中了。</p>
 <p>然後因為每個 Process 的 P4 table 的位置不固定，所以要用 CR3 register(暫存器) 來存。</p>
@@ -10653,7 +14518,7 @@ Conventional single-level page table：</p>
 </table>
 <hr/>
 <h3 id="7-最短記法_3">7. 最短記法<a class="headerlink" href="#7-最短記法_3" title="Permanent link"></a></h3>
-<div class="admonition danger" id="peicd-danger-block-17" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-17">
 <p class="admonition-title">Danger</p>
 <p>x86-64 4-level page table：</p>
 <p><mark>16</mark> / 9 / 9 / 9 / 9 / 12</p>
@@ -10796,7 +14661,6 @@ Conventional single-level page table：</p>
 
 
 
-
   
   
 
@@ -10898,10 +14762,10 @@ Conventional single-level page table：</p>
 </footer>
       
   <nav class="peicd-section-jump" data-peicd-section-jump aria-label="章節快速跳轉" hidden>
-  <button type="button" data-peicd-section-direction="up" aria-label="上一個 H2" title="上一個二級標題" disabled>
+  <button type="button" data-peicd-section-direction="up" aria-label="上一個 H2" title="上一個二級標題">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
   </button>
-  <button type="button" data-peicd-section-direction="down" aria-label="下一個 H2" title="下一個二級標題" disabled>
+  <button type="button" data-peicd-section-direction="down" aria-label="下一個 H2" title="下一個二級標題">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></svg>
   </button>
 </nav>
@@ -10909,12 +14773,12 @@ Conventional single-level page table：</p>
   type="button"
   class="peicd-scroll-bottom md-icon is-hidden"
   data-peicd-scroll-bottom
-  aria-label="Back to bottom"
+  aria-label="Back to bottom" title="前往底部"
   hidden
 >
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></svg>
-  <span class="peicd-scroll-bottom__label">Back to bottom</span>
+
 </button>
 
     </div>
@@ -10928,7 +14792,7 @@ Conventional single-level page table：</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.prune", "navigation.indexes", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tabs", "navigation.top", "announce.dismiss", "content.tabs.link", "search.share", "content.lazy", "content.code.copy", "content.code.annotations", "content.action.edit", "content.action.view", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.top", "announce.dismiss", "content.tabs.link", "search.share", "content.lazy", "content.code.copy", "content.code.annotations", "content.action.edit", "content.action.view", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
     
     
   <script src="../../../assets/pymdownx-extras/search-lazy-guard.js?v=20261118-logic-1"></script>
@@ -11060,11 +14924,6 @@ Conventional single-level page table：</p>
   document.addEventListener("change", event => { if (event.target.id === "__search") searchTabs(); });
   document.addEventListener("click", event => {
     if (event.target.closest?.("[data-library-search]")) openSearch();
-    const focus = event.target.closest?.(".reading-focus");
-    if (focus) {
-      const active = document.documentElement.classList.toggle("reading-focused");
-      focus.setAttribute("aria-pressed", String(active));
-    }
   });
   window.addEventListener("wheel", userScrollIntent, { capture: true, passive: true });
   window.addEventListener("touchmove", userScrollIntent, { capture: true, passive: true });
@@ -11203,8 +15062,6 @@ Conventional single-level page table：</p>
   function onPage() {
     searchTabs();
     const root = document.querySelector(".md-content__inner");
-    document.querySelector(".reading-focus")?.setAttribute("aria-pressed",
-      String(document.documentElement.classList.contains("reading-focused")));
     if (navigation) bindNavigation(root);
     else if (root !== lastRoot && (location.hash || window.__PEICD_SEARCH_TARGET__) && restoredURL !== location.href) beginNavigation(new URL(location.href));
     lastRoot = root; lastPath = pathKey();
@@ -11224,10 +15081,12 @@ Conventional single-level page table：</p>
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261230"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20270101-ink"></script>
       
     
-  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261230"></script>
+  <script defer src="../../../assets/pymdownx-extras/ink-copy.js?v=20270101"></script>
+  <script defer src="../../../assets/pymdownx-extras/navigation.js?v=20270101-ink"></script>
+  <script defer src="../../../assets/ink/selection.js?v=20270101"></script>
 
   </body>
 </html>

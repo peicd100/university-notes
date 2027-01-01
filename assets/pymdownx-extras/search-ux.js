@@ -160,12 +160,12 @@
             output.className = "search-formulas";
             for (const tex of snippets) {
               const formula = document.createElement("div");
-              formula.className = "review-math";
+              formula.className = "search-math";
               formula.textContent = tex;
               output.append(formula);
             }
             preview.after(output);
-            window.dispatchEvent(new CustomEvent("peicd:review-math",{detail:[...output.children]}));
+            window.dispatchEvent(new CustomEvent("peicd:search-math",{detail:[...output.children]}));
           } else output.hidden = !output.hidden;
           preview.setAttribute("aria-expanded",String(!output.hidden));
           preview.textContent = output.hidden ? "預覽公式" : "收合公式";

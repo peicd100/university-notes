@@ -125,11 +125,6 @@
   document.addEventListener("change", event => { if (event.target.id === "__search") searchTabs(); });
   document.addEventListener("click", event => {
     if (event.target.closest?.("[data-library-search]")) openSearch();
-    const focus = event.target.closest?.(".reading-focus");
-    if (focus) {
-      const active = document.documentElement.classList.toggle("reading-focused");
-      focus.setAttribute("aria-pressed", String(active));
-    }
   });
   window.addEventListener("wheel", userScrollIntent, { capture: true, passive: true });
   window.addEventListener("touchmove", userScrollIntent, { capture: true, passive: true });
@@ -268,8 +263,6 @@
   function onPage() {
     searchTabs();
     const root = document.querySelector(".md-content__inner");
-    document.querySelector(".reading-focus")?.setAttribute("aria-pressed",
-      String(document.documentElement.classList.contains("reading-focused")));
     if (navigation) bindNavigation(root);
     else if (root !== lastRoot && (location.hash || window.__PEICD_SEARCH_TARGET__) && restoredURL !== location.href) beginNavigation(new URL(location.href));
     lastRoot = root; lastPath = pathKey();

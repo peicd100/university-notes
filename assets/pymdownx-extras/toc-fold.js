@@ -99,7 +99,6 @@
     state.view = view;
     state.sidebar.dataset.peicdTocView = view;
     state.sidebar.classList.toggle(CLASS.dangerMode, view === "danger");
-    state.filter?.();
     updateToolbarState();
   }
 
@@ -321,7 +320,6 @@
 
   function sync(force) {
     if (!state?.toc) return;
-    if (state.filtering) return;
 
     const entry = findCurrentEntry();
     const key = entry?.link?.getAttribute("href") ?? "";
@@ -421,11 +419,7 @@
       title: "保留你手動展開的狀態"
     });
 
-    const kinds = { danger: "重點", warning: "注意", example: "範例", question: "問題", tip: "技巧", note: "補充" };
-    const article = getArticleRoot();
-    const available = Object.keys(kinds).filter(kind => article?.querySelector(
-      ".admonition." + kind + ",details." + kind));
-    const dangerButton = createButton(article?.querySelector("[data-review]") ? "重點索引" : "Danger", {
+    const dangerButton = createButton("Danger", {
       mode: "peicd-toc-control--danger",
       pressed: false,
       onClick() {
@@ -433,46 +427,12 @@
         releaseManualHold();
         scheduleSync(true);
       },
-      title: "依區塊類型瀏覽"
+      title: "顯示本頁 Danger 目錄"
     });
 
     actions.append(expandButton, collapseButton);
     modes.append(autoButton, manualButton);
-    toolbar.append(actions);
-    if (available.length) {
-      const options = document.createElement("details");
-      options.className = "reader-toc-options";
-      const summary = document.createElement("summary");
-      summary.textContent = "章節";
-      summary.title = "章節跟隨方式";
-      options.append(summary, modes);
-      modes.addEventListener("click", () => { options.open = false; });
-      toolbar.append(options);
-    } else toolbar.append(modes);
-    if (available.length) {
-      toolbar.append(dangerButton);
-      const filter = document.createElement("select");
-      filter.className = "reader-kinds";
-      filter.setAttribute("aria-label", "索引類型");
-      for (const kind of available) filter.add(new Option(kinds[kind], kind));
-      const target = document.getElementById(getCurrentHashId());
-      if (available.includes(target?.dataset.review)) filter.value = target.dataset.review;
-      state.kind = filter.value;
-      filter.addEventListener("change", () => {
-        state.kind = filter.value;
-        for (const [source, mirrors] of state.mathMirrors) {
-          for (const mirror of mirrors) if (state.dangerList?.contains(mirror)) mirrors.delete(mirror);
-          if (!mirrors.size) state.mathMirrors.delete(source);
-        }
-        buildDangerEntries();
-        renderDangerList();
-        state.filter?.();
-        state.activeKey = "";
-        prioritizeLabelMath();
-        scheduleSync(true);
-      });
-      toolbar.append(filter);
-    }
+    toolbar.append(actions, modes, dangerButton);
 
     state.buttons = {
       auto: autoButton,
@@ -510,66 +470,16 @@
 
     const row = document.createElement("div");
     row.className = CLASS.headRow + " " + CLASS.headRowTitleless;
-    const find = document.createElement("input");
-    find.type = "search";
-    find.className = "toc-find";
-    find.placeholder = "篩選本頁目錄";
-    find.setAttribute("aria-label", find.placeholder);
-    const empty = document.createElement("span");
-    empty.setAttribute("role", "status");
-    empty.className = "toc-empty";
-    empty.hidden = true;
-    state.filter = () => {
-      const words = normalizeText(find.value).normalize("NFKC").toLowerCase().split(/\s+/).filter(Boolean);
-      if (!words.length && !state.filtering) return;
-      const entries = state.view === "danger" ? state.dangerEntries : state.entries;
-      state.filtering = !!words.length;
-      state.toc.classList.toggle("toc-filtering", state.filtering);
-      const matches = new Set();
-      state.firstMatch = null;
-      for (const entry of entries) {
-        const text = (entry.title || entry.link.textContent).normalize("NFKC").toLowerCase();
-        if (words.every(w => text.includes(w))) {
-          state.firstMatch ||= entry.link;
-          let item = entry.link.closest("li");
-          while (item && state.toc.contains(item)) {
-            matches.add(item);
-            item = item.parentElement.closest("li");
-          }
-        }
-      }
-      for (const item of state.toc.querySelectorAll("li.md-nav__item")) {
-        item.classList.toggle("toc-miss", state.filtering && !matches.has(item));
-      }
-      empty.hidden = !state.filtering || matches.size > 0;
-      empty.textContent = empty.hidden ? "" : "沒有符合的標題";
-      if (state.filtering && state.scrollWrap) state.scrollWrap.scrollTop = 0;
-    };
-    find.addEventListener("input", () => state.filter());
-    find.addEventListener("keydown", event => {
-      if (event.isComposing) return;
-      if (event.key === "Enter" && state.filtering) {
-        event.preventDefault();
-        state.firstMatch?.click();
-      }
-      if (event.key === "Escape" && find.value) {
-        event.preventDefault(); event.stopPropagation(); find.value = ""; state.filter();
-      }
-    });
     // Same-page math links can finish in document capture, including a tap
     // on the already active heading. Close the drawer before that handler.
     listen(window, "click", event => {
       const link = event.target.closest?.("a[href]");
       if (!link || !state.toc.contains(link) || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (state.filtering) {
-        find.value = "";
-        state.filter();
-      }
       if (isMobile()) setMobileOpen(false);
     }, true);
-    row.append(title, find, closeButton);
+    row.append(title, closeButton);
 
-    head.append(row, buildToolbar(), empty);
+    head.append(row, buildToolbar());
     nav.insertBefore(head, nav.firstChild);
 
     state.head = head;
@@ -720,7 +630,7 @@
     const raw = normalizeText(title?.textContent);
     if (!raw) return "";
 
-    const custom = raw.replace(/^(danger|warning|example|question|tip|note)(?:\s*[|:：-]\s*|$)/i, "").trim();
+    const custom = raw.replace(/^danger(?:\s*[|:：-]\s*|$)/i, "").trim();
     return custom && custom.toLowerCase() !== "danger" ? custom : "";
   }
 
@@ -757,7 +667,7 @@
   }
 
   function ensureDangerTargetId(block, index) {
-    if (!block.id) block.id = "peicd-" + (state.kind || "danger") + "-block-" + (index + 1);
+    if (!block.id) block.id = "peicd-danger-block-" + (index + 1);
     return block.id;
   }
 
@@ -821,8 +731,7 @@
 
   function buildDangerEntries() {
     const article = getArticleRoot();
-    const kind = state.kind || "danger";
-    const blocks = article ? Array.from(article.querySelectorAll(".admonition." + kind + ", details." + kind)) : [];
+    const blocks = article ? Array.from(article.querySelectorAll(".admonition.danger, details.danger")) : [];
     const headings = article ? Array.from(article.querySelectorAll("h1, h2, h3, h4, h5, h6"))
       .map(heading => ({ heading, title: getHeadingText(heading), top: getElementTop(heading) })) : [];
 

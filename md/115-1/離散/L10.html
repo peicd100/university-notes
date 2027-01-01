@@ -23,7 +23,7 @@
         <link rel="alternate" type="application/rss+xml" title="RSS 訂閱" href="../../../feed_rss_created.xml">
         <link rel="alternate" type="application/rss+xml" title="RSS 訂閱內容已更新" href="../../../feed_rss_updated.xml">
       
-      <link rel="icon" href="../../../assets/generated/optimized-images/92/92bbfb3cbbbc39f4311e673ea5e14fd9bf6630386422ff4d78273ed4b8ad76f6.png">
+      <link rel="icon" href="../../../assets/ink/mark.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
@@ -43,8 +43,37 @@
 
       
     
-<script>!function () { "use strict"; var e; e = function (e) { "true" === localStorage.getItem("data-md-prefers-color-scheme") && document.querySelector("body").setAttribute("data-md-color-scheme", e.matches ? "dracula" : "default") }, new MutationObserver((function (t) { t.forEach((function (t) { if ("childList" === t.type && t.addedNodes.length) for (var a = 0; a < t.addedNodes.length; a++) { var r = t.addedNodes[a]; if (1 === r.nodeType && "body" === r.tagName.toLowerCase()) { d = r, o = void 0, c = void 0, l = void 0, o = "not all" !== window.matchMedia("(prefers-color-scheme)").media, c = localStorage.getItem("data-md-color-scheme"), l = localStorage.getItem("data-md-prefers-color-scheme"), c || (c = "dracula"), l || (l = "false"), "true" === l && o ? c = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dracula" : "default" : l = "false", d.setAttribute("data-md-prefers-color-scheme", l), d.setAttribute("data-md-color-scheme", c), o && window.matchMedia("(prefers-color-scheme: dark)").addListener(e); break } } var d, o, c, l })) })).observe(document.querySelector("html"), { childList: !0 }), window.toggleScheme = function () { var e = document.querySelector("body"), t = "not all" !== window.matchMedia("(prefers-color-scheme)").media, a = e.getAttribute("data-md-color-scheme"), r = e.getAttribute("data-md-prefers-color-scheme"); t && "default" === a && "true" !== r ? (r = "true", a = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dracula" : "default") : t && "true" === r ? (r = "false", a = "dracula") : "dracula" === a ? (r = "false", a = "default") : (r = "false", a = "dracula"), localStorage.setItem("data-md-prefers-color-scheme", r), e.setAttribute("data-md-prefers-color-scheme", r), e.setAttribute("data-md-color-scheme", a) } }();
-//# sourceMappingURL=material-extra-theme-2ek1P7jT.js.map</script>
+<script>// Inlined in <head>. Apply the saved scheme before the first paint.
+(() => {
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  const key = "data-md-color-scheme";
+  const follow = "data-md-prefers-color-scheme";
+  let choice;
+  try {
+    if (localStorage.getItem(follow) !== "true") choice = localStorage.getItem(key);
+  } catch { /* Follow system colours if storage is unavailable. */ }
+  function apply() {
+    const dark = choice ? choice !== "default" : media.matches;
+    document.body.setAttribute(key, dark ? "dracula" : "default");
+    document.body.setAttribute(follow, String(!choice));
+  }
+  const observer = new MutationObserver(() => {
+    if (!document.body) return;
+    observer.disconnect();
+    apply();
+  });
+  observer.observe(document.documentElement, {childList: true});
+  media.addEventListener("change", () => { if (!choice) apply(); });
+  document.addEventListener("click", e => {
+    if (!e.target.closest?.(".scheme-toggle")) return;
+    choice = document.body.getAttribute(key) === "default" ? "dracula" : "default";
+    apply();
+    try {
+      localStorage.setItem(key, choice);
+      localStorage.setItem(follow, "false");
+    } catch { /* Keep the choice for this document. */ }
+  });
+})();</script>
 <script defer src="../../../assets/pymdownx-extras/material-extra-3rdparty-BUCF4rjN.js"></script>
 
 
@@ -55,7 +84,9 @@
     
       <link rel="stylesheet" href="../../../assets/fonts/noto-sans-tc/noto.css?v=20261231">
     
-      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.6c62cf4d96ba937d3ae9.css">
+      <link rel="stylesheet" href="../../../assets/pymdownx-extras/peicd-site.c305ed4e9fb546fd2e4e.css">
+    
+      <link rel="stylesheet" href="../../../assets/ink/ink.css?v=20270101-2">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -63,6 +94,32 @@
 
     
     
+  
+  <script>
+    // Reserve the pinned column before first paint, including deep links.
+    try {
+      const root = document.documentElement;
+      const pref = "notes:" + __md_scope.pathname + ":";
+      const left = localStorage.getItem(pref + "left") ??
+        (__md_scope.pathname.endsWith("/university-notes/") && localStorage.getItem("university-notes:sidebar-pinned"));
+      root.classList.toggle("courses-pinned", left === "true");
+      root.classList.toggle("toc-hidden", localStorage.getItem(pref + "right") === "false");
+      for (const side of ["left","right"]) {
+        const width = Number(localStorage.getItem(pref + side + "-width"));
+        if (width >= 220 && width <= 500) root.style.setProperty("--requested-" + side, width + "px");
+      }
+    } catch { /* Optional preference. */ }
+    // Material reads synchronized tabs during parsing. Some privacy modes
+    // throw even when accessing the storage object, before a method runs.
+    try { void window.localStorage; } catch {
+      const get = window.__md_get, set = window.__md_set;
+      window.__md_get = (key, storage, scope) => storage ? get(key, storage, scope) : null;
+      window.__md_set = (key, value, storage, scope) => {
+        if (storage) set(key, value, storage, scope);
+      };
+    }
+  </script>
+
   </head>
   
   
@@ -105,18 +162,17 @@
       aria-label="PEICD100"
     >
       
-  <img src="../../../assets/generated/optimized-images/00/00fc3f1c24e8bc2c57e2cc2f094dd75cce7dbb1b477b9d484dd97e4418cbed53.webp" alt="logo"
-       width="96" height="96" decoding="async">
+  <img src="../../../assets/ink/mark.png" alt="" width="34" height="34">
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer">
+    <button class="md-header__button md-icon course-toggle" type="button" aria-label="課程導覽" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
-    </label>
+    </button>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            PEICD100
+            <a class="ink-name" href="../../../index.html"><span>PEICD100</span></a>
           </span>
         </div>
         
@@ -130,52 +186,16 @@
         </div>
       </div>
     </div>
-    <button type="button" class="reader-launch md-header__button md-icon" aria-label="閱讀工具" title="閱讀工具與偏好" aria-haspopup="dialog">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></svg>
-    </button>
-    <button type="button" class="reading-focus" aria-pressed="false" title="專注閱讀，收合兩側導覽">
-      <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg></span>專注閱讀
-    </button>
     
       <button type="button" class="search-return" title="返回搜尋結果" aria-label="返回搜尋結果" hidden>
-        <span aria-hidden="true">↶</span> 搜尋結果
+        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span> 搜尋結果
       </button>
     
     <div class="md-header__options">
-      <div class="md-header-nav__scheme md-header-nav__button md-source__icon md-icon">
-          <a
-            href="javascript:toggleScheme();"
-            title="Light mode"
-            class="light-mode"
-          >
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-          </a>
-          <a
-            href="javascript:toggleScheme();"
-            title="Dark mode"
-            class="dark-mode"
-          >
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-          </a>
-          <a
-            href="javascript:toggleScheme();"
-            title="System preference"
-            class="system-mode"
-          >
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07zm-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13zm-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87zM19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35zm4.33-2.7 1.15-2.77 2.2 2.54zm1.15-4.96-1.14-2.78 3.34.24zM9.63 18.93l2.77 1.15-2.53 2.19z"/></svg>
-          </a>
-           <a
-            href="javascript:toggleScheme();"
-            title="Unknown scheme"
-            class="unknown-mode"
-          >
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15.07 11.25-.9.92C13.45 12.89 13 13.5 13 15h-2v-.5c0-1.11.45-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a4 4 0 0 1 4-4 4 4 0 0 1 4 4 3.2 3.2 0 0 1-.93 2.25M13 19h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg>
-          </a>
-      </div>
+      <button type="button" class="md-header__button md-icon scheme-toggle" aria-label="切換深淺色" title="切換深淺色">
+        <span class="scheme-sun"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg></span>
+        <span class="scheme-moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg></span>
+      </button>
     </div>
     
       <label class="md-header__button md-icon" for="__search">
@@ -219,6 +239,9 @@
   </div>
 </div>
     
+    <button type="button" class="toc-toggle md-header__button md-icon" aria-label="本頁目錄" aria-expanded="true" hidden>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </button>
     
   </nav>
 </header>
@@ -227,201 +250,6 @@
       
       
         
-          
-            
-<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../index.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  首頁
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  硬體描述語言
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  C程式設計
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="%E6%89%93%E6%98%9F%E6%98%9F.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  離散
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  實用數位系統設計
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      
-  
-  
-  
-  
-    
-    
-      
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../114-2/%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  其他學期筆記
-
-        </a>
-      </li>
-    
-  
-
-    
-  
-
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Else
-
-        </a>
-      </li>
-    
-  
-
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
           
         
       
@@ -436,15 +264,12 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="PEICD100" class="md-nav__button md-logo" aria-label="PEICD100" data-md-component="logo">
       
-  <img src="../../../assets/generated/optimized-images/00/00fc3f1c24e8bc2c57e2cc2f094dd75cce7dbb1b477b9d484dd97e4418cbed53.webp" alt="logo"
-       width="96" height="96" decoding="async">
+  <img src="../../../assets/ink/mark.png" alt="" width="34" height="34">
 
     </a>
     PEICD100
@@ -460,37 +285,18 @@
   
     
     
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
         
           
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    <a href="../../../index.html" class="md-nav__link">
-      
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -504,12 +310,340 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    首頁
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    課程筆記
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PEICD100
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    封存
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    封存
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/archive/2024.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2024
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/archive/2023.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2023
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/archive/2022.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分類
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    分類
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/category/mkdocs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mkdocs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/category/%E6%B8%AC%E8%A9%A6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    測試
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -523,51 +657,18 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
-  
-  
-  
-    <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -581,12 +682,358 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    硬體描述語言
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch00
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/L02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/L03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L03
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E4%BD%9C%E6%A5%AD%E4%BA%8C.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業二
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E8%80%83%E5%8F%A4%E9%A1%8C_%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E8%80%83%E5%8F%A4%E9%A1%8C_%E9%A1%8C%E7%9B%AE%E8%88%87%E7%AD%94%E6%A1%88_v0.0.4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    考古題複習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E6%9C%9F%E4%B8%AD%E8%80%83%E8%87%AA%E7%B7%A8%E8%A3%9C%E5%BC%B7%E9%A1%8C_%E9%A1%8C%E7%9B%AE%E8%88%87%E7%AD%94%E6%A1%88.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    硬體描述語言｜期中考自編補強題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E6%9C%9F%E4%B8%AD%E8%80%83%E7%B8%BD%E8%A4%87%E7%BF%92%E4%BD%9C%E7%AD%94%E5%8D%B7.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考總複習作答卷（PDF）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E6%9C%9F%E4%B8%AD%E8%80%83%E7%B8%BD%E8%A4%87%E7%BF%92%E4%BD%9C%E7%AD%94%E5%8D%B7_%E5%AF%AB%E5%AE%8C%E7%9A%84.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考總複習手寫筆記（PDF）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E6%9C%9F%E4%B8%AD%E8%80%83%E8%A4%87%E7%BF%92.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考複習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E6%9C%9F%E6%9C%AB%E8%80%83%E9%A0%90%E6%B8%AC%E9%A1%8C%E8%88%87%E8%A7%A3%E7%AD%94_v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考預測題與解答
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80_%E6%9C%9F%E6%9C%AB%E8%80%83%E7%B8%BD%E8%A4%87%E7%BF%92%E4%BD%9C%E7%AD%94%E5%8D%B7.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考總複習作答卷
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -600,33 +1047,18 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
-  
-  
-  
-    <a href="../C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -640,12 +1072,106 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C程式設計
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/PEICD_CPP_%E6%9C%9F%E4%B8%AD%E7%B7%B4%E7%BF%92%E9%A1%8C%E5%96%AE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中練習題單
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/PEICD_C%2B%2B_%E6%9C%9F%E4%B8%AD%E8%A4%87%E7%BF%92%E9%A1%8C%E6%9C%AC.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 解題程式 24 題（PDF）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -661,67 +1187,17 @@
   
     
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
-      
-        
-        
-      
-      
-    
-    
-      
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
@@ -2682,29 +3158,18 @@
   
     
     
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
-  
-  
-  
-    <a href="../%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -2718,12 +3183,50 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    實用數位系統設計
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考前總覽
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -2737,37 +3240,18 @@
   
     
     
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
-  
-  
-  
-    
-  
-  
-  
-    
-  
-  
-  
-    <a href="../../114-2/%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -2781,16 +3265,1973 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    其他學期筆記
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
-        <span class="md-nav__icon md-icon"></span>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    114-2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    114-2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
-    </a>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_1" id="__nav_6_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    科大_數位邏輯設計實習
   
 
+    
+  </span>
+  
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    科大_數位邏輯設計實習
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    教材
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/Vivado%20%E5%B0%88%E6%A1%88.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vivado 專案
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E7%87%92%E9%8C%84%E6%9D%BF%E5%AD%90.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    燒錄板子
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_2" id="__nav_6_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    電機_作業系統
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    電機_作業系統
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    相關資訊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/windows%20CLI%20%E6%8C%87%E4%BB%A4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    windows CLI 指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/Linux%20CLI%20%E6%8C%87%E4%BB%A4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux CLI 指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/vim.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%201.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%203.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%204.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%205.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_2_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_2_9" id="__nav_6_1_2_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考整理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_1_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    期中考整理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E4%B8%AD%E8%80%83%E8%8B%B1%E6%96%87.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考英文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考重點
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%206.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%207.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%208.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/ch%209.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_2_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_2_14" id="__nav_6_1_2_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考整理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_1_2_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_2_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    期末考整理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E9%BB%9E-ch9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考重點 ch9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E9%9B%BB%E6%A9%9F_%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1/%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%80%E6%9C%89%E9%87%8D%E9%BB%9E.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考所有重點
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_3" id="__nav_6_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    機電_數位邏輯實驗
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    機電_數位邏輯實驗
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/Quartus%20%E5%89%B5%E5%BB%BA%E5%B0%88%E6%A1%88.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    創建專案
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E5%AE%89%E8%A3%9D%20usb.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝 usb
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E8%B7%91%20tb.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    跑 tb
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E9%81%B8%E8%85%B3%E4%BD%8D.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    選腳位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E4%B8%8A%E5%82%B3%E9%9B%BB%E8%B7%AF%E6%9D%BF.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    上傳電路板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E6%A9%9F%E9%9B%BB_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E5%AF%A6%E9%A9%97/%E6%9C%9F%E4%B8%AD%E8%80%83.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_4" id="__nav_6_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    資工_電腦輔助 VLSI 設計
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    資工_電腦輔助 VLSI 設計
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%95%99%E6%9D%90.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    moodle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%AD%A3%E8%B2%A0%E9%9B%BB%E6%BA%90.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    正負電源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/VHDL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VHDL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/Quartus%209.0.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quartus 9.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E8%B3%87%E5%B7%A5_%E9%9B%BB%E8%85%A6%E8%BC%94%E5%8A%A9%20VLSI%20%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_5" id="__nav_6_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    科技_計算機結構
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    科技_計算機結構
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/SI%20%E5%89%8D%E7%B6%B4%E8%A1%A8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SI 前綴表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E4%BD%9C%E6%A5%AD%201%20%E9%85%8D%E5%B0%8D.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業 1 配對
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%200.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%201.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%202.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E4%B8%AD%E8%80%83%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期中考重點整理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/MIPS%20%E6%AC%84%E4%BD%8D%E8%A1%A8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MIPS 欄位表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%203.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%204.2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%205.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/ch%206-Lab.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ch 6 Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_5_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_5_13" id="__nav_6_1_5_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考整理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_1_5_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_5_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    期末考整理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch4.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch4.2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch4.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92-ch6-Lab.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習 ch6 Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../114-2/%E7%A7%91%E6%8A%80_%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%A4%87%E7%BF%92%E7%B8%BD%E6%95%B4%E7%90%86.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    期末考複習總整理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -2804,41 +5245,24 @@
   
     
     
-      
-        
-      
-        
-      
     
     
     
-      
-      
-    
-    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
-  
-  
-  
-    
-  
-  
-  
-    <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
-      
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
     
   
-    Else
+    其他主題
   
 
     
@@ -2846,14 +5270,1779 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    其他主題
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verilog
   
 
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Verilog
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%A6%96%E9%A0%81.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%AD%B8%E7%BF%92%E8%B3%87%E6%BA%90%E6%95%B4%E7%90%86.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    學習資源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1_3" id="__nav_7_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基礎語法
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基礎語法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E6%A8%A1%E7%B5%84%E8%88%87%E5%BB%BA%E6%A8%A1%E6%96%B9%E5%BC%8F.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模組與建模方式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%B8%B8%E8%A6%8B%E8%B3%87%E6%96%99%E5%9E%8B%E5%88%A5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常見資料型別
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E6%95%B8%E5%80%BC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    數值與 Literal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%81%8B%E7%AE%97%E5%AD%90.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運算子
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%81%8B%E7%AE%97%E5%AD%90%E5%84%AA%E5%85%88%E5%BA%A6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運算子優先度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/vector.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Generate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%9B%9B%E5%89%87%E9%81%8B%E7%AE%97.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    四則運算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1_4" id="__nav_7_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    程序式寫法 / Testbench
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    程序式寫法 / Testbench
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/always%E3%80%81initial%20%E8%88%87%E4%BA%8B%E4%BB%B6%E6%8E%A7%E5%88%B6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    always、initial 與事件控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/blocking%20%E8%88%87%20non-blocking.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    blocking 與 non-blocking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%81%B8%E6%93%87%E7%B5%90%E6%A7%8B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    選擇結構
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E8%BF%B4%E5%9C%88%E8%88%87%E7%A8%8B%E5%BA%8F%E6%8E%A7%E5%88%B6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迴圈與程序控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Testbench%20%E5%AF%AB%20clk.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testbench 寫 clk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Testbench%20%E7%94%A8%E6%95%B8%E5%AD%B8%E5%BC%8F%E9%A9%97%E8%AD%89.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testbench 用數學式驗證
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Fork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fork
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1_5" id="__nav_7_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模擬與常見電路
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    模擬與常見電路
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/system%20tasks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模擬控制與 System Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/priority%20encoder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Priority Encoder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/full%20adder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full adder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1_6" id="__nav_7_1_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    進階觀念/技巧
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_1_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    進階觀念/技巧
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%98%B2%E6%AD%A2%E8%AE%8A%E6%88%90%20latch.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    防止變成 latch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E4%B8%8D%E6%9C%83%E8%A2%AB%E5%88%AA%E9%99%A4%E7%9A%84%E8%AE%8A%E6%95%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    不會被刪除的變數
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%A0%86%E5%BA%8F%E7%9B%B8%E5%90%8C%E7%9A%84%E9%80%A3%E7%BA%8C%E9%81%8B%E7%AE%97.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    順序相同的連續運算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%A4%9A%E5%B7%A5%E5%99%A8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多工器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/adder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/half_adder%20%26%20full_adder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Half adder & full adder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%9B%9B%E5%89%87%E9%81%8B%E7%AE%97%E8%88%87%E9%82%8F%E8%BC%AF%E9%81%8B%E7%AE%97%E7%9A%84%E4%BD%8D%E5%AF%AC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    四則運算與邏輯運算的位寬
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/overflow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/instance%20array%28%E5%AF%A6%E4%BE%8B%E9%99%A3%E5%88%97%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instance array(實例陣列)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E5%90%8C%E6%AD%A5%E9%87%8D%E7%BD%AE%E3%80%81%E9%9D%9E%E5%90%8C%E6%AD%A5%E9%87%8D%E7%BD%AE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    同步重置、非同步重置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/dff.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E9%9B%99%E9%82%8A%E7%B7%A3%E8%A7%B8%E7%99%BC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    雙邊緣觸發
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/1000Hz%20to%201Hz%20counter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1000Hz to 1Hz counter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/%E6%8C%89%E9%88%95%E5%8E%BB%E5%BD%88%E8%B7%B3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    按鈕去彈跳
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Finite%20State%20Machine%28%E6%9C%89%E9%99%90%E7%8B%80%E6%85%8B%E6%A9%9F%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finite State Machine(有限狀態機)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1_7" id="__nav_7_1_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HDLBits
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HDLBits
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Verilog/Conway%60s%20Game%20of%20Life%2016_16.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conway`s Game of Life
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    600
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    600
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch4 Travel 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch5 Dining out 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch6 Entertainment 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch7 Housing 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch8 Purchasing 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch9 Personnel 人事篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch10 Offices 辦公室篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch11 Health 健康篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch12 General Business 一般商務篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch13 Manufacturing 製造業篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/14.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch14 Corporate Development 企業發展篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/15.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch15 Technical areas 技術層面篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%A4%9A%E7%9B%8A600/16.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch16 Financing 財務金融篇 複習索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -2870,7 +7059,7 @@
               <div class="md-sidebar md-sidebar--secondary peicd-toc-sidebar" data-md-component="sidebar" data-md-type="toc" data-peicd-toc-mode="auto" data-peicd-toc-view="toc">
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
-<nav aria-label="目錄" class="md-nav md-nav--secondary"><div aria-busy="true" class="peicd-toc-head" data-peicd-toc-shell="server"><div class="peicd-toc-head__row peicd-toc-head__row--titleless"><label aria-hidden="true" class="md-nav__title peicd-toc-title" hidden=""></label><input aria-hidden="true" class="toc-find" disabled="" placeholder="篩選本頁目錄" type="search"/><button aria-label="關閉目錄" class="peicd-toc-close" disabled="" type="button">×</button></div><div class="peicd-toc-toolbar"><div aria-label="目錄操作" class="peicd-toc-toolbar__group" role="group"><button class="peicd-toc-control" disabled="" type="button">展開</button><button class="peicd-toc-control" disabled="" type="button">收合</button></div><div aria-label="目錄模式" class="peicd-toc-toolbar__group" role="group"><button aria-pressed="true" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">自動</button><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">手動</button></div><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--danger" disabled="" type="button">Danger</button></div></div>
+<nav aria-label="目錄" class="md-nav md-nav--secondary"><div aria-busy="true" class="peicd-toc-head" data-peicd-toc-shell="server"><div class="peicd-toc-head__row peicd-toc-head__row--titleless"><label aria-hidden="true" class="md-nav__title peicd-toc-title" hidden=""></label><button aria-label="關閉目錄" class="peicd-toc-close" disabled="" type="button">×</button></div><div class="peicd-toc-toolbar"><div aria-label="目錄操作" class="peicd-toc-toolbar__group" role="group"><button class="peicd-toc-control" disabled="" type="button">展開</button><button class="peicd-toc-control" disabled="" type="button">收合</button></div><div aria-label="目錄模式" class="peicd-toc-toolbar__group" role="group"><button aria-pressed="true" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">自動</button><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--mode" disabled="" type="button">手動</button></div><button aria-pressed="false" class="peicd-toc-control peicd-toc-control--danger" disabled="" type="button">Danger</button></div></div>
 
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item peicd-toc-item--nested peicd-toc-item--collapsed">
@@ -3942,9 +8131,10 @@
 
 
 
-<nav class="peicd-folder-pathbar" aria-label="目前筆記位置" data-peicd-pathbar="server"><span class="peicd-folder-pathbar__prefix">115-1</span><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;首頁&quot;,&quot;href&quot;:&quot;../../../index.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;硬體描述語言&quot;,&quot;href&quot;:&quot;../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;C程式設計&quot;,&quot;href&quot;:&quot;../C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散&quot;,&quot;href&quot;:&quot;%E6%89%93%E6%98%9F%E6%98%9F.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;實用數位系統設計&quot;,&quot;href&quot;:&quot;../%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;其他學期筆記&quot;,&quot;href&quot;:&quot;../../114-2/%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;Else&quot;,&quot;href&quot;:&quot;../../Verilog/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-0" aria-label="切換課程：離散" title="離散"><span class="peicd-folder-pathbar__label">離散</span><span class="peicd-folder-pathbar__caret" aria-hidden="true"></span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-0" hidden data-caption="切換課程"></div></div><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;打星星&quot;,&quot;href&quot;:&quot;%E6%89%93%E6%98%9F%E6%98%9F.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L01&quot;,&quot;href&quot;:&quot;L01.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L02&quot;,&quot;href&quot;:&quot;L02.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L03&quot;,&quot;href&quot;:&quot;L03.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L04&quot;,&quot;href&quot;:&quot;L04.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;所有錯題&quot;,&quot;href&quot;:&quot;%E6%89%80%E6%9C%89%E9%8C%AF%E9%A1%8C.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;第一次小考解題筆記（PDF）&quot;,&quot;href&quot;:&quot;%E9%9B%A2%E6%95%A3%E6%95%B8%E5%AD%B8%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%8F%E8%80%83_%E5%AE%8C%E6%95%B4%E7%B7%B4%E7%BF%92%E5%8D%B7_v0.0.1.pdf&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散數學小考考前總覽&quot;,&quot;href&quot;:&quot;%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%8F%E8%80%83%E8%A4%87%E7%BF%92.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散數學小考：必背與易忘重點&quot;,&quot;href&quot;:&quot;%E9%9B%A2%E6%95%A3%E5%B0%8F%E8%80%83_%E5%BF%85%E8%83%8C%E8%88%87%E6%98%93%E5%BF%98%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散數學第一次小考：快速複習&quot;,&quot;href&quot;:&quot;%E9%9B%A2%E6%95%A3%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%8F%E8%80%83_%E5%BF%AB%E9%80%9F%E8%A4%87%E7%BF%92.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L05&quot;,&quot;href&quot;:&quot;L05.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L06&quot;,&quot;href&quot;:&quot;L06.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;第五、六堂課｜期中考前總覽&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L07&quot;,&quot;href&quot;:&quot;L07.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;第二次小考｜第七堂課考前總覽&quot;,&quot;href&quot;:&quot;%E7%AC%AC%E4%BA%8C%E6%AC%A1%E5%B0%8F%E8%80%83%E8%A4%87%E7%BF%92.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L08&quot;,&quot;href&quot;:&quot;L08.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L09&quot;,&quot;href&quot;:&quot;L09.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L10&quot;,&quot;href&quot;:&quot;L10.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;期末考重要公式&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E8%A6%81%E5%85%AC%E5%BC%8F.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;期末考打星星&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%93%E6%98%9F%E6%98%9F.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-1" aria-label="切換頁面：L10" title="L10"><span class="peicd-folder-pathbar__label">L10</span><span class="peicd-folder-pathbar__caret" aria-hidden="true"></span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-1" hidden data-caption="切換頁面"></div></div></nav>
+<nav class="peicd-folder-pathbar" aria-label="目前筆記位置" data-peicd-pathbar="server"><span class="peicd-folder-pathbar__prefix">115-1</span><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;首頁&quot;,&quot;href&quot;:&quot;../../../index.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;硬體描述語言&quot;,&quot;href&quot;:&quot;../%E7%A1%AC%E9%AB%94%E6%8F%8F%E8%BF%B0%E8%AA%9E%E8%A8%80/ch00.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;C程式設計&quot;,&quot;href&quot;:&quot;../C%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/%E7%92%B0%E5%A2%83.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散&quot;,&quot;href&quot;:&quot;%E6%89%93%E6%98%9F%E6%98%9F.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;實用數位系統設計&quot;,&quot;href&quot;:&quot;../%E5%AF%A6%E7%94%A8%E6%95%B8%E4%BD%8D%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;其他學期筆記&quot;,&quot;href&quot;:&quot;../../114-2/%E7%A7%91%E5%A4%A7_%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88%E5%AF%A6%E7%BF%92/%E6%95%99%E6%9D%90.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;其他主題&quot;,&quot;href&quot;:&quot;../../Verilog/%E9%A6%96%E9%A0%81.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-0" aria-label="切換課程：離散" title="離散"><span class="peicd-folder-pathbar__label">離散</span><span class="peicd-folder-pathbar__caret" aria-hidden="true"></span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-0" hidden data-caption="切換課程"></div></div><span class="peicd-folder-pathbar__separator" aria-hidden="true">/</span><div class="peicd-folder-pathbar__item" data-peicd-options="[{&quot;label&quot;:&quot;打星星&quot;,&quot;href&quot;:&quot;%E6%89%93%E6%98%9F%E6%98%9F.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L01&quot;,&quot;href&quot;:&quot;L01.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L02&quot;,&quot;href&quot;:&quot;L02.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L03&quot;,&quot;href&quot;:&quot;L03.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L04&quot;,&quot;href&quot;:&quot;L04.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;所有錯題&quot;,&quot;href&quot;:&quot;%E6%89%80%E6%9C%89%E9%8C%AF%E9%A1%8C.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;第一次小考解題筆記（PDF）&quot;,&quot;href&quot;:&quot;%E9%9B%A2%E6%95%A3%E6%95%B8%E5%AD%B8%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%8F%E8%80%83_%E5%AE%8C%E6%95%B4%E7%B7%B4%E7%BF%92%E5%8D%B7_v0.0.1.pdf&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散數學小考考前總覽&quot;,&quot;href&quot;:&quot;%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%8F%E8%80%83%E8%A4%87%E7%BF%92.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散數學小考：必背與易忘重點&quot;,&quot;href&quot;:&quot;%E9%9B%A2%E6%95%A3%E5%B0%8F%E8%80%83_%E5%BF%85%E8%83%8C%E8%88%87%E6%98%93%E5%BF%98%E9%87%8D%E9%BB%9E.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;離散數學第一次小考：快速複習&quot;,&quot;href&quot;:&quot;%E9%9B%A2%E6%95%A3%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%8F%E8%80%83_%E5%BF%AB%E9%80%9F%E8%A4%87%E7%BF%92.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L05&quot;,&quot;href&quot;:&quot;L05.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L06&quot;,&quot;href&quot;:&quot;L06.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;第五、六堂課｜期中考前總覽&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E4%B8%AD%E8%80%83%E5%89%8D%E7%B8%BD%E8%A6%BD.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L07&quot;,&quot;href&quot;:&quot;L07.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;第二次小考｜第七堂課考前總覽&quot;,&quot;href&quot;:&quot;%E7%AC%AC%E4%BA%8C%E6%AC%A1%E5%B0%8F%E8%80%83%E8%A4%87%E7%BF%92.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L08&quot;,&quot;href&quot;:&quot;L08.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L09&quot;,&quot;href&quot;:&quot;L09.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;L10&quot;,&quot;href&quot;:&quot;L10.html&quot;,&quot;current&quot;:true},{&quot;label&quot;:&quot;期末考重要公式&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E9%87%8D%E8%A6%81%E5%85%AC%E5%BC%8F.html&quot;,&quot;current&quot;:false},{&quot;label&quot;:&quot;期末考打星星&quot;,&quot;href&quot;:&quot;%E6%9C%9F%E6%9C%AB%E8%80%83%E6%89%93%E6%98%9F%E6%98%9F.html&quot;,&quot;current&quot;:false}]"><button type="button" class="peicd-folder-pathbar__toggle" aria-expanded="false" aria-controls="peicd-path-menu-1" aria-label="切換頁面：L10" title="L10"><span class="peicd-folder-pathbar__label">L10</span><span class="peicd-folder-pathbar__caret" aria-hidden="true"></span></button><div class="peicd-folder-pathbar__menu" id="peicd-path-menu-1" hidden data-caption="切換頁面"></div></div></nav>
 
-  <h1 class="reader-chapter">L10</h1>
+  <h1>L10</h1>
+
 <details class="reader-material"><summary>教材說明</summary><p>本頁保留整理筆記。部分原題、講義或課堂圖片請對照原教材閱讀。</p></details>
 <p>我們從第 10 堂課（12/18）開始，依照老師實際上課順序複習。</p>
 <p>我已核對逐字稿、課本，以及你整理的 打星星_10_老師打星星的_10.html。這堂課一開始接續上週的指數型生成函數。</p>
@@ -3952,8 +8142,8 @@
 <p>另外提醒，老師在逐字稿開頭說期末考是星期一晚上 6 點，結尾卻說 6 點半，時間有衝突，請以網路大學最新公告為準。</p>
 <hr />
 <h2 id="-1-even-and-odd-powers偶數次項與奇數次項-如何讓生成函數只留下偶數或奇數次項">⭐ 1. Even and Odd Powers（偶數次項與奇數次項）— 如何讓生成函數只留下偶數或奇數次項？<a class="headerlink" href="#-1-even-and-odd-powers偶數次項與奇數次項-如何讓生成函數只留下偶數或奇數次項" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>主線位置：逐字稿_10_1218.txt／Session=10／L144–272／00:04:01.500–00:08:53.500</p></details>
-<details class="reader-source"><summary>來源與頁碼</summary><p>對齊參考：課本 §9.4／Example 9.27／印刷第 437–438 頁／PDF 第 458–459 頁。</p></details>
+<p>主線位置：逐字稿_10_1218.txt／Session=10／L144–272／00:04:01.500–00:08:53.500</p>
+<p>對齊參考：課本 §9.4／Example 9.27／印刷第 437–438 頁／PDF 第 458–459 頁。</p>
 <p><strong>老師打星星的重點，且明確要求記住。</strong></p>
 <h3 id="11-為什麼需要這個東西">1.1 為什麼需要這個東西？<a class="headerlink" href="#11-為什麼需要這個東西" title="Permanent link"></a></h3>
 <p>假設今天有一道排列組合題，要求你排列一些不同顏色的旗子，其中：</p>
@@ -3964,39 +8154,39 @@
 </ul>
 <p>上週我們學過 Exponential Generating Function（指數型生成函數，EGF）。</p>
 <p>如果紅旗可以出現任意次，我們可以寫成：</p>
-<pre class="arithmatex" id="peicd-formula-block-1" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-1">\[
 1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots=e^x
 \]</pre>
 <p>但是，如果藍旗只能出現偶數次呢？</p>
 <p>我們就需要：</p>
-<pre class="arithmatex" id="peicd-formula-block-2" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-2">\[
 1+\frac{x^2}{2!}+\frac{x^4}{4!}
 +\frac{x^6}{6!}+\cdots
 \]</pre>
 <p>如果黑旗只能出現奇數次呢？</p>
 <p>我們就需要：</p>
-<pre class="arithmatex" id="peicd-formula-block-3" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-3">\[
 x+\frac{x^3}{3!}+\frac{x^5}{5!}
 +\frac{x^7}{7!}+\cdots
 \]</pre>
 <p><strong>這個知識點的目的，就是找到這兩個無窮級數的簡潔表示法，方便後續計算。</strong></p>
 <h3 id="12-回顧上週的-maclaurin-series麥克勞林級數">1.2 回顧上週的 Maclaurin Series（麥克勞林級數）<a class="headerlink" href="#12-回顧上週的-maclaurin-series麥克勞林級數" title="Permanent link"></a></h3>
 <p>我們已經知道：</p>
-<pre class="arithmatex" id="peicd-formula-block-4" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-4">\[
 e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}
 \]</pre>
 <p>展開來就是：</p>
-<pre class="arithmatex" id="peicd-formula-block-5" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-5">\[
 e^x=1+x+\frac{x^2}{2!}
 +\frac{x^3}{3!}+\frac{x^4}{4!}
 +\frac{x^5}{5!}+\cdots
 \]</pre>
 <p>現在，把所有的 <span class="arithmatex">\(x\)</span> 換成 <span class="arithmatex">\(-x\)</span>。</p>
-<pre class="arithmatex" id="peicd-formula-block-6" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-6">\[
 e^{-x}=\sum_{n=0}^{\infty}\frac{(-x)^n}{n!}
 \]</pre>
 <p>由於：</p>
-<pre class="arithmatex" id="peicd-formula-block-7" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-7">\[
 (-x)^n=
 \begin{cases}
 x^n &amp; n\text{ 為偶數}\\
@@ -4004,7 +8194,7 @@ x^n &amp; n\text{ 為偶數}\\
 \end{cases}
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex" id="peicd-formula-block-8" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-8">\[
 e^{-x}=1-x+\frac{x^2}{2!}
 -\frac{x^3}{3!}+\frac{x^4}{4!}
 -\frac{x^5}{5!}+\cdots
@@ -4047,7 +8237,7 @@ e^{-x}=1-x+\frac{x^2}{2!}
 <p>老師這裡特別提醒，<strong>生成函數的數列從第 0 項開始，最前面的 1 對應的是 <span class="arithmatex">\(n=0\)</span>。</strong></p>
 <h3 id="13-如何只保留偶數次項">1.3 如何只保留偶數次項？<a class="headerlink" href="#13-如何只保留偶數次項" title="Permanent link"></a></h3>
 <p>把兩個式子<strong>相加</strong>。</p>
-<pre class="arithmatex" id="peicd-formula-block-9" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-9">\[
 \begin{aligned}
 e^x
 &amp;=1+x+\frac{x^2}{2!}
@@ -4063,19 +8253,19 @@ e^{-x}
 <li>偶數次項都是正的，變成兩倍。</li>
 </ul>
 <p>因此：</p>
-<pre class="arithmatex" id="peicd-formula-block-10" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-10">\[
 e^x+e^{-x}
 =2+\frac{2x^2}{2!}
 +\frac{2x^4}{4!}+\cdots
 \]</pre>
 <p>提出公因數 <span class="arithmatex">\(2\)</span>：</p>
-<pre class="arithmatex" id="peicd-formula-block-11" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-11">\[
 e^x+e^{-x}
 =2\left(1+\frac{x^2}{2!}
 +\frac{x^4}{4!}+\cdots\right)
 \]</pre>
 <p>兩邊同除以 <span class="arithmatex">\(2\)</span>，就得到我們想要的結果。</p>
-<pre class="arithmatex" id="peicd-formula-block-12" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-12">\[
 \boxed{
 \frac{e^x+e^{-x}}{2}
 =1+\frac{x^2}{2!}
@@ -4083,11 +8273,11 @@ e^x+e^{-x}
 }
 \]</pre>
 <p>對應的 EGF 數列為：</p>
-<pre class="arithmatex" id="peicd-formula-block-13" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-13">\[
 \boxed{1,0,1,0,1,0,\ldots}
 \]</pre>
 <p>也就是：</p>
-<pre class="arithmatex" id="peicd-formula-block-14" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-14">\[
 a_n=
 \begin{cases}
 1 &amp; n\text{ 為偶數}\\
@@ -4097,7 +8287,7 @@ a_n=
 <p>注意，<strong>0 也是偶數</strong>，所以要保留常數項 <span class="arithmatex">\(1\)</span>。</p>
 <h3 id="14-如何只保留奇數次項">1.4 如何只保留奇數次項？<a class="headerlink" href="#14-如何只保留奇數次項" title="Permanent link"></a></h3>
 <p>這次改成<strong>相減</strong>。</p>
-<pre class="arithmatex" id="peicd-formula-block-15" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-15">\[
 \begin{aligned}
 e^x-e^{-x}
 &amp;=\left(1+x+\frac{x^2}{2!}
@@ -4114,7 +8304,7 @@ e^x-e^{-x}
 <li>奇數次項負負得正，變成兩倍。</li>
 </ul>
 <p>兩邊同除以 <span class="arithmatex">\(2\)</span>：</p>
-<pre class="arithmatex" id="peicd-formula-block-16" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-16">\[
 \boxed{
 \frac{e^x-e^{-x}}{2}
 =x+\frac{x^3}{3!}
@@ -4122,11 +8312,11 @@ e^x-e^{-x}
 }
 \]</pre>
 <p>對應的 EGF 數列為：</p>
-<pre class="arithmatex" id="peicd-formula-block-17" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-17">\[
 \boxed{0,1,0,1,0,1,\ldots}
 \]</pre>
 <p>也就是：</p>
-<pre class="arithmatex" id="peicd-formula-block-18" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-18">\[
 a_n=
 \begin{cases}
 0 &amp; n\text{ 為偶數}\\
@@ -4232,12 +8422,12 @@ a_n=
 <h3 id="17-練習題">1.7 練習題<a class="headerlink" href="#17-練習題" title="Permanent link"></a></h3>
 <p>&#91;Generated: 依據課本 Example 9.27 與老師授課內容設計&#93;</p>
 <p>Find the exponential generating function for the sequence</p>
-<pre class="arithmatex" id="peicd-formula-block-19" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-19">\[
 0,1,0,1,0,1,0,1,\ldots
 \]</pre>
 <p>and derive your answer using the Maclaurin series expansions of <span class="arithmatex">\(e^x\)</span> and <span class="arithmatex">\(e^{-x}\)</span>.</p>
 <p><strong>請寫出推導過程及最後的生成函數，可以用中文、英文或手寫圖片作答。</strong></p>
-<div class="admonition danger" id="peicd-danger-block-1" data-review="danger">
+<div class="admonition danger" id="peicd-danger-block-1">
 <p class="admonition-title">Danger | 比較一般的生成函數和egf 的生成函數的奇數偶數</p>
 <h4 id="1-ogf-與-egf-的奇偶數公式比較">1. OGF 與 EGF 的奇偶數公式比較<a class="headerlink" href="#1-ogf-與-egf-的奇偶數公式比較" title="Permanent link"></a></h4>
 <p>這六個公式建議一起記，可以更容易看出規律。</p>
@@ -4271,16 +8461,16 @@ a_n=
 <hr />
 <h4 id="2-任意次any-number">2. 任意次（Any Number）<a class="headerlink" href="#2-任意次any-number" title="Permanent link"></a></h4>
 <p>對應數列：</p>
-<pre class="arithmatex" id="peicd-formula-block-20" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-20">\[
 1,1,1,1,1,1,\ldots
 \]</pre>
 <p><strong>OGF：</strong></p>
-<pre class="arithmatex" id="peicd-formula-block-21" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-21">\[
 1+x+x^2+x^3+x^4+\cdots
 =\boxed{\frac1{1-x}}
 \]</pre>
 <p><strong>EGF：</strong></p>
-<pre class="arithmatex" id="peicd-formula-block-22" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-22">\[
 1+x+\frac{x^2}{2!}+\frac{x^3}{3!}
 +\frac{x^4}{4!}+\cdots
 =\boxed{e^x}
@@ -4288,12 +8478,12 @@ a_n=
 <hr />
 <h4 id="3-偶數次even-number">3. 偶數次（Even Number）<a class="headerlink" href="#3-偶數次even-number" title="Permanent link"></a></h4>
 <p>對應數列：</p>
-<pre class="arithmatex" id="peicd-formula-block-23" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-23">\[
 1,0,1,0,1,0,\ldots
 \]</pre>
 <p>保留 <span class="arithmatex">\(0,2,4,6,\ldots\)</span> 次方。</p>
 <p><strong>OGF：</strong></p>
-<pre class="arithmatex" id="peicd-formula-block-24" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-24">\[
 \begin{aligned}
 1+x^2+x^4+x^6+\cdots
 &amp;=\sum_{n=0}^{\infty}(x^2)^n\\
@@ -4301,7 +8491,7 @@ a_n=
 \end{aligned}
 \]</pre>
 <p><strong>EGF：</strong></p>
-<pre class="arithmatex" id="peicd-formula-block-25" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-25">\[
 \begin{aligned}
 1+\frac{x^2}{2!}+\frac{x^4}{4!}
 +\frac{x^6}{6!}+\cdots
@@ -4312,12 +8502,12 @@ a_n=
 <hr />
 <h4 id="4-奇數次odd-number">4. 奇數次（Odd Number）<a class="headerlink" href="#4-奇數次odd-number" title="Permanent link"></a></h4>
 <p>對應數列：</p>
-<pre class="arithmatex" id="peicd-formula-block-26" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-26">\[
 0,1,0,1,0,1,\ldots
 \]</pre>
 <p>保留 <span class="arithmatex">\(1,3,5,7,\ldots\)</span> 次方。</p>
 <p><strong>OGF：</strong></p>
-<pre class="arithmatex" id="peicd-formula-block-27" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-27">\[
 \begin{aligned}
 x+x^3+x^5+x^7+\cdots
 &amp;=x(1+x^2+x^4+\cdots)\\
@@ -4325,7 +8515,7 @@ x+x^3+x^5+x^7+\cdots
 \end{aligned}
 \]</pre>
 <p><strong>EGF：</strong></p>
-<pre class="arithmatex" id="peicd-formula-block-28" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-28">\[
 \begin{aligned}
 x+\frac{x^3}{3!}+\frac{x^5}{5!}
 +\frac{x^7}{7!}+\cdots
@@ -4338,19 +8528,19 @@ x+\frac{x^3}{3!}+\frac{x^5}{5!}
 <h4 id="5-其實兩種生成函數都可以用相同的方法推導">5. 其實兩種生成函數都可以用相同的方法推導<a class="headerlink" href="#5-其實兩種生成函數都可以用相同的方法推導" title="Permanent link"></a></h4>
 <p>這是理解這兩組公式最好的方式。</p>
 <p>對於任何生成函數 <span class="arithmatex">\(f(x)\)</span>，都可以使用：</p>
-<pre class="arithmatex" id="peicd-formula-block-29" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-29">\[
 \boxed{\text{偶數次項}=\frac{f(x)+f(-x)}2}
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-30" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-30">\[
 \boxed{\text{奇數次項}=\frac{f(x)-f(-x)}2}
 \]</pre>
 <h5 id="套用到-ogf">套用到 OGF<a class="headerlink" href="#套用到-ogf" title="Permanent link"></a></h5>
 <p>令</p>
-<pre class="arithmatex" id="peicd-formula-block-31" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-31">\[
 f(x)=\frac1{1-x},\qquad f(-x)=\frac1{1+x}
 \]</pre>
 <p>偶數次：</p>
-<pre class="arithmatex" id="peicd-formula-block-32" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-32">\[
 \begin{aligned}
 \frac{f(x)+f(-x)}2
 &amp;=\frac12\left(\frac1{1-x}+\frac1{1+x}\right)\\
@@ -4359,7 +8549,7 @@ f(x)=\frac1{1-x},\qquad f(-x)=\frac1{1+x}
 \end{aligned}
 \]</pre>
 <p>奇數次：</p>
-<pre class="arithmatex" id="peicd-formula-block-33" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-33">\[
 \begin{aligned}
 \frac{f(x)-f(-x)}2
 &amp;=\frac12\left(\frac1{1-x}-\frac1{1+x}\right)\\
@@ -4369,23 +8559,23 @@ f(x)=\frac1{1-x},\qquad f(-x)=\frac1{1+x}
 \]</pre>
 <h5 id="套用到-egf">套用到 EGF<a class="headerlink" href="#套用到-egf" title="Permanent link"></a></h5>
 <p>令</p>
-<pre class="arithmatex" id="peicd-formula-block-34" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-34">\[
 f(x)=e^x,\qquad f(-x)=e^{-x}
 \]</pre>
 <p>直接得到：</p>
-<pre class="arithmatex" id="peicd-formula-block-35" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-35">\[
 \text{偶數次}=\boxed{\frac{e^x+e^{-x}}2}
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-36" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-36">\[
 \text{奇數次}=\boxed{\frac{e^x-e^{-x}}2}
 \]</pre>
 <hr />
 <h4 id="6-考試速記">6. 考試速記<a class="headerlink" href="#6-考試速記" title="Permanent link"></a></h4>
 <p>你只需要記住兩種生成函數的基本形式：</p>
-<pre class="arithmatex" id="peicd-formula-block-37" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-37">\[
 \text{OGF}:\quad f(x)=\frac1{1-x}
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-38" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-38">\[
 \text{EGF}:\quad f(x)=e^x
 \]</pre>
 <p>然後共用同一個規則：</p>
@@ -4397,8 +8587,8 @@ f(x)=e^x,\qquad f(-x)=e^{-x}
 </div>
 <p>上一題先跳過，尚未測驗。接下來就是剛剛奇偶數公式的實際應用。</p>
 <h2 id="-2-example-928a--如何利用-egf-計算有奇偶數限制的排列問題">⭐ 2. Example 9.28(a) — 如何利用 EGF 計算有奇偶數限制的排列問題？<a class="headerlink" href="#-2-example-928a--如何利用-egf-計算有奇偶數限制的排列問題" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>主線位置：逐字稿_10_1218.txt／Session=10／L276–652／00:08:56.500–00:22:16.500</p></details>
-<details class="reader-source"><summary>來源與頁碼</summary><p>對齊參考：課本 §9.4／Example 9.28(a)／印刷第 438 頁／PDF 第 459 頁。</p></details>
+<p>主線位置：逐字稿_10_1218.txt／Session=10／L276–652／00:08:56.500–00:22:16.500</p>
+<p>對齊參考：課本 §9.4／Example 9.28(a)／印刷第 438 頁／PDF 第 459 頁。</p>
 <p><strong>老師打星星的題目，也是老師口中很經典的生成函數應用題。</strong></p>
 <hr />
 <h3 id="21-課本原題">2.1 課本原題<a class="headerlink" href="#21-課本原題" title="Permanent link"></a></h3>
@@ -4456,7 +8646,7 @@ f(x)=e^x,\qquad f(-x)=e^{-x}
 </ul>
 <p>這是一組合法的選擇。</p>
 <p>但是光是這一組選擇，就有：</p>
-<pre class="arithmatex" id="peicd-formula-block-39" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-39">\[
 \frac{12!}{3!4!2!3!}
 \]</pre>
 <p>種不同的排列方式。</p>
@@ -4467,49 +8657,49 @@ f(x)=e^x,\qquad f(-x)=e^{-x}
 <h3 id="24-step-1建立每種顏色的-egf">2.4 Step 1：建立每種顏色的 EGF<a class="headerlink" href="#24-step-1建立每種顏色的-egf" title="Permanent link"></a></h3>
 <p>直接套用剛剛學過的公式。</p>
 <h4 id="red紅旗任意次">Red（紅旗）：任意次<a class="headerlink" href="#red紅旗任意次" title="Permanent link"></a></h4>
-<pre class="arithmatex" id="peicd-formula-block-40" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-40">\[
 R(x)=1+x+\frac{x^2}{2!}+\cdots=e^x
 \]</pre>
 <h4 id="white白旗任意次">White（白旗）：任意次<a class="headerlink" href="#white白旗任意次" title="Permanent link"></a></h4>
-<pre class="arithmatex" id="peicd-formula-block-41" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-41">\[
 W(x)=1+x+\frac{x^2}{2!}+\cdots=e^x
 \]</pre>
 <h4 id="blue藍旗偶數次">Blue（藍旗）：偶數次<a class="headerlink" href="#blue藍旗偶數次" title="Permanent link"></a></h4>
-<pre class="arithmatex" id="peicd-formula-block-42" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-42">\[
 B(x)=1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-43" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-43">\[
 =\frac{e^x+e^{-x}}2
 \]</pre>
 <h4 id="black黑旗奇數次">Black（黑旗）：奇數次<a class="headerlink" href="#black黑旗奇數次" title="Permanent link"></a></h4>
-<pre class="arithmatex" id="peicd-formula-block-44" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-44">\[
 K(x)=x+\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-45" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-45">\[
 =\frac{e^x-e^{-x}}2
 \]</pre>
 <h4 id="為什麼每種旗子只有-12-面卻可以寫到無窮大">為什麼每種旗子只有 12 面，卻可以寫到無窮大？<a class="headerlink" href="#為什麼每種旗子只有-12-面卻可以寫到無窮大" title="Permanent link"></a></h4>
 <p>這裡非常值得注意。</p>
 <p>因為我們最後只需要取出 <span class="arithmatex">\(x^{12}\)</span> 的係數。</p>
 <p>即使生成函數裡面包含：</p>
-<pre class="arithmatex" id="peicd-formula-block-46" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-46">\[
 \frac{x^{13}}{13!},
 \quad\frac{x^{14}}{14!},\quad\ldots
 \]</pre>
 <p>這些項也不可能透過與其他非負次方的項相乘，得到 <span class="arithmatex">\(x^{12}\)</span>。</p>
 <p>例如：</p>
-<pre class="arithmatex" id="peicd-formula-block-47" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-47">\[
 x^{13}\times x^0=x^{13}
 \]</pre>
 <p>最少都已經超過 12 次方了。</p>
 <p>因此，<strong>只要我們關心的總數不超過每種顏色的庫存，就可以直接使用無窮級數，完全不影響答案。</strong></p>
 <hr />
 <h3 id="25-step-2將四個生成函數相乘">2.5 Step 2：將四個生成函數相乘<a class="headerlink" href="#25-step-2將四個生成函數相乘" title="Permanent link"></a></h3>
-<pre class="arithmatex" id="peicd-formula-block-48" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-48">\[
 f(x)=R(x)W(x)B(x)K(x)
 \]</pre>
 <p>代入：</p>
-<pre class="arithmatex" id="peicd-formula-block-49" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-49">\[
 \boxed{
 f(x)=
 \underbrace{e^x}_{紅}
@@ -4521,7 +8711,7 @@ f(x)=
 <p>為什麼是相乘？</p>
 <p>因為我們要同時決定四種顏色各出現幾次。</p>
 <p>例如剛才的紅 3、白 4、藍 2、黑 3，就會在相乘時產生：</p>
-<pre class="arithmatex" id="peicd-formula-block-50" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-50">\[
 \frac{x^3}{3!}
 \frac{x^4}{4!}
 \frac{x^2}{2!}
@@ -4530,7 +8720,7 @@ f(x)=
 \frac{x^{12}}{3!4!2!3!}
 \]</pre>
 <p>最後乘回 <span class="arithmatex">\(12!\)</span>，剛好就得到：</p>
-<pre class="arithmatex" id="peicd-formula-block-51" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-51">\[
 \frac{12!}{3!4!2!3!}
 \]</pre>
 <p>其他合法選擇也會在多項式相乘時自動被加進來。</p>
@@ -4541,26 +8731,26 @@ f(x)=
 <hr />
 <h3 id="26-step-3化簡生成函數">2.6 Step 3：化簡生成函數<a class="headerlink" href="#26-step-3化簡生成函數" title="Permanent link"></a></h3>
 <p>目前我們有：</p>
-<pre class="arithmatex" id="peicd-formula-block-52" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-52">\[
 f(x)=(e^x)^2
 \left(\frac{e^x+e^{-x}}2\right)
 \left(\frac{e^x-e^{-x}}2\right)
 \]</pre>
 <p>先整理：</p>
-<pre class="arithmatex" id="peicd-formula-block-53" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-53">\[
 =\frac14e^{2x}
 (e^x+e^{-x})(e^x-e^{-x})
 \]</pre>
 <p>這裡老師使用了平方差公式：</p>
-<pre class="arithmatex" id="peicd-formula-block-54" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-54">\[
 (a+b)(a-b)=a^2-b^2
 \]</pre>
 <p>令：</p>
-<pre class="arithmatex" id="peicd-formula-block-55" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-55">\[
 a=e^x,\qquad b=e^{-x}
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex" id="peicd-formula-block-56" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-56">\[
 \begin{aligned}
 f(x)
 &amp;=\frac14e^{2x}
@@ -4574,15 +8764,15 @@ f(x)
 <hr />
 <h3 id="27-step-4展開並取出係數">2.7 Step 4：展開並取出係數<a class="headerlink" href="#27-step-4展開並取出係數" title="Permanent link"></a></h3>
 <p>我們知道：</p>
-<pre class="arithmatex" id="peicd-formula-block-57" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-57">\[
 e^x=\sum_{i=0}^{\infty}\frac{x^i}{i!}
 \]</pre>
 <p>把 <span class="arithmatex">\(x\)</span> 換成 <span class="arithmatex">\(4x\)</span>：</p>
-<pre class="arithmatex" id="peicd-formula-block-58" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-58">\[
 e^{4x}=\sum_{i=0}^{\infty}\frac{(4x)^i}{i!}
 \]</pre>
 <p>因此：</p>
-<pre class="arithmatex" id="peicd-formula-block-59" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-59">\[
 \begin{aligned}
 f(x)
 &amp;=\frac14(e^{4x}-1)\\
@@ -4597,7 +8787,7 @@ f(x)
 \]</pre>
 <h4 id="為什麼-i0-變成-i1">為什麼 <span class="arithmatex">\(i=0\)</span> 變成 <span class="arithmatex">\(i=1\)</span>？<a class="headerlink" href="#為什麼-i0-變成-i1" title="Permanent link"></a></h4>
 <p>因為當 <span class="arithmatex">\(i=0\)</span> 時：</p>
-<pre class="arithmatex" id="peicd-formula-block-60" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-60">\[
 \frac{(4x)^0}{0!}=1
 \]</pre>
 <p>剛好被外面的 <span class="arithmatex">\(-1\)</span> 抵消了。</p>
@@ -4605,16 +8795,16 @@ f(x)
 <hr />
 <p>現在我們需要 12 面旗子，因此令 <span class="arithmatex">\(i=12\)</span>。</p>
 <p>得到的項為：</p>
-<pre class="arithmatex" id="peicd-formula-block-61" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-61">\[
 \frac14\cdot4^{12}\frac{x^{12}}{12!}
 \]</pre>
 <p>整理：</p>
-<pre class="arithmatex" id="peicd-formula-block-62" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-62">\[
 =\underbrace{4^{11}}_{答案}
 \frac{x^{12}}{12!}
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex" id="peicd-formula-block-63" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-63">\[
 \boxed{a_{12}=4^{11}=4,194,304}
 \]</pre>
 <p>共有 <strong>4,194,304 種不同的訊號</strong>。</p>
@@ -4648,7 +8838,7 @@ f(x)
 <hr />
 <h3 id="29-考試精簡寫法">2.9 考試精簡寫法<a class="headerlink" href="#29-考試精簡寫法" title="Permanent link"></a></h3>
 <p>如果考試遇到這題，可以寫成：</p>
-<pre class="arithmatex" id="peicd-formula-block-64" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-64">\[
 \begin{aligned}
 f(x)
 &amp;=(e^x)^2
@@ -4661,7 +8851,7 @@ f(x)
 \end{aligned}
 \]</pre>
 <p>The coefficient of <span class="arithmatex">\(\dfrac{x^{12}}{12!}\)</span> is</p>
-<pre class="arithmatex" id="peicd-formula-block-65" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-65">\[
 \boxed{\frac14(4^{12})=4^{11}}
 \]</pre>
 <p>這樣就有建立生成函數、化簡、展開及取係數的完整過程。</p>
@@ -4674,8 +8864,8 @@ f(x)
 <p>請寫出建立生成函數、化簡及取出係數的過程，最後答案可以保留次方形式。</p>
 <p>上一題先跳過，尚未測驗。接下來是同一道旗子問題的第 (b) 小題，這題會學到一個很重要的技巧：<strong>當 EGF 前面多乘了 <span class="arithmatex">\(x\)</span> 或 <span class="arithmatex">\(x^2\)</span> 時，要怎麼取出正確的係數？</strong></p>
 <h2 id="-3-example-928b--如何處理指定次數限制與-egf-的係數位移">⭐ 3. Example 9.28(b) — 如何處理指定次數限制與 EGF 的係數位移？<a class="headerlink" href="#-3-example-928b--如何處理指定次數限制與-egf-的係數位移" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>主線位置：逐字稿_10_1218.txt／Session=10／L656–956／00:22:17.000–00:33:26.500</p></details>
-<details class="reader-source"><summary>來源與頁碼</summary><p>對齊參考：課本 §9.4／Example 9.28(b)／印刷第 438–439 頁／PDF 第 459–460 頁。</p></details>
+<p>主線位置：逐字稿_10_1218.txt／Session=10／L656–956／00:22:17.000–00:33:26.500</p>
+<p>對齊參考：課本 §9.4／Example 9.28(b)／印刷第 438–439 頁／PDF 第 459–460 頁。</p>
 <h3 id="31-課本原題">3.1 課本原題<a class="headerlink" href="#31-課本原題" title="Permanent link"></a></h3>
 <p>&#91;Source: 課本 Example 9.28(b), p.438 | Format-normalized&#93;</p>
 <blockquote>
@@ -4695,7 +8885,7 @@ f(x)
 <li><strong>or no white flags at all</strong>：或者完全沒有白旗。</li>
 </ul>
 <p>所以白旗允許出現的數量為：</p>
-<pre class="arithmatex" id="peicd-formula-block-66" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-66">\[
 \boxed{0,3,4,5,6,7,\ldots}
 \]</pre>
 <p>展開表格</p>
@@ -4727,12 +8917,12 @@ f(x)
 </table>
 <p>也就是說，我們只需要排除白旗出現 1 面和 2 面的情況。</p>
 <p>原本任意次的 EGF 為：</p>
-<pre class="arithmatex" id="peicd-formula-block-67" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-67">\[
 e^x=1+x+\frac{x^2}{2!}
 +\frac{x^3}{3!}+\frac{x^4}{4!}+\cdots
 \]</pre>
 <p>把不允許的項減掉：</p>
-<pre class="arithmatex" id="peicd-formula-block-68" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-68">\[
 \begin{aligned}
 W(x)
 &amp;=1+\frac{x^3}{3!}+\frac{x^4}{4!}+\cdots\\
@@ -4814,7 +9004,7 @@ W(x)
 </tbody>
 </table>
 <p>將四個生成函數相乘：</p>
-<pre class="arithmatex" id="peicd-formula-block-69" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-69">\[
 \begin{aligned}
 g(x)
 &amp;=e^x\left(e^x-x-\frac{x^2}{2!}\right)(e^x)^2\\
@@ -4823,70 +9013,70 @@ g(x)
 \end{aligned}
 \]</pre>
 <p>現在我們需要找出：</p>
-<pre class="arithmatex" id="peicd-formula-block-70" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-70">\[
 \boxed{\frac{x^{12}}{12!}\text{ 的係數}}
 \]</pre>
 <p>老師這裡特別提醒（L784–796），因為現在這三個式子是加減關係，所以要<strong>分別取出三個式子的係數，再進行加減</strong>。</p>
 <hr />
 <h3 id="35-step-3第一項-e4x">3.5 Step 3：第一項 <span class="arithmatex">\(e^{4x}\)</span><a class="headerlink" href="#35-step-3第一項-e4x" title="Permanent link"></a></h3>
 <p>這個跟上一題一樣。</p>
-<pre class="arithmatex" id="peicd-formula-block-71" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-71">\[
 e^{4x}=\sum_{i=0}^{\infty}\frac{4^ix^i}{i!}
 \]</pre>
 <p>令 <span class="arithmatex">\(i=12\)</span>：</p>
-<pre class="arithmatex" id="peicd-formula-block-72" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-72">\[
 =4^{12}\frac{x^{12}}{12!}
 \]</pre>
 <p>因此第一項貢獻的係數為：</p>
-<pre class="arithmatex" id="peicd-formula-block-73" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-73">\[
 \boxed{4^{12}}
 \]</pre>
 <hr />
 <h3 id="36-step-4第二項-xe3x">3.6 Step 4：第二項 <span class="arithmatex">\(xe^{3x}\)</span><a class="headerlink" href="#36-step-4第二項-xe3x" title="Permanent link"></a></h3>
 <p><strong>這是這題最需要理解的地方。</strong></p>
 <p>先展開：</p>
-<pre class="arithmatex" id="peicd-formula-block-74" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-74">\[
 xe^{3x}
 =x\sum_{i=0}^{\infty}\frac{(3x)^i}{i!}
 \]</pre>
 <p>這時候能不能直接令 <span class="arithmatex">\(i=12\)</span>？</p>
 <p>❌ 不行，因為：</p>
-<pre class="arithmatex" id="peicd-formula-block-75" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-75">\[
 x\cdot\frac{(3x)^{12}}{12!}
 =\frac{3^{12}x^{13}}{12!}
 \]</pre>
 <p>會變成 <span class="arithmatex">\(x^{13}\)</span>，但我們需要的是 <span class="arithmatex">\(x^{12}\)</span>。</p>
 <p>由於前面已經提供了一個 <span class="arithmatex">\(x\)</span>，所以後面只需要提供 <span class="arithmatex">\(x^{11}\)</span>。</p>
-<pre class="arithmatex" id="peicd-formula-block-76" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-76">\[
 \underbrace{x}_{1}
 \cdot\underbrace{x^{11}}_{11}
 =x^{12}
 \]</pre>
 <p>因此應該令：</p>
-<pre class="arithmatex" id="peicd-formula-block-77" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-77">\[
 \boxed{i=11}
 \]</pre>
 <p>代入：</p>
-<pre class="arithmatex" id="peicd-formula-block-78" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-78">\[
 x\cdot\frac{(3x)^{11}}{11!}
 =\frac{3^{11}x^{12}}{11!}
 \]</pre>
 <p>但是現在又有一個問題。</p>
 <p>我們希望得到的是：</p>
-<pre class="arithmatex" id="peicd-formula-block-79" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-79">\[
 \frac{x^{12}}{12!}
 \]</pre>
 <p>目前卻是：</p>
-<pre class="arithmatex" id="peicd-formula-block-80" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-80">\[
 \frac{x^{12}}{11!}
 \]</pre>
 <h4 id="如何把-11-變成-12">如何把 <span class="arithmatex">\(11!\)</span> 變成 <span class="arithmatex">\(12!\)</span>？<a class="headerlink" href="#如何把-11-變成-12" title="Permanent link"></a></h4>
 <p>因為：</p>
-<pre class="arithmatex" id="peicd-formula-block-81" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-81">\[
 12!=12\cdot11!
 \]</pre>
 <p>所以分子分母同時乘以 12：</p>
-<pre class="arithmatex" id="peicd-formula-block-82" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-82">\[
 \begin{aligned}
 \frac{3^{11}x^{12}}{11!}
 &amp;=\frac{12\cdot3^{11}x^{12}}{12\cdot11!}\\
@@ -4894,27 +9084,27 @@ x\cdot\frac{(3x)^{11}}{11!}
 \end{aligned}
 \]</pre>
 <p>因此第二項貢獻的係數（尚未計入負號）為：</p>
-<pre class="arithmatex" id="peicd-formula-block-83" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-83">\[
 \boxed{12\cdot3^{11}}
 \]</pre>
 <hr />
 <h3 id="37-step-5第三項-dfracx22e3x">3.7 Step 5：第三項 <span class="arithmatex">\(\dfrac{x^2}{2}e^{3x}\)</span><a class="headerlink" href="#37-step-5第三項-dfracx22e3x" title="Permanent link"></a></h3>
 <p>用剛才相同的觀念。</p>
-<pre class="arithmatex" id="peicd-formula-block-84" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-84">\[
 \frac{x^2}{2}e^{3x}
 =\frac{x^2}{2}\sum_{i=0}^{\infty}
 \frac{(3x)^i}{i!}
 \]</pre>
 <p>前面已經有 <span class="arithmatex">\(x^2\)</span>，所以後面只需要提供 <span class="arithmatex">\(x^{10}\)</span>。</p>
-<pre class="arithmatex" id="peicd-formula-block-85" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-85">\[
 x^2\cdot x^{10}=x^{12}
 \]</pre>
 <p>因此令：</p>
-<pre class="arithmatex" id="peicd-formula-block-86" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-86">\[
 \boxed{i=10}
 \]</pre>
 <p>代入：</p>
-<pre class="arithmatex" id="peicd-formula-block-87" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-87">\[
 \begin{aligned}
 \frac{x^2}{2}\cdot\frac{(3x)^{10}}{10!}
 &amp;=\frac{3^{10}x^{12}}{2\cdot10!}
@@ -4922,11 +9112,11 @@ x^2\cdot x^{10}=x^{12}
 \]</pre>
 <p>同樣地，我們要把分母的 <span class="arithmatex">\(10!\)</span> 補成 <span class="arithmatex">\(12!\)</span>。</p>
 <p>因為：</p>
-<pre class="arithmatex" id="peicd-formula-block-88" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-88">\[
 12!=12\cdot11\cdot10!
 \]</pre>
 <p>所以分子分母同乘 <span class="arithmatex">\(12\cdot11\)</span>。</p>
-<pre class="arithmatex" id="peicd-formula-block-89" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-89">\[
 \begin{aligned}
 \frac{3^{10}x^{12}}{2\cdot10!}
 &amp;=\frac{12\cdot11\cdot3^{10}x^{12}}
@@ -4936,13 +9126,13 @@ x^2\cdot x^{10}=x^{12}
 \end{aligned}
 \]</pre>
 <p>因此第三項貢獻的係數（尚未計入負號）為：</p>
-<pre class="arithmatex" id="peicd-formula-block-90" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-90">\[
 \boxed{\frac{12\cdot11}{2}3^{10}}
 \]</pre>
 <hr />
 <h3 id="38-step-6合併答案">3.8 Step 6：合併答案<a class="headerlink" href="#38-step-6合併答案" title="Permanent link"></a></h3>
 <p>回到原式：</p>
-<pre class="arithmatex" id="peicd-formula-block-91" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-91">\[
 g(x)=e^{4x}-xe^{3x}-\frac{x^2}{2}e^{3x}
 \]</pre>
 <p>展開表格</p>
@@ -4973,17 +9163,17 @@ g(x)=e^{4x}-xe^{3x}-\frac{x^2}{2}e^{3x}
 </tbody>
 </table>
 <p>所以答案為：</p>
-<pre class="arithmatex" id="peicd-formula-block-92" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-92">\[
 \boxed{
 4^{12}-12\cdot3^{11}
 -\frac{12\cdot11}{2}3^{10}
 }
 \]</pre>
 <p>也可以寫成：</p>
-<pre class="arithmatex" id="peicd-formula-block-93" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-93">\[
 \boxed{4^{12}-12\cdot3^{11}-66\cdot3^{10}}
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-94" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-94">\[
 =\boxed{10,754,218}
 \]</pre>
 <p>與課本答案一致。</p>
@@ -4991,7 +9181,7 @@ g(x)=e^{4x}-xe^{3x}-\frac{x^2}{2}e^{3x}
 <h3 id="39-這個答案其實也可以用排列組合理解">3.9 這個答案其實也可以用排列組合理解<a class="headerlink" href="#39-這個答案其實也可以用排列組合理解" title="Permanent link"></a></h3>
 <p>這裡額外幫你用之前學過的排列組合驗證，讓你理解為什麼會多出那些數字。</p>
 <p>我們要的答案就是：</p>
-<pre class="arithmatex" id="peicd-formula-block-95" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-95">\[
 \begin{aligned}
 &amp;\text{所有排列方式}\\
 -&amp;\text{恰好一面白旗的排列方式}\\
@@ -5026,17 +9216,17 @@ g(x)=e^{4x}-xe^{3x}-\frac{x^2}{2}e^{3x}
 </tbody>
 </table>
 <p>所以：</p>
-<pre class="arithmatex" id="peicd-formula-block-96" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-96">\[
 \boxed{
 4^{12}-\binom{12}{1}3^{11}
 -\binom{12}{2}3^{10}
 }
 \]</pre>
 <p>你會發現：</p>
-<pre class="arithmatex" id="peicd-formula-block-97" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-97">\[
 \binom{12}{1}=12
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-98" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-98">\[
 \binom{12}{2}=\frac{12\cdot11}{2}
 \]</pre>
 <p>剛好就是前面 EGF 補階乘時產生的數字！</p>
@@ -5044,7 +9234,7 @@ g(x)=e^{4x}-xe^{3x}-\frac{x^2}{2}e^{3x}
 <hr />
 <h3 id="310-考試可以使用的快速公式">3.10 考試可以使用的快速公式<a class="headerlink" href="#310-考試可以使用的快速公式" title="Permanent link"></a></h3>
 <p>將剛才的過程一般化，可以得到：</p>
-<pre class="arithmatex" id="peicd-formula-block-99" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-99">\[
 \boxed{
 n![x^n]\left(\frac{x^k}{k!}e^{ax}\right)
 =\binom nk a^{n-k}
@@ -5093,7 +9283,7 @@ n![x^n]\left(\frac{x^k}{k!}e^{ax}\right)
 <li>不要把原本只有三項的答案寫成非常複雜的算式，否則老師可能無法確認而判錯。</li>
 </ul>
 <p>因此這題考試寫到：</p>
-<pre class="arithmatex" id="peicd-formula-block-100" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-100">\[
 \boxed{
 4^{12}-12\cdot3^{11}
 -\frac{12\cdot11}{2}3^{10}
@@ -5110,8 +9300,8 @@ n![x^n]\left(\frac{x^k}{k!}e^{ax}\right)
 <p>上一題先跳過，尚未測驗。接下來是 §9.4 指數型生成函數的最後一個課本範例。</p>
 <p>這題很有意思，因為它會將第 9 章的生成函數與第 5 章學過的 <strong>Onto Function（滿射函數）</strong> 連結起來。</p>
 <h2 id="-4-example-929--如何利用-egf-將不同的人分配到不同部門且每個部門至少一人">⭐ 4. Example 9.29 — 如何利用 EGF 將不同的人分配到不同部門，且每個部門至少一人？<a class="headerlink" href="#-4-example-929--如何利用-egf-將不同的人分配到不同部門且每個部門至少一人" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>主線位置：逐字稿_10_1218.txt／Session=10／L960–1124／00:33:27.500–00:39:26.500</p></details>
-<details class="reader-source"><summary>來源與頁碼</summary><p>對齊參考：課本 §9.4／Example 9.29／印刷第 439 頁／PDF 第 460 頁。</p></details>
+<p>主線位置：逐字稿_10_1218.txt／Session=10／L960–1124／00:33:27.500–00:39:26.500</p>
+<p>對齊參考：課本 §9.4／Example 9.29／印刷第 439 頁／PDF 第 460 頁。</p>
 <h3 id="41-課本原題">4.1 課本原題<a class="headerlink" href="#41-課本原題" title="Permanent link"></a></h3>
 <p>&#91;Source: 課本 Example 9.29, p.439 | Format-normalized&#93;</p>
 <blockquote>
@@ -5149,7 +9339,7 @@ n![x^n]\left(\frac{x^k}{k!}e^{ax}\right)
 </tbody>
 </table>
 <p>雖然兩種情況的部門人數都是：</p>
-<pre class="arithmatex" id="peicd-formula-block-101" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-101">\[
 (1,1)
 \]</pre>
 <p>但是分配方式不同，所以必須分開計算。</p>
@@ -5193,7 +9383,7 @@ n![x^n]\left(\frac{x^k}{k!}e^{ax}\right)
 </tbody>
 </table>
 <p>這就相當於一個字串：</p>
-<pre class="arithmatex" id="peicd-formula-block-102" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-102">\[
 ABABCDACBDA
 \]</pre>
 <p>所以原本的問題可以等價轉換成：</p>
@@ -5232,21 +9422,21 @@ ABABCDACBDA
 <h3 id="44-step-1建立每個部門的-egf">4.4 Step 1：建立每個部門的 EGF<a class="headerlink" href="#44-step-1建立每個部門的-egf" title="Permanent link"></a></h3>
 <p>每個部門至少需要一名員工。</p>
 <p>因此允許的數量為：</p>
-<pre class="arithmatex" id="peicd-formula-block-103" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-103">\[
 1,2,3,4,\ldots
 \]</pre>
 <p>對應的 EGF 為：</p>
-<pre class="arithmatex" id="peicd-formula-block-104" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-104">\[
 x+\frac{x^2}{2!}+\frac{x^3}{3!}
 +\frac{x^4}{4!}+\cdots
 \]</pre>
 <p>由於：</p>
-<pre class="arithmatex" id="peicd-formula-block-105" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-105">\[
 e^x=1+x+\frac{x^2}{2!}
 +\frac{x^3}{3!}+\cdots
 \]</pre>
 <p>所以只要將代表零人的常數項 <span class="arithmatex">\(1\)</span> 減掉。</p>
-<pre class="arithmatex" id="peicd-formula-block-106" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-106">\[
 \boxed{e^x-1}
 \]</pre>
 <p>四個部門的限制完全相同：</p>
@@ -5283,22 +9473,22 @@ e^x=1+x+\frac{x^2}{2!}
 </tbody>
 </table>
 <p>因此完整的生成函數為：</p>
-<pre class="arithmatex" id="peicd-formula-block-107" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-107">\[
 \boxed{f(x)=(e^x-1)^4}
 \]</pre>
 <p>注意，<strong>四次方來自四個部門，11 則是我們最後要取出的次方。</strong></p>
 <hr />
 <h3 id="45-step-2使用二項式定理展開">4.5 Step 2：使用二項式定理展開<a class="headerlink" href="#45-step-2使用二項式定理展開" title="Permanent link"></a></h3>
 <p>回顧 Binomial Theorem（二項式定理）：</p>
-<pre class="arithmatex" id="peicd-formula-block-108" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-108">\[
 (a-b)^4=a^4-4a^3b+6a^2b^2-4ab^3+b^4
 \]</pre>
 <p>令：</p>
-<pre class="arithmatex" id="peicd-formula-block-109" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-109">\[
 a=e^x,\qquad b=1
 \]</pre>
 <p>代入：</p>
-<pre class="arithmatex" id="peicd-formula-block-110" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-110">\[
 \begin{aligned}
 f(x)
 &amp;=(e^x-1)^4\\
@@ -5307,22 +9497,22 @@ f(x)
 \end{aligned}
 \]</pre>
 <p>其中係數：</p>
-<pre class="arithmatex" id="peicd-formula-block-111" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-111">\[
 1,\quad4,\quad6,\quad4,\quad1
 \]</pre>
 <p>來自：</p>
-<pre class="arithmatex" id="peicd-formula-block-112" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-112">\[
 \binom40,\quad\binom41,\quad\binom42,\quad
 \binom43,\quad\binom44
 \]</pre>
 <hr />
 <h3 id="46-step-3取出係數">4.6 Step 3：取出係數<a class="headerlink" href="#46-step-3取出係數" title="Permanent link"></a></h3>
 <p>因為總共有 11 名員工，所以我們要找：</p>
-<pre class="arithmatex" id="peicd-formula-block-113" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-113">\[
 \boxed{\frac{x^{11}}{11!}\text{ 的係數}}
 \]</pre>
 <p>回顧公式：</p>
-<pre class="arithmatex" id="peicd-formula-block-114" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-114">\[
 e^{ax}=\sum_{i=0}^{\infty}a^i\frac{x^i}{i!}
 \]</pre>
 <p>因此 <span class="arithmatex">\(e^{ax}\)</span> 中，<span class="arithmatex">\(\frac{x^{11}}{11!}\)</span> 的係數就是 <span class="arithmatex">\(a^{11}\)</span>。</p>
@@ -5360,19 +9550,19 @@ e^{ax}=\sum_{i=0}^{\infty}a^i\frac{x^i}{i!}
 </table>
 <p>最後的 <span class="arithmatex">\(+1\)</span> 是常數項，不包含任何 <span class="arithmatex">\(x^{11}\)</span>，因此沒有貢獻。</p>
 <p>所以答案為：</p>
-<pre class="arithmatex" id="peicd-formula-block-115" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-115">\[
 \boxed{
 4^{11}-4\cdot3^{11}+6\cdot2^{11}-4
 }
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-116" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-116">\[
 =\boxed{3,498,000}
 \]</pre>
 <p>共有 <strong>3,498,000 種分配方式</strong>。</p>
 <hr />
 <h3 id="47-為什麼課本最後會寫成-summation">4.7 為什麼課本最後會寫成 Summation？<a class="headerlink" href="#47-為什麼課本最後會寫成-summation" title="Permanent link"></a></h3>
 <p>老師在 L1112–1124 將答案整理成：</p>
-<pre class="arithmatex" id="peicd-formula-block-117" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-117">\[
 \boxed{
 \sum_{i=0}^{4}(-1)^i
 \binom4i(4-i)^{11}
@@ -5430,7 +9620,7 @@ e^{ax}=\sum_{i=0}^{\infty}a^i\frac{x^i}{i!}
 </table>
 <p>全部加起來就是剛剛的答案。</p>
 <p>事實上，從一開始就可以用二項式定理直接推導：</p>
-<pre class="arithmatex" id="peicd-formula-block-118" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-118">\[
 \begin{aligned}
 f(x)
 &amp;=(e^x-1)^4\\
@@ -5439,7 +9629,7 @@ f(x)
 \end{aligned}
 \]</pre>
 <p>取出 <span class="arithmatex">\(\frac{x^{11}}{11!}\)</span> 的係數，即得到：</p>
-<pre class="arithmatex" id="peicd-formula-block-119" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-119">\[
 \boxed{
 \sum_{i=0}^{4}(-1)^i\binom4i(4-i)^{11}
 }
@@ -5448,16 +9638,16 @@ f(x)
 <h3 id="48-與第-5-章-onto-function滿射函數的關係">4.8 與第 5 章 Onto Function（滿射函數）的關係<a class="headerlink" href="#48-與第-5-章-onto-function滿射函數的關係" title="Permanent link"></a></h3>
 <p>課本最後特別提到，這題其實就是我們以前學過的滿射函數計數問題。</p>
 <p>假設：</p>
-<pre class="arithmatex" id="peicd-formula-block-120" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-120">\[
 X=\{1,2,\ldots,11\}
 \]</pre>
 <p>代表 11 名員工。</p>
-<pre class="arithmatex" id="peicd-formula-block-121" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-121">\[
 Y=\{A,B,C,D\}
 \]</pre>
 <p>代表四個部門。</p>
 <p>定義函數：</p>
-<pre class="arithmatex" id="peicd-formula-block-122" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-122">\[
 g:X\to Y
 \]</pre>
 <p>其中 <span class="arithmatex">\(g(i)\)</span> 代表第 <span class="arithmatex">\(i\)</span> 名員工被分配到哪個部門。</p>
@@ -5486,7 +9676,7 @@ g:X\to Y
 </table>
 <p>所以這題等價於計算從 11 元素集合到 4 元素集合的滿射函數數量。</p>
 <p>回顧滿射函數的計數公式，若 <span class="arithmatex">\(|X|=n,\ |Y|=m\)</span>，且 <span class="arithmatex">\(n,m\geq1\)</span>：</p>
-<pre class="arithmatex" id="peicd-formula-block-123" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-123">\[
 \boxed{
 \sum_{i=0}^{m}(-1)^i\binom mi(m-i)^n
 }
@@ -5496,7 +9686,7 @@ g:X\to Y
 <hr />
 <h3 id="49-考試精簡寫法">4.9 考試精簡寫法<a class="headerlink" href="#49-考試精簡寫法" title="Permanent link"></a></h3>
 <p>這題可以直接寫：</p>
-<pre class="arithmatex" id="peicd-formula-block-124" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-124">\[
 \begin{aligned}
 f(x)
 &amp;=\left(x+\frac{x^2}{2!}
@@ -5506,7 +9696,7 @@ f(x)
 \end{aligned}
 \]</pre>
 <p>The coefficient of <span class="arithmatex">\(\dfrac{x^{11}}{11!}\)</span> in <span class="arithmatex">\(f(x)\)</span> is</p>
-<pre class="arithmatex" id="peicd-formula-block-125" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-125">\[
 \boxed{4^{11}-4(3^{11})+6(2^{11})-4}
 \]</pre>
 <p>這樣就有完整呈現本章的生成函數解題技巧。</p>
@@ -5551,12 +9741,12 @@ f(x)
 <p>上一題先跳過，尚未測驗。接下來進入第 9 章最後一個正式授課單元 <strong>§9.5 The Summation Operator</strong>。</p>
 <p>這裡要注意，我們現在又回到 Ordinary Generating Function（普通生成函數，OGF）了，不需要再考慮階乘。</p>
 <h2 id="-5-the-summation-operator求和運算子-如何利用生成函數計算數列的累加和">⭐ 5. The Summation Operator（求和運算子）— 如何利用生成函數計算數列的累加和？<a class="headerlink" href="#-5-the-summation-operator求和運算子-如何利用生成函數計算數列的累加和" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>主線位置：逐字稿_10_1218.txt／Session=10／L1168–1304／00:41:28.500–00:46:26.500</p></details>
-<details class="reader-source"><summary>來源與頁碼</summary><p>對齊參考：課本 §9.5／印刷第 440 頁／PDF 第 461 頁。</p></details>
+<p>主線位置：逐字稿_10_1218.txt／Session=10／L1168–1304／00:41:28.500–00:46:26.500</p>
+<p>對齊參考：課本 §9.5／印刷第 440 頁／PDF 第 461 頁。</p>
 <hr />
 <h3 id="51-這個單元要解決什麼問題">5.1 這個單元要解決什麼問題？<a class="headerlink" href="#51-這個單元要解決什麼問題" title="Permanent link"></a></h3>
 <p>假設今天有一個數列：</p>
-<pre class="arithmatex" id="peicd-formula-block-126" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-126">\[
 1,2,3,4,5,6,\ldots
 \]</pre>
 <p>現在我們希望得到它的累加和。</p>
@@ -5610,11 +9800,11 @@ f(x)
 </tbody>
 </table>
 <p>也就是將：</p>
-<pre class="arithmatex" id="peicd-formula-block-127" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-127">\[
 1,2,3,4,5,6,\ldots
 \]</pre>
 <p>轉換成：</p>
-<pre class="arithmatex" id="peicd-formula-block-128" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-128">\[
 1,3,6,10,15,21,\ldots
 \]</pre>
 <p>這個概念其實就跟你在寫 C++ 時使用的 <strong>Prefix Sum（前綴和）</strong> 一樣。</p>
@@ -5625,7 +9815,7 @@ for (int i = 1; i &lt; n; i++) {
 }
 </code></pre></div>
 <p>數學上表示為：</p>
-<pre class="arithmatex" id="peicd-formula-block-129" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-129">\[
 \boxed{b_n=\sum_{i=0}^{n}a_i}
 \]</pre>
 <p>現在的問題是：</p>
@@ -5634,27 +9824,27 @@ for (int i = 1; i &lt; n; i++) {
 <hr />
 <h3 id="52-核心公式必須記住">5.2 核心公式（必須記住）<a class="headerlink" href="#52-核心公式必須記住" title="Permanent link"></a></h3>
 <p>假設：</p>
-<pre class="arithmatex" id="peicd-formula-block-130" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-130">\[
 f(x)=\sum_{n=0}^{\infty}a_nx^n
 \]</pre>
 <p>是數列</p>
-<pre class="arithmatex" id="peicd-formula-block-131" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-131">\[
 a_0,a_1,a_2,a_3,\ldots
 \]</pre>
 <p>的普通生成函數。</p>
 <p>那麼：</p>
-<pre class="arithmatex" id="peicd-formula-block-132" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-132">\[
 \boxed{g(x)=\frac{f(x)}{1-x}}
 \]</pre>
 <p>就是以下累加和數列的生成函數：</p>
-<pre class="arithmatex" id="peicd-formula-block-133" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-133">\[
 a_0,\quad
 a_0+a_1,\quad
 a_0+a_1+a_2,\quad
 a_0+a_1+a_2+a_3,\ldots
 \]</pre>
 <p>換句話說：</p>
-<pre class="arithmatex" id="peicd-formula-block-134" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-134">\[
 \boxed{
 \frac{f(x)}{1-x}
 =\sum_{n=0}^{\infty}
@@ -5662,7 +9852,7 @@ a_0+a_1+a_2+a_3,\ldots
 }
 \]</pre>
 <p>其中：</p>
-<pre class="arithmatex" id="peicd-formula-block-135" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-135">\[
 \boxed{\frac1{1-x}}
 \]</pre>
 <p>就稱為 <strong>Summation Operator（求和運算子）</strong>。</p>
@@ -5670,15 +9860,15 @@ a_0+a_1+a_2+a_3,\ldots
 <h3 id="53-為什麼除以-1-x-就會變成累加和">5.3 為什麼除以 <span class="arithmatex">\(1-x\)</span> 就會變成累加和？<a class="headerlink" href="#53-為什麼除以-1-x-就會變成累加和" title="Permanent link"></a></h3>
 <p>這是老師在課堂上主要推導的部分。</p>
 <p>首先，回顧我們之前學過的公式：</p>
-<pre class="arithmatex" id="peicd-formula-block-136" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-136">\[
 \frac1{1-x}=1+x+x^2+x^3+\cdots
 \]</pre>
 <p>假設原本的生成函數為：</p>
-<pre class="arithmatex" id="peicd-formula-block-137" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-137">\[
 f(x)=a_0+a_1x+a_2x^2+a_3x^3+\cdots
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex" id="peicd-formula-block-138" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-138">\[
 \begin{aligned}
 \frac{f(x)}{1-x}
 &amp;=f(x)\cdot\frac1{1-x}\\
@@ -5688,31 +9878,31 @@ f(x)=a_0+a_1x+a_2x^2+a_3x^3+\cdots
 \]</pre>
 <p>接下來利用分配律，將每一項分別乘進去。</p>
 <h4 id="第一項-a_0">第一項 <span class="arithmatex">\(a_0\)</span><a class="headerlink" href="#第一項-a_0" title="Permanent link"></a></h4>
-<pre class="arithmatex" id="peicd-formula-block-139" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-139">\[
 a_0(1+x+x^2+x^3+\cdots)
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-140" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-140">\[
 =a_0+a_0x+a_0x^2+a_0x^3+\cdots
 \]</pre>
 <h4 id="第二項-a_1x">第二項 <span class="arithmatex">\(a_1x\)</span><a class="headerlink" href="#第二項-a_1x" title="Permanent link"></a></h4>
-<pre class="arithmatex" id="peicd-formula-block-141" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-141">\[
 a_1x(1+x+x^2+x^3+\cdots)
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-142" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-142">\[
 =a_1x+a_1x^2+a_1x^3+\cdots
 \]</pre>
 <h4 id="第三項-a_2x2">第三項 <span class="arithmatex">\(a_2x^2\)</span><a class="headerlink" href="#第三項-a_2x2" title="Permanent link"></a></h4>
-<pre class="arithmatex" id="peicd-formula-block-143" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-143">\[
 a_2x^2(1+x+x^2+x^3+\cdots)
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-144" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-144">\[
 =a_2x^2+a_2x^3+a_2x^4+\cdots
 \]</pre>
 <h4 id="第四項-a_3x3">第四項 <span class="arithmatex">\(a_3x^3\)</span><a class="headerlink" href="#第四項-a_3x3" title="Permanent link"></a></h4>
-<pre class="arithmatex" id="peicd-formula-block-145" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-145">\[
 a_3x^3(1+x+x^2+x^3+\cdots)
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-146" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-146">\[
 =a_3x^3+a_3x^4+a_3x^5+\cdots
 \]</pre>
 <hr />
@@ -5768,7 +9958,7 @@ a_3x^3(1+x+x^2+x^3+\cdots)
 </tbody>
 </table>
 <p>因此：</p>
-<pre class="arithmatex" id="peicd-formula-block-147" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-147">\[
 \begin{aligned}
 \frac{f(x)}{1-x}
 ={}&amp;a_0\\
@@ -5784,23 +9974,23 @@ a_3x^3(1+x+x^2+x^3+\cdots)
 <hr />
 <h3 id="55-用實際數字驗證">5.5 用實際數字驗證<a class="headerlink" href="#55-用實際數字驗證" title="Permanent link"></a></h3>
 <p>假設原本的數列是：</p>
-<pre class="arithmatex" id="peicd-formula-block-148" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-148">\[
 2,3,5,7,0,0,\ldots
 \]</pre>
 <p>它的生成函數為：</p>
-<pre class="arithmatex" id="peicd-formula-block-149" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-149">\[
 f(x)=2+3x+5x^2+7x^3
 \]</pre>
 <p>我們希望得到累加和：</p>
-<pre class="arithmatex" id="peicd-formula-block-150" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-150">\[
 2,5,10,17,17,17,\ldots
 \]</pre>
 <p>套用 Summation Operator：</p>
-<pre class="arithmatex" id="peicd-formula-block-151" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-151">\[
 g(x)=\frac{2+3x+5x^2+7x^3}{1-x}
 \]</pre>
 <p>展開：</p>
-<pre class="arithmatex" id="peicd-formula-block-152" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-152">\[
 =(2+3x+5x^2+7x^3)(1+x+x^2+x^3+\cdots)
 \]</pre>
 <p>展開表格</p>
@@ -5859,22 +10049,22 @@ g(x)=\frac{2+3x+5x^2+7x^3}{1-x}
 </tbody>
 </table>
 <p>所以：</p>
-<pre class="arithmatex" id="peicd-formula-block-153" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-153">\[
 g(x)=2+5x+10x^2+17x^3+17x^4+\cdots
 \]</pre>
 <p>確實得到了我們想要的累加和數列。</p>
 <hr />
 <h3 id="56-這個公式有什麼用">5.6 這個公式有什麼用？<a class="headerlink" href="#56-這個公式有什麼用" title="Permanent link"></a></h3>
 <p>假設今天考試要求你計算：</p>
-<pre class="arithmatex" id="peicd-formula-block-154" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-154">\[
 \sum_{i=0}^{n}i^2
 \]</pre>
 <p>只要你知道數列</p>
-<pre class="arithmatex" id="peicd-formula-block-155" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-155">\[
 0^2,1^2,2^2,3^2,\ldots
 \]</pre>
 <p>的生成函數 <span class="arithmatex">\(f(x)\)</span>，就可以透過：</p>
-<pre class="arithmatex" id="peicd-formula-block-156" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-156">\[
 \boxed{\sum_{i=0}^{n}i^2
 =[x^n]\frac{f(x)}{1-x}}
 \]</pre>
@@ -5901,7 +10091,7 @@ g(x)=2+5x+10x^2+17x^3+17x^4+\cdots
 </tbody>
 </table>
 <p>最重要的是記住：</p>
-<pre class="arithmatex" id="peicd-formula-block-157" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-157">\[
 \boxed{
 \sum_{i=0}^{n}a_i=[x^n]\frac{f(x)}{1-x}
 }
@@ -5915,33 +10105,33 @@ g(x)=2+5x+10x^2+17x^3+17x^4+\cdots
 <h3 id="58-練習題">5.8 練習題<a class="headerlink" href="#58-練習題" title="Permanent link"></a></h3>
 <p>&#91;Generated: 依據課本 §9.5 Summation Operator&#93;</p>
 <p>Let <span class="arithmatex">\(f(x)\)</span> be the ordinary generating function for the sequence</p>
-<pre class="arithmatex" id="peicd-formula-block-158" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-158">\[
 1,2,4,8,16,\ldots
 \]</pre>
 <p>where</p>
-<pre class="arithmatex" id="peicd-formula-block-159" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-159">\[
 f(x)=\frac1{1-2x}.
 \]</pre>
 <p>Use the summation operator to find the ordinary generating function for the sequence</p>
-<pre class="arithmatex" id="peicd-formula-block-160" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-160">\[
 1,\quad 1+2,\quad 1+2+4,\quad 1+2+4+8,\ldots
 \]</pre>
 <p>請寫出累加和數列的生成函數即可，不需要展開或求出通項公式。</p>
 <p>上一題先跳過，尚未測驗。接下來老師開始用實際的例子，示範 Summation Operator 的用途。</p>
 <h2 id="-6-example-930a--如何利用求和運算子產生-1-2-3-4--的生成函數">⭐ 6. Example 9.30(a) — 如何利用求和運算子產生 1, 2, 3, 4, … 的生成函數？<a class="headerlink" href="#-6-example-930a--如何利用求和運算子產生-1-2-3-4--的生成函數" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>主線位置：逐字稿_10_1218.txt／Session=10／L1308–1368／00:46:29.500–00:48:48.500</p></details>
-<details class="reader-source"><summary>來源與頁碼</summary><p>對齊參考：課本 §9.5／Example 9.30(a)／印刷第 440 頁／PDF 第 461 頁。</p></details>
+<p>主線位置：逐字稿_10_1218.txt／Session=10／L1308–1368／00:46:29.500–00:48:48.500</p>
+<p>對齊參考：課本 §9.5／Example 9.30(a)／印刷第 440 頁／PDF 第 461 頁。</p>
 <h3 id="61-從最簡單的數列開始">6.1 從最簡單的數列開始<a class="headerlink" href="#61-從最簡單的數列開始" title="Permanent link"></a></h3>
 <p>我們之前在 Example 9.5(b) 學過：</p>
-<pre class="arithmatex" id="peicd-formula-block-161" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-161">\[
 \frac1{1-x}=1+x+x^2+x^3+\cdots
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex" id="peicd-formula-block-162" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-162">\[
 f(x)=\frac1{1-x}
 \]</pre>
 <p>對應的數列為：</p>
-<pre class="arithmatex" id="peicd-formula-block-163" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-163">\[
 \boxed{1,1,1,1,1,\ldots}
 \]</pre>
 <p>如果我們對這個數列做累加，會發生什麼事情？</p>
@@ -5989,21 +10179,21 @@ f(x)=\frac1{1-x}
 </tbody>
 </table>
 <p>因此：</p>
-<pre class="arithmatex" id="peicd-formula-block-164" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-164">\[
 b_n=\sum_{i=0}^{n}1=n+1
 \]</pre>
 <p>我們就得到了一個新的數列：</p>
-<pre class="arithmatex" id="peicd-formula-block-165" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-165">\[
 \boxed{1,2,3,4,5,\ldots}
 \]</pre>
 <h3 id="62-使用-summation-operator">6.2 使用 Summation Operator<a class="headerlink" href="#62-使用-summation-operator" title="Permanent link"></a></h3>
 <p>上一個知識點我們學過，只要將原本的生成函數乘上：</p>
-<pre class="arithmatex" id="peicd-formula-block-166" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-166">\[
 \frac1{1-x}
 \]</pre>
 <p>就可以得到累加和的生成函數。</p>
 <p>因此：</p>
-<pre class="arithmatex" id="peicd-formula-block-167" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-167">\[
 \begin{aligned}
 g(x)
 &amp;=\underbrace{\frac1{1-x}}_{\text{原始生成函數}}
@@ -6019,7 +10209,7 @@ g(x)
 <li>第二個 <span class="arithmatex">\(\frac1{1-x}\)</span> 負責將原始數列累加。</li>
 </ul>
 <h3 id="63-實際乘開來驗證">6.3 實際乘開來驗證<a class="headerlink" href="#63-實際乘開來驗證" title="Permanent link"></a></h3>
-<pre class="arithmatex" id="peicd-formula-block-168" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-168">\[
 \frac1{(1-x)^2}
 =(1+x+x^2+x^3+\cdots)^2
 \]</pre>
@@ -6057,14 +10247,14 @@ g(x)
 </tbody>
 </table>
 <p>因此：</p>
-<pre class="arithmatex" id="peicd-formula-block-169" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-169">\[
 \boxed{
 \frac1{(1-x)^2}
 =1+2x+3x^2+4x^3+5x^4+\cdots
 }
 \]</pre>
 <p>寫成 Summation 形式：</p>
-<pre class="arithmatex" id="peicd-formula-block-170" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-170">\[
 \boxed{
 \frac1{(1-x)^2}
 =\sum_{n=0}^{\infty}(n+1)x^n
@@ -6074,15 +10264,15 @@ g(x)
 <h3 id="64-這跟之前學過的微分有什麼關係">6.4 這跟之前學過的微分有什麼關係？<a class="headerlink" href="#64-這跟之前學過的微分有什麼關係" title="Permanent link"></a></h3>
 <p>你可能會發現，這個公式我們之前好像已經推導過了。</p>
 <p>之前是利用微分：</p>
-<pre class="arithmatex" id="peicd-formula-block-171" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-171">\[
 \frac1{1-x}=1+x+x^2+x^3+\cdots
 \]</pre>
 <p>兩邊對 <span class="arithmatex">\(x\)</span> 微分：</p>
-<pre class="arithmatex" id="peicd-formula-block-172" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-172">\[
 \frac1{(1-x)^2}=1+2x+3x^2+4x^3+\cdots
 \]</pre>
 <p>現在則是利用求和運算子：</p>
-<pre class="arithmatex" id="peicd-formula-block-173" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-173">\[
 \frac1{1-x}\cdot\frac1{1-x}
 =\frac1{(1-x)^2}
 \]</pre>
@@ -6142,7 +10332,7 @@ g(x)
 </table>
 <p>為什麼最後一個要多乘 <span class="arithmatex">\(x\)</span>？</p>
 <p>因為乘上 <span class="arithmatex">\(x\)</span> 會將所有項向右移動一格。</p>
-<pre class="arithmatex" id="peicd-formula-block-174" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-174">\[
 \begin{aligned}
 \frac1{(1-x)^2}
 &amp;=1+2x+3x^2+4x^3+\cdots\\
@@ -6155,35 +10345,35 @@ g(x)
 <h3 id="66-練習題">6.6 練習題<a class="headerlink" href="#66-練習題" title="Permanent link"></a></h3>
 <p>&#91;Generated: 依據課本 Example 9.30(a)&#93;</p>
 <p>Use the summation operator to find the ordinary generating function for the sequence</p>
-<pre class="arithmatex" id="peicd-formula-block-175" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-175">\[
 2,4,6,8,10,\ldots
 \]</pre>
 <p>given that the ordinary generating function for the sequence</p>
-<pre class="arithmatex" id="peicd-formula-block-176" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-176">\[
 2,2,2,2,2,\ldots
 \]</pre>
 <p>is</p>
-<pre class="arithmatex" id="peicd-formula-block-177" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-177">\[
 f(x)=\frac2{1-x}.
 \]</pre>
 <p>請使用求和運算子寫出計算過程及最後的生成函數。</p>
 <p>上一題先跳過，尚未測驗。接下來老師要示範一個很有趣的現象，<strong>對同一個生成函數連續使用多次 Summation Operator，可以產生完全不同的數列。</strong></p>
 <h2 id="-7-example-930b--如何透過連續累加產生奇數與平方數列">⭐ 7. Example 9.30(b) — 如何透過連續累加產生奇數與平方數列？<a class="headerlink" href="#-7-example-930b--如何透過連續累加產生奇數與平方數列" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>主線位置：逐字稿_10_1218.txt／Session=10／L1400–1492、L1501–1613／第一段 00:56:16.500–01:00:19.500、第二段 00:01:02.000–00:07:56.000（兩段錄音有部分重疊）。</p></details>
-<details class="reader-source"><summary>來源與頁碼</summary><p>對齊參考：課本 §9.5／Example 9.30(b)／印刷第 441 頁／PDF 第 462 頁。</p></details>
+<p>主線位置：逐字稿_10_1218.txt／Session=10／L1400–1492、L1501–1613／第一段 00:56:16.500–01:00:19.500、第二段 00:01:02.000–00:07:56.000（兩段錄音有部分重疊）。</p>
+<p>對齊參考：課本 §9.5／Example 9.30(b)／印刷第 441 頁／PDF 第 462 頁。</p>
 <hr />
 <h3 id="71-從一個簡單的-polynomial多項式開始">7.1 從一個簡單的 Polynomial（多項式）開始<a class="headerlink" href="#71-從一個簡單的-polynomial多項式開始" title="Permanent link"></a></h3>
 <p>課本給我們一個生成函數：</p>
-<pre class="arithmatex" id="peicd-formula-block-178" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-178">\[
 \boxed{f(x)=x+x^2}
 \]</pre>
 <p>它代表什麼數列？</p>
 <p>我們先把省略的項寫出來：</p>
-<pre class="arithmatex" id="peicd-formula-block-179" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-179">\[
 f(x)=0+1x+1x^2+0x^3+0x^4+\cdots
 \]</pre>
 <p>因此對應的數列為：</p>
-<pre class="arithmatex" id="peicd-formula-block-180" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-180">\[
 \boxed{0,1,1,0,0,0,0,\ldots}
 \]</pre>
 <p>展開表格</p>
@@ -6217,7 +10407,7 @@ f(x)=0+1x+1x^2+0x^3+0x^4+\cdots
 <hr />
 <h3 id="72-第一次使用-summation-operator">7.2 第一次使用 Summation Operator<a class="headerlink" href="#72-第一次使用-summation-operator" title="Permanent link"></a></h3>
 <p>將原本的生成函數乘上 <span class="arithmatex">\(\frac1{1-x}\)</span>。</p>
-<pre class="arithmatex" id="peicd-formula-block-181" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-181">\[
 \begin{aligned}
 f_1(x)
 &amp;=(x+x^2)\frac1{1-x}\\
@@ -6275,11 +10465,11 @@ f_1(x)
 </tbody>
 </table>
 <p>因此得到：</p>
-<pre class="arithmatex" id="peicd-formula-block-182" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-182">\[
 \boxed{0,1,2,2,2,2,2,\ldots}
 \]</pre>
 <p>對應的生成函數為：</p>
-<pre class="arithmatex" id="peicd-formula-block-183" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-183">\[
 \frac{x+x^2}{1-x}
 =x+2x^2+2x^3+2x^4+\cdots
 \]</pre>
@@ -6289,7 +10479,7 @@ f_1(x)
 <hr />
 <h3 id="73-第二次使用-summation-operator">7.3 第二次使用 Summation Operator<a class="headerlink" href="#73-第二次使用-summation-operator" title="Permanent link"></a></h3>
 <p>現在我們將<strong>第一次累加後的結果，再累加一次</strong>。</p>
-<pre class="arithmatex" id="peicd-formula-block-184" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-184">\[
 \begin{aligned}
 f_2(x)
 &amp;=f_1(x)\frac1{1-x}\\
@@ -6298,7 +10488,7 @@ f_2(x)
 \end{aligned}
 \]</pre>
 <p>這次要累加的數列是：</p>
-<pre class="arithmatex" id="peicd-formula-block-185" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-185">\[
 0,1,2,2,2,2,2,\ldots
 \]</pre>
 <p>展開表格</p>
@@ -6351,17 +10541,17 @@ f_2(x)
 </tbody>
 </table>
 <p>因此得到：</p>
-<pre class="arithmatex" id="peicd-formula-block-186" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-186">\[
 \boxed{0,1,3,5,7,9,11,\ldots}
 \]</pre>
 <p>除了第 0 項之外，後面全部都是正奇數！</p>
 <p>所以：</p>
-<pre class="arithmatex" id="peicd-formula-block-187" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-187">\[
 \frac{x+x^2}{(1-x)^2}
 =x+3x^2+5x^3+7x^4+\cdots
 \]</pre>
 <p>寫成 Summation 形式：</p>
-<pre class="arithmatex" id="peicd-formula-block-188" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-188">\[
 \boxed{
 \frac{x+x^2}{(1-x)^2}
 =\sum_{n=1}^{\infty}(2n-1)x^n
@@ -6370,7 +10560,7 @@ f_2(x)
 <hr />
 <h3 id="74-第三次使用-summation-operator">7.4 第三次使用 Summation Operator<a class="headerlink" href="#74-第三次使用-summation-operator" title="Permanent link"></a></h3>
 <p>現在我們再做一次：</p>
-<pre class="arithmatex" id="peicd-formula-block-189" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-189">\[
 \begin{aligned}
 f_3(x)
 &amp;=f_2(x)\frac1{1-x}\\
@@ -6379,7 +10569,7 @@ f_3(x)
 \end{aligned}
 \]</pre>
 <p>這次要累加的數列是：</p>
-<pre class="arithmatex" id="peicd-formula-block-190" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-190">\[
 0,1,3,5,7,9,11,\ldots
 \]</pre>
 <p>展開表格</p>
@@ -6432,18 +10622,18 @@ f_3(x)
 </tbody>
 </table>
 <p>結果竟然變成平方數列：</p>
-<pre class="arithmatex" id="peicd-formula-block-191" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-191">\[
 \boxed{0,1,4,9,16,25,36,\ldots}
 \]</pre>
 <p>因此我們觀察到：</p>
-<pre class="arithmatex" id="peicd-formula-block-192" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-192">\[
 \boxed{
 \frac{x+x^2}{(1-x)^3}
 =\sum_{n=0}^{\infty}n^2x^n
 }
 \]</pre>
 <p>也就是：</p>
-<pre class="arithmatex" id="peicd-formula-block-193" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-193">\[
 \boxed{
 \frac{x(1+x)}{(1-x)^3}
 =0+1x+4x^2+9x^3+16x^4+\cdots
@@ -6454,7 +10644,7 @@ f_3(x)
 <h3 id="75-為什麼奇數累加會變成平方">7.5 為什麼奇數累加會變成平方？<a class="headerlink" href="#75-為什麼奇數累加會變成平方" title="Permanent link"></a></h3>
 <p>這裡可以用一個簡單的圖形來理解。</p>
 <p>假設我們想要形成一個 <span class="arithmatex">\(4\times4\)</span> 的正方形：</p>
-<pre class="arithmatex" id="peicd-formula-block-194" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-194">\[
 \begin{matrix}
 \color{red}{1}&amp;\color{orange}{2}&amp;\color{green}{3}&amp;\color{blue}{4}\\
 \color{orange}{2}&amp;\color{orange}{2}&amp;\color{green}{3}&amp;\color{blue}{4}\\
@@ -6470,16 +10660,16 @@ f_3(x)
 <li>第四次加入 7 格，形成 <span class="arithmatex">\(4\times4\)</span>。</li>
 </ul>
 <p>所以：</p>
-<pre class="arithmatex" id="peicd-formula-block-195" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-195">\[
 1+3+5+7=16=4^2
 \]</pre>
 <p>一般而言，每次要將 <span class="arithmatex">\((n-1)\times(n-1)\)</span> 的正方形擴充成 <span class="arithmatex">\(n\times n\)</span>，就需要新增：</p>
-<pre class="arithmatex" id="peicd-formula-block-196" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-196">\[
 n^2-(n-1)^2=2n-1
 \]</pre>
 <p>個格子。</p>
 <p>這就是為什麼：</p>
-<pre class="arithmatex" id="peicd-formula-block-197" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-197">\[
 \boxed{\sum_{k=1}^{n}(2k-1)=n^2}
 \]</pre>
 <hr />
@@ -6519,15 +10709,15 @@ n^2-(n-1)^2=2n-1
 </table>
 <p>老師在 L1545–1553 特別提到，可以從分母的次方看出這裡做了幾次求和運算。</p>
 <p>一般化來說，對原始生成函數 <span class="arithmatex">\(f(x)\)</span> 連續做 <span class="arithmatex">\(k\)</span> 次求和運算，就會得到：</p>
-<pre class="arithmatex" id="peicd-formula-block-198" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-198">\[
 \boxed{\frac{f(x)}{(1-x)^k}}
 \]</pre>
 <p>假如我們現在再做第四次，就能得到：</p>
-<pre class="arithmatex" id="peicd-formula-block-199" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-199">\[
 \frac{x+x^2}{(1-x)^4}
 \]</pre>
 <p>它所代表的就會是<strong>平方和數列</strong>：</p>
-<pre class="arithmatex" id="peicd-formula-block-200" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-200">\[
 0,1,5,14,30,55,\ldots
 \]</pre>
 <p>這也是老師稍後會教的平方和公式推導。</p>
@@ -6535,7 +10725,7 @@ n^2-(n-1)^2=2n-1
 <h3 id="77-練習題">7.7 練習題<a class="headerlink" href="#77-練習題" title="Permanent link"></a></h3>
 <p>&#91;Generated: 依據課本 Example 9.30(b)&#93;</p>
 <p>Consider the ordinary generating function</p>
-<pre class="arithmatex" id="peicd-formula-block-201" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-201">\[
 f(x)=x+2x^2.
 \]</pre>
 <p>Apply the summation operator <strong>twice</strong> and determine the resulting generating function and the first six terms of its corresponding sequence.</p>
@@ -6543,16 +10733,16 @@ f(x)=x+2x^2.
 <p>上一題先跳過，尚未測驗。第 9 章老師實際講授的主線已複習完畢，現在正式進入第 10 章 <strong>Recurrence Relations（遞迴關係）</strong>。</p>
 <p>老師在逐字稿 L1809 提到，去年至少教完 §10.2，今年因為時間關係只能教到 §10.1。</p>
 <h2 id="-10-first-order-linear-recurrence-relation一階線性遞迴關係-如何利用前一項推導出整個數列">⭐ 10. First-Order Linear Recurrence Relation（一階線性遞迴關係）— 如何利用前一項推導出整個數列？<a class="headerlink" href="#-10-first-order-linear-recurrence-relation一階線性遞迴關係-如何利用前一項推導出整個數列" title="Permanent link"></a></h2>
-<details class="reader-source"><summary>來源與頁碼</summary><p>主線位置：逐字稿_10_1218.txt／Session=10／L1817–1885／第二段 00:28:26.500–00:37:52.500</p></details>
-<details class="reader-source"><summary>來源與頁碼</summary><p>對齊參考：課本 §10.1／印刷第 447–448 頁／PDF 第 468–469 頁。</p></details>
+<p>主線位置：逐字稿_10_1218.txt／Session=10／L1817–1885／第二段 00:28:26.500–00:37:52.500</p>
+<p>對齊參考：課本 §10.1／印刷第 447–448 頁／PDF 第 468–469 頁。</p>
 <hr />
 <h3 id="101-什麼是-recurrence-relation遞迴關係">10.1 什麼是 Recurrence Relation（遞迴關係）？<a class="headerlink" href="#101-什麼是-recurrence-relation遞迴關係" title="Permanent link"></a></h3>
 <p>假設今天有一個數列：</p>
-<pre class="arithmatex" id="peicd-formula-block-202" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-202">\[
 5,15,45,135,405,\ldots
 \]</pre>
 <p>你應該很容易發現，每一項都是前一項的三倍。</p>
-<pre class="arithmatex" id="peicd-formula-block-203" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-203">\[
 \begin{aligned}
 a_0&amp;=5\\
 a_1&amp;=3a_0=15\\
@@ -6562,7 +10752,7 @@ a_4&amp;=3a_3=405
 \end{aligned}
 \]</pre>
 <p>因此我們可以用一個式子表示它們之間的關係：</p>
-<pre class="arithmatex" id="peicd-formula-block-204" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-204">\[
 \boxed{a_{n+1}=3a_n,\qquad n\geq0}
 \]</pre>
 <p>這就是一個 Recurrence Relation（遞迴關係）。</p>
@@ -6603,10 +10793,10 @@ a_4&amp;=3a_3=405
 <p>老師從我們高中學過的等比數列開始介紹。</p>
 <p>如果一個數列中，相鄰兩項的比值始終相同，就稱為 Geometric Progression（等比數列）。</p>
 <p>以剛才的數列為例：</p>
-<pre class="arithmatex" id="peicd-formula-block-205" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-205">\[
 5,15,45,135,\ldots
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-206" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-206">\[
 \frac{15}{5}
 =\frac{45}{15}
 =\frac{135}{45}
@@ -6614,11 +10804,11 @@ a_4&amp;=3a_3=405
 \]</pre>
 <p>這個固定的比值就稱為 Common Ratio（公比）。</p>
 <p>一般化：</p>
-<pre class="arithmatex" id="peicd-formula-block-207" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-207">\[
 \frac{a_{n+1}}{a_n}=d
 \]</pre>
 <p>移項後：</p>
-<pre class="arithmatex" id="peicd-formula-block-208" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-208">\[
 \boxed{a_{n+1}=da_n}
 \]</pre>
 <p>其中 <span class="arithmatex">\(d\)</span> 是一個常數。</p>
@@ -6627,7 +10817,7 @@ a_4&amp;=3a_3=405
 <h3 id="103-為什麼只有遞迴關係還不夠">10.3 為什麼只有遞迴關係還不夠？<a class="headerlink" href="#103-為什麼只有遞迴關係還不夠" title="Permanent link"></a></h3>
 <p>這是老師在 L1841–1857 特別強調的觀念。</p>
 <p>假設我只告訴你：</p>
-<pre class="arithmatex" id="peicd-formula-block-209" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-209">\[
 a_{n+1}=3a_n
 \]</pre>
 <p>你能確定這個數列是什麼嗎？</p>
@@ -6676,20 +10866,20 @@ a_{n+1}=3a_n
 </table>
 <p>它們的公比都是 3。</p>
 <p>所以只知道：</p>
-<pre class="arithmatex" id="peicd-formula-block-210" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-210">\[
 a_{n+1}=3a_n
 \]</pre>
 <p>存在無窮多個符合條件的數列。</p>
 <p>我們還需要額外給定一個條件，例如：</p>
-<pre class="arithmatex" id="peicd-formula-block-211" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-211">\[
 \boxed{a_0=5}
 \]</pre>
 <p>這樣才能唯一確定數列為：</p>
-<pre class="arithmatex" id="peicd-formula-block-212" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-212">\[
 5,15,45,135,\ldots
 \]</pre>
 <p>也就是：</p>
-<pre class="arithmatex" id="peicd-formula-block-213" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-213">\[
 \boxed{
 a_{n+1}=3a_n,\quad n\geq0,\quad a_0=5
 }
@@ -6725,23 +10915,23 @@ a_{n+1}=3a_n,\quad n\geq0,\quad a_0=5
 <p>按照這裡課本的用法，初始條件是邊界條件的一種。</p>
 <h4 id="一定要給-a_0-嗎">一定要給 <span class="arithmatex">\(a_0\)</span> 嗎？<a class="headerlink" href="#一定要給-a_0-嗎" title="Permanent link"></a></h4>
 <p>老師特別舉了以下例子：</p>
-<pre class="arithmatex" id="peicd-formula-block-214" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-214">\[
 a_{n+1}=3a_n,\qquad n\geq0,\qquad a_1=21
 \]</pre>
 <p>雖然沒有直接告訴我們 <span class="arithmatex">\(a_0\)</span>，但是可以往回推。</p>
 <p>因為：</p>
-<pre class="arithmatex" id="peicd-formula-block-215" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-215">\[
 a_1=3a_0
 \]</pre>
 <p>所以：</p>
-<pre class="arithmatex" id="peicd-formula-block-216" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-216">\[
 21=3a_0
 \]</pre>
-<pre class="arithmatex" id="peicd-formula-block-217" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-217">\[
 \boxed{a_0=7}
 \]</pre>
 <p>因此這個數列唯一確定為：</p>
-<pre class="arithmatex" id="peicd-formula-block-218" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-218">\[
 7,21,63,189,\ldots
 \]</pre>
 <p>在這種公比非零的等比遞迴關係中，給定其他任意一項也可以反推出 <span class="arithmatex">\(a_0\)</span>。</p>
@@ -6752,7 +10942,7 @@ a_1=3a_0
 <p>一階常係數線性齊次遞迴關係。</p>
 <p>看起來很長，我們拆開理解。</p>
 <p>以</p>
-<pre class="arithmatex" id="peicd-formula-block-219" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-219">\[
 a_{n+1}=3a_n
 \]</pre>
 <p>為例：</p>
@@ -6816,18 +11006,18 @@ a_{n+1}=3a_n
 </tbody>
 </table>
 <p>目前先掌握第一種即可，老師這裡主要介紹的是：</p>
-<pre class="arithmatex" id="peicd-formula-block-220" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-220">\[
 \boxed{a_{n+1}=da_n}
 \]</pre>
 <hr />
 <h3 id="106-如何解-recurrence-relation">10.6 如何解 Recurrence Relation？<a class="headerlink" href="#106-如何解-recurrence-relation" title="Permanent link"></a></h3>
 <p>所謂解一個遞迴關係，就是找出一個可以直接透過 <span class="arithmatex">\(n\)</span> 計算 <span class="arithmatex">\(a_n\)</span> 的公式，不需要逐項往前計算。</p>
 <p>例如：</p>
-<pre class="arithmatex" id="peicd-formula-block-221" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-221">\[
 a_{n+1}=3a_n,\qquad a_0=5
 \]</pre>
 <p>我們將它逐步展開：</p>
-<pre class="arithmatex" id="peicd-formula-block-222" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-222">\[
 \begin{aligned}
 a_0&amp;=5\\
 a_1&amp;=3a_0=3(5)\\
@@ -6837,12 +11027,12 @@ a_4&amp;=3a_3=3(3^3)(5)=3^4(5)
 \end{aligned}
 \]</pre>
 <p>觀察規律：</p>
-<pre class="arithmatex" id="peicd-formula-block-223" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-223">\[
 \boxed{a_n=5\cdot3^n}
 \]</pre>
 <p>這就是 Closed Form（封閉形式／通項公式）。</p>
 <p>例如現在要求 <span class="arithmatex">\(a_{10}\)</span>，就可以直接計算：</p>
-<pre class="arithmatex" id="peicd-formula-block-224" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-224">\[
 a_{10}=5\cdot3^{10}=295245
 \]</pre>
 <p>不需要先算出 <span class="arithmatex">\(a_1,a_2,\ldots,a_9\)</span>。</p>
@@ -6850,19 +11040,19 @@ a_{10}=5\cdot3^{10}=295245
 <h3 id="107-課本核心公式必背">10.7 課本核心公式（必背）<a class="headerlink" href="#107-課本核心公式必背" title="Permanent link"></a></h3>
 <p>課本第 448 頁以粗體列出以下結論。</p>
 <p>給定：</p>
-<pre class="arithmatex" id="peicd-formula-block-225" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-225">\[
 \boxed{
 a_{n+1}=da_n,\quad n\geq0,\quad a_0=A
 }
 \]</pre>
 <p>其中 <span class="arithmatex">\(d\)</span> 與 <span class="arithmatex">\(A\)</span> 都是常數。</p>
 <p>其 Unique Solution（唯一解）為：</p>
-<pre class="arithmatex" id="peicd-formula-block-226" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-226">\[
 \boxed{a_n=Ad^n,\qquad n\geq0}
 \]</pre>
 <h4 id="為什麼是-dn">為什麼是 <span class="arithmatex">\(d^n\)</span>？<a class="headerlink" href="#為什麼是-dn" title="Permanent link"></a></h4>
 <p>因為從 <span class="arithmatex">\(a_0\)</span> 走到 <span class="arithmatex">\(a_n\)</span>，總共需要乘上 <span class="arithmatex">\(n\)</span> 次 <span class="arithmatex">\(d\)</span>。</p>
-<pre class="arithmatex" id="peicd-formula-block-227" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-227">\[
 \begin{aligned}
 a_n
 &amp;=da_{n-1}\\
@@ -6876,11 +11066,11 @@ a_n
 <hr />
 <h3 id="108-小心跟高中等比數列公式的差異">10.8 小心！跟高中等比數列公式的差異<a class="headerlink" href="#108-小心跟高中等比數列公式的差異" title="Permanent link"></a></h3>
 <p>你高中可能背的是：</p>
-<pre class="arithmatex" id="peicd-formula-block-228" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-228">\[
 a_n=a_1r^{n-1}
 \]</pre>
 <p>為什麼現在變成：</p>
-<pre class="arithmatex" id="peicd-formula-block-229" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-229">\[
 a_n=a_0d^n
 \]</pre>
 <p>其實兩者完全一致，只是起始索引不同。</p>
@@ -6946,11 +11136,11 @@ a_n=a_0d^n
 <h3 id="1010-練習題">10.10 練習題<a class="headerlink" href="#1010-練習題" title="Permanent link"></a></h3>
 <p>&#91;Generated: 依據課本 §10.1, pp.447–448&#93;</p>
 <p>Solve the recurrence relation</p>
-<pre class="arithmatex" id="peicd-formula-block-230" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-230">\[
 a_{n+1}=4a_n,\qquad n\geq0
 \]</pre>
 <p>with the boundary condition</p>
-<pre class="arithmatex" id="peicd-formula-block-231" data-review="formula">\[
+<pre class="arithmatex" id="peicd-formula-block-231">\[
 a_1=12.
 \]</pre>
 <p>請求出 <span class="arithmatex">\(a_0\)</span>，並寫出 <span class="arithmatex">\(a_n\)</span> 的通項公式及計算過程。</p>
@@ -6964,7 +11154,6 @@ a_1=12.
 20  19<br />
 11  10</p>
 <p>((19+10)(20-11+1))/2</p>
-
 
 
 
@@ -7073,10 +11262,10 @@ a_1=12.
 </footer>
       
   <nav class="peicd-section-jump" data-peicd-section-jump aria-label="章節快速跳轉" hidden>
-  <button type="button" data-peicd-section-direction="up" aria-label="上一個 H2" title="上一個二級標題" disabled>
+  <button type="button" data-peicd-section-direction="up" aria-label="上一個 H2" title="上一個二級標題">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
   </button>
-  <button type="button" data-peicd-section-direction="down" aria-label="下一個 H2" title="下一個二級標題" disabled>
+  <button type="button" data-peicd-section-direction="down" aria-label="下一個 H2" title="下一個二級標題">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></svg>
   </button>
 </nav>
@@ -7084,12 +11273,12 @@ a_1=12.
   type="button"
   class="peicd-scroll-bottom md-icon is-hidden"
   data-peicd-scroll-bottom
-  aria-label="Back to bottom"
+  aria-label="Back to bottom" title="前往底部"
   hidden
 >
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></svg>
-  <span class="peicd-scroll-bottom__label">Back to bottom</span>
+
 </button>
 
     </div>
@@ -7103,7 +11292,7 @@ a_1=12.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.prune", "navigation.indexes", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tabs", "navigation.top", "announce.dismiss", "content.tabs.link", "search.share", "content.lazy", "content.code.copy", "content.code.annotations", "content.action.edit", "content.action.view", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.top", "announce.dismiss", "content.tabs.link", "search.share", "content.lazy", "content.code.copy", "content.code.annotations", "content.action.edit", "content.action.view", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
     
     
   <script src="../../../assets/pymdownx-extras/search-lazy-guard.js?v=20261118-logic-1"></script>
@@ -7235,11 +11424,6 @@ a_1=12.
   document.addEventListener("change", event => { if (event.target.id === "__search") searchTabs(); });
   document.addEventListener("click", event => {
     if (event.target.closest?.("[data-library-search]")) openSearch();
-    const focus = event.target.closest?.(".reading-focus");
-    if (focus) {
-      const active = document.documentElement.classList.toggle("reading-focused");
-      focus.setAttribute("aria-pressed", String(active));
-    }
   });
   window.addEventListener("wheel", userScrollIntent, { capture: true, passive: true });
   window.addEventListener("touchmove", userScrollIntent, { capture: true, passive: true });
@@ -7378,8 +11562,6 @@ a_1=12.
   function onPage() {
     searchTabs();
     const root = document.querySelector(".md-content__inner");
-    document.querySelector(".reading-focus")?.setAttribute("aria-pressed",
-      String(document.documentElement.classList.contains("reading-focused")));
     if (navigation) bindNavigation(root);
     else if (root !== lastRoot && (location.hash || window.__PEICD_SEARCH_TARGET__) && restoredURL !== location.href) beginNavigation(new URL(location.href));
     lastRoot = root; lastPath = pathKey();
@@ -7399,10 +11581,12 @@ a_1=12.
   
       <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20261230"></script>
+        <script src="../../../assets/pymdownx-extras/conditional-loader.js?v=20270101-ink"></script>
       
     
-  <script defer src="../../../assets/pymdownx-extras/reader.js?v=20261230"></script>
+  <script defer src="../../../assets/pymdownx-extras/ink-copy.js?v=20270101"></script>
+  <script defer src="../../../assets/pymdownx-extras/navigation.js?v=20270101-ink"></script>
+  <script defer src="../../../assets/ink/selection.js?v=20270101"></script>
 
   </body>
 </html>

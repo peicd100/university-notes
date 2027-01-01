@@ -9,42 +9,23 @@
   let documentSubscribed = false;
   let lastSectionTarget = null;
 
-  function sectionTargets(availabilityOnly = false) {
+  function headings() {
     const article = document.querySelector("article.md-content__inner, .md-content__inner.md-typeset");
-    const all = article?.getElementsByTagName("h2") || [];
-    const currentY = getScrollTop();
-    if (lastSectionTarget && Math.abs(lastSectionTarget.y - currentY) > 2) lastSectionTarget = null;
-    if (availabilityOnly && !lastSectionTarget) {
-      // A scroll frame only needs to know whether either button is usable.
-      // Stop at the first qualifying heading in each direction.
-      let first, up = false, down = false;
-      let offset;
-      for (let i = 0; i < all.length; i++) {
-        const rect = all[i].getClientRects()[0];
-        if (!rect) continue;
-        if (!first) { first = all[i]; offset = sectionOffset(first); }
-        if (rect.top < offset - 2) { up = true; break; }
-        if (rect.top > offset + 2) down = true;
-        if (down) break;
-      }
-      for (let i = all.length - 1; first && !down && i >= 0; i--) {
-        const rect = all[i].getClientRects()[0];
-        if (rect && rect.top > offset + 2) down = true;
-      }
-      return { headings: first ? [first] : [], up, down };
+    return article?.getElementsByTagName("h2") || [];
+  }
+
+  function sectionTarget(direction) {
+    const visible = Array.from(headings()).filter(node => node.getClientRects().length);
+    if (!visible.length) return null;
+    const first = visible[0], last = visible[visible.length - 1];
+    const up = direction === "up";
+    if (lastSectionTarget && Math.abs(lastSectionTarget.y - getScrollTop()) <= 2) {
+      const index = visible.indexOf(lastSectionTarget.heading);
+      if (index >= 0) return visible[index + (up ? -1 : 1)] || (up ? first : last);
     }
-    const headings = Array.from(all).filter(heading => heading.getClientRects().length);
-    if (lastSectionTarget && Math.abs(lastSectionTarget.y - currentY) <= 2) {
-      const index = headings.indexOf(lastSectionTarget.heading);
-      if (index >= 0) return { headings, up: headings[index - 1], down: headings[index + 1] };
-    }
-    lastSectionTarget = null;
-    const offset = sectionOffset(headings[0]);
-    return {
-      headings,
-      up: headings.filter(heading => heading.getBoundingClientRect().top < offset - 2).at(-1),
-      down: headings.find(heading => heading.getBoundingClientRect().top > offset + 2)
-    };
+    const offset = sectionOffset(first);
+    if (up) return visible.reverse().find(h => h.getBoundingClientRect().top < offset - 2) || first;
+    return visible.find(h => h.getBoundingClientRect().top > offset + 2) || last;
   }
 
   function sectionOffset(heading) {
@@ -57,15 +38,12 @@
   function syncSectionNavigation() {
     const navigation = document.querySelector("[data-peicd-section-jump]");
     if (!navigation) return;
-    const targets = sectionTargets(true);
-    navigation.hidden = targets.headings.length === 0;
-    for (const button of navigation.querySelectorAll("[data-peicd-section-direction]")) {
-      button.disabled = !targets[button.dataset.peicdSectionDirection];
-    }
+    navigation.hidden = !Array.prototype.some.call(headings(), h => h.getClientRects().length);
+    if (lastSectionTarget && Math.abs(lastSectionTarget.y - getScrollTop()) > 2) lastSectionTarget = null;
   }
 
   function jumpSection(event) {
-    const heading = sectionTargets()[event.currentTarget.dataset.peicdSectionDirection];
+    const heading = sectionTarget(event.currentTarget.dataset.peicdSectionDirection);
     if (!heading) return;
     window.scrollTo({ top: Math.max(0, getScrollTop() + heading.getBoundingClientRect().top - sectionOffset(heading)), behavior: "instant" });
     lastSectionTarget = { heading, y: getScrollTop() };
@@ -149,6 +127,8 @@
 
     window.addEventListener("scroll", requestSync, { passive: true });
     window.addEventListener("resize", requestSync, { passive: true });
+    document.addEventListener("toggle", requestSync, true);
+    if (window.ResizeObserver) new ResizeObserver(requestSync).observe(document.body);
   }
 
   function initScrollBottomButton() {
